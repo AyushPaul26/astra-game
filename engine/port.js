@@ -251,7 +251,12 @@
       if(id==='bellRings'&&this.lost)this.age=this.skipStroke?15:10.8;
       if(id==='twoKnocks'){
         this.age=[0,.38,.86][this.knocks];
-        if(this.scraped)this.after=this.waterPrompt?8.7:3.8;
+        if(this.scraped){
+          this.after=this.waterPrompt?8.7:3.8;
+          // The checkpoint resumes partway through Mira's first reply. Keep the
+          // original pose and save position, but give the restarted line its full duration.
+          this.resumedReply=!this.waterPrompt;
+        }
         // A resumed scene keeps the saved view.
         this.viewDone=this.scraped;
       }
@@ -311,7 +316,7 @@
     storyDelta(dt){
       const length=this.clip&&this.a.hooks.voiceLength?.(this.clip);
       if(!length)return dt;
-      const span=slots[this.clip];
+      const span=this.resumedReply&&this.clip==='twoKnocks-02'?5.6-3.8:slots[this.clip];
       if(!span)return dt;
       const lead=this.clip==='bellRings-02'?.8:0;
       return dt*Math.min(1,span/(length+.22+lead));

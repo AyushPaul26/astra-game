@@ -81,3 +81,18 @@ test('Strict v2 saves stay sparse with absent settings and reject malformed voic
   }
   doc.settings.voices=1;assert.throws(()=>s.parseImport(JSON.stringify(doc)));
 });
+test('The scraped-sleeve checkpoint leaves time for the full restarted reply',()=>{
+  const A={mat:()=>null,v:(x,y,z)=>({x,y,z})};
+  require('node:vm').runInNewContext(fs.readFileSync(path.join(root,'engine/port.js'),'utf8'),
+                                    {Astra3D:A,AstraStory});
+  const p=Object.create(A.Port.prototype);
+  const length=AstraDropIn.voiceSeconds['twoKnocks-02'];
+  Object.assign(p,{a:{hooks:{voiceLength:()=>length}},clip:'twoKnocks-02',resumedReply:true});
+  const dt=1/60;
+  assert.ok((5.6-3.8)/p.storyDelta(dt)*dt>=length+.19);
+  p.a.hooks.voiceLength=()=>0;
+  assert.equal(p.storyDelta(dt),dt);
+  p.resumedReply=false;
+  p.a.hooks.voiceLength=()=>length;
+  assert.equal(p.storyDelta(dt),dt);
+});
