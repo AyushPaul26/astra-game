@@ -152,13 +152,14 @@
 
   // One playing mood. A change starts a new deck and fades the old one.
   class Deck{
-    constructor(score,mood,root,at,levels){
+    constructor(score,mood,root,at,levels,whole=false){
       const c=score.context;
       Object.assign(this,{score,mood,root,at,bar:0,def:moods[mood],levels:null,seed:noise(5077+mood.length*31),ending:0});
       this.out=c.createGain();this.out.gain.value=0;this.out.connect(score.input);
       this.stems=STEMS.map(()=>{const g=c.createGain();g.gain.value=0;g.connect(this.out);return g;});
       this.level(levels,at,.01);
-      this.out.gain.setTargetAtTime(this.def.gain,at,this.def.fade/3);
+      // Whole recordings are loudness matched. The individual gains balance live instruments.
+      this.out.gain.setTargetAtTime(whole?1:this.def.gain,at,this.def.fade/3);
     }
     level(levels,at,time=.5){
       if(this.levels?.every((x,i)=>Math.abs(x-levels[i])<.01))return;
@@ -330,7 +331,7 @@
       }
       this.files.get(mood).then(buffers=>{
         if(deck.ending||!buffers.some(Boolean))return;
-        const c=this.context,at=c.currentTime+.1,next=new Deck(this,mood,deck.root,at,deck.levels);
+        const c=this.context,at=c.currentTime+.1,next=new Deck(this,mood,deck.root,at,deck.levels,!!buffers[3]);
         next.files=buffers.map((buffer,i)=>{
           if(!buffer)return null;
           const s=c.createBufferSource();s.buffer=buffer;s.loop=true;

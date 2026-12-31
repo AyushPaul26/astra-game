@@ -1,4 +1,9 @@
-OPTIONAL MUSIC (.ogg or .mp3)
+ASTRA MUSIC (.ogg or .mp3)
+
+The five included stereo Ogg Opus loops were generated with Eleven Music
+v2.5 and edited locally. Each has a circular crossfade and a loudness target
+of -18.5 LUFS. The game applies the Ambience & music slider and ducks the
+score for signals. Removing a recording restores that mood's live arrangement.
 
 The game already plays its own live score. To use recorded music for a mood,
 put loops here with these names. Each mood has three layers that the game
