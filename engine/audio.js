@@ -26,6 +26,7 @@
   class GameAudio {
     constructor(settings){
       this.settings=settings;this.buses={};this.bank={};this.voices=[];this.last={};this.paused=false;this.takes={};
+      this.lines=new Map();this.protectedUntil=0;
     }
     unlock(){
       if(!this.settings.sound)return;
@@ -49,6 +50,8 @@
         if(echo[name]){const send=c.createGain();send.gain.value=echo[name];b.connect(send);send.connect(room);}
       }
       this.tide=c.createGain();this.tide.connect(this.buses.ambience);
+      // Dialogue stays dry. It follows exactly the same slider as the signal bus.
+      this.speech=c.createGain();this.speech.connect(this.master);
       this.mix();
       const file=window.AstraFoley;
       if(file?.rate!==16000)return;
@@ -97,7 +100,10 @@
     score(state){
       const c=this.context,M=window.AstraMusic;
       if(!c||!M||this.paused||c.state!=='running')return '';
-      if(!this.music){this.music=new M.Score(c,this.buses.ambience);this.conductor=new M.Conductor();}
+      if(!this.music){
+        this.music=new M.Score(c,this.buses.ambience);this.conductor=new M.Conductor();
+        if(this.line?.source)this.duckSpeech(true,this.line.start);
+      }
       const time=performance.now()/1000,on=this.settings.sound&&this.settings.music!==false;
       const want=this.conductor.next(state,time);
       this.music.play(on?want.mood:null,want);
@@ -109,6 +115,72 @@
       const gain=(node,value)=>node.gain.setTargetAtTime(Math.min(1,Math.max(0,value)),c.currentTime,.012);
       gain(this.master,s.sound?s.volume:0);
       for(const name in this.buses)gain(this.buses[name],s[name+'Volume']??1);
+      gain(this.speech,s.dialogueVolume??1);
+      if(!this.voiceEnabled())this.stopSpeech();
+      else if(this.line?.source)this.duckSpeech(true,this.line.start);
+    }
+    voiceEnabled(){
+      const s=this.settings;
+      return !!(this.context&&s.sound&&s.voices!==false&&s.volume!==0&&s.dialogueVolume!==0);
+    }
+    length(id){
+      return this.voiceEnabled()?window.AstraAssets?.voiceSeconds?.(id)||0:0;
+    }
+    loadLine(id){
+      if(!this.lines.has(id)){
+        const store=window.AstraAssets,c=this.context;
+        if(!store?.has('voice',id))return Promise.resolve(null);
+        this.lines.set(id,store.load('voice',id).then(bytes=>bytes&&c.decodeAudioData(bytes)).catch(()=>null));
+      }
+      return this.lines.get(id);
+    }
+    prepareLines(group){
+      if(this.group===group)return;
+      this.group=group;this.lines.clear();
+      if(!this.voiceEnabled()||!group)return;
+      for(const id in window.AstraDropIn?.voice)if(id.startsWith(group+'-'))this.loadLine(id);
+    }
+    duckSpeech(on,when=0){
+      const c=this.context,s=this.settings;
+      if(!c)return;
+      const now=c.currentTime,at=on?Math.max(now,when-.065):now;
+      const ramp=(gain,val)=>{
+        if(!gain)return;
+        gain.cancelScheduledValues(now);
+        gain.setTargetAtTime(val,at,on?.045:.28);
+      };
+      ramp(this.music?.speech.gain,on?.47:1);
+      ramp(this.buses.action.gain,(s.actionVolume??1)*(on?.66:1));
+    }
+    stopSpeech(){
+      const old=this.line;
+      if(!old)return;
+      this.line=null; // Invalidate any pending fetch or decode as well as the current source.
+      if(old.source){
+        old.source.onended=null;
+        old.source.stop();old.source.disconnect();
+        this.duckSpeech(false);
+      }
+    }
+    speak(id,delay=0,then=[]){
+      this.stopSpeech();
+      if(!id||!this.voiceEnabled())return;
+      const c=this.context,line=this.line={id,start:c.currentTime+delay};
+      this.loadLine(id).then(buffer=>{
+        if(this.line!==line)return;
+        if(!buffer||!this.voiceEnabled()){this.line=null;return;}
+        const source=line.source=c.createBufferSource();
+        source.buffer=buffer;source.connect(this.speech);
+        source.onended=()=>{
+          source.disconnect();
+          if(this.line!==line)return;
+          this.line=null;
+          this.duckSpeech(false);
+          if(then.length)this.speak(then[0],.14,then.slice(1));
+        };
+        line.start=Math.max(c.currentTime,line.start,this.protectedUntil);
+        this.duckSpeech(true,line.start);source.start(line.start);
+      });
     }
     pause(value){
       this.paused=value;
@@ -118,6 +190,7 @@
       else if(this.settings.sound)c.resume().catch(()=>{});
     }
     clear(){
+      this.stopSpeech();this.prepareLines(null);this.protectedUntil=0;
       for(const voice of this.voices)voice.output.disconnect();
       this.voices=[];this.last={};
       if(this.tide){
@@ -137,6 +210,7 @@
       this.voices=this.voices.filter(v=>v.until>c.currentTime);
       if(gap<.045||this.voices.filter(v=>v.bus===bus).length>=limits[bus])return;
       this.last[id]=at;
+      if(clear[id])this.protectedUntil=Math.max(this.protectedUntil,at+clear[id][1]);
       let voice;
       if(clear[id]&&this.music){
         if(delay)setTimeout(()=>{if(this.voices.includes(voice))this.music.duck(...clear[id]);},delay*1000);

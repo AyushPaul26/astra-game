@@ -358,8 +358,10 @@
     }
     call(i){
       const [name,line,,,cue]=voices[i],source=this.children[i].root.position;
-      this.voice={name,line,source};this.fade=this.a.time+2.82;
+      const clip='summit-0'+i;
+      this.voice={name,line,source};this.fade=this.a.time+Math.max(2.82,(this.a.hooks.voiceLength?.(clip)||0)+1.3);
       this.a.sound(cue,source);this.called=i;
+      this.a.hooks.speak?.(clip,1.2);
     }
     vigil(dt){
       const a=this.a,p=a.player,i=this.index,wind=a.wind;

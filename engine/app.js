@@ -178,6 +178,8 @@
   function ensureArena(){
     if(!arena)arena=new window.AstraArena($('arena'),{
       hud:setHUD,aim:showAim,toast,sound:(...args)=>audio.fx(...args),
+      speak:(...args)=>audio.speak(...args),voiceLength:id=>audio.length(id),
+      voiceGroup:id=>audio.prepareLines(id),
       present:a=>{if(mode==='play')presentation.render(a);},
       timeline:text=>{if(timeline){timeline.hidden=!text;timeline.textContent=text;}}
     });
@@ -378,6 +380,7 @@
     $('veil').classList.remove('show');
     if(node.type!=='run')publish(id,options);
     if(node.type==='scene'){
+      audio.prepareLines(id);
       mode='scene';displayGameUI(false);
       $('cinematic').hidden=false;
       $('scene-kicker').textContent=ch[0]+'  ·  '+ch[1];
@@ -387,6 +390,9 @@
       lineIndex=0;storyArt='';artOnly=!settings.castScenes;
       playScene();showLine();
     }else if(node.type==='run'){
+      const group=resident?(id==='lamp'?'arrival':id==='gateFight'?'port':id):
+        kitchen?'market':id==='flame'?'summit':['tidalSteps','astra'].includes(id)?'tide':null;
+      audio.prepareLines(group);
       mode='loading';displayGameUI(false);
       $('cinematic').hidden=true;
       $('veil').textContent='Preparing '+(node.title||ch[1])+'…';
@@ -514,6 +520,10 @@
     $('line').textContent=words;
     const moment=moments[storyId]?.[lineIndex];
     if(moment)signal(moment[0],moment[1]&&!!performanceScene);
+    // Performances trigger the cues themselves, sometimes after the line appears.
+    const lead=moment?.[1]&&performanceScene?Math.max(...moment[0].map(([t,key])=>
+      t+({knock:.44,motif:2.1,bell:2,crack:.58}[key]||0))):0;
+    audio.speak(storyId+'-'+String(lineIndex).padStart(2,'0'),lead);
 
     $('speaker-portrait').hidden=!portraits.has(name);
     if(portraits.has(name))$('speaker-portrait').src=`assets/panels/${name}.webp`;
@@ -555,6 +565,7 @@
   }
   function closeDialog(){
     if(graphicsLost&&mode==='play'){toast('Waiting for graphics to reconnect…',2400);return;}
+    if(overlays==='market')audio.stopSpeech();
     if(modal.open)modal.close();
     overlays='';binding=null;
     controlsMap.clear();audio.pause(false);
@@ -588,6 +599,7 @@
   }
   function retry(){
     if(mode!=='play'||!modal.open)return;
+    audio.stopSpeech();
     if(arena?.dead&&arena.port?.checkpoint&&settings.residentPort&&settings.coastalRoute&&!settings.greybox){
       // Port.retry publishes one boundary synchronously, including this retry.
       progress.record.retries++;
@@ -599,6 +611,7 @@
     next(storyId,{retry:true});
   }
   function deathMenu(){
+    audio.stopSpeech();
     const combat=arena?.port&&arena.combat;
     const cause=combat?.lastHit?combat.lastHit+'. ':'';
     const advice=settings.combatHints&&combat?.lastResponse?controlsMap.prompt(combat.lastResponse)+'. ':'';
@@ -721,6 +734,7 @@
       ['actionVolume','Action','range',[0,1,.01]],
       ['uiVolume','Interface','range',[0,1,.01]],
       ['music','Music','checkbox'],
+      ['voices','Voices','checkbox'],
       ['sound','Sound','checkbox'],
       ['invertY','Invert vertical look','checkbox'],
       ['padDeadZone','Right stick dead zone','range',[.1,.45,.01]],
@@ -733,7 +747,7 @@
     const tunable=['shadow','texture','aa','ao','post','particles','vegetation'];
     const independent=['fov','shake','fps'];
     const plan=()=>AstraDisplay.resolve(settings,arena?.world.software);
-    const read=k=>k==='music'?settings.music!==false:k==='shake'?(settings.display?.shake??1):
+    const read=k=>k==='music'||k==='voices'?settings[k]!==false:k==='shake'?(settings.display?.shake??1):
       tunable.includes(k)||independent.includes(k)?plan()[k]:settings[k];
     function change(k,value){
       if(k==='quality'&&value!=='custom'){

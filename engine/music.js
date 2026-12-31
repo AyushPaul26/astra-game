@@ -155,7 +155,7 @@
     constructor(score,mood,root,at,levels,whole=false){
       const c=score.context;
       Object.assign(this,{score,mood,root,at,bar:0,def:moods[mood],levels:null,seed:noise(5077+mood.length*31),ending:0});
-      this.out=c.createGain();this.out.gain.value=0;this.out.connect(score.input);
+      this.out=c.createGain();this.out.gain.value=0;this.out.connect(score.speech);
       this.stems=STEMS.map(()=>{const g=c.createGain();g.gain.value=0;g.connect(this.out);return g;});
       this.level(levels,at,.01);
       // Whole recordings are loudness matched. The individual gains balance live instruments.
@@ -276,6 +276,8 @@
     constructor(context,out){
       this.context=context;this.decks=[];this.tones={};this.files=new Map();this.mood=null;
       this.input=context.createGain();this.input.gain.value=LOUD;this.input.connect(out);
+      // Separate envelopes let bells, whispers and dialogue release independently.
+      this.speech=context.createGain();this.speech.connect(this.input);
       this.bamboo=context.createPeriodicWave(new Float32Array(7),new Float32Array([0,1,.27,.17,.05,.035,.012]));
       this.hiss=context.createBuffer(1,TONE*2,TONE);
       const h=this.hiss.getChannelData(0),r=noise(733);for(let i=0;i<h.length;i++)h[i]=r();

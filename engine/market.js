@@ -173,9 +173,11 @@
         beat.cue=n;a.sound(['knock','knock','scrape','cloth'][n],p.pos);
         beat.line=['[Knock.]','[Knock. Knock.]','[A blade scrapes the hatch above.]','Forty-two. Leave the last line blank.'][n];
         beat.speaker=n===2?'Arun · Above':'Mira';
+        if(!hatch)a.hooks.speak?.('market-seal-03');
       }
       a.world.follow(p.pos,a.yaw,a.pitch,dt,0,hatch||a.settings.motion?'travel':'keepsake',a.shoulder);
-      if(t>=(hatch?2.45:2.72)){
+      if(skip||t>=(hatch?2.45:Math.max(2.72,(a.hooks.voiceLength?.('market-seal-03')||0)+.15))){
+        if(skip)a.hooks.speak?.(null);
         this.beat=null;
         this.hooks.finish(hatch?'hatch':'seal',a.stats,this.snapshot());
       }
@@ -466,6 +468,14 @@
       const list=optionsList(buttons);list.classList.add('market-options');
       data.push(list);
       ui.open('market',title,tag,data);
+      // A single panel can contain both the witness and Mira's response.
+      // Reopening it cancels the previous reading, including any queued reply.
+      const say=(id,reply)=>m.a.hooks.speak?.(id,0,reply?[reply]:[]);
+      if(kind==='carp')say('market-offer-0'+(s.carp-1),s.carp<4?'market-mira-00':'market-mira-01');
+      else if(kind==='witness')say('market-witness-0'+i,!s.opened&&'market-mira-02');
+      else if(kind==='match'&&!feedback)say('market-witness-0'+i);
+      else if(kind==='compare'||kind==='compareNotes')say('market-mira-03');
+      else say(null);
       const dialog=document.getElementById('modal');
       dialog.dataset.sheet=kind;
       // Do not let an old key repeat choose an answer on the following page.

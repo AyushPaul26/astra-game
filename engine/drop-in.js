@@ -28,10 +28,11 @@
     if(!waiting.has(path)){
       const work=location.protocol==='file:'?script(path):
         fetch(new URL('../assets/'+path,base)).then(r=>{if(!r.ok)throw Error('Cannot read '+path);return r.arrayBuffer();});
-      waiting.set(path,work.catch(error=>{console.info('[ASTRA] '+error.message+'. Using the built-in version.');return null;})
+      waiting.set(path,work.catch(error=>{if(kind!=='voice')console.info('[ASTRA] '+error.message+'. Using the built-in version.');return null;})
         .finally(()=>waiting.delete(path)));
     }
     return waiting.get(path);
   }
-  window.AstraAssets={has:(kind,name)=>!!entry(kind,name),load};
+  window.AstraAssets={has:(kind,name)=>!!entry(kind,name),load,
+    voiceSeconds:name=>entry('voice',name)?listed.voiceSeconds?.[name]||0:0};
 })();

@@ -104,6 +104,7 @@
     if(['action','classic'].includes(raw.scheme))prefs.scheme=raw.scheme;
     // Sparse. Missing means on.
     if(typeof raw.music==='boolean')prefs.music=raw.music;
+    if(typeof raw.voices==='boolean')prefs.voices=raw.voices;
     const bindings=controls(raw.bindings,raw.scheme);
     if(bindings)prefs.bindings=bindings;
     return prefs;

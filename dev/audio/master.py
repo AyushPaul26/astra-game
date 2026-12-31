@@ -87,13 +87,17 @@ def encode(path, data, music):
     goal=-18.5 if music else -18
     gain=goal-start
     # Only catch transient peaks, before the Opus encoder.
-    limiter=',alimiter=limit=0.72:attack=4:release=80:level=0:latency=1' if peak+gain>-2.8 else ''
     path.parent.mkdir(parents=True,exist_ok=True)
-    ff(['-y','-i',str(stage),'-af',f'volume={gain:.2f}dB'+limiter,'-c:a','libopus',
-        '-b:a','112k' if music else '52k','-vbr','constrained','-application','audio',
-        '-map_metadata','-1','-f','ogg',str(path)])
+    for attempt in range(3):
+        limiter=',alimiter=limit=0.72:attack=4:release=80:level=0:latency=1' if peak+gain>-2.8 else ''
+        ff(['-y','-i',str(stage),'-af',f'volume={gain:.2f}dB'+limiter,'-c:a','libopus',
+            '-b:a','112k' if music else '52k','-vbr','constrained','-application','audio',
+            '-map_metadata','-1','-f','ogg',str(path)])
+        lufs,real_peak=measure(path)
+        if abs(lufs-goal)<.65: break
+        gain+=goal-lufs
     dur=len(data)/RATE
-    lufs,peak=measure(path)
+    peak=real_peak
     assert abs(lufs-goal)<1.25 and peak<-.9,(path,lufs,peak)
     return dict(duration=round(dur,5),lufs=lufs,peak=peak,bytes=path.stat().st_size)
 

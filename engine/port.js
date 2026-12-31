@@ -289,20 +289,33 @@
     }
     enter(id,write=true){
       this.id=id;this.age=0;this.line('','');this.hooks.objective(this.objective());
+      this.a.hooks.voiceGroup?.(id==='lamp'?'arrival':id==='gateFight'?'port':id);
       if(write)this.save();
     }
     refresh(){
       this.hooks.objective(this.objective());
       this.hooks.caption(this.name,this.text,!!this.text&&this.canSkip);
     }
-    line(name,text,canSkip=true){
+    line(name,text,canSkip=true,clip=null){
       if(this.name===name&&this.text===text&&this.canSkip===canSkip)return;
       this.name=name;this.text=text;this.canSkip=canSkip;
+      this.clip=clip;
+      this.a.hooks.speak?.(clip);
       const actor=this.cast[name.toLowerCase()];
       if(text&&actor?.root)this.a.sound('cloth',actor.root.position);
       this.hooks.caption(name,text,!!text&&canSkip);
     }
-    speak(id,i){this.line(...nodes[id].lines[i].slice(0,2));}
+    speak(id,i){this.line(...nodes[id].lines[i].slice(0,2),true,id+'-'+String(i).padStart(2,'0'));}
+    // Only stretch the story clock. Keep the bell, save and skip boundaries at
+    // their original positions, and let movement and combat run in real time.
+    storyDelta(dt){
+      const length=this.clip&&this.a.hooks.voiceLength?.(this.clip);
+      if(!length)return dt;
+      const span=slots[this.clip];
+      if(!span)return dt;
+      const lead=this.clip==='bellRings-02'?.8:0;
+      return dt*Math.min(1,span/(length+.22+lead));
+    }
     light(animate){
       this.carry=false;this.placedAt=animate?this.a.time:-1;
       this.from=this.lamp.g.position.clone();
@@ -599,7 +612,7 @@
         return open?'Hold L to aim at the gold cuff · Release to pin · E for assisted shot':'Wait for the sleeve to unfold';
       }
       if(this.signalAt!=null&&!this.safe){
-        this.line('Arun','Go! Both of you, behind the gate!',false);
+        this.line('Arun','Go! Both of you, behind the gate!',false,'port-00');
         return 'Cover their retreat';
       }
       if(!this.wait&&this.landing.length===0&&living.length===0){
@@ -610,7 +623,7 @@
         }
       }
       if(this.waveAge<2.9)this.line('At the water','[Water splashes. Iron scrapes over stone.]',false);
-      else if(!this.safe)this.line('Nao','Get between them and the children! Call them through!',false);
+      else if(!this.safe)this.line('Nao','Get between them and the children! Call them through!',false,'port-01');
       else this.line('','');
       if(this.a.settings.combatHints!==false){
         const lead=this.a.lead;
@@ -667,6 +680,8 @@
       this.a.say('N · Skip dialogue');
     }
     skip(){
+      this.a.hooks.speak?.(null);
+      this.clip=null;
       if(this.id==='arrival'){
         this.enter('lamp');this.argument=0;return;
       }
@@ -699,7 +714,7 @@
       if(this.id==='lamp'){
         this.dusk=Math.max(this.dusk,smooth((16-z)/21));
         if(!this.argued&&(this.argument>0||z<1.02||x> -2.96||this.queuedLight)){
-          this.argument=(this.argument||0)+dt;
+          this.argument=(this.argument||0)+this.storyDelta(dt);
           if(this.argument<9.25)this.speak('arrival',this.argument<3.46?4:this.argument<6.58?5:6);
           else{this.argued=true;this.line('','');if(!this.queuedLight)this.save();}
         }
@@ -737,7 +752,7 @@
         else this.line('','');
         return this.knocks<2?'Listen to the sleeve':gap(this.p.pos,this.target)>2.12?'Approach the pinned sleeve':'E · Answer with a scrape';
       }
-      this.after+=dt;
+      this.after+=this.storyDelta(dt);
       this.scrapePose();
       if(this.after<1.45)this.line('Arun','[The blade scrapes along the post.]');
       else if(this.after<5.6)this.speak('twoKnocks',2);
@@ -778,7 +793,7 @@
       rig.held.quaternion.slerp(angle,Math.max(weight,rest));
     }
     tick(dt){
-      this.age+=dt;
+      this.age+=this.storyDelta(dt);
       const hint=this.history(dt);
       if(!this.a.active)return;
       this.updatePeople(dt);this.updateLamp();this.updateExtras(dt);
@@ -865,8 +880,12 @@
       if(!this.a.foes.some(e=>e.hp<e.max||e.stagger>0)&&this.a.stats.parries===0)
         return this.a.say('Strike or parry to draw the armour away first');
       this.signalAt=this.a.time;
-      this.line('Arun','Go! Both of you, behind the gate!',false);
+      this.line('Arun','Go! Both of you, behind the gate!',false,'port-00');
     }
   }
+  const slots={'arrival-00':3.7,'arrival-01':2.7,'arrival-02':2.14,'arrival-03':2.36,
+    'arrival-04':3.46,'arrival-05':3.12,'arrival-06':2.67,'bellRings-00':1.95,
+    'bellRings-01':3.95,'bellRings-02':3.65,'bellRings-03':2.21,'bellRings-04':1.99,
+    'twoKnocks-01':2.7,'twoKnocks-02':4.15,'twoKnocks-03':3.09};
   A.Port=Port;
 })();

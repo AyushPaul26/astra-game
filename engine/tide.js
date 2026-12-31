@@ -606,14 +606,16 @@
     }
     use(skip=false){
       const a=this.a,p=a.player;
-      if(this.beat){if(skip)this.beat.elapsed=this.beat.duration;return;}
+      if(this.beat){if(skip){this.beat.elapsed=this.beat.duration;a.hooks.speak?.(null);}return;}
       const m=this.next();
       if(!this.near(m)||skip||a.dead||a.finished)return;
       if(!['idle','guard'].includes(p.action.kind)){a.say('Lower your weapon first');return;}
       const index=(this.last?2:0)+a.markers.indexOf(m);
       const [speaker,line,duration]=sequences[index];
       a.setAction('idle');p.velocity.set(0,0,0);p.impulse.set(0,0,0);
-      this.beat={speaker,line,duration,elapsed:0,index,m};
+      const clip='tide-0'+index;
+      this.beat={speaker,line,duration:Math.max(duration,(a.hooks.voiceLength?.(clip)||0)+.16),elapsed:0,index,m};
+      a.hooks.speak?.(clip);
       if(index===0){
         const pos=m.root.position;
         const direction=p.pos.clone().sub(pos);direction.y=0;
