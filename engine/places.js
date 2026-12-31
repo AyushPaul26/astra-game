@@ -4,10 +4,10 @@
   const TAU=Math.PI*2;
   const wood=mat(0x553a30,.12,.78),black=mat(0x373537,.20,.61),bronze=mat(0xb08c58,.58,.41);
   const carved=mat(0x858576,.07,.82),plaster=mat(0xc9b395,.02,.88),line=mat(0xb89970,.03,.93);
-  const mapped={},breeze={value:0};
-  function windShader(mat,banner){
+  const mapped={},breeze={value:0},shade={value:0};
+  function windShader(mat,banner,clock=breeze){
     mat.onBeforeCompile=shader=>{
-      shader.uniforms.breeze=breeze;
+      shader.uniforms.breeze=clock;
       shader.vertexShader='uniform float breeze;\n'+shader.vertexShader.replace('#include <begin_vertex>',
         '#include <begin_vertex>\n'+(banner?
           'transformed.z+=pow(1.-uv.y,1.7)*(.072*sin(breeze*2.3+position.x*3.)+.036*sin(breeze*4.1+uv.y*8.));':
@@ -16,6 +16,8 @@
     mat.customProgramCacheKey=()=>banner?'wind-weave':'wind-leaves';
     return mat;
   }
+  // The same bend drives the shadow map, so shade moves with its leaf or cloth.
+  const depth=[false,true].map(banner=>windShader(new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide}),banner,shade));
   function material(key,color=0xffffff,rough=.75,metal=.04){
     const id=key+color;
     if(!mapped[id])mapped[id]=new T.MeshStandardMaterial({color:new T.Color(color).convertSRGBToLinear(),
@@ -92,6 +94,7 @@
     // The first half of the index buffer covers every branch at half leaf density.
     const all=geo.index.array,copy=all.slice();
     for(let i=0,n=0;i<2;i++)for(let j=i*6;j<all.length;j+=12,n+=6)all.set(copy.subarray(j,j+6),n);
+    crown.customDepthMaterial=depth[0];
     crown.castShadow=true;crown.receiveShadow=true;g.add(crown);
   }
   function lantern(p,x,y,z,size,theme){
@@ -874,6 +877,16 @@
       for(let i=0;i<9;i++){const y=.06+i*.05,w=.48+.14*Math.sin(i*.24);mesh(base,'ring',line,0,y,0,w,w,.28,Math.PI/2);}
       world.loose.push({mesh:base,vx:0,vz:0,vy:0,tilt:0,angular:0});
     }
+    // Small sake kegs and rope-bound pails share the same knock-about motion.
+    for(const [x,z,keg] of (dock?[[2.7,4.9,1],[6.9,1.5,0],[-8.4,-6.6,1],[7.9,-8.9,1]]:gate?[[-4.9,4.7,1],[6.6,-3.1,0]]:[[-6.3,3.4,1]])){
+      const base=group(world.dressing,x,.004,z);
+      const profile=keg?[[0,0],[.17,0],[.212,.12],[.22,.21],[.205,.33],[.17,.42],[.0,.42]]:[[0,.02],[.15,.02],[.15,0],[.17,0],[.205,.32],[.19,.32],[.158,.05],[0,.05]];
+      mesh(base,new T.LatheGeometry(profile.map(([a,b])=>new T.Vector2(a,b)),18),mat(keg?0x7a4a2c:0x8a6a48,.1,.8),0,0,0,1,1,1);
+      for(const y of keg?[.07,.35]:[.08,.25]){
+        const w=keg?.415:.34+y*.23;mesh(base,'ring',line,0,y,0,w,w,.34,Math.PI/2);
+      }
+      world.loose.push({mesh:base,vx:0,vz:0,vy:0,tilt:0,angular:0});
+    }
   }
   const source=typeof document!=='undefined'&&document.currentScript?.src;
   let loading;
@@ -895,6 +908,6 @@
     });
     return loading;
   }
-  Astra3D.places={detail,tree,roof,breeze,strait,hall,dressHall,furniture,greybox,overlay,preloadShore,
+  Astra3D.places={detail,tree,roof,breeze,shade,strait,hall,dressHall,furniture,greybox,overlay,preloadShore,
     kit:{group,tube,slab,foregroundRail,posts,roofGeometry}};
 })();

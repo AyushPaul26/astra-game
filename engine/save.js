@@ -92,7 +92,7 @@
       const values={
         base:['auto','performance','balanced','native','ultra'],
         shadow:['economy','standard','fine','ultra'],texture:['compact','full','sharp'],
-        aa:['off','edge','hardware'],ao:['off','on'],post:['off','detail'],
+        aa:['off','edge','hardware'],ao:['off','on'],post:['off','glow','detail'],
         particles:['light','full'],vegetation:['sparse','full'],fps:[0,30,45,60,90,120,144]
       };
       for(const [k,allowed] of Object.entries(values))if(allowed.includes(src[k]))d[k]=src[k];

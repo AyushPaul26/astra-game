@@ -29,8 +29,8 @@ test('Market Mira has an independent fitted rig, and the Chapter I cameo still u
   assert.equal(removed,actor.material.length);
   const other=start('lamp');
   const cameo=Astra3D.fighter(other.a.world,'Mira','sword');
-  assert.equal(cameo.stageRig.braid,undefined);
-  assert.equal(cameo.ringSocket,undefined);
+  assert.ok(cameo.stageRig.braid.length>0);
+  assert.equal(typeof cameo.ringSocket,'function');
   other.a.clear();
 });
 

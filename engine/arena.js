@@ -21,6 +21,13 @@
     tomoe:{name:'Captain Tomoe',hp:168,speed:3.45,range:2.65,wind:.73,damage:18,armor:true},
     oni:{name:'Kurogane',hp:170,speed:2.4,range:5.15,wind:1.04,damage:22}
   };
+  // Cause and answer for the defeat menu, worded for ControlsMap.prompt.
+  const HARMS={
+    hazard:['Burned by the deck fire','Go around the flames or press Space to clear them'],
+    wave:['Caught by Kurogane’s surge','Press Space or Shift as the ring reaches you'],
+    projectile:['Struck by an arrow','Break the line of sight or face the archer and hold Q'],
+    melee:['Cut down','Face the attacker and tap Q just before impact']
+  };
   const MELEE={
     sword:{light:22,heavy:37,reach:2.46,delay:.14,recover:.26},
     naginata:{light:25,heavy:45,reach:3.13,delay:.16,recover:.28},
@@ -45,7 +52,7 @@
   const thrownRing=new T.TorusGeometry(.183,.029,7,30);
   const forwardAxis=v(0,0,-1);
   const ringGeo=new T.RingGeometry(.88,1,40);
-  const flareGeo=new T.IcosahedronGeometry(1,0);
+  const tones=new Map();
   const bladeReach={sword:1.24,naginata:1.36,oni:1.26};
   function sweepHits(first,last,point,radius,height){
     // Closest points on the swept hilt-to-tip segment against an upright hurt capsule.
@@ -499,13 +506,379 @@
     }
   }
   A.gateMoves=attackRows;
+  // Deck fire: scorched planks, layered flame cards and embers in three draws,
+  // with one light at the nearest blaze. The bright rim is the exact burn radius.
+  function buildFire(world,hazards){
+    const rand=A.rng(9127),clock={value:0},root=new T.Group();root.name='Deck fire';
+    const blend={transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,
+      blendDst:T.OneMinusSrcAlphaFactor,toneMapped:false,uniforms:{time:clock}};
+    const noise=`float hash(vec2 p){return fract(sin(dot(p,vec2(41.7,271.9)))*43758.64);}
+      float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+        return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}`;
+    const make=(data,index)=>{
+      const g=new T.BufferGeometry();
+      for(const [name,[size,list]] of Object.entries(data))g.setAttribute(name,new T.Float32BufferAttribute(list,size));
+      if(index)g.setIndex(index);
+      return g;
+    };
+    const add=(o,order)=>{o.frustumCulled=false;o.renderOrder=order;root.add(o);return o;};
+    // Planks.
+    const at=[],local=[],plan=[];
+    hazards.forEach(({pos,rad},h)=>{
+      const n=h*4,r=rad*1.5;
+      for(const [i,j] of [[-1,-1],[1,-1],[1,1],[-1,1]]){at.push(pos.x+i*r,pos.y+.03,pos.z+j*r);local.push(i*1.5,j*1.5,h*3.1);}
+      plan.push(n,n+2,n+1,n,n+3,n+2);
+    });
+    add(new T.Mesh(make({position:[3,at],local:[3,local]},plan),new T.ShaderMaterial({...blend,
+      vertexShader:'attribute vec3 local;varying vec3 q;void main(){q=local;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',
+      fragmentShader:`uniform float time;varying vec3 q;${noise}
+      void main(){
+        float r=length(q.xy),n=noise(q.xy*3.1+q.z)*.6+noise(q.xy*8.3-q.z)*.4;
+        float char=(1.-smoothstep(.72,1.42,r+(n-.5)*.42))*.86;
+        float seam=smoothstep(.055,.0,abs(fract(q.x*2.7)-.5)-.02);
+        float vein=smoothstep(.075,.0,abs(noise(q.xy*5.3+q.z*4.)-.5));
+        float heat=(1.-smoothstep(.3,1.05,r))*(.55+.45*noise(q.xy*2.+vec2(time*.7,q.z)));
+        float rim=smoothstep(.075,.0,abs(r-.98))*(.52+.3*noise(vec2(atan(q.y,q.x)*4.,time*1.3+q.z)));
+        vec3 glow=vec3(1.,.36,.07)*max(vein*.75,seam*.5)*heat+vec3(1.,.47,.13)*rim;
+        gl_FragColor=vec4(vec3(.05,.032,.028)*char+glow,max(char,rim*.6));
+      }`})),2);
+    // Flames.
+    const base=[],card=[],size=[],faces=[];
+    for(const {pos,rad} of hazards)for(let i=0;i<15;i++){
+      const inner=i<6,a=i*2.4+rand()*.5,d=rad*(inner?.12+.2*rand():.5+.3*rand()),n=base.length/3;
+      const w=inner?.58+.18*rand():.42+.16*rand(),h=inner?.88+.32*rand():.42+.3*rand(),seed=rand();
+      for(const [x,y] of [[-1,0],[1,0],[1,1],[-1,1]]){
+        base.push(pos.x+Math.sin(a)*d,pos.y+.02,pos.z+Math.cos(a)*d);card.push(x,y,seed);size.push(w,h);
+      }
+      faces.push(n,n+1,n+2,n,n+2,n+3);
+    }
+    add(new T.Mesh(make({position:[3,base],card:[3,card],size:[2,size]},faces),new T.ShaderMaterial({...blend,side:T.DoubleSide,
+      vertexShader:`attribute vec3 card;attribute vec2 size;varying vec3 q;varying float away;
+      void main(){
+        q=card;vec3 side=normalize(vec3(viewMatrix[0][0],0.,viewMatrix[2][0]));
+        vec4 p=viewMatrix*vec4(position+side*card.x*size.x+vec3(0.,card.y*size.y,0.),1.);
+        away=-p.z;gl_Position=projectionMatrix*p;
+      }`,
+      fragmentShader:`uniform float time;varying vec3 q;varying float away;${noise}
+      void main(){
+        float t=time*(1.+.3*q.z),y=q.y;
+        float sway=(noise(vec2(q.z*31.,y*1.4-t*1.3))-.5)*1.1*y;
+        float n=noise(vec2(q.x*1.8+q.z*17.,y*2.4-t*2.5))*.6+noise(vec2(q.x*4.2-q.z*7.,y*5.2-t*4.3))*.4;
+        float width=mix(.92,.05,pow(y,.8))*(.7+.65*n);
+        float heat=1.-abs(q.x+sway)/width-y*.42+(n-.5)*.95;
+        float a=smoothstep(.02,.4,heat)*(1.-smoothstep(.86,1.,y))*smoothstep(0.,.07,y)*smoothstep(.6,1.7,away);
+        vec3 c=mix(vec3(.78,.13,.03),vec3(1.,.45,.08),smoothstep(.12,.5,heat));
+        c=mix(c,vec3(1.,.86,.47),smoothstep(.5,1.,heat));
+        gl_FragColor=vec4(c*a*.92,a*.6);
+      }`})),4);
+    // Embers.
+    const spark=[],life=[];
+    for(const {pos,rad} of hazards)for(let i=0;i<16;i++){
+      const a=rand()*TAU,d=rad*Math.sqrt(rand())*.8;
+      spark.push(pos.x+Math.sin(a)*d,pos.y+.1,pos.z+Math.cos(a)*d);life.push(rand(),.35+rand()*.4,rand()*TAU);
+    }
+    add(new T.Points(make({position:[3,spark],life:[3,life]}),new T.ShaderMaterial({...blend,
+      vertexShader:`uniform float time;attribute vec3 life;varying float k;
+      void main(){
+        k=fract(life.x+time*life.y);vec3 p=position;
+        p.x+=k*.5+.16*sin(k*7.+life.z);p.z+=.16*cos(k*6.+life.z);p.y+=2.3*k;
+        vec4 q=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*q;gl_PointSize=clamp(26./max(.5,-q.z),1.5,7.);
+      }`,
+      fragmentShader:`varying float k;void main(){
+        float a=smoothstep(.5,.12,length(gl_PointCoord-.5))*smoothstep(0.,.08,k)*(1.-k);
+        gl_FragColor=vec4(mix(vec3(1.,.8,.4),vec3(1.,.3,.06),k)*a,a*.25);}`})),5);
+    let light=null;
+    if(world.quality!=='performance'){
+      light=new T.PointLight(0xff5a1a,0,8.5,1.7);
+      light.position.copy(hazards[0].pos).y+=.95;root.add(light);
+    }
+    world.dynamic.add(root);
+    return {root,light,step(time,hero,dt){
+      const t=world.reduced?time*.3:time;clock.value=t;
+      if(!light)return;
+      const near=hazards.reduce((a,b)=>dist(a.pos,hero)<=dist(b.pos,hero)?a:b).pos,p=light.position,k=1-Math.exp(-3.2*dt);
+      p.x+=(near.x-p.x)*k;p.z+=(near.z-p.z)*k;
+      const away=Math.hypot(near.x-p.x,near.z-p.z);
+      light.intensity=1.55*Math.max(.25,1-away*.16)*(1+(world.reduced?0:.13*Math.sin(t*11.3)+.09*Math.sin(t*17.9+1.)));
+    }};
+  }
+  // Every spark, mote and puff shares one buffer and one draw. Quads stretch
+  // along their own flight. Appearance only: nothing here is read by the fight.
+  const MOTES=420;
+  const kinds={spark:[.017,.034,3.4,9.5,1,.85],spirit:[.05,.075,.9,-1.0,.25,2.2],dust:[.09,.10,.75,.4,0,2.6],
+    paper:[.034,.06,1.5,2.4,.35,2.0],drop:[.02,.05,2.2,8.5,.8,.7]};
+  class Motes {
+    constructor(world){
+      const g=this.geometry=new T.BufferGeometry(),n=MOTES;
+      const add=(name,size)=>{const a=new T.BufferAttribute(new Float32Array(n*4*size),size);a.setUsage(T.DynamicDrawUsage);g.setAttribute(name,a);return a.array;};
+      this.position=add('position',3);this.flight=add('flight',3);this.tint=add('tint',4);this.form=add('form',3);
+      const corner=new Float32Array(n*8),index=new Uint16Array(n*6);
+      for(let i=0;i<n;i++){
+        corner.set([-1,-1,1,-1,1,1,-1,1],i*8);index.set([0,1,2,0,2,3].map(k=>k+i*4),i*6);
+      }
+      g.setAttribute('corner',new T.BufferAttribute(corner,2));g.setIndex(new T.BufferAttribute(index,1));
+      this.mesh=new T.Mesh(g,new T.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,side:T.DoubleSide,
+        blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,
+        vertexShader:`attribute vec3 flight,form;attribute vec4 tint;attribute vec2 corner;varying vec2 q;varying vec4 c;varying float soft;
+        void main(){
+          vec4 p=viewMatrix*vec4(position,1.);vec2 f=(viewMatrix*vec4(flight,0.)).xy;
+          float s=length(f);vec2 u=s>.01?f/s:vec2(0.,1.);
+          p.xy+=u*corner.y*(form.x+s*form.y)+vec2(-u.y,u.x)*corner.x*form.x;
+          q=corner;c=tint;soft=form.z;gl_Position=projectionMatrix*p;
+        }`,
+        fragmentShader:`varying vec2 q;varying vec4 c;varying float soft;void main(){
+          float d=dot(q,q);if(d>1.)discard;
+          float a=c.a*mix(pow(1.-d,.7),(1.-d)*(1.-d),soft);
+          vec3 hot=mix(c.rgb,vec3(1.),(1.-soft)*.55*pow(1.-d,3.));
+          gl_FragColor=vec4(hot*a,a*mix(.15,.8,soft));}`}));
+      this.mesh.name='Sparks and motes';this.mesh.frustumCulled=false;this.mesh.renderOrder=6;
+      this.live=[];this.free=[];this.fill();world.dynamic.add(this.mesh);
+    }
+    add(kind,x,y,z,vx,vy,vz,color,life,size=1){
+      if(this.live.length>=MOTES)this.free.push(this.live.shift());
+      const m=this.free.pop()||{};
+      m.kind=kind;m.x=x;m.y=y;m.z=z;m.vx=vx;m.vy=vy;m.vz=vz;m.r=color.r;m.g=color.g;m.b=color.b;m.life=m.age=life;m.size=size;
+      this.live.push(m);
+    }
+    step(dt,floor){
+      let n=0;
+      for(const m of this.live){
+        m.age-=dt;
+        if(m.age<=0){this.free.push(m);continue;}
+        const [,,,fall,,drag]=kinds[m.kind],k=Math.exp(-drag*dt);
+        m.vx*=k;m.vz*=k;m.vy=m.vy*k-fall*dt;
+        m.x+=m.vx*dt;m.y+=m.vy*dt;m.z+=m.vz*dt;
+        if(m.kind==='spark'&&m.vy<0&&m.y<floor+.02&&m.y>floor-.25){m.y=floor+.02;m.vy*=-.42;m.vx*=.6;m.vz*=.6;}
+        this.live[n++]=m;
+      }
+      this.live.length=n;this.fill();
+    }
+    fill(){
+      const {position:p,flight:f,tint:t,form:o,live}=this;
+      live.forEach((m,i)=>{
+        const k=m.age/m.life,[small,,,,stretch]=kinds[m.kind],puff=m.kind==='dust'||m.kind==='spirit';
+        const size=small*m.size*(puff?1.6-k:.45+.55*k),a=puff?Math.min(1,(1-k)*6)*k*(m.kind==='dust'?.30:.75):Math.min(1,k*2.2);
+        for(let j=0;j<4;j++){
+          const q=i*4+j;
+          p[q*3]=m.x;p[q*3+1]=m.y;p[q*3+2]=m.z;f[q*3]=m.vx;f[q*3+1]=m.vy;f[q*3+2]=m.vz;
+          t[q*4]=m.r;t[q*4+1]=m.g;t[q*4+2]=m.b;t[q*4+3]=a;
+          o[q*3]=size;o[q*3+1]=.022*stretch;o[q*3+2]=m.kind==='dust'?1:m.kind==='spirit'?.55:.05;
+        }
+      });
+      this.geometry.setDrawRange(0,live.length*6);
+      if(live.length)for(const name of ['position','flight','tint','form'])this.geometry.attributes[name].needsUpdate=true;
+    }
+  }
+  // A beaten fighter falls as thirteen weighted points joined by limb lengths.
+  // It starts only after the last blow has been settled. The fight never reads it.
+  const FALL_TIME=2.7,MELT=.55,down=v(0,-1,0),upward=v(0,1,0);
+  class Fall {
+    constructor(arena,e,dir,heavy,contact){
+      const model=e.model,rig=model.stageRig,rand=A.rng(7919*(e.uid||arena.stats.kills+1)+31);
+      this.a=arena;this.e=e;this.rig=rig;this.age=0;this.rand=rand;this.loose=[];
+      model.root.updateMatrixWorld(true);
+      const s=this.scale=model.scale||1,at=(o,x=0,y=0,z=0)=>o.localToWorld(v(x,y,z));
+      const p=[...rig.thigh,...rig.arm].map(o=>at(o));
+      p.push(at(rig.head,0,.14,0),...rig.elbow.map(o=>at(o)),...rig.hand.map(o=>at(o,0,-.05,0)),...rig.shin.map(o=>at(o)),...rig.foot.map(o=>at(o)));
+      const size=[.135,.135,.12,.12,.13,.06,.06,.05,.05,.08,.08,.065,.065];
+      const foot=e.pos.y,strike=contact?clamp(contact.y-foot,.5,1.7):1.25,power=(heavy?3.0:2.0)*(e.armor?.8:1);
+      const side=v(dir.z,0,-dir.x),turn=(e.sideHit||1)*(.5+rand()*.7);
+      this.points=p.map((q,i)=>{
+        const h=clamp((q.y-foot)/1.5,0,1.15),near=1-Math.min(1,Math.abs(q.y-foot-strike)*.7);
+        const vel=dir.clone().multiplyScalar(power*(.12+.85*h+.35*near));
+        vel.y=(heavy?1.5:.7)*h;
+        // Shoulders turn away from the cut, knees give first.
+        if(i===2||i===3)vel.addScaledVector(dir,(i===2?-1:1)*turn);
+        if(i===9||i===10)vel.addScaledVector(dir,-.7-rand()*.6);
+        vel.addScaledVector(side,(rand()-.5)*.7);
+        return {q,last:q.clone(),vel,r:size[i]*s,held:0};
+      });
+      const len=(a,b)=>p[a].distanceTo(p[b]);
+      // Exact lengths for bone, minimum lengths keep joints from folding flat.
+      this.rods=[[0,1],[2,3],[0,2],[1,3],[0,3],[1,2],[2,4],[3,4],[2,5],[5,7],[3,6],[6,8],[0,9],[9,11],[1,10],[10,12]].map(([a,b])=>[a,b,len(a,b),0]);
+      for(const [a,b,k] of [[2,7,.24],[3,8,.24],[0,11,.36],[1,12,.36],[0,4,.72],[1,4,.72],[9,10,.17],[11,12,.17],[7,0,.17],[8,1,.17],[5,1,.24],[6,0,.24]])this.rods.push([a,b,k*s,1]);
+      this.from=new Map([rig.hips,rig.chest,rig.head,...rig.arm,...rig.elbow,...rig.hand,...rig.thigh,...rig.shin,...rig.foot].map(b=>[b,b.quaternion.clone()]));
+      this.drop=v();this.floor=p.map(()=>foot);
+      const throwOut=(object,reach,spin,lift)=>{
+        const c=object.localToWorld(v(0,reach*.4,0)),q=object.getWorldQuaternion(new T.Quaternion());
+        model.root.attach(object);
+        const vel=dir.clone().multiplyScalar(1.3+rand()*1.6).addScaledVector(side,(rand()-.5)*3.2);vel.y=lift+rand()*1.1;
+        this.loose.push({object,c,q,vel,reach,offset:object.getWorldPosition(v()).sub(c).applyQuaternion(q.clone().invert()),
+          spin:v(rand()-.5,rand()-.5,rand()-.5).normalize().multiplyScalar(spin),rest:0});
+      };
+      if(rig.held)throwOut(rig.held,e.kit==='naginata'?1.2:e.kit==='bow'?.5:.95,e.kit==='naginata'?4:7.5,1.6);
+      if(rig.crown&&(heavy||strike>1.3||rand()<.6))throwOut(rig.crown,0,6.5,2.5);
+    }
+    ground(x,z,y){
+      const w=this.a.world,slip=w.moored&&x>-6.13&&x<-2.1&&z>-9.05&&z<1.39;
+      if(slip)return -1.05;
+      const s=w.space.support(x,z);
+      return s?s.y:y;
+    }
+    step(dt){
+      if(!(dt>0))return;
+      const {points:p,a}=this;this.age+=dt;
+      if(this.age<FALL_TIME+.2){
+        const mid=v().add(p[0].q).add(p[3].q).multiplyScalar(.5);
+        for(const o of p){
+          o.vel.y-=11.5*dt;o.vel.multiplyScalar(Math.exp(-.5*dt));
+          o.last.copy(o.q);o.q.addScaledVector(o.vel,dt);
+        }
+        // One probe for the body's centre. A wall stops the whole figure.
+        const next=v().add(p[0].q).add(p[3].q).multiplyScalar(.5),reach=next.clone().sub(mid);reach.y=0;
+        if(reach.lengthSq()>1e-8){
+          const tip=reach.clone().normalize().multiplyScalar(.24).add(next),from=mid.clone();from.y=tip.y=Math.max(mid.y,this.e.pos.y+.5);
+          if(a.world.space.trace(from,tip))for(const o of p){o.q.x=o.last.x;o.q.z=o.last.z;}
+        }
+        for(let k=0;k<9;k++){
+          for(const [i,j,len,least] of this.rods){
+            const x=p[i].q,y=p[j].q,dx=y.x-x.x,dy=y.y-x.y,dz=y.z-x.z,d=Math.hypot(dx,dy,dz)||.0001;
+            if(least&&d>=len)continue;
+            const f=(d-len)/d*.5;
+            x.x+=dx*f;x.y+=dy*f;x.z+=dz*f;y.x-=dx*f;y.y-=dy*f;y.z-=dz*f;
+          }
+          p.forEach((o,i)=>{
+            if(k===0||k===8)this.floor[i]=this.ground(o.q.x,o.q.z,this.floor[i]);
+            const g=this.floor[i]+o.r;
+            if(o.q.y<g){
+              o.q.y=g;
+              o.q.x+=(o.last.x-o.q.x)*.16;o.q.z+=(o.last.z-o.q.z)*.16;
+            }
+          });
+        }
+        for(const o of a.world.obstacles)for(const {q} of p){
+          const x=q.x-o.x,z=q.z-o.z,d=Math.hypot(x,z),gap=o.radius*.9;
+          if(d<gap&&d>.001){q.x+=x/d*(gap-d);q.z+=z/d*(gap-d);}
+        }
+        for(const o of p){
+          const fall=o.vel.y;
+          o.vel.copy(o.q).sub(o.last).multiplyScalar(1/dt);
+          const speed=o.vel.length();if(speed>9)o.vel.multiplyScalar(9/speed);
+          if(!this.landed&&fall<-1.6&&o===p[2]&&o.q.y<this.floor[2]+o.r+.02)this.land(o.q);
+        }
+        this.place();
+      }
+      for(const o of this.loose)this.tumble(o,dt);
+      if(this.age>FALL_TIME){
+        const k=clamp((this.age-FALL_TIME)/MELT,0,1);
+        if(!this.melted){this.melted=true;for(const i of [0,3,4,9,12])a.burst(p[i].q,0xc4a1ea,4,.62,.02,'spirit');}
+        this.e.model.root.position.y=this.e.pos.y;
+        this.rig.body.position.y=this.base-(.42*k*k);
+        for(const o of this.loose)o.object.position.y-=dt*.5*k;
+        if(k>=1)this.e.model.root.visible=false;
+      }
+    }
+    land(q){
+      this.landed=true;
+      const wet=this.floor[2]<-1;
+      this.a.burst(q,wet?0x82c7ce:0x9caaa8,wet?14:6,wet?.6:.5,.02,wet?'drop':'dust');
+      this.a.sound('land',q);
+      for(const prop of this.a.world.loose)if(dist(prop.mesh.position,q)<.85)this.a.kickProp(prop,q,2.4);
+    }
+    // Turn the points back into bone rotations, easing out of the last pose.
+    place(){
+      const {rig,points:p}=this,k=clamp(this.age/.13,0,1),ease=k*k*(3-2*k);
+      rig.body.updateWorldMatrix(true,false);
+      const inv=rig.body.matrixWorld.clone().invert();
+      this.base??=rig.body.position.y;
+      const l=p.map(o=>o.q.clone().applyMatrix4(inv));
+      const hip=l[0].clone().add(l[1]).multiplyScalar(.5),neck=l[2].clone().add(l[3]).multiplyScalar(.5);
+      const y=neck.clone().sub(hip).normalize(),x=l[1].clone().sub(l[0]).add(l[3]).sub(l[2]);
+      x.addScaledVector(y,-x.dot(y)).normalize();
+      const z=x.clone().cross(y),frame=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z));
+      const set=(b,q)=>{b.quaternion.copy(this.from.get(b)).slerp(q,ease);};
+      const start=this.start??=rig.hips.position.clone();
+      rig.hips.position.lerpVectors(start,hip.addScaledVector(y,.016).addScaledVector(z,-.015),ease);
+      const none=new T.Quaternion(),back=frame.clone().invert();
+      set(rig.hips,frame);set(rig.chest,none);
+      set(rig.head,new T.Quaternion().setFromUnitVectors(upward,l[4].clone().sub(neck).applyQuaternion(back).normalize()));
+      const limb=(a,b,c,from,mid,end)=>{
+        const one=new T.Quaternion().setFromUnitVectors(down,l[mid].clone().sub(l[from]).applyQuaternion(back).normalize());
+        const two=new T.Quaternion().setFromUnitVectors(down,l[end].clone().sub(l[mid]).applyQuaternion(back).applyQuaternion(one.clone().invert()).normalize());
+        set(a,one);set(b,two);set(c,none);
+      };
+      for(const i of [0,1]){
+        limb(rig.arm[i],rig.elbow[i],rig.hand[i],2+i,5+i,7+i);
+        limb(rig.thigh[i],rig.shin[i],rig.foot[i],i,9+i,11+i);
+      }
+    }
+    // Swords, spears, bows and hats: spin in the air, bounce, then lie flat.
+    tumble(o,dt){
+      if(o.rest<1&&this.age<FALL_TIME){
+        o.vel.y-=11.5*dt;
+        const x=o.c.x,z=o.c.z;o.c.addScaledVector(o.vel,dt);
+        const turn=o.spin.length()*dt;
+        if(turn>1e-5)o.q.premultiply(new T.Quaternion().setFromAxisAngle(o.spin.clone().normalize(),turn));
+        const g=this.ground(o.c.x,o.c.z,this.e.pos.y);
+        if(o.vel.x**2+o.vel.z**2>.01){
+          const a=v(x,o.c.y+.05,z),b=v(o.c.x,o.c.y+.05,o.c.z);
+          if(this.a.world.space.trace(a,b)){o.c.x=x;o.c.z=z;o.vel.x*=-.35;o.vel.z*=-.35;}
+        }
+        const axis=v(0,1,0).applyQuaternion(o.q),low=o.reach?Math.abs(axis.y)*o.reach*.45+.03:.03+.2*Math.sqrt(Math.max(0,1-axis.y*axis.y))*this.scale;
+        if(o.c.y<g+low){
+          o.c.y=g+low;
+          if(o.vel.y<-1.1&&!o.rang){o.rang=true;this.a.sound(o.reach&&this.e.kit==='sword'?'glance':'wood',o.c);}
+          o.vel.y=o.vel.y<-.9?-o.vel.y*.34:0;o.vel.x*=.72;o.vel.z*=.72;o.spin.multiplyScalar(.74);
+          // A long thing topples to the ground. A hat settles on its brim or crown.
+          const want=o.reach?v(axis.x,0,axis.z):v(0,axis.y<0?-1:1,0);
+          if(want.lengthSq()<1e-4)want.set(1,0,0);
+          const flat=new T.Quaternion().setFromUnitVectors(axis,want.normalize()).multiply(o.q);
+          o.q.slerp(flat,1-Math.exp(-dt*13));
+          if(o.vel.length()<.12&&o.spin.length()<.4&&Math.abs(axis.dot(want))>.9995)o.rest+=dt*4;
+        }
+      }
+      const parent=o.object.parent;parent.updateWorldMatrix(true,false);
+      const world=o.offset.clone().applyQuaternion(o.q).add(o.c);
+      if(this.age<=FALL_TIME){
+        o.object.position.copy(parent.worldToLocal(world));
+        o.object.quaternion.copy(parent.getWorldQuaternion(new T.Quaternion()).invert().multiply(o.q));
+      }
+    }
+  }
+  // A swing leaves one ribbon, curved through its last sampled edges and
+  // fading towards the tail. Its length follows the real path of the blade.
+  const RIBBON=12,CUTS=4;
+  const ribbonShade={vertexShader:'attribute vec2 fade;varying vec2 q;void main(){q=fade;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',
+    fragmentShader:`uniform vec3 color;varying vec2 q;void main(){
+      float a=q.x*(.16+.80*smoothstep(.15,.95,q.y)*(1.-smoothstep(.97,1.,q.y))+.6*smoothstep(.86,.97,q.y)*(1.-smoothstep(.98,1.,q.y)));
+      gl_FragColor=vec4(mix(color,vec3(1.),.45*smoothstep(.8,1.,q.y))*a,a*.35);}`};
+  function ribbon(color){
+    const n=(RIBBON-1)*CUTS+1,g=new T.BufferGeometry(),index=[];
+    for(const [name,size] of [['position',3],['fade',2]]){
+      const a=new T.BufferAttribute(new Float32Array(n*2*size),size);a.setUsage(T.DynamicDrawUsage);g.setAttribute(name,a);
+    }
+    for(let i=0;i<n-1;i++){const a=i*2;index.push(a,a+1,a+3,a,a+3,a+2);}
+    g.setIndex(index);
+    const material=new T.ShaderMaterial({...ribbonShade,uniforms:{color:{value:new T.Color(color)}},transparent:true,depthWrite:false,
+      side:T.DoubleSide,toneMapped:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor});
+    const mesh=new T.Mesh(g,material);mesh.frustumCulled=false;mesh.renderOrder=5;
+    return {mesh,material};
+  }
+  function drawRibbon(fx,time){
+    const edges=fx.edges,g=fx.mesh.geometry,at=g.attributes.position.array,fade=g.attributes.fade.array;
+    while(edges.length&&time-edges[0].time>fx.span)edges.shift();
+    let n=0;
+    const mix=(a,b,c,d,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t);
+    for(let i=0;i<edges.length-1;i++){
+      const a=edges[Math.max(0,i-1)],b=edges[i],c=edges[i+1],d=edges[Math.min(edges.length-1,i+2)];
+      for(let k=0;k<(i===edges.length-2?CUTS+1:CUTS);k++){
+        const t=k/CUTS,age=1-(time-(b.time+(c.time-b.time)*t))/fx.span;
+        [0,3].forEach((o,s)=>{
+          for(let j=0;j<3;j++)at[n*3+j]=mix(a.at[o+j],b.at[o+j],c.at[o+j],d.at[o+j],t);
+          fade[n*2]=Math.max(0,age);fade[n*2+1]=s;n++;
+        });
+      }
+    }
+    g.setDrawRange(0,Math.max(0,n-2)*3);
+    g.attributes.position.needsUpdate=g.attributes.fade.needsUpdate=true;
+  }
   class Arena {
     constructor(canvas,hooks){
       this.world=new A.World(canvas);
       // These survive between effects, even when no instance is in the scene.
-      this.world.effectResources=[arrowGeometry,shaftMaterial,thrownRing,ringGeo,flareGeo];
+      this.world.effectResources=[arrowGeometry,shaftMaterial,thrownRing,ringGeo];
       this.hooks=hooks;
-      this.grains=[];this.frameDue=0;this.frameDelta=0;
+      this.frameDue=0;this.frameDelta=0;
       this.keys=new Set();
       this.pending=[];
       this.lookDelta={x:0,y:0};
@@ -549,12 +922,16 @@
       this.hitStop=0;
       this.hint='';this.extra='';this.toastCooldown=0;
       this.arrows=[];
+      this.motes=new Motes(this.world);
+      // One idle ribbon keeps the shader linked, so the first swing never waits for it.
+      const idle=ribbon(0xffffff).mesh;idle.geometry.setDrawRange(0,0);this.world.dynamic.add(idle);
+      this.fire=null;
       this.foes=[];this.markers=[];this.hazards=[];this.effects=[];this.wave=0;this.nextWave=0;
       this.stats={kills:0,parries:0,retries:0};
       this.completeTimer=0;this.finished=false;this.dead=false;this.wind=null;
       this.smokeOpen=false;
       this.waveNotice=0;
-      this.opening=null;
+      this.opening=null;this.lastHarm=null;
       this.viewportFrames=0;this.frameDue=0;this.frameDelta=0;
       const type=node.task;
       if(node.markers&&!market&&!this.world.tide)node.markers.forEach((label,i)=>{
@@ -579,7 +956,8 @@
       }
       if(type==='runfire'||type==='rescue'){
         this.flames=[[-3.8,6],[3.15,1.45],[-4.85,-3.5],[1.7,-8.3],[6.8,-11.4]];
-        for(const [x,z] of this.flames)this.addHazard(x,z,1.24,0xe98547);
+        for(const [x,z] of this.flames)this.addHazard(x,z,1.24);
+        this.fire=buildFire(this.world,this.hazards);
       }
       if(type==='flame'){
         this.player.lamp=100;
@@ -594,6 +972,7 @@
       if(node.stage==='hall'&&A.Hall)this.hall=new A.Hall(this,{dist,faceDirection,rotate,angleNear,sweepHits});
       if(this.world.tide)this.tide=new A.Tide(this);
       if(this.world.summit)this.summit=new A.Summit(this);
+      this.world.bakeSky();
       this.world.follow(this.player.pos,this.yaw,this.pitch,1);
       // r128 only links a material when its first mesh is submitted. The pier
       // canopy is just outside the starting frustum. Clip it in the GPU once
@@ -608,7 +987,8 @@
       }
       // Keep a single scene-owned shaft beyond the far plane for the loading
       // draw. Its program survives the first shot and same-area restarts.
-      if((port||node.stage==='bell')&&!scene.userData.shaftPrepared){
+      // Every area can hold a bow, so no first arrow links during a fight.
+      if(!scene.userData.shaftPrepared){
         shaft=new T.Mesh(arrowGeometry,shaftMaterial);
         shaft.frustumCulled=false;shaft.position.y=10000;scene.add(shaft);
       }
@@ -643,20 +1023,8 @@
       this.markers.push(marker);
       return marker;
     }
-    addHazard(x,z,rad,color){
-      const base=new T.Group(); this.world.dynamic.add(base);
-      base.position.y=this.world.space.support(x,z).y;
-      const disc=new T.Mesh(new T.CircleGeometry(rad,24),new T.MeshBasicMaterial({color,opacity:.24,
-        transparent:true,depthWrite:false,side:T.DoubleSide}));
-      disc.rotation.x=-Math.PI/2;disc.position.set(x,.028,z);base.add(disc);
-      const flames=[];
-      for(let i=0;i<7;i++){
-        const angle=i*TAU/7;
-        const tip=mesh(base,'taper',mat(i%2?color:0xffb67b,.05,.63,1.9),x+Math.sin(angle)*rad*.53,
-          .18,z+Math.cos(angle)*rad*.53,.25,.75,.23,0,0,Math.sin(angle)*.29);
-        tip.castShadow=false;flames.push(tip);
-      }
-      this.hazards.push({pos:v(x,base.position.y,z),rad,disc,flames});
+    addHazard(x,z,rad){
+      this.hazards.push({pos:v(x,this.world.space.support(x,z).y,z),rad});
     }
     spawn(type,x,z,quiet=false) {
       const spec=ENEMIES[type];
@@ -772,6 +1140,7 @@
       this.yaw-=dx*.006*(this.settings.lookX??1)*slow;
       this.pitch=clamp(this.pitch+dy*.0047*(this.settings.lookY??1)*slow,.035,.59);
       this.lock=false;this.lockedEnemy=null;
+      this.port?.releaseView();
     }
     input(code,down,cancelled=false) {
       if(!this.active||this.paused||this.finished||this.dead||this.hall?.quiet)return;
@@ -936,13 +1305,15 @@
     }
     trail(last,now,color){
       if(last.tip.distanceTo(now.tip)<.038)return;
-      const inner=p=>p.base.clone().lerp(p.tip,.81);
-      const vertices=[inner(last),last.tip,now.tip,inner(last),now.tip,inner(now)].flatMap(p=>p.toArray());
-      const geo=new T.BufferGeometry();
-      geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
-      const material=new T.MeshBasicMaterial({color,side:T.DoubleSide,transparent:true,depthWrite:false,opacity:.37});
-      const mesh=new T.Mesh(geo,material);this.world.dynamic.add(mesh);
-      this.effects.push({type:'edge',mesh,material,ttl:.064,time:.064});
+      const edge=(p,time)=>({time,at:[...p.base.clone().lerp(p.tip,.42).toArray(),...p.tip.toArray()]});
+      let fx=this.effects.find(e=>e.type==='edge'&&e.color===color&&e.ttl>0&&e.last===last);
+      if(!fx){
+        fx={type:'edge',...ribbon(color),color,span:this.world.reduced?.07:.15,edges:[edge(last,this.time-STEP)]};
+        this.world.dynamic.add(fx.mesh);this.effects.push(fx);
+      }
+      fx.last=now;fx.ttl=fx.time=.15;fx.edges.push(edge(now,this.time));
+      if(fx.edges.length>RIBBON)fx.edges.shift();
+      drawRibbon(fx,this.time);
     }
     bladeContact(fighter,attack,friendly){
       const last=attack.last||this.bladePath(fighter),now=this.bladePath(fighter);
@@ -1129,6 +1500,12 @@
         if(this.market&&e.type==='paper')this.market.scatter(e);
         if(e.type==='oni'){e.hp=10;e.mode='rest';e.ready=1.2;return;}
         e.hp=0;e.death=.54;
+        if(!this.settings.motion&&e.model.stageRig?.body){
+          if(e.kit==='bow')e.model.pose({time:this.time,phase:'hit',weapon:e.kit,threat:true,drive:0,recoil:e.recoil,sideHit:e.sideHit});
+          const falling=this.foes.filter(f=>f.fall&&f.fall.age<FALL_TIME);
+          if(falling.length>2)falling[0].fall.age=FALL_TIME;
+          e.fall=new Fall(this,e,kick,heavy,contact);
+        }
         this.stats.kills++;
         this.burst(e.pos,e.type==='paper'?0xe7d1a4:0xc4a1ea,17,.94,.7);
         this.player.hp=Math.min(100,this.player.hp+(this.settings.difficulty==='story'?8:4));
@@ -1176,6 +1553,10 @@
         p.sideHit=angleNear(p.yaw,faceDirection(p.pos,attacker.pos))<0?-1:1;
       }
       p.recoil=blocked?.32:1;
+      const [cause,response]=HARMS[kind]||HARMS.melee;
+      const striker=kind==='melee'&&(attacker?.name||ENEMIES[attacker?.type]?.name);
+      this.lastHarm={kind,response,cause:(striker?'Last blow · '+striker:cause)+
+        (blocked?' · Guard only reduced the damage':'')};
       p.hp=Math.max(0,p.hp-amount*(this.settings.difficulty==='story'?.56:1));
       p.inv=.57;this.shake=.82;
       if(p.hp<=0){
@@ -1202,22 +1583,22 @@
       this.world.dynamic.add(obj);
       this.effects.push({mesh:obj,type:'shock',radius,ttl:timer,time:timer,material,damage,source,used:false});
     }
-    burst(position,color,count,life,height=0.06) {
-      const m=mat(color,.07,.43,1.4);
-      const random=this.combat?.fx||Math.random;
-      if(this.world.display?.particles==='light')count=Math.ceil(count*.5);
+    burst(position,color,count,life,height=0.06,kind=null) {
+      const random=this.combat?.fx||Math.random,full=this.world.display?.particles!=='light';
+      const tone=tones.get(color)||new T.Color(color);tones.set(color,tone);
+      kind??=color===0xc49ddb||color===0xc4a1ea||color===0x7df1ca?'spirit':color===0xe7d1a4?'paper':
+        color===0x9caaa8||color===0xb7a7a2||color===0xc6af82?'dust':color===0x82c7ce?'drop':'spark';
+      const pace=kinds[kind][2],y=position.y+height;
+      if(!full)count=Math.ceil(count*.5);else if(kind==='spark'||kind==='spirit')count=Math.round(count*1.6);
       for(let i=0;i<count;i++){
-        if(this.effects.length>185) break;
-        const fx=this.grains.pop()||{mesh:new T.Mesh(flareGeo,m),type:'grain',velocity:v()};
-        const o=fx.mesh;o.material=m;
-        o.position.copy(position);o.position.y+=height;
-        const a=random()*TAU, s=.8+random()*4.5;
-        o.scale.setScalar(.021+random()*.043);
-        const t=(.52+random()*.48)*life;
-        this.world.dynamic.add(o);
-        fx.velocity.set(Math.cos(a)*s,.8+random()*3.8,Math.sin(a)*s);
-        fx.time=fx.ttl=t;this.effects.push(fx);
+        const a=random()*TAU,s=(.25+random())*pace,t=(.52+random()*.48)*life;
+        const size=.7+random()*.8,lift=kind==='spirit'?.3+random()*1.1:kind==='dust'?.15+random()*.35:.5+random()*3;
+        const off=kind==='spirit'?.34:kind==='dust'?.16:.02;
+        this.motes.add(kind,position.x+Math.cos(a)*off,y+(kind==='spirit'?random()*.9:0),position.z+Math.sin(a)*off,
+          Math.cos(a)*s,lift,Math.sin(a)*s,tone,kind==='dust'?Math.max(.45,t):t*(kind==='spirit'?1.5:1),size);
       }
+      // A hit throws a brief flash the eye can find.
+      if(kind==='spark'&&life<=.34&&full)this.motes.add('spirit',position.x,y,position.z,0,0,0,tone,.09,3.4);
     }
     interact(){
       const m=this.markers.find(mark=>!mark.done);
@@ -1273,6 +1654,7 @@
       if(e.hp<=0){
         e.death=Math.max(0,e.death-dt);
         e.model.ring.material.opacity=0;
+        if(e.fall){if(e.model.root.visible)e.fall.step(dt);return;}
         e.model.pose({time:this.time,life:e.death/.54,sideHit:e.sideHit||1,recoil:e.recoil});return;
       }
       const p=this.player,range=dist(e.pos,p.pos),facing=faceDirection(e.pos,p.pos);
@@ -1646,15 +2028,12 @@
     }
     updateEffects(dt){
       const p=this.player;
+      this.motes.step(dt,this.world.space.support(p.pos.x,p.pos.z)?.y??0);
       for(const e of this.effects){
         const old=e.ttl;
         e.ttl-=dt;
-        if(e.type==='grain'){
-          e.mesh.position.addScaledVector(e.velocity,dt);e.velocity.y-=dt*7.9;
-          e.mesh.scale.multiplyScalar(Math.pow(.58,dt*4));
-        }else if(e.type==='edge'){
-          e.material.opacity=Math.max(0,e.ttl/e.time*.37);
-        }else if(e.type==='shock'){
+        if(e.type==='edge')drawRibbon(e,this.time);
+        else if(e.type==='shock'){
           const radius=e.radius*(1-e.ttl/e.time);
           const previous=e.radius*(1-old/e.time);
           e.mesh.scale.setScalar(Math.max(.01,radius));
@@ -1668,7 +2047,6 @@
         }
         if(e.ttl<=0){
           this.world.dynamic.remove(e.mesh);
-          if(e.type==='grain'&&this.grains.length<96)this.grains.push(e);
           if(e.material)e.material.dispose();
           if(e.type==='edge'||(this.level&&e.type==='shock'))e.mesh.geometry.dispose();
         }
@@ -1741,8 +2119,8 @@
         if(this.wind)this.hint='Hold Q  Shield the lamp from the gust';
         this.extra=`Lamp ${Math.round(p.lamp)}%`;
       }
+      this.fire?.step(this.time,p.pos,dt);
       for(const h of this.hazards){
-        h.flames.forEach((f,i)=>{f.scale.y=.34+.4*Math.abs(Math.sin(this.time*7+i*2));f.position.y=f.scale.y*.43;});
         if(dist(p.pos,h.pos)<h.rad&&p.pos.y-h.pos.y<.55)this.takeDamage(7,null,'hazard');
       }
       if(this.dead)return;
@@ -1802,7 +2180,7 @@
       if(this.showTimeline&&this.combat)this.hooks.timeline?.(this.combat.timeline());
       if(hud&&this.combat?.advice?.until>this.time&&this.settings.combatHints!==false)hud.hint=this.combat.advice.line;
       if(hud&&(this.viewportFrames++%3===0||this.node.task==='oni'))this.hooks.hud?.(hud);
-      const framing=this.hall?.quiet?'surrender':this.port?.channel?'channel':this.player.moveMode;
+      const framing=this.hall?.quiet?'surrender':this.port?.channel?'channel':this.port?.view?'reunion':this.player.moveMode;
       this.world.follow(this.player.pos,this.yaw,this.pitch,STEP,this.shake,framing,this.shoulder);
       this.tide?.focus?.();
     }

@@ -348,7 +348,7 @@
     }else if(node.type==='run'){
       mode='loading';displayGameUI(false);
       $('cinematic').hidden=true;
-      $('veil').textContent='Preparing '+node.title+'…';
+      $('veil').textContent='Preparing '+(node.title||ch[1])+'…';
       $('veil').classList.add('show');
       const study=['medium','reduced'].includes(settings.characterStudy)&&(resident||id==='gateFight'||id==='lamp');
       const preview=study||settings.rigTest&&(resident||id==='gateFight');
@@ -555,8 +555,11 @@
     const combat=arena?.port&&arena.combat;
     const cause=combat?.lastHit?combat.lastHit+'. ':'';
     const advice=settings.combatHints&&combat?.lastResponse?controlsMap.prompt(combat.lastResponse)+'. ':'';
+    // Encounters outside the resident port name the last damaging blow.
+    const harm=arena?.port?null:arena?.lastHarm;
+    const blow=harm?harm.cause+'. '+(settings.combatHints!==false?controlsMap.prompt(harm.response)+'. ':''):'';
     open('death','The ferry waits','Try again',[
-      el('p','',arena?.port?cause+advice+'Retry this wave. The lamp stays lit.':'Retry from the start of this encounter. Your choices stay with this run.'),
+      el('p','',arena?.port?cause+advice+'Retry this wave. The lamp stays lit.':blow+'Retry from the start of this encounter. Your choices stay with this run.'),
       optionsList([['Retry encounter','',retry],['Settings','Change the difficulty if you’d like.',settingsMenu],exitOption()])
     ],false);
   }
@@ -634,7 +637,7 @@
       ['reflections','Water reflections','select',[['preset','Follow preset'],['off','Off'],['local','Nearby skiffs'],['mirror','Mirrored']]],
       ['aa','Anti-aliasing','select',[['hardware','Hardware'],['edge','Edge filter'],['off','Off']]],
       ['ao','Ambient occlusion · WebGL 2','select',[['off','Off'],['on','Screen space']]],
-      ['post','Post-processing','select',[['off','Off'],['detail','Fine detail']]],
+      ['post','Post-processing','select',[['off','Off'],['glow','Glow and colour'],['detail','Glow, colour and fine detail']]],
       ['particles','Particles','select',[['light','Reduced'],['full','Full']]],
       ['vegetation','Foliage density','select',[['sparse','Sparse'],['full','Full']]],
       ['fps','Frame-rate limit','select',[0,30,45,60,90,120,144].map(n=>[n,n?n+' fps':'Uncapped'])],

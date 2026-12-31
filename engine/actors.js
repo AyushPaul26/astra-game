@@ -24,8 +24,20 @@
     const maps=window.AstraMaterials;
     for(const [texture,metalness,roughness] of [[null,.08,.73],['lamellar',.46,.36],['silk',.06,.75],[null,.65,.32]]){
       const map=maps[texture]?.map||null;
-      materials.push(new T.MeshStandardMaterial({map,normalMap:maps[texture]?.normalMap||null,normalScale:new T.Vector2(.35,.35),vertexColors:true,
-        skinning:true,metalness,roughness,side:T.DoubleSide,envMapIntensity:.66}));
+      const m=new T.MeshStandardMaterial({map,normalMap:maps[texture]?.normalMap||null,normalScale:new T.Vector2(.35,.35),vertexColors:true,
+        skinning:true,metalness,roughness,side:T.DoubleSide,envMapIntensity:.66});
+      materials.push(m);
+      // Raised plates are worn smooth and the lacing between them stays dull.
+      if(map&&metalness>=.3){
+        m.onBeforeCompile=s=>{
+          s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>',
+            '#include <roughnessmap_fragment>\nfloat plate=smoothstep(.008,.11,dot(mapTexelToLinear(texture2D(map,vUv)).rgb,vec3(.34,.55,.11)));roughnessFactor=mix(.58,.25,plate);')
+            .replace('#include <lights_physical_fragment>',
+              '#include <lights_physical_fragment>\nmaterial.specularColor=max(material.specularColor,vec3(.075,.073,.07)*(.4+.6*plate)*(1.-smoothstep(.04,.16,diffuseColor.r-diffuseColor.b)));');
+        };
+        m.customProgramCacheKey=()=>'worn-plates';
+      }
+      Astra3D.glint(m);
     }
     return materials;
   }
@@ -34,7 +46,7 @@
   function fighter(world,name,kit,preparing=false){
     const tide=world.stage==='river'||world.stage==='bell';
     const aunt=name==='aunt',villager=aunt||name==='deckhand'||name==='child',ferry=name==='oni'&&tide;
-    const counting=name==='Mira'&&(world.stage==='market'||tide);
+    const counting=name==='Mira'&&(world.stage==='market'||tide||world.stage.startsWith('gate'));
     const hall=world.stage==='hall'&&!!Astra3D.Hall;
     const teacher=name==='tomoe'&&(hall||tide);
     const [coat,sash,trim,skin,hair]=counting?['#214268','#217d90','#edbb65','#bf7b51','#211a29']:
@@ -63,6 +75,8 @@
     const scarf2=counting?bone(scarf1,0,-.38,.062):bone(scarf1,-.038,-.328,.043);
     const scarf3=counting?bone(scarf2,0,-.38,.062):null;
     const pony=counting?bone(head,.037,.107,.15):bone(head,0,.19,.125);
+    // A guard's hat rides its own bone, so a blow can knock it off.
+    const crown=spirit?bone(head,0,.107,0):null;
     const braid=counting?[pony]:null;
     const laces=teacher?[-1,1,0].map((s,i)=>{
       const b=bone(chest,.122*s,i===2?.01:.198,i===2?-.19:-.174);
@@ -157,8 +171,8 @@
           [.055*Math.sin(a+.16),.243,.099]],.0045,i%3===0?(teacher?'#817683':'#4c3931'):hair);
       }
       if(spirit){
-        loft(head,[[.107,.252,.227],[.126,.255,.23],[.158,.21,.19],[.197,.161,.146],[.257,.112,.105],[.286,.029,.031]],coat,1);
-        band(head,.117,.257,.233,.012,trim,3);
+        loft(crown,[[0,.252,.227],[.019,.255,.23],[.051,.21,.19],[.09,.161,.146],[.15,.112,.105],[.179,.029,.031]],coat,1);
+        band(crown,.010,.257,.233,.012,trim,3);
         loft(head,[[-.08,.075,.095],[-.04,.111,.129],[.027,.125,.144],[.06,.127,.138]],coat,3,{start:1.50,end:4.78});
       }else if(teacher){
         fitCaptain({head,pony,chest,hips,side,laces,scarf1,scarf2,coat,sash,hair,trim,put,loft,oval,cord,band});
@@ -369,7 +383,7 @@
     return {root,ring,scale,sample,nock:bowRig?.nock,stringPose:bowRig?.stringPose,
       transforms:[root,body,...bones,held,...(pendant?[pendant]:[]),...(polearm&&!teacher?[polearm.staff]:[]),...(ferry?[tools.oni]:[])],
       ...market,...polearm,pose,perform:stage?.perform,palm:stage?.palm,grip:stage?.grip,...giant,
-      stageRig:{actor,hips,chest,head,arm,elbow,hand,thigh,shin,foot,held,pony,tools,
+      stageRig:{actor,crown,body,hips,chest,head,arm,elbow,hand,thigh,shin,foot,held,pony,tools,
         ...(teacher?{laces}:{}),
         ...(counting?{braid,drape:[scarf1,scarf2,scarf3],pendant}:{})},
       motionRig:name==='Arun'?{hips,chest,head,arm,elbow,hand,thigh,shin,foot,scarf1,scarf2,pony,held,tools}:null};

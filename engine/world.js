@@ -22,6 +22,20 @@
     ring:new T.TorusGeometry(.5,.045,6,24), plane:new T.PlaneGeometry(1,1)
   };
   const materials = new Map();
+  // Characters' metal and lacquered plates reflect the area's own sky. Props
+  // keep their lighting: each extra shader variant adds loading time.
+  const sheen={map:null,level:.6},polished=new Set();
+  let losing=false;
+  function glint(m){
+    if(!(m.metalness>=.3))return m;
+    if(!polished.has(m)){
+      polished.add(m);
+      m.addEventListener('dispose',()=>{if(!losing)polished.delete(m);});
+    }
+    if(!!m.envMap!==!!sheen.map)m.needsUpdate=true;
+    m.envMap=sheen.map;m.envMapIntensity=sheen.level;
+    return m;
+  }
   function mat(color, metalness=.1, roughness=.65, glow=0) {
     const key = [color,metalness,roughness,glow].join('/');
     if (!materials.has(key)) materials.set(key,new T.MeshStandardMaterial({
@@ -70,6 +84,7 @@
         const first=list[0],inst=new T.InstancedMesh(geometry,first.material,list.length);
         inst.castShadow=first.castShadow;inst.receiveShadow=first.receiveShadow;
         list.forEach((o,i)=>inst.setMatrixAt(i,o.matrixWorld));
+        if(first.customDepthMaterial)inst.customDepthMaterial=first.customDepthMaterial;
         inst.instanceMatrix.needsUpdate=true;inst.frustumCulled=false;combined.add(inst);
       }
       if(!unique.length)continue;
@@ -92,6 +107,7 @@
       }
       geometry.setIndex(indices);
       const surface=new T.Mesh(geometry,first.material);
+      if(first.customDepthMaterial)surface.customDepthMaterial=first.customDepthMaterial;
       surface.castShadow=first.castShadow;surface.receiveShadow=first.receiveShadow;combined.add(surface);
     }
     return combined;
@@ -123,7 +139,7 @@
   const skyFragment = `
   uniform vec3 topColor, horizon, sunlight;
   uniform vec3 sunDir;
-  uniform float eclipse, night, vistaReady;
+  uniform float eclipse, night, vistaReady, vistaNight;
   uniform sampler2D vista;
   varying vec3 ray;
   float hash(vec2 p) { return fract(sin(dot(p,vec2(41.7,271.9)))*43758.64); }
@@ -146,13 +162,22 @@
     float disc=smoothstep(size,size+.00055,s);
     c=mix(c,sunlight*vec3(1.2,1.12,.96),disc);
     c=mix(c,topColor*.22,smoothstep(size+.00085,size+.00164,s)*eclipse);
-    float star=step(.996,hash(floor(d.xz*390.)))*smoothstep(.15,.55,y)*night*(1.-cloud);
-    c+=star*.55;
+    // Cells in sky angles keep each star round down to the horizon.
+    float lift=asin(clamp(d.y,0.,1.)),ring=floor(lift*95.);
+    vec2 cell=vec2(atan(d.x,-d.z)*95.*cos((ring+.5)/95.),lift*95.);
+    vec2 id=floor(cell),off=.5+.28*(vec2(hash(id+3.7),hash(id+9.1))*2.-1.);
+    float star=step(.982,hash(id))*(.35+.65*hash(id+5.3))*smoothstep(.17,.04,length(fract(cell)-off));
+    star*=smoothstep(.05,.32,y)*night*(1.-cloud);
+    c+=star*vec3(.86,.93,1.);
     if(vistaReady>.5){
       float angle=atan(d.x,-d.z);
       vec2 uv=vec2(.5+angle*.58,.31+(d.y+.013)*1.99);
-      float fade=(1.-smoothstep(.71,.86,abs(angle)))*smoothstep(-.13,.015,d.y)*(1.-smoothstep(.31,.43,d.y));
+      // Past its edge the painting carries on mirrored, thinning out gradually.
+      uv.x=1.-abs(mod(uv.x,2.)-1.);
+      float fade=(1.-smoothstep(.62,1.42,abs(angle)))*smoothstep(-.13,.015,d.y)*(1.-smoothstep(.31,.43,d.y));
       vec3 art=pow(texture2D(vista,clamp(uv,.004,.996)).rgb,vec3(2.15));
+      // One painting serves dusk and night. Keep its shapes, lose its sun.
+      art=mix(art,vec3(.055,.10,.21)*(.16+1.05*dot(art,vec3(.3,.58,.12))),vistaNight);
       c=mix(c,art,fade*.93);
     }
     gl_FragColor=vec4(c,1.);
@@ -740,6 +765,7 @@
         this.renderer.shadowMap.enabled=true;
         this.renderer.shadowMap.type=T.PCFSoftShadowMap;
         this.invalidateMaps(true);
+        this.bakeSky(true);
         this.size(true);
       });
     }
@@ -766,6 +792,50 @@
         if(this.renderer)AstraDisplay.detail(this);
       }else this.slowShadows=this.quality==='performance';
       this.invalidateMaps(false);
+      this.bakeSky();
+    }
+    // Two small sky captures, evening and night. Low has none.
+    bakeSky(force=false){
+      if(!this.scene||!this.skyMesh)return;
+      const on=this.quality!=='performance';
+      if(!on||force||this.skyStage!==this.scene){
+        for(const target of Object.values(this.skies||{}))target.dispose();
+        this.skies=null;
+      }
+      if(on&&!this.skies){
+        // A failed capture only costs the reflection, never the area.
+        const skies={},R=this.renderer,hour=this.shore?.hour.slice();
+        const held=[R.toneMapping,R.toneMappingExposure,R.outputEncoding];
+        this.skies=null;this.skyStage=this.scene;
+        try{
+          const shot=new T.Scene(),dome=new T.Mesh(this.skyMesh.geometry,this.skyMesh.material);
+          const ground=new T.Mesh(new T.CircleGeometry(190,24),new T.MeshBasicMaterial({side:T.DoubleSide}));
+          ground.rotation.x=-Math.PI/2;ground.position.y=-9;shot.add(dome,ground);
+          const maker=new T.PMREMGenerator(R),tone=this.skyMesh.material.uniforms.horizon.value;
+          const take=()=>{ground.material.color.copy(tone).multiplyScalar(.22);return maker.fromScene(shot,.02,.1,400);};
+          if(hour){
+            this.shore.festival(1,1);skies.night=take();
+            this.shore.festival(1,0);
+          }
+          skies.day=take();
+          maker.dispose();ground.geometry.dispose();ground.material.dispose();
+        }catch(error){
+          [R.toneMapping,R.toneMappingExposure,R.outputEncoding]=held;R.setRenderTarget?.(null);
+          for(const target of Object.values(skies))target.dispose();
+          delete skies.day;delete skies.night;
+        }
+        if(hour)this.shore.festival(...hour);
+        this.skies=skies;
+      }
+      this.scene.traverse(o=>{for(const m of [].concat(o.material||[]))if(m.isMeshStandardMaterial&&m.skinning&&!polished.has(m))glint(m);});
+      this.lightSky(this.shore?.hour[1]??0);
+    }
+    lightSky(stroke){
+      // Swap captures while the reflection is faint, so nothing pops.
+      const s=this.skies;
+      sheen.map=(stroke>.5&&s?.night||s?.day)?.texture||null;
+      sheen.level=(this.theme?.indoor?.6:.95)*(s?.night?Math.abs(1-2*stroke):1);
+      for(const m of polished)glint(m);
     }
     displayLimits(){
       const gl=this.renderer.getContext(),dims=gl.getParameter?.(gl.MAX_VIEWPORT_DIMS);
@@ -788,13 +858,17 @@
         if(o.geometry)objects.add(o.geometry);
         if(o.isInstancedMesh)objects.add(o);
         if(o.skeleton?.boneTexture)objects.add(o.skeleton.boneTexture);
+        if(o.customDepthMaterial)objects.add(o.customDepthMaterial);
         for(const m of Array.isArray(o.material)?o.material:[o.material])if(m)objects.add(m);
       });
       for(const m of objects)if(m.isMaterial){
         for(const tex of Object.values(m))if(tex?.isTexture)objects.add(tex);
         for(const u of Object.values(m.uniforms||{}))if(u?.value?.isTexture)objects.add(u.value);
       }
-      for(const obj of objects)obj.dispose?.();
+      for(const target of Object.values(this.skies||{}))target.dispose();
+      this.skies=null;
+      losing=true;
+      try{for(const obj of objects)obj.dispose?.();}finally{losing=false;}
     }
     invalidateMaps(restored){
       const shadow=this.keyLight?.shadow;
@@ -888,10 +962,11 @@
         side:T.BackSide,depthWrite:false,
         uniforms:{topColor:{value:linear(theme.sky)},horizon:{value:linear(theme.horizon)},
           sunlight:{value:linear(theme.sun)},sunDir:{value:sunDir},eclipse:{value:stage==='bell'?1:0},
-          night:{value:stage==='gate'?.05:.65},vista:{value:painting.map},vistaReady:painting.ready},
+          night:{value:stage==='gate'?.05:.65},vista:{value:painting.map},vistaReady:painting.ready,vistaNight:{value:0}},
         vertexShader:skyVertex,fragmentShader:skyFragment
       }));
       sky.renderOrder=-12;
+      this.skyMesh=sky;
       this.scene.add(sky);
       const night=hall||['storm','gateNight','bell','market'].includes(stage);
       const fill=new T.HemisphereLight(linear(night?0xa9c6df:0xffe8c9),linear(night?0x664d4a:0x8a7264),night?.79:1.04);
@@ -1149,12 +1224,14 @@
       // Frame opposing hands on opposite sides of Arun's shoulder. Only
       // approach the palm after surrender, never drive the orbit in combat.
       const palm=mode==='surrender'&&!this.reduced;
+      // Port chooses the side. Centre the lens between the two siblings.
+      const pair=mode==='reunion';
       const turnIn=!!this.hall&&(combat||mode==='surrender');
       const lateral=palm?1.27:turnIn?2.04:keepsake?.28:combat?.74:aiming?.94:1;
-      const lengthTarget=palm?.79:turnIn?3.04+pitch*1.28:keepsake?1.95:mode==='channel'?1.47:3.56+pitch*1.28+(combat?.86:aiming?-.58:0);
-      this.side=track(this.side,shoulder*lateral,palm?2.95:14);
-      this.range=track(this.range,lengthTarget,palm?2.6:10);
-      this.viewPitch=track(this.viewPitch,palm?-.054:keepsake?.048:pitch,palm?2.6:keepsake?6:26);
+      const lengthTarget=pair?2.62:palm?.79:turnIn?3.04+pitch*1.28:keepsake?1.95:mode==='channel'?1.47:3.56+pitch*1.28+(combat?.86:aiming?-.58:0);
+      this.side=track(this.side,pair?this.pairSide:shoulder*lateral,pair?4:palm?2.95:14);
+      this.range=track(this.range,lengthTarget,pair?4:palm?2.6:10);
+      this.viewPitch=track(this.viewPitch,pair?-.07:palm?-.054:keepsake?.048:pitch,pair?4:palm?2.6:keepsake?6:26);
       // Soft lock already limits yaw at the input layer. Manual turns settle here.
       if(snap||mode==='lock')this.viewYaw=yaw;
       else this.viewYaw+=Math.atan2(Math.sin(yaw-this.viewYaw),Math.cos(yaw-this.viewYaw))*(1-Math.exp(-27*dt));
@@ -1182,10 +1259,10 @@
         for(const lens of [camera,this.reflectCamera]){lens.zoom=zoom;lens.updateProjectionMatrix();}
       }
       camera.position.lerpVectors(pivot,desired,fraction);
-      const aimY=track(this.aimY,palm?.96:turnIn?1.02:mode==='channel'?-1.36:aiming?1.57:combat?1.21:1.40,palm?3:13);
+      const aimY=track(this.aimY,pair?1.27:palm?.96:turnIn?1.02:mode==='channel'?-1.36:aiming?1.57:combat?1.21:1.40,pair?4:palm?3:13);
       this.aimY=aimY;
       this.camTarget.set(hero.x,base+aimY+lift*.53,hero.z)
-        .addScaledVector(ahead,1.96*fraction).addScaledVector(right,this.side*(palm?0:turnIn?.12:.57)*fraction);
+        .addScaledVector(ahead,1.96*fraction).addScaledVector(right,this.side*(pair?1:palm?0:turnIn?.12:.57)*fraction);
       if(this.reduced||snap){this.kick.set(0,0,0);this.kickVelocity.set(0,0,0);}
       else{
         this.kickVelocity.addScaledVector(this.kick,-115*dt).multiplyScalar(Math.exp(-12*dt));
@@ -1195,7 +1272,7 @@
       // Keep boot contact within the lower frame when a wall shortens the boom.
       const distance=(p)=>Math.hypot(p.x-camera.position.x,p.z-camera.position.z);
       const down=Math.atan2(camera.position.y-hero.y,distance(hero))-camera.fov*Math.PI/432;
-      if(down>0&&!keepsake&&!palm)this.camTarget.y=Math.min(this.camTarget.y,camera.position.y-distance(this.camTarget)*Math.tan(down));
+      if(down>0&&!keepsake&&!palm&&!pair)this.camTarget.y=Math.min(this.camTarget.y,camera.position.y-distance(this.camTarget)*Math.tan(down));
       camera.lookAt(this.camTarget);
       this.snap=false;
     }
@@ -1210,6 +1287,8 @@
       this.time+=dt;
       this.timeLight.value=this.time;
       window.Astra3D.places.breeze.value=this.reduced?0:this.time;
+      // Low refreshes shadows every other frame, so its leaf shade stays still.
+      window.Astra3D.places.shade.value=this.reduced||this.slowShadows?0:this.time;
       this.kitchen?.update(this.time);
       this.hall?.update(this.reduced?0:this.time);
       this.summit?.update(this.reduced?0:this.time);
@@ -1329,5 +1408,5 @@
     }
     return {root:g,core,stand};
   }
-  window.Astra3D = { World, weapon:sword, symbol, T, v, mesh, mat, clamp, damp, rng, batch };
+  window.Astra3D = { World, weapon:sword, symbol, T, v, mesh, mat, clamp, damp, rng, batch, glint };
 })();

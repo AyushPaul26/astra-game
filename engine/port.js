@@ -13,7 +13,9 @@
   const piece=(g,m,x,y,z,w,h,d)=>mesh(g,'box',m,x,y,z,w,h,d);
   const ink=mat(0x31232b),gold=mat(0xd99d4a,.54,.41),page=mat(0xf2d4a0),blue=mat(0x156672),
     silk=mat(0x1d8381,.1,.71,.23),red=mat(0xaf4227),iron=mat(0x363c46,.43,.47);
-  const lampPoint=v(1,2.1,-7.25);
+  const lampPoint=v(1,2.1,-7.25),sleevePoint=v(3.66,2.1,-12.46);
+  // Out of the fighting lane, against the register wall and behind the lamp.
+  const shelter={nao:v(-1.98,2.1,-5.0),tomoe:v(-2.0,2.1,-3.72)};
   const path=[[-7.74,16.87],[-7.66,11],[-7.68,5.06],[-7.5,1.74],[-.48,1.61],[-.47,-3.3],[-1.18,-7.82]];
   function actor(w,id,x,z){
     const actor=A.fighter(w,id,'sword');
@@ -35,12 +37,9 @@
     for(let j=0;j<6;j++)piece(roll,ink,-.132+j*.052,.014,.016,.012,.184-.015*(j%3),.004);
     const bun=tomoe.stageRig.head;
     for(const sign of [-1,1])mesh(bun,'cylinder',gold,sign*.104,.235,.081,.018,.39,.018,0,0,sign*1.03);
-    // White flowers, an indigo drape and the gold fringe identify the wet sleeve.
-    for(let j=0;j<7;j++){
-      const a=j*.73;
-      mesh(mira.stageRig.head,'sphere',page,.156,.12+.071*Math.cos(a),.075*Math.sin(a),.053,.052,.047);
-    }
-    for(const s of [-1,1])mesh(mira.stageRig.head,'sphere',gold,s*.149,-.038,-.021,.032,.091,.034);
+    // Mira's braided model carries her jasmine, bell earrings and drape.
+    // Her blank pendant belongs to a later reveal.
+    mira.stageRig.pendant.visible=false;
     return {nao,tomoe,mira,roll};
   }
   function act(actor,time,look,speed=0){
@@ -220,6 +219,8 @@
       if(late)this.cast.nao.root.position.set(-1.18,2.1,-7.82);
       else if(id==='lamp')this.cast.nao.root.position.set(-7.66,.45,11);
       this.cast.nao.root.rotation.y=late?pi:-1.97;
+      this.refuge=id==='gateFight'||id==='twoKnocks'?1:0;
+      if(this.refuge)for(const who of ['nao','tomoe'])this.cast[who].root.position.copy(shelter[who]);
       this.safe=id==='twoKnocks'||!!s?.safe;
       this.argued=late||!!s?.argued;
       this.queuedLight=!!s?.queuedLight;
@@ -253,6 +254,8 @@
       if(id==='twoKnocks'){
         this.age=[0,.38,.86][this.knocks];
         if(this.scraped)this.after=this.waterPrompt?8.7:3.8;
+        // A resumed scene keeps the saved view.
+        this.viewDone=this.scraped;
       }
       this.updatePeople(0);this.updateLamp();this.updateExtras(0);this.w.shore.festival(this.dusk,this.night);
       this.save();
@@ -329,7 +332,12 @@
       const {nao,tomoe,mira,roll}=this.cast,hero=this.p.pos,t=this.a.time;
       const n=nao.root.position;
       let speed=0;
-      if((this.id!=='arrival'||hero.z<14)&&this.naoIndex<path.length){
+      const fighting=this.id==='gateFight'||this.id==='twoKnocks';
+      if(fighting){
+        this.refuge=Math.min(1,this.refuge+dt/.9);
+        speed=this.takeCover('nao',dt);
+        nao.root.rotation.y+=aim(nao.root.rotation.y,bearing(n,hero))*sat(dt*5);
+      }else if((this.id!=='arrival'||hero.z<14)&&this.naoIndex<path.length){
         const [x,z]=path[this.naoIndex],d=Math.hypot(x-n.x,z-n.z);
         speed=this.id==='lamp'?3.15:5.5;
         const f=Math.min(1,speed*dt/Math.max(.001,d));
@@ -354,23 +362,28 @@
         N.arm[0].rotation.x=1.1;N.elbow[0].rotation.x=.43;
         N.arm[1].rotation.x=.46;N.chest.rotation.z=.12;
       }
-      tomoe.root.rotation.y=pi+.37;
-      const C=act(tomoe,t,hero);
+      const guard=smooth(this.refuge),step=fighting?this.takeCover('tomoe',dt):0;
+      tomoe.root.rotation.y=pi+.37+aim(pi+.37,bearing(tomoe.root.position,hero))*guard;
+      const C=act(tomoe,t,hero,step);
       const reading=this.id==='lamp'?1-smooth(((this.argument??0)-2.6)/1.1):0;
       C.head.rotation.x=-.39*reading;
       C.head.rotation.y*=1-reading;
       C.chest.rotation.y=.16*(1-reading);
       C.hips.rotation.z=.044*Math.cos(t*1.6);
-      C.arm[0].rotation.set(.55,0,.08);C.elbow[0].rotation.x=1.42;
-      C.arm[1].rotation.set(.59,0,-.09);C.elbow[1].rotation.x=1.37+.21*Math.sin(t*2.4)*reading;
-      roll.rotation.x=-2.21;
+      // The roll drops to her side and one arm bars the wall when fighting starts.
+      const read=1-guard;
+      C.arm[0].rotation.set(.55*read-.06,0,.08*read-.16*guard);C.elbow[0].rotation.x=1.42*read+.16*guard;
+      C.arm[1].rotation.set(.59*read+.42*guard,0,-.09*read+.52*guard);C.elbow[1].rotation.x=(1.37+.21*Math.sin(t*2.4)*reading)*read+.5*guard;
+      roll.rotation.x=-2.21*read-1.45*guard;
       tomoe.root.visible=true;
-      const emerge=this.scraped?smooth(this.after/1.65):0;
-      mira.root.visible=emerge>0;
+      mira.root.visible=this.scraped&&this.after>0;
       if(mira.root.visible){
-        mira.root.position.set(3.66-.56*emerge,2.1,-12.46+.74*emerge);
+        const meet=this.meet||(this.meet=this.stageReunion());
+        const step=smooth((this.after-1.3)/meet.walk),before=mira.root.position.clone();
+        mira.root.position.copy(sleevePoint).lerp(meet.spot,step);
         mira.root.rotation.y=bearing(mira.root.position,hero);
-        const M=act(mira,t,hero),rise=smooth((this.after-.76)/1.41);
+        const pace=dt>0&&step>0&&step<1?gap(before,mira.root.position)/dt:0;
+        const M=act(mira,t,hero,Math.min(2.4,pace)),rise=smooth((this.after-.76)/1.41);
         M.hips.position.y-=.73*(1-rise);
         M.chest.rotation.x=-.84*(1-rise)-.14;
         M.thigh[0].rotation.x=1.38*(1-rise);M.shin[0].rotation.x=-1.5*(1-rise);
@@ -380,7 +393,81 @@
         M.arm[1].rotation.z=.27+.68*smooth((this.after-6.6)/.96);
         M.head.rotation.y+=.69*smooth((this.after-6.8)/1.06);
         M.head.rotation.x=.34*(1-rise)-.06+.05*Math.sin(t*3);
+        this.holdView(dt,mira.root.position,M.head);
       }
+    }
+    // Bystanders hold their shelter and slip along it when a fight comes close.
+    // They never block, hit or draw an attack.
+    takeCover(who,dt){
+      const p=this.cast[who].root.position,home=shelter[who],want=home.clone();
+      const near=this.a.foes.filter(e=>e.hp>0).map(e=>[e.pos,1.7]).concat([[this.p.pos,1.0]]);
+      for(const [o,r] of near){
+        const d=gap(o,p);
+        if(d>=r)continue;
+        want.x+=(p.x-o.x)/Math.max(.05,d)*(r-d);
+        want.z+=((p.z-o.z)/Math.max(.05,d)||1)*(r-d)*1.8;
+      }
+      want.x=clamp(want.x,-2.02,-1.5);want.z=clamp(want.z,who==='nao'?-6.4:-4.2,who==='nao'?-4.7:-3.3);
+      const d=gap(p,want),move=Math.min(d,2.7*dt);
+      if(d<.02||!move)return 0;
+      const x=p.x+(want.x-p.x)*move/d,z=p.z+(want.z-p.z)*move/d,floor=this.w.space.support(x,z);
+      if(!floor)return 0;
+      p.set(x,floor.y,z);
+      return move/dt>.6?move/dt:0;
+    }
+    // Place the siblings apart on open paving where one lens can hold both
+    // faces. The spot and view are chosen once, so Mira never slides around.
+    stageReunion(){
+      const {w,p,a}=this,hero=p.pos.clone(),suit=v(4.16,2.1,-12.49),rail=v(1,2.1,-15.43);
+      const nao=this.cast.nao.root.position;
+      const near=(o,b,c)=>{
+        const x=c.x-b.x,z=c.z-b.z,k=sat(((o.x-b.x)*x+(o.z-b.z)*z)/Math.max(1e-6,x*x+z*z));
+        return Math.hypot(o.x-b.x-x*k,o.z-b.z-z*k);
+      };
+      const head=q=>v(q.x,q.y+1.6,q.z);
+      let best=null,spare=null;
+      for(const r of [1.36,1.24,1.5,1.6])for(let i=0;i<24;i++){
+        const n=i*pi/12,spot=w.space.stand(hero.x-Math.sin(n)*r,hero.z-Math.cos(n)*r,.36);
+        if(!spot||Math.abs(spot.y-hero.y)>.2||gap(spot,suit)<.95||gap(spot,nao)<.9)continue;
+        if(near(hero,sleevePoint,spot)<Math.min(.8,gap(hero,sleevePoint)-.01))continue;
+        const cost=.3*gap(sleevePoint,spot)+(near(spot,hero,rail)<.7?.6:0)+Math.abs(r-1.36);
+        if(!spare||cost<spare.cost)spare={spot,cost};
+        for(const s of [-1,1]){
+          // Look across the pair, with Mira on the right when s is positive.
+          const yaw=n+s*pi*.505,side=.5*r*Math.sin(yaw-n);
+          const ahead=v(-Math.sin(yaw),0,-Math.cos(yaw)),right=v(Math.cos(yaw),0,-Math.sin(yaw));
+          const eye=v(hero.x,hero.y+1.63,hero.z).addScaledVector(ahead,-2.62).addScaledVector(right,side);
+          if(w.boomHit(v(hero.x,hero.y+1.55,hero.z),eye)||w.space.trace(eye,head(hero))||w.space.trace(eye,head(spot)))continue;
+          if([suit,nao].some(o=>near(o,eye,hero)<.62||near(o,eye,spot)<.62))continue;
+          const turn=Math.abs(aim(a.yaw,yaw)),score=cost+.8*turn;
+          if(!best||score<best.score)best={spot,yaw,side,eye,score};
+        }
+      }
+      const spot=(best||spare)?.spot||v(3.10,2.1,-11.72);
+      return {spot,yaw:best?.yaw,side:best?.side,eye:best?.eye,walk:Math.max(.9,gap(sleevePoint,spot)/1.35)};
+    }
+    // Offer the two-shot once. A look, a step or a shoulder swap hands it back.
+    holdView(dt,mira,head){
+      const {a,p,meet}=this,still=p.action.kind==='idle'&&p.speed<.4;
+      if(this.after<.95||this.viewDone)return;
+      if(!this.view){
+        if(!still||meet.yaw==null||this.looked||this.channel)return;
+        this.view={shoulder:a.shoulder};this.w.pairSide=meet.side;
+        if(this.w.reduced){a.yaw=meet.yaw;this.w.snap=true;}
+      }
+      if(!still||this.guiding||a.shoulder!==this.view.shoulder)return this.releaseView();
+      a.yaw+=aim(a.yaw,meet.yaw)*Math.min(1,dt*3.1);
+      p.yaw+=aim(p.yaw,bearing(p.pos,mira))*Math.min(1,dt*5);
+      // Turn both heads a little towards the lens without breaking eye contact.
+      const open=smooth((this.after-1.4)/1.2)*(1-smooth((this.after-6.6)/.8));
+      const cheat=(root,yaw)=>clamp(aim(yaw,bearing(root,meet.eye))*.28,-.44,.44)*open;
+      head.rotation.y+=cheat(mira,bearing(mira,p.pos));
+      const own=p.model.motionRig?.head;
+      if(own)own.rotation.y+=cheat(p.pos,p.yaw);
+    }
+    releaseView(){
+      if(!this.view)return;
+      this.view=null;this.viewDone=true;
     }
     makePin(){
       this.pinRig=group(this.group,'Last suit · empty sleeve',...this.target.toArray());

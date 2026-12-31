@@ -69,7 +69,8 @@
     for(const m of [oak,dark,sap])weather(m,true);
     for(const m of [rock,rock2,lime,clay,stepMat,worn])weather(m,false);
     const paper=material('Printed lantern paper',0xffb96d,.91,0,'silk',.12,night?1.86:1.01);
-    if(tier>1){
+    // Texture coordinates exist only while the material has a map.
+    if(tier>1&&paper.map){
       // Original three-petal seal repeated on the lathed paper. Emission stays in the paper.
       paper.onBeforeCompile=s=>{
         s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>',[
@@ -97,12 +98,15 @@
       m.customProgramCacheKey=()=>'quay-edge';
     }
     // A few shallow hollows, in world metres. Leave the high stone and deck diffuse.
+    // Standing water returns the hour's sky, never light of its own.
+    const wetSky={value:new T.Color(.145,.19,.215)};
     const hollows=[[-7.85,13.28,.64,.95],[-5.27,10.97,.57,.43],[-4.94,2.7,1.05,.45],
       [2.7,-4.05,.82,.66],[-2.65,-8.55,1.25,.72],[4.97,-10.07,.91,1.55],[.38,-11.4,1.17,.64],[8.78,-6.35,.7,1.08]];
     for(const [m,rows] of [[pier,hollows.slice(0,2)],[paving,hollows.slice(2)]])if(tier>1){
       m.onBeforeCompile=s=>{
+        s.uniforms.wetSky=wetSky;
         const shape=rows.map(([x,z,a,b])=>'pool=min(pool,length((q-vec2('+x+','+z+'))/vec2('+a+','+b+')));').join('\n');
-        s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>',[
+        s.fragmentShader='uniform vec3 wetSky;\n'+s.fragmentShader.replace('#include <roughnessmap_fragment>',[
           '#include <roughnessmap_fragment>',
           'vec2 q=(cameraPosition-vViewPosition*mat3(viewMatrix)).xz; float pool=100.;',shape,
           'pool+=.14*sin(q.y*15.+q.x*7.)+.08*cos(q.x*17.-q.y*12.)+.04*sin(q.x*49.+q.y*58.);',
@@ -111,7 +115,7 @@
         ].join('\n')).replace('#include <normal_fragment_maps>',
           '#include <normal_fragment_maps>\n normal=normalize(mix(normal,normalize(vNormal),.89*wet));')
           .replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );',
-            'outgoingLight+=wet*vec3(.145,.19,.215)*(.25+.75*pow(1.-abs(dot(normal,normalize(vViewPosition))),2.));gl_FragColor = vec4( outgoingLight, diffuseColor.a );');
+            'outgoingLight+=wet*wetSky*(.25+.75*pow(1.-abs(dot(normal,normalize(vViewPosition))),2.));gl_FragColor = vec4( outgoingLight, diffuseColor.a );');
       };
       m.customProgramCacheKey=()=>'quay-hollows-'+m.name;
     }
@@ -312,7 +316,7 @@
           s.uniforms.eastWind=wind;
           s.vertexShader='uniform float eastWind;\n'+s.vertexShader.replace('#include <begin_vertex>',
             '#include <begin_vertex>\n float hem=pow(1.-uv.y,1.65);transformed.x+=hem*(.12+.13*sin(eastWind*1.6+position.x*.84+position.y*2.));transformed.z+=hem*.115*cos(position.y*3.+eastWind*1.1);');
-          if(tier>1)s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',
+          if(tier>1&&AstraMaterials.silk?.map)s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',
             '#include <color_fragment>\n diffuseColor.rgb*=.50+.5*smoothstep(.05,.27,vUv.y+.042*sin(vUv.x*13.));');
         };
         if(tier>1)m.map=AstraMaterials.silk?.map??null;
@@ -906,6 +910,40 @@
         ].join('\n')
       });
     }
+    // Night brings mist off the channel: soft banks standing on the water well
+    // outside the court, so nobody ever fights inside it. One draw.
+    const mist={strength:{value:0},time:{value:0},tone:{value:new T.Color(.45,.55,.67)}};
+    if(air){
+      const at=[],rise=[],index=[],[x0,x1,z0,z1]=level.surfaces.reduce((b,s)=>
+        [Math.min(b[0],s.x0),Math.max(b[1],s.x1),Math.min(b[2],s.z0),Math.max(b[3],s.z1)],[99,-99,99,-99]);
+      const cx=(x0+x1)/2,cz=(z0+z1)/2,SEG=48;
+      [[5,3.4],[17,6.5],[36,11]].forEach(([gap,high],k)=>{
+        const n=at.length/3;
+        for(let i=0;i<=SEG;i++){
+          const a=i/SEG*tau,x=cx+Math.sin(a)*((x1-x0)*.62+gap),z=cz+Math.cos(a)*((z1-z0)*.62+gap);
+          at.push(x,water-.05,z,x,water+high,z);rise.push(0,k,1,k);
+          if(i<SEG){const j=n+i*2;index.push(j,j+1,j+3,j,j+3,j+2);}
+        }
+      });
+      const g=new T.BufferGeometry();
+      g.setAttribute('position',new T.Float32BufferAttribute(at,3));
+      g.setAttribute('rise',new T.Float32BufferAttribute(rise,2));g.setIndex(index);
+      const haze=new T.Mesh(g,new T.ShaderMaterial({uniforms:mist,transparent:true,depthWrite:false,side:T.DoubleSide,toneMapped:false,
+        vertexShader:'attribute vec2 rise;varying vec2 h;varying vec3 q;void main(){q=position;h=rise;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',
+        fragmentShader:`uniform float strength,time;uniform vec3 tone;varying vec3 q;varying vec2 h;
+        float hash(vec2 p){return fract(sin(dot(p,vec2(41.7,271.9)))*43758.64);}
+        float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+          return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
+        void main(){
+          vec2 p=vec2((q.x-q.z)*.11+time*.045+h.y*7.,q.y*.34-time*.02);
+          float n=noise(p)*.6+noise(p*2.3-time*.03)*.28+noise(p*5.1)*.12,d=distance(cameraPosition,q);
+          float top=1.-smoothstep(.10,.62+.6*(n-.35),h.x);
+          float a=top*(.35+.85*smoothstep(.2,.7,n))*smoothstep(4.,11.,d);
+          gl_FragColor=vec4(tone,min(.62,a*(.48+.10*h.y))*strength);
+        }`}));
+      haze.name='Harbour mist';haze.renderOrder=3;haze.frustumCulled=false;haze.visible=false;
+      scene.add(haze);mist.mesh=haze;
+    }
     const frustum=new T.Frustum(),vp=new T.Matrix4(),bound=new T.Sphere(v(),3.71);
     const frustumMask=new T.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1);
     const prevColor=new T.Color(),reflectedLook=v();
@@ -955,10 +993,14 @@
         pools[2].intensity=(night||litLamp?2.53:.28)*(1+.052*Math.sin(t*9.5));
         pools[0].intensity=1.84+.077*Math.sin(t*7.3);
       }
+      if(mist.mesh){
+        mist.strength.value=hour[1];mist.mesh.visible=hour[1]>.02&&w.quality!=='performance';
+        mist.time.value=w.reduced?0:t;
+      }
       reflect();frame++;
     }
     function reset(){shoeMarks.length=0;prints.count=feet.count=0;visible=false;frame=0;}
-    function dispose(){mirror.layers.set(0);rt.dispose();smudge.dispose();hullProxy.dispose();sailProxy.dispose();}
+    function dispose(){mist.mesh?.geometry.dispose();mist.mesh?.material.dispose();mirror.layers.set(0);rt.dispose();smudge.dispose();hullProxy.dispose();sailProxy.dispose();}
     // The festival's passage of time lives in one scene. Cache the endpoints,
     // including the sky and water uniforms, to make checkpoint restores exact.
     const sunrise=linear(0xffe4ba),noonSky=linear(0x669ac2);
@@ -974,12 +1016,18 @@
       [params.glint.value,linear(0x78919f),linear(0x5d7998)]
     ];
     if(scene.fog)grades.push([scene.fog.color,linear(0xd0aaa0),linear(0x627c97)]);
+    const hour=[1,night?1:0],puddleDay=new T.Color(.145,.19,.215),puddleNight=new T.Color(.022,.040,.068);
+    if(night)wetSky.value.copy(puddleNight);
     function festival(dusk,stroke){
+      hour[0]=dusk;hour[1]=stroke;
+      wetSky.value.copy(puddleDay).lerp(puddleNight,stroke);
+      if(w.skies)w.lightSky(stroke);
       for(const [target,start,end] of grades)target.copy(start).lerp(end,stroke);
       const u=sky.material.uniforms;
       u.topColor.value.lerp(noonSky,1-dusk);
       u.horizon.value.lerp(sunrise,1-dusk);
       u.night.value=.05+.6*stroke;
+      u.vistaNight.value=stroke;
       u.sunDir.value.set(-.49,.54-.26*dusk+.11*stroke,-.843).normalize();
       key.color.lerp(sunrise,1-dusk);
       key.intensity=2.73-.81*stroke;
@@ -989,7 +1037,7 @@
       paper.emissiveIntensity=1.01+.85*stroke;
       bell.rotation.x=.115*Math.sin(stroke*11)*Math.sin(stroke*pi);
     }
-    return {actors,step,draw,reset,dispose,festival,skiffs,prints,feet,hollows,catalog,materials:mCache,
+    return {actors,step,draw,reset,dispose,festival,hour,skiffs,prints,feet,hollows,catalog,materials:mCache,
       invalidate(){visible=false;},
       dropContext(){rt.dispose();hullProxy.dispose();sailProxy.dispose();visible=false;},
       tier,reflection,get passes(){return refreshed;},get stamps(){return shoeMarks.length;}};
