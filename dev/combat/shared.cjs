@@ -211,3 +211,10 @@ test('The layout survives saving. Old profiles stay valid, keep custom keys and 
   const text=old.exportText(o),again=old.parseImport(text);
   assert.equal(again.settings.scheme,undefined);assert.equal(map(again.settings).map.keys.guard,'KeyH');assert.equal(map(again.settings).map.keys.heavy,'KeyK');
 });
+test('Fire burns without freezing the player or cancelling a stroke',()=>{
+  const s=start('rescueCrews'),{a,p}=s;for(const e of a.foes)e.hp=0;
+  s.step(5);s.press('KeyJ');s.step(4);assert.equal(p.action.kind,'melee');
+  const hp=p.hp;a.takeDamage(7,null,'hazard');
+  assert.equal(p.hp,hp-7);assert.equal(p.action.kind,'melee');
+  p.inv=0;a.takeDamage(9,{pos:p.pos.clone().add(v(0,0,-1)),type:'shade'},'melee');assert.equal(p.action.kind,'stun');
+});

@@ -13,7 +13,7 @@ def player(path,data):
         s=cut(s,'  const development=','  const portraits=',"  const development=false;\n")
         s=cut(s,'  async function preloadGate','  const modal=')
         s=cut(s,"      ...(development?", "      ['bowTap'")
-        s=cut(s,"    if(development&&", "    const action=controlsMap.key")
+        s=cut(s,"    if(development&&['KeyG'", "    const action=controlsMap.key")
         s=cut(s,'      const study=', '      const areaScript=',"      const pending=null;\n")
         s=cut(s,'        const fallback=()=>{','        try {')
         s=cut(s,"          $('mission-text').textContent=node.text+(rig", '          const stage=',"          $('mission-text').textContent=node.text;\n")
@@ -25,8 +25,7 @@ def player(path,data):
         s=cut(s,'  async function loadTools','  Astra3D.preloadMotion')
         s=cut(s,'  Astra3D.preloadRig','  Astra3D.prepareArmor')
     if path=='engine/arena.js':
-        s=cut(s,"      if(this.combat&&code==='KeyT')","      if(this.tide?.beat)")
-        s=cut(s,"      if(code==='KeyG'&&this.level)", "if(code==='KeyJ'||code==='KeyK')",'      ')
+        s=cut(s,"      if(code==='KeyG'&&this.level)", "if(code==='Space'",'      ')
     subprocess.run(['node','--check'],input=s.encode(),check=True)
     return s.encode()
 def build(base):
@@ -38,6 +37,7 @@ def build(base):
     manifest=json.loads(Path(__file__).with_name('runtime.json').read_bytes())
     files={}
     for path,expected in manifest.items():
+        assert path=='index.html' or path=='style.css' or path.startswith(('assets/','engine/','output/')),'Not a player file: '+path
         assert len(path)<=240 and re.fullmatch('[a-zA-Z0-9_./-]+',path) and not path.startswith('/') and '..' not in path
         data=(root/path).read_bytes()
         if path.startswith(('assets/','output/','engine/vendor/')) or path in ('engine/surface-data.js','engine/story.js','engine/vistas.js'):

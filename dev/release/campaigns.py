@@ -16,6 +16,8 @@ RUNS={'moor':'cut','arrival':'debt','burningPier':'harborTurn','rescueCrews':'cr
       'oniFight':'names','flame':'lowerBow'}
 EVENTS="""(()=>{
  window.evidence={};
+ window.moved=[0,0];const near=n=>Math.max(-260,Math.min(260,n));
+ document.addEventListener('mousemove',e=>{if(document.pointerLockElement){moved[0]+=near(e.movementX);moved[1]+=near(e.movementY)}},true);
  for(const name of ['keydown','keyup','pointerdown','pointermove','pointerup','click','change']){
    const e=window.evidence[name]={trusted:0,synthetic:0};
    addEventListener(name,ev=>e[ev.isTrusted?'trusted':'synthetic']++,true);
@@ -29,7 +31,29 @@ def point(p,id):
     p.wait_for_function('id=>'+DB+'?.campaign?.cursor===id',arg=id,timeout=30000)
     assert not p.locator('#save-warning').is_visible()
     return p.evaluate(DB+'.campaign')
+# campaign.js speaks the canonical (Classic) keys. The Action layout moves these four.
+ACTION={'KeyE':'KeyF','KeyK':'KeyE','KeyJ':'left','KeyL':'right'}
+def press(p,code,on,layout):
+    name=ACTION.get(code,code) if layout=='action' else code
+    target=p.mouse if name in ('left','right') else p.keyboard
+    if target is p.mouse:(p.mouse.down if on else p.mouse.up)(button=name)
+    else:(p.keyboard.down if on else p.keyboard.up)(name)
+def turn(p,dx,dy,layout,cursor=[640,360]):
+    if layout!='action':
+        p.mouse.move(640,360);p.mouse.down(button='right')
+        p.mouse.move(640+dx,360+dy);p.mouse.up(button='right');return
+    # A captured mouse counts .42 of its movement, 260 px at most per event.
+    # Automation reports one false jump after each capture, so read what really arrived.
+    p.evaluate('window.moved=[0,0]')
+    for _ in range(12):
+        got=p.evaluate('moved')
+        rx,ry=dx/.42-got[0],dy/.42-got[1]
+        if abs(rx)<1.2 and abs(ry)<1.2:return
+        k=min(1,240/max(abs(rx),abs(ry)))
+        cursor[0]+=round(rx*k) or (rx>0)-(rx<0);cursor[1]+=round(ry*k) or (ry>0)-(ry<0);p.mouse.move(*cursor)
+    raise AssertionError('mouse look did not settle')
 def drive(p,id,r):
+    layout=r['layout']
     stage={'id':id,'inputs':[]}
     r['runs'].append(stage)
     before=time.monotonic()
@@ -39,13 +63,10 @@ def drive(p,id,r):
         stage['inputs'].append(batch)
         for act,*args in batch['events']:
             if act=='look':
-                dx,dy=args
-                p.mouse.move(640,360);p.mouse.down(button='right')
-                p.mouse.move(640+dx,360+dy);p.mouse.up(button='right')
+                turn(p,*args,layout)
             elif act=='option':
                 option(p,args[0]).click()
-            elif act=='down':p.keyboard.down(args[0])
-            elif act=='up':p.keyboard.up(args[0])
+            elif act in ('down','up'):press(p,args[0],act=='down',layout)
             else:raise ValueError(act)
         result=p.evaluate('routeProbe.reply()')
     stage.update(result['value'])
@@ -55,14 +76,14 @@ def drive(p,id,r):
     if id=='tokens':
         assert set(k for t,k in stage['cursors'])>={'cricketToken','fumiToken','emiToken'},stage['cursors']
     print(id,stage['ticks'],stage['points'][-1]['hp'],stage['elapsed'],flush=True)
-def campaign(b,game,out,case):
+def campaign(b,game,out,case,layout='classic'):
     diff,crews,testimony,ending,preset,muted,skip=case
     flags=dict(crews=crews,testimony=testimony)
     name=f'{diff}-{int(crews)}{int(testimony)}-{ending}'
     print(name,preset,flush=True)
     context=b.new_context(viewport=dict(width=1280,height=720),offline=True)
     p=context.new_page();p.set_default_timeout(7000)
-    r=dict(name=name,difficulty=diff,flags=flags,ending=ending,quality=preset,muted=muted,
+    r=dict(name=name,difficulty=diff,flags=flags,ending=ending,quality=preset,muted=muted,layout=layout,
            source='fresh browser storage',errors=[],warnings=[],network=[],runs=[],boundaries=[],skips=[],advanceClicks=0,decisions=[])
     p.on('pageerror',lambda e:r['errors'].append(str(e)))
     def console(m):
@@ -84,6 +105,11 @@ def campaign(b,game,out,case):
             assert selector.input_value()==value
         if muted:p.locator('label.setting').filter(has_text='Sound').locator('input').uncheck()
         option(p,'Done').click()
+        # A new player starts in Action. Classic is chosen in the menu, as a player would.
+        if layout=='classic':
+            p.click('[data-open=controls]');p.locator('dialog[open] .option').filter(has_text='Layout').first.click()
+            p.keyboard.press('Escape')
+        assert p.evaluate(DB)['settings']['scheme']==layout
         p.click('#play')
         id='opening'
         nodes=p.evaluate('AstraStory.nodes')
@@ -158,27 +184,31 @@ def main():
     ap.add_argument('game',type=Path,nargs='?',default=BASE/'control/game')
     ap.add_argument('--limit',type=int,default=18)
     ap.add_argument('--offset',type=int,default=0)
+    ap.add_argument('--layout',choices=['classic','action'],default='classic')
+    ap.add_argument('--channel',default=None,help='for example chrome')
+    ap.add_argument('--out',type=Path,default=BASE)
     ap.add_argument('--continue-on-failure',action='store_true')
     opts=ap.parse_args()
     root=opts.game.resolve()
     install=json.loads((root.parent/'install.json').read_bytes())
     for f,h in install['files'].items():
         assert hashlib.sha256((root/f).read_bytes()).hexdigest()==h,f
-    out=Path(tempfile.mkdtemp(dir=BASE,prefix='campaign-'))
+    opts.out.mkdir(parents=True,exist_ok=True)
+    out=Path(tempfile.mkdtemp(dir=opts.out,prefix='campaign-'))
     print(out,flush=True)
     result=dict(hash=install['sha256'],package=install['archive'],mode='Fixed 60Hz with trusted input and selected renders',
                 helperHashes={n:hashlib.sha256((HERE/n).read_bytes()).hexdigest() for n in ['campaigns.py','campaign.js']},cases=[])
     perms=[(True,True,'shared'),(False,False,'silence'),(False,True,'keeper'),(True,False,'silence'),
            (True,True,'keeper'),(False,False,'keeper'),(False,True,'silence'),(True,False,'keeper'),(True,True,'silence')]
     with sync_playwright() as pw:
-        b=pw.chromium.launch(headless=True,args=['--use-angle=d3d11','--force-high-performance-gpu'])
+        b=pw.chromium.launch(channel=opts.channel,headless=True,args=['--use-angle=d3d11','--force-high-performance-gpu'])
         result['chromium']=b.version
         for i in range(opts.offset,min(18,opts.offset+opts.limit)):
             j=i%9
             case=('story' if (i%2) else 'standard',*perms[j],
                   ['balanced','performance','native','auto'][i%4],i%3!=1,i>=9)
-            r=campaign(b,root,out,case)
-            keys=['name','difficulty','flags','ending','quality','muted','source','pass','errors','network','skips','allowed','finishSeconds','simTicks','reload','advanceClicks']
+            r=campaign(b,root,out,case,opts.layout)
+            keys=['name','difficulty','flags','ending','quality','layout','muted','source','pass','errors','network','skips','allowed','finishSeconds','simTicks','reload','advanceClicks']
             row={k:r.get(k) for k in keys}
             if r.get('profile'):
                 row['record']=r['profile']['campaign']['record']

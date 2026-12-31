@@ -1197,6 +1197,9 @@
         if(this.hall&&kind==='projectile')this.say('Arrow stopped by your raised guard',1150);
         amount*=.22;
         this.combat.contact(kind,attacker,true);
+      } else if(kind==='hazard'){
+        // Fire hurts but never cancels a stroke or a step. A stagger here would hold the player in it.
+        this.sound('hurt');
       } else {
         const angle=attacker?angleNear(p.yaw,faceDirection(p.pos,attacker.pos)):0;
         const interrupted=p.action.kind==='melee'&&p.action.heavy&&!p.action.done;
@@ -1212,13 +1215,13 @@
         p.impulse.addScaledVector(knock,blocked?1.3:3.5);
         p.sideHit=angleNear(p.yaw,faceDirection(p.pos,attacker.pos))<0?-1:1;
       }
-      p.recoil=blocked?.32:1;
+      p.recoil=blocked?.32:kind==='hazard'?.45:1;
       const [cause,response]=HARMS[kind]||HARMS.melee;
       const striker=kind==='melee'&&(attacker?.name||ENEMIES[attacker?.type]?.name);
       this.lastHarm={kind,response,cause:(striker?'Last blow · '+striker:cause)+
         (blocked?' · Guard only reduced the damage':'')};
       p.hp=Math.max(0,p.hp-amount*(this.settings.difficulty==='story'?.56:1));
-      p.inv=.57;this.shake=.82;
+      p.inv=.57;this.shake=kind==='hazard'?.4:.82;
       if(p.hp<=0){
         this.dead=true;this.setAction('dead');this.resetKeys();
         if(!p.model.motion){this.active=false;this.hooks.death?.(this.stats);}

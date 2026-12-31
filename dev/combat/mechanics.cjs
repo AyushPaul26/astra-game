@@ -27,7 +27,9 @@ module.exports=({test,check,start,v})=>{
     s.a.paused=false;s.up('KeyL');
     s.down('KeyL');s.step(15);s.a.resetKeys();s.up('KeyL');
     s.down('KeyL');s.step(15);s.press('ShiftLeft');s.up('KeyL');s.step(30);
-    s.down('KeyL');s.step(16);s.a.takeDamage(7,null,'hazard');s.up('KeyL');s.down('KeyL');
+    s.down('KeyL');s.step(16);
+    // A blow staggers and cancels the draw. Fire only burns, see shared.cjs.
+    s.a.takeDamage(7,{type:'shade',pos:s.p.pos.clone().add(v(0,0,-1))},'melee');s.up('KeyL');s.down('KeyL');
     s.step(40);s.up('KeyL');
     check(s.shots===0,'stale launch');
     s.press('KeyJ');s.step(6);s.press('KeyK');s.a.resetKeys();s.step(42);
