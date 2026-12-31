@@ -3,7 +3,7 @@
 // death dialog and the objectives the Port supplies on Continue.
 const {gate,fs,path}=require('../../exchange/harness.cjs');
 const {createHash}=require('node:crypto');
-const {inputs}=require('../../profile/inputs.json').arrival;
+const {inputs,scraped}=require('../../profile/inputs.json').arrival;
 const root=path.resolve(__dirname,'../../..');
 const files=['engine/arena.js','engine/app.js','engine/port.js','dev/profile/inputs.json'];
 const build=Object.fromEntries(files.map(f=>[f,createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex')]));
@@ -42,7 +42,7 @@ function lethalBlock(){
   return {before,after,retry};
 }
 function boundaries(){
-  const s=start();play(s,4300);
+  const s=start();play(s,scraped);
   const saves=s.a.snaps.filter(p=>p.id==='gateFight'&&p.wave===2||p.id==='twoKnocks'&&p.scraped);
   check('Wave two, sleeve and scrape reached from Hurry',saves.length===3&&
     saves[0].wave===2&&!saves[0].pinReady&&saves[1].pinReady&&saves[2].scraped);
@@ -62,7 +62,7 @@ function boundaries(){
   });
 }
 const evidence={build,method:'Node CPU only, Standard seed 90741, 60 Hz, no rendering. No player observations.',
-  inputs:'profile arrival tape through tick 2733, then hold Q at 3840 until death. Separate unmodified tape through 4300 for checkpoint round trips.',
+  inputs:'profile arrival tape through tick 2733, then hold Q at 3840 until death. Separate unmodified tape through the scrape for checkpoint round trips.',
   death:lethalBlock(),checkpoints:boundaries(),checks};
 const json=JSON.stringify(evidence,null,2)+'\n';
 if(process.argv[2]==='--record'){

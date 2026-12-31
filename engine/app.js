@@ -9,6 +9,8 @@
   const portraits=new Set(['Arun','Mira','Tomoe','Kurogane']);
   const saves=AstraSave.open({defaults:{motion:reducedMotion,touch:matchMedia('(pointer: coarse)').matches}});
   const profile=saves.load(),settings=profile.settings;
+  // New players start with mouse look. Everyone else keeps the keys they know.
+  if(!saves.stored&&!settings.scheme&&!settings.touch)settings.scheme='action';
   const storedDev={};
   if(!development){
     // Keep developer preferences round-trippable, but never apply hidden
@@ -393,7 +395,7 @@
           if(animate&&!motion)$('mission-text').textContent+=' · Original motion active.';
           last=performance.now();
           $('veil').classList.remove('show');
-          mode='play';displayGameUI(true);$('pause').hidden=false;
+          mode='play';displayGameUI(true);$('pause').hidden=false;grabMouse();
           AstraMemory.live({part:id,stage:arena.world.stage,graphics:arena.world.quality});
           if(development)requestAnimationFrame(()=>AstraMemory.mark('enter '+id,arena.world.renderer));
           setHUD({hp:arena.player.hp,focus:arena.player.focus,hint:'',extra:'',boss:null});
@@ -518,6 +520,7 @@
     controlsMap.clear();audio.pause(false);
     if(mode==='play')document.activeElement?.blur();
     if(arena?.paused){arena.paused=false;last=performance.now();}
+    grabMouse();
   }
   modal.addEventListener('cancel',e=>{
     e.preventDefault();
@@ -571,18 +574,23 @@
     const pad=controlsMap.device==='pad',touch=controlsMap.device==='touch';
     const help=el('p','',pad?'Left stick to move, right stick to look. Use the D-pad to navigate, A to select, B to return and Menu to pause.':
       touch?'Swipe to look. Hold an arrow to move. Tap the pause icon to adjust controls.':
+      controlsMap.action?'Move the mouse to look. Click the game once if the pointer is free. Escape pauses and frees the pointer. While locked on, flick the mouse sideways to change target.':
       'Move with the assigned keys or arrows. Right-drag to look. Escape releases mouse capture or pauses. Tab and Enter navigate menus.');
     const list=el('dl','controls-list');
     for(const [id,label] of controlsMap.rows){
       if((pad||touch)&&(id==='capture'||id.startsWith('look'))||pad&&['left','forward','right','back'].includes(id))continue;
       const dt=el('dt'),mouse=controlsMap.label(id,'mouse');
-      dt.append(el('kbd','',controlsMap.label(id)+(mouse!=='—'&&!pad&&!touch?' / '+mouse:'')));
+      dt.append(el('kbd','',controlsMap.label(id,controlsMap.device)+(mouse!=='—'&&!pad&&!touch?' / '+mouse:'')));
       list.append(dt,el('dd','',label));
     }
     const tips=el('p','combat-notes',controlsMap.prompt(
-      'Face the blow and tap Q to deflect. J answers with a riposte. K breaks a brace. Hold L until Ready, then release to shoot. A closed diamond means assisted aim. Interrupt archers as they draw. Guard stops arrows and shields the lamp from wind. Jump waves and avoid fire. Smoke step forward through the shutter. R spends full Focus on Bell Resonance, a brief shield for Arun in Chapter VI. The single Astra carries the final vow.'));
+      'A gold star on a weapon can be deflected. A broken red ring means move or take cover. Face the blow and tap Q to deflect. J answers with a riposte. With the ring, J at the exact catch throws harder. K breaks a brace. Hold L until Ready, then release to shoot. A closed diamond means assisted aim. Interrupt archers as they draw. Guard stops arrows and shields the lamp from wind. Jump waves and avoid fire. Smoke step forward through the shutter. R spends full Focus on Bell Resonance, a brief shield for Arun in Chapter VI. The single Astra carries the final vow.'));
     open('controls','Controls','The Lantern Strait',[
-      optionsList([['Change bindings','Keyboard, mouse and standard controller',bindings]]),help,list,tips,
+      optionsList([
+        ...(pad||touch?[]:[['Layout · '+controlsMap.presets[controlsMap.action?'action':'classic'].name,
+          'Switch to '+controlsMap.presets[controlsMap.action?'classic':'action'].name+'. This resets changed keys.',
+          ()=>{controlsMap.use(controlsMap.action?'classic':'action');lockRefused=0;applySettings();controls();}]]),
+        ['Change bindings','Keyboard, mouse and standard controller',bindings]]),help,list,tips,
       optionsList([['Return','',returnDialog]])]);
   }
   function bindings(){
@@ -607,7 +615,7 @@
       }
     }
     open('bindings','Bindings','Controls',[feedback,table,optionsList([
-      ['Restore defaults','Reset all bindings on this device.',()=>{controlsMap.restore();applySettings();bindings();}],
+      ['Restore defaults','Reset all bindings to '+controlsMap.presets[controlsMap.action?'action':'classic'].name+'.',()=>{controlsMap.restore();applySettings();bindings();}],
       ['Return','',controls]])]);
   }
   function finishBind(value){
@@ -665,8 +673,8 @@
       ['characterStudy','Chapter I character proxies · overrides Test GLB on entry','select',[['off','Off'],['medium','Medium'],['reduced','Reduced']]]]:[]),
       ['bowTap','Short bow taps in Story','select',[['cancel','Cancel'],['assist','Finish draw']]],
       ['aimAssist','Bow aim assist','checkbox'],
-      ['combatHints','Chapter I combat advice','checkbox'],
-      ['threatRings','Chapter I windup rings','checkbox'],
+      ['combatHints','Combat advice','checkbox'],
+      ['threatRings','Attack warnings · rings and glints','checkbox'],
       ['volume','Master','range',[0,1,.01]],
       ['ambienceVolume','Ambience','range',[0,1,.01]],
       ['dialogueVolume','Dialogue & signals','range',[0,1,.01]],
@@ -945,6 +953,7 @@
   document.addEventListener('fullscreenchange',screenLabel);
   document.querySelector('.fullscreen').addEventListener('click',toggleScreen);
   const canvas=$('arena');
+  let lockRefused=0,asking=false,letGo=false;
   let drag=null,padAllowed=true,graphicsLost=false,graphicsWait=0;
   function resetControls(){
     releaseMouse();controlsMap.clear();arena?.resetKeys();
@@ -1075,9 +1084,25 @@
     if(!e.repeat)controlsMap.press('k'+e.code,action,'keys',e.timeStamp);
   });
   window.addEventListener('keyup',e=>controlsMap.release('k'+e.code,e.timeStamp));
+  // Mouse look. The browser only gives up the pointer after a click, and takes it
+  // back on Escape, which also pauses. A browser that refuses keeps drag-to-look.
+  const captured=()=>document.pointerLockElement===canvas;
+  function grabMouse(clicked=false){
+    if(!controlsMap.action||settings.touch||lockRefused>1||mode!=='play'||modal.open||captured()||
+      !clicked&&controlsMap.device!=='keys')return;
+    if(!canvas.requestPointerLock){lockRefused=2;return;}
+    asking=clicked;
+    try{canvas.requestPointerLock()?.catch?.(()=>{});}catch{refused();}
+  }
+  function refused(){
+    if(!controlsMap.action){unavailable();return;}
+    if(!asking){toast('Click to look with the mouse',2400);return;}
+    asking=false;
+    if(++lockRefused>1)toast('Mouse look is blocked here · Hold a mouse button and drag to look',3600);
+  }
   function releaseMouse(){
     drag=null;
-    if(document.pointerLockElement===canvas)document.exitPointerLock();
+    if(captured()){letGo=true;document.exitPointerLock();}
     arena?.resetLook();
   }
   function unavailable(){toast('Mouse capture unavailable · Hold the right button to look');}
@@ -1086,14 +1111,20 @@
     if(!canvas.requestPointerLock){unavailable();return;}
     try{await canvas.requestPointerLock();}catch{unavailable();}
   }
-  document.addEventListener('pointerlockerror',unavailable);
+  document.addEventListener('pointerlockerror',refused);
   document.addEventListener('pointerlockchange',()=>{
     drag=null;arena?.resetLook();
+    const ours=letGo;letGo=false;
+    if(captured())lockRefused=0;
     if(mode!=='play'||modal.open){releaseMouse();return;}
+    if(controlsMap.action){if(!captured()&&!ours)pause();return;}
     toast(document.pointerLockElement===canvas?'Mouse captured · Esc to release':'Mouse released · Right drag to look',1800);
   });
   document.addEventListener('mousemove',e=>{
-    if(document.pointerLockElement===canvas)controlsMap.look(e.movementX,e.movementY,'keys',e.timeStamp);
+    if(!captured())return;
+    // Drivers sometimes report one huge jump. Raw movement also needs a calmer scale.
+    const k=controlsMap.action?.42:1,step=n=>Math.max(-260,Math.min(260,n))*k;
+    controlsMap.look(step(e.movementX),step(e.movementY),'keys',e.timeStamp);
   });
   document.addEventListener('click',e=>{
     if(e.target.closest('button')&&!e.target.closest('[data-action]')){
@@ -1111,6 +1142,10 @@
   // Mouse uses button edges, since a second pressed button has no pointerdown.
   canvas.addEventListener('mousedown',e=>{
     if(mode!=='play'||modal.open||e.sourceCapabilities?.firesTouchEvents)return;
+    if(controlsMap.action&&!captured()&&lockRefused<2&&!settings.touch){
+      // The click that captures the pointer is not also a sword stroke.
+      e.preventDefault();grabMouse(true);return;
+    }
     const action=controlsMap.owner('mouse',e.button);
     if(action){e.preventDefault();controlsMap.press('m'+e.button,action,'keys',e.timeStamp);}
   });
@@ -1118,7 +1153,7 @@
   canvas.addEventListener('pointerdown',e=>{
     if(mode!=='play'||modal.open)return;
     if(e.pointerType!=='mouse')e.preventDefault();
-    if((e.pointerType!=='mouse'||e.button===2)&&document.pointerLockElement!==canvas){
+    if((e.pointerType!=='mouse'||e.button===2||controlsMap.action&&lockRefused>1)&&!captured()){
       arena.resetLook();drag={id:e.pointerId,x:e.clientX,y:e.clientY};
       canvas.setPointerCapture(e.pointerId);
     }

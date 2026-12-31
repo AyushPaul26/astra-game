@@ -47,10 +47,11 @@ function test(name,tape,fps,trace){
       const e=clips[hit.clip].events;assert(hit.time>=e.contact&&hit.time<e.close+1/60);
     }
     assert.equal(d.kills,1);
-    for(const cue of ['contact','impact','close','cancel','recovery'])
-      assert.equal(d.cues.filter(row=>row[2]===cue).length,3);
+    // Follow-ups leave through the shared cancel window, before each clip's own recovery.
+    for(const cue of ['contact','impact','close'])
+      assert.deepEqual(d.cues.filter(row=>row[2]===cue&&row[1].startsWith('light')).map(row=>row[1]),['light1','light2','light3']);
   }else if(name==='heavy'){
-    expect('heavy');assert.equal(d.hits.length,1);assert.equal(d.hits[0].after,11);
+    expect('heavy');assert.equal(d.hits.length,1);assert.equal(d.hits[0].after,7);
   }else if(name==='counter'){
     expect('heavy','stagger','ready');assert.equal(d.hits.length,0);assert.equal(d.hp,87);
   }else if(name==='rear'){

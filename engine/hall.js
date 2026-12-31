@@ -16,7 +16,6 @@
   class Hall {
     constructor(a,math){
       this.a=a;this.m=math;this.story=a.settings.difficulty==='story';
-      this.parryTime=this.story?.36:.235;
       this.elapsed=0;this.phase='rest';this.move='sweep';this.cords=3;
       this.quiet=false;this.repeats=0;this.cycle=0;this.arrowReady=0;
       a.nextWave=0;a.wave=1;
@@ -80,13 +79,14 @@
       if(this.phase!=='open'){
         this.repeats++;
         a.sound('guard',hit);a.burst(hit,0xffdfad,6,.24,0);
-        a.hitStop=.032;
+        a.hitStop=Math.max(a.hitStop,.028);
         if(this.repeats===1)this.tell('Lacing covered · Wait for her commitment',.9);
         return;
       }
       this.cords--;
       a.burst(e.model.cord(),0xdd6036,13,.48,0);a.sound('snap',hit);
-      a.hitStop=.075;this.repeats=0;
+      a.hitStop=Math.max(a.hitStop,.064);a.shake=Math.max(a.shake,.85);this.repeats=0;
+      a.flare(e.model.cord(),'star',.26);
       if(this.cords){
         this.begin('recover',.84);
         this.tell('Cord cut · '+this.cords+(this.cords===1?' remains':' remain'),.78);
@@ -101,6 +101,7 @@
     wind(move){
       const d=lessons[move];
       this.move=move;this.begin('wind',d.wind*(this.story?1.36:1));
+      this.captain.glinted=false;
       this.resolved=false;this.evaded=false;this.repeats=0;
       this.a.sound(d.sound,this.captain.pos);
     }
@@ -156,6 +157,7 @@
       }
       if(this.phase==='wind'){
         if(this.t<data.lock)e.yaw=rotate(e.yaw,facing,1-Math.exp(-8*dt));
+        a.combat.warn(e,this.duration-this.elapsed,()=>this.edge().tip);
         if(this.t>=1){
           this.begin('strike',data.active);
           this.previous=this.edge();a.sound(this.move==='check'?'counter':'swing',e.pos);
@@ -282,7 +284,10 @@
     }
     tick(dt){
       const a=this.a;
-      if(this.captain)a.hint=this.advice();
+      if(this.captain){
+        a.hint=this.advice();
+        a.highlight(this.quiet?null:this.captain.model.cord(),this.phase==='open');
+      }
       const done=this.captain?this.quiet&&this.t>=1:this.escort(dt);
       if(done){
         a.completeTimer+=dt;

@@ -185,7 +185,8 @@ test('pursuit down three treads, around rack and back to Hurry',()=>{
       rows.push([ticks,...p.toArray(),h.surface.id]);
     }
   });
-  s.back();s.move(180);
+  // Only the attacker closes in. The others hold their berths until their turn.
+  s.back();s.move(420);
   const paths=[...logs.values()].map(rows=>[...new Set(rows.map(r=>r[4]))]);
   const report=s.report();
   assert.equal(paths.length,3);

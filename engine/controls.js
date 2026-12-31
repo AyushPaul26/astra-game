@@ -3,6 +3,7 @@
   'use strict';
   const buttons=['A','B','X','Y','LB','RB','LT','RT','View','Menu','LS','RS','D-up','D-down','D-left','D-right'];
   const mouse=['Left click','Middle click','Right click','Mouse 4','Mouse 5'];
+  const clicks=['LMB','MMB','RMB','M4','M5'];
   const rows=[
     ['forward','Move forward','KeyW'],['left','Move left','KeyA'],['back','Move back','KeyS'],['right','Move right','KeyD'],
     ['walk','Walk','KeyZ',10],['strike','Strike / ring','KeyJ',2,0],['heavy','Heavy','KeyK',3],
@@ -13,6 +14,14 @@
     ['lookLeft','Look left','BracketLeft'],['lookRight','Look right','BracketRight'],
     ['lookUp','Look up','Equal'],['lookDown','Look down','Minus']
   ];
+  // Two ready-made layouts. Classic is the original keyboard-only map, listed above.
+  // Action adds mouse look. It only changes physical keys, never the codes below.
+  const presets={
+    classic:{name:'Classic · Keyboard only',keys:{},mouse:{}},
+    action:{name:'Action · Mouse and keyboard',
+      keys:{heavy:'KeyE',use:'KeyF',lock:'KeyX',cycle:'Tab'},
+      mouse:{bow:2,lock:1}}
+  };
   const fixed={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'forward',ArrowDown:'back'};
   const stick=['left','right','forward','back'];
   const codes=Object.fromEntries(rows.map(([action,,code])=>[action,code]));
@@ -22,23 +31,25 @@
     return ({BracketLeft:'[',BracketRight:']',Equal:'=',Minus:'−',Semicolon:';',Backslash:'\\',Period:'.',Comma:',',Slash:'/',Quote:"'"})[key]||
       key.replace(/^Key|^Digit/,'').replace('ShiftLeft','Shift').replace('ShiftRight','R Shift');
   }
-  const canBind=key=>/^(Key[A-Z]|Digit\d|ShiftLeft|ShiftRight|Space|Comma|Period|Slash|BracketLeft|BracketRight|Semicolon|Quote|Minus|Equal)$/.test(key);
-  function defaults(){
+  const canBind=key=>/^(Key[A-Z]|Digit\d|ShiftLeft|ShiftRight|Space|Comma|Period|Slash|BracketLeft|BracketRight|Semicolon|Quote|Minus|Equal|Tab)$/.test(key);
+  function defaults(scheme){
+    const preset=presets[scheme]||presets.classic;
     const map={keys:{},pad:{},mouse:{}};
     for(const [action,,key,pad,click] of rows){
       map.keys[action]=key;
       if(pad!=null)map.pad[action]=pad;
       if(!stick.includes(action)&&!action.startsWith('look')&&action!=='capture')map.mouse[action]=click??null;
     }
+    Object.assign(map.keys,preset.keys);Object.assign(map.mouse,preset.mouse);
     return map;
   }
   class Actions {
     constructor(settings,bridge){
-      this.settings=settings;this.bridge=bridge;this.rows=rows;
+      this.settings=settings;this.bridge=bridge;this.rows=rows;this.presets=presets;
       this.device=settings.touch?'touch':'keys';
       this.sources=new Map();this.latched=new Set();
       this.previous=new Set();this.index=null;this.arming=true;
-      this.map=defaults();
+      this.map=defaults(settings.scheme);
       // Only local label overrides persist for this tab. Movement and saved
       // bindings always use KeyboardEvent.code, including on layout changes.
       this.keycaps=new Map();
@@ -57,9 +68,16 @@
         if(!saved)continue;
         const values=Object.keys(set).map(k=>Object.hasOwn(saved,k)?saved[k]:set[k]).filter(n=>type!=='mouse'||n!==null);
         if(new Set(values).size!==values.length||!values.every(n=>type==='keys'?canBind(n):
-          Number.isInteger(n)&&(type==='pad'?n>=0&&n<16&&n!==9:[0,1,3,4].includes(n))))continue;
+          Number.isInteger(n)&&(type==='pad'?n>=0&&n<16&&n!==9:this.clickable(n))))continue;
         for(const action in set)if(saved[action]!=null||type==='mouse'&&saved[action]===null)set[action]=saved[action];
       }
+    }
+    get action(){return this.settings.scheme==='action';}
+    // The right button looks around in Classic. Mouse look frees it for the bow.
+    clickable(n){return [0,1,3,4].includes(n)||n===2&&this.action;}
+    use(scheme){
+      this.settings.scheme=presets[scheme]?scheme:'classic';
+      this.restore();
     }
     useDevice(device){
       if(device===this.device)return;
@@ -72,7 +90,13 @@
     key(key){
       return fixed[key]||this.owner('keys',key)||(key==='ShiftRight'&&this.map.keys.dodge==='ShiftLeft'?'dodge':null);
     }
-    label(action,device=this.device){
+    // Without a device this is the on-screen prompt for the controls in use.
+    label(action,device){
+      if(!device){
+        device=this.device;
+        const click=this.map.mouse[action];
+        if(device==='keys'&&this.action&&click!=null)return clicks[click];
+      }
       if(device==='touch')return action==='forward'?'↑':action==='use'?'Use':labels[action];
       if(device==='pad'){
         if(stick.includes(action))return 'Left stick';
@@ -84,7 +108,8 @@
     }
     prompt(text){
       if(!text)return '';
-      let t=text.replace(/Right-drag|Drag to aim/g,s=>this.device==='pad'?'Right stick':this.device==='touch'?'Swipe':s);
+      let t=text.replace(/Right-drag|Drag to aim/g,s=>this.device==='pad'?'Right stick':this.device==='touch'?'Swipe':
+        !this.action?s:s==='Right-drag'?'Move the mouse':'Move the mouse to aim');
       if(this.settings.bowToggle)t=t.replace('Hold L until Ready, then release','Tap L to draw and tap again at Ready')
         .replace(/Hold L/g,'Tap L').replace(/Release to pin/g,'Tap again to pin').replace(/Release when ready/g,'Tap again at Ready');
       if(this.settings.guardToggle)t=t.replace('Hold Q','Toggle Q');
@@ -97,14 +122,14 @@
     bind(type,action,value){
       const set=this.map[type];
       if(!set||!(action in set))return 'Choose a listed action.';
-      if(type==='keys'&&!canBind(value))return 'Choose a letter, digit, punctuation, Shift or Space.';
+      if(type==='keys'&&!canBind(value))return 'Choose a letter, digit, punctuation, Shift, Tab or Space.';
       if(type==='pad'&&(!Number.isInteger(value)||value<0||value>=16||value===9))return 'Menu is reserved for pause.';
-      if(type==='mouse'&&![0,1,3,4,null].includes(value))return 'Right drag is reserved for looking.';
+      if(type==='mouse'&&value!==null&&!this.clickable(value))return 'Right drag is reserved for looking.';
       const conflict=value!=null&&this.owner(type,value);
       if(conflict&&conflict!==action)return this.rows.find(([id])=>id===conflict)[1]+' already uses this control. Choose another.';
       set[action]=value;this.settings.bindings=this.map;this.bridge.changed();return '';
     }
-    restore(){this.settings.bindings=this.map=defaults();this.bridge.changed();}
+    restore(){this.settings.bindings=this.map=defaults(this.settings.scheme);this.bridge.changed();}
     send(action,down,cancelled,time){
       if(action.startsWith('look'))return;
       if(action==='capture'){if(down)this.bridge.capture();return;}

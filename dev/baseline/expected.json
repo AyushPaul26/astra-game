@@ -18,6 +18,7 @@
     "engine/places.js",
     "engine/blaze.js",
     "engine/story.js",
+    "engine/combat.js",
     "engine/arena.js",
     "engine/app.js"
   ],

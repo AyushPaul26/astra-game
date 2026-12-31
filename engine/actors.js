@@ -801,6 +801,12 @@
     // During the escort Arun retains his own movement and action timings. The
     // handed-over staff uses the same socket solver and contact surface.
     function wield({phase,drive,combo,heavy,action}){
+      if((phase==='wind'||phase==='strike')&&action?.move?.thrust){
+        const [load,reach]=poses.thrust,rest=[.693,.443,.356,.126,.356,0,0,.218];
+        if(phase==='wind')return blend(rest,load,ease(drive*1.25));
+        const back=(action.t-action.hitAt-action.active)/(action.end-action.hitAt-action.active);
+        return drive<1?blend(load,reach,ease(drive*2.1)):blend(reach,rest,ease(back));
+      }
       if(phase==='guard')return [.309,.355,.703,.156,.362,0,0,.23];
       if(phase==='dodge')return [.185,.33,.585,.243,.28,0,0,.195];
       const home=[.693,.443,.356,.126,.356,0,0,.218];

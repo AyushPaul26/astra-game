@@ -53,6 +53,31 @@
   const forwardAxis=v(0,0,-1);
   const ringGeo=new T.RingGeometry(.88,1,40);
   const tones=new Map();
+  // Warning glints and the halo on a breakable cord or clasp. Shape carries the
+  // meaning, so nothing depends on telling two colours apart.
+  const glyphs=(()=>{
+    const N=64,make=f=>{
+      const data=new Uint8Array(N*N*4);
+      for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+        const x=(i+.5)/N*2-1,y=(j+.5)/N*2-1,k=(j*N+i)*4;
+        data[k]=data[k+1]=data[k+2]=255;data[k+3]=255*clamp(f(x,y,Math.hypot(x,y)),0,1);
+      }
+      const t=new T.DataTexture(data,N,N);t.magFilter=t.minFilter=T.LinearFilter;t.needsUpdate=true;return t;
+    };
+    const edge=r=>clamp((1-r)*6,0,1);
+    return {
+      star:make((x,y,r)=>(Math.exp(-r*r*34)+.9*Math.exp(-Math.abs(x)*30-Math.abs(y)*2.4)+.9*Math.exp(-Math.abs(y)*30-Math.abs(x)*2.4))*edge(r)),
+      clear:make((x,y,r)=>Math.exp(-(((r-.66)/.075)**2))*(Math.abs(Math.sin(2*Math.atan2(y,x)))>.34?1:0)+.8*Math.exp(-r*r*70)),
+      halo:make((x,y,r)=>Math.exp(-(((r-.72)/.05)**2))+.22*Math.exp(-r*r*7)*edge(r))
+    };
+  })();
+  const tint={star:[2.6,2.1,1.25],clear:[2.9,.62,.2],halo:[2.2,1.45,.55]};
+  function glyph(shape){
+    const m=new T.SpriteMaterial({map:glyphs[shape],transparent:true,depthTest:false,depthWrite:false,
+      blending:T.AdditiveBlending,fog:false,opacity:0});
+    m.color.setRGB(...tint[shape]);
+    const s=new T.Sprite(m);s.renderOrder=30;s.frustumCulled=false;return s;
+  }
   const bladeReach={sword:1.24,naginata:1.36,oni:1.26};
   function sweepHits(first,last,point,radius,height){
     // Closest points on the swept hilt-to-tip segment against an upright hurt capsule.
@@ -69,10 +94,7 @@
   const targetPositions=[
     [0,-2.1],[-4.8,-8.5],[4.5,-13]
   ];
-  const faceDirection=(a,b)=>Math.atan2(-(b.x-a.x),-(b.z-a.z));
-  const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
-  const angleNear=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
-  const rotate=(a,b,k)=>a+angleNear(a,b)*k;
+  const {faceDirection,dist,angleNear,rotate,easing,clipTime,profile,commands}=A.combat;
   // Entry in [0,1] along this substep. The radial and vertical intervals
   // must overlap at the same instant, including for a descending shaft.
   function cylinderEntry(from,d,c,r,base,top){
@@ -158,354 +180,6 @@
       }
     }
   }
-  // Chapter I. Seconds in simulation time and metres of constrained root travel.
-  // 'active' is a half-open interval. Each row owns its tracking, sounds, cancel
-  // opportunities and response. The old encounters retain their original timings.
-  const attackRows={
-    light1:{clip:'light1',active:[.14,.31],end:.42,track:.105,travel:.43,damage:22,
-      cancel:{melee:.35,dodge:.31,guard:.32,draw:.36},reaction:'cut',sounds:[[.114,'swing']]},
-    light2:{clip:'light2',active:[.14,.31],end:.42,track:.105,travel:.43,damage:22,
-      cancel:{melee:.35,dodge:.31,guard:.32,draw:.36},reaction:'cut',sounds:[[.112,'swing']]},
-    light3:{clip:'light3',active:[.225,.438],end:.64,track:.14,travel:.56,damage:34,
-      cancel:{dodge:.51,guard:.53},reaction:'finish',sounds:[[.177,'finishSwing']]},
-    heavy:{clip:'heavy',active:[.39,.625],end:.94,track:.19,travel:.77,damage:41,
-      cancel:{guard:.855,dodge:.84},reaction:'break',sounds:[[.075,'grip'],[.332,'finishSwing']]},
-    riposte:{clip:'light2',active:[.108,.286],end:.48,track:.085,travel:.69,damage:51,
-      cancel:{guard:.34,dodge:.34,melee:.41},reaction:'riposte',sounds:[[.065,'counter']]},
-    shade:{active:[.69,.974],end:1.83,track:.36,travel:.44,range:1.84,damage:13,
-      reaction:'arc',sounds:[[0,'brace'],[.625,'finishSwing']],story:{delay:.19,rest:.16}},
-    runner:{active:[.65,1.06],end:2.08,track:.25,travel:2.83,range:4.22,damage:11,
-      reaction:'rush',sounds:[[0,'scuff'],[.46,'rush']],story:{delay:.2,rest:.25}},
-    archer:{active:[1.04,1.20],end:2.16,track:.71,travel:0,range:10.4,damage:12,
-      reaction:'arrow',sounds:[[0,'bend'],[.71,'drawCreak']],story:{delay:.26,rest:.18}}
-  };
-  const responses={
-    cut:{pause:.025,stagger:.12,kick:2.35,sound:'hit'},finish:{pause:.052,stagger:.43,kick:5.2,sound:'heavy'},
-    break:{pause:.063,stagger:.58,kick:5.5,sound:'crack'},riposte:{pause:.071,stagger:.63,kick:5.9,sound:'counterHit'},
-    glance:{pause:.012,stagger:0,kick:.52,sound:'glance'},pierce:{pause:.018,stagger:.19,kick:2,sound:'hit'},
-    interrupt:{pause:.041,stagger:.69,kick:3.3,sound:'snap'},
-    arc:{pause:.047,sound:'hurt'},rush:{pause:.034,sound:'rushHit'},arrow:{pause:.022,sound:'shaftHit'},
-    block:{pause:.025,sound:'guard'},deflect:{pause:.068,sound:'parry'}
-  };
-  const commands={KeyJ:'melee',KeyK:'melee',KeyL:'draw',KeyQ:'guard',ShiftLeft:'dodge',ShiftRight:'dodge'};
-  const sat=n=>clamp(n,0,1);
-  const easing=n=>sat(n)**2*(3-2*sat(n));
-  function profile(id,story){
-    const row=attackRows[id],extra=story&&row.story;
-    if(!extra)return {id,...row};
-    return {id,...row,active:row.active.map(x=>x+extra.delay),end:row.end+extra.delay+extra.rest,
-      sounds:row.sounds.map(([t,fx])=>[t?t+extra.delay:0,fx])};
-  }
-  // Retiming preserves the authored hilt path, strike keys and clips. Animation
-  // and collision read the same mapped time. One pass applies the lunge.
-  function clipTime(a,t){
-    const {contact,close,recovery}=a.motion.events;
-    const [open,shut]=a.move.active;
-    if(t<open)return t/open*contact;
-    if(t<shut)return contact+(close-contact)*(t-open)/(shut-open);
-    return close+(recovery-close)*sat((t-shut)/(a.end-shut));
-  }
-  class GateCombat{
-    constructor(a){
-      this.a=a;this.seed=(a.settings.combatSeed??90741)>>>0;
-      this.bufferTicks=clamp(Math.round((a.settings.combatBufferMs??100)*.06),0,10);
-      this.random=A.rng(this.seed);this.fx=A.rng(this.seed^0xb47);
-      this.step=0;this.serial=0;this.sequence=0;this.log=[];this.reset();
-    }
-    get story(){return this.a.settings.difficulty==='story';}
-    reset(){
-      this.buffer=this.riposte=this.advice=this.lastHit=this.lastResponse=null;
-      this.quietUntil=0;
-    }
-    event(kind,e,detail={}){
-      const row={step:this.step,time:+this.a.time.toFixed(4),kind,who:e?.type||'Arun',uid:e?.uid??0,...detail};
-      this.log.push(row);if(this.log.length>12)this.log.shift();
-      this.a.hooks.combat?.(row);
-    }
-    cue(action,e,elapsed){
-      const fx=action.move.sounds;
-      while(action.nextSound<fx.length&&elapsed>=fx[action.nextSound][0]){
-        const sound=fx[action.nextSound++][1];
-        this.a.sound(sound,e.pos);this.event('cue',e,{sound});
-      }
-    }
-    // Accept a single fresh edge. Taps work for strikes and rolls. Held actions
-    // additionally require their key to be down when the window opens.
-    request(code,queued=false){
-      const a=this.a,p=a.player,active=p.action,kind=commands[code];
-      if(!queued)this.buffer=null;
-      let wait=0;
-      if(active.kind==='melee')wait=(active.move.cancel[kind]??active.end)-active.t;
-      else if(active.kind==='recovery')wait=active.until-a.time-(kind==='dodge'?.065:0);
-      else if(!a.canStart(kind))return;
-      if(kind==='dodge')wait=Math.max(wait,p.dodgeCD);
-      if(wait>1e-6){
-        if(!queued&&wait<=this.bufferTicks*STEP+1e-6){
-          this.buffer={code,expires:this.step+this.bufferTicks+1};
-          this.event('buffer',null,{code,wait:+wait.toFixed(4)});
-        }
-        return;
-      }
-      this.buffer=null;
-      if(active.kind==='melee'||active.kind==='recovery'){
-        this.event('cancel',null,{from:active.move?.id||'bow',to:kind,age:+(active.t??a.time-active.start).toFixed(4)});
-        a.setAction('idle');
-      }
-      if(kind==='melee')a.requestStrike(code==='KeyK');
-      else if(kind==='dodge')a.dodge();
-      else a.setAction(kind);
-    }
-    tick(){
-      this.step++;
-      const b=this.buffer,a=this.a;
-      if(b){
-        if(this.step>b.expires)this.buffer=null;
-        else this.request(b.code,true);
-      }
-      if(this.riposte&&(a.time>this.riposte.until||this.riposte.e.hp<=0))this.riposte=null;
-    }
-    strike(heavy,aim){
-      const a=this.a,p=a.player;
-      const target=this.riposte?.e;
-      const counter=!heavy&&target&&target.hp>0&&this.riposte.until>=a.time&&dist(p.pos,target.pos)<3.06&&
-        (!a.lock||a.lockedEnemy===target)&&!a.coverBetween(p.pos,target.pos);
-      if(counter){aim=target;p.yaw=faceDirection(p.pos,target.pos);}
-      this.riposte=null;
-      p.combo=!heavy&&!counter&&p.comboClock>0?(p.combo+1)%3:0;
-      p.comboClock=heavy||counter||p.combo===2?0:.81;
-      const move=profile(counter?'riposte':heavy?'heavy':'light'+(p.combo+1),this.story);
-      const [hitAt,close]=move.active;
-      a.setAction('melee',{t:0,move,motion:p.model.motion?.clips[move.clip],hitAt,active:close-hitAt,
-        end:move.end,heavy,done:false,struck:new Set(),aim,nextSound:0,number:++this.sequence});
-      this.event('start',null,{move:move.id,target:aim?.uid,number:this.sequence});
-    }
-    // Visibility is evaluated at the actual shoulder camera. Require time on
-    // screen before a new commitment, then allow a player to turn or dodge.
-    visible(e){
-      const cam=this.a.world.camera;
-      cam.updateMatrixWorld();
-      const spot=e.pos.clone().add(v(0,1.24,0));
-      const q=spot.clone().project(cam);
-      return Math.abs(q.x)<.96&&Math.abs(q.y)<.94&&Math.abs(q.z)<1&&
-        !this.a.world.space.trace(cam.position,spot);
-    }
-    line(e,from=e.pos.clone().add(v(0,1.47,0)),spot=this.a.player.pos.clone().add(v(0,1.06,0))){
-      const ray=spot.clone().sub(from);
-      return this.a.worldEntry(from,spot,ray)>1&&!this.a.foes.some(o=>o!==e&&o.hp>0&&this.a.bodyEntry(from,ray,o)<=1);
-    }
-    // Look for a real firing lane on either side of cover, then feed it to the
-    // same walk graph as the melee formation. Never move along a sight ray.
-    lane(e){
-      const a=this.a,p=a.player.pos;
-      if(e.lane&&a.time<e.laneUntil)return e.lane;
-      const yaw=faceDirection(p,e.pos);
-      let score=Infinity,lane=null;
-      for(const r of [6.4,4.3,8.2])for(const offset of [0,.5,-.5,1,-1,1.55,-1.55,2.1,-2.1]){
-        const angle=yaw+offset;
-        const site=a.world.space.stand(p.x-r*Math.sin(angle),p.z-r*Math.cos(angle),.42);
-        if(!site||!this.line(e,site.clone().add(v(0,1.47,0))))continue;
-        const cost=site.distanceTo(e.pos)+Math.abs(angleNear(a.yaw,angle))*2+Math.abs(r-6.4)*.23;
-        if(cost<score){score=cost;lane=site;}
-      }
-      e.laneUntil=a.time+.36;
-      return e.lane=lane||p;
-    }
-    commit(e){
-      const m=e.move;
-      this.advice=null;
-      e.mode='wind';e.elapsed=0;e.nextSound=0;e.duration=e.timer=m.active[0];
-      e.stroke=null;e.waiting=0;e.yaw=faceDirection(e.pos,this.a.player.pos);
-      e.aim=null;e.count++;
-      this.event('wind',e,{move:m.id,wind:e.duration,track:m.track});
-      this.cue(e,e,0);
-    }
-    recover(e,why){
-      e.mode='rest';e.ready=e.move.end-e.move.active[1];e.timer=0;
-      e.restDuration=e.ready;e.exposed=e.type==='runner';e.lane=null;
-      this.a.turnDelay=this.story?.40:.27;
-      this.event(why,e,{rest:+e.ready.toFixed(3)});
-    }
-    flank(e,seen){
-      const a=this.a,p=a.player.pos;
-      // Prefer the flank on which the fighter landed. The middle slot hangs
-      // back beyond the light chain. Invalid berths never collapse to Arun.
-      const side=(e.slot%3)-1;
-      const base=(seen?a.formationYaw:a.yaw)-side*1.04+.13*Math.sin(a.time*.73+e.bias);
-      const radius=side?3.84:4.75;
-      const away=side>=0?-1:1;
-      for(const offset of [0,.29,-.29,.57,-.57,1.03,-1.03,1.49,-1.49]){
-        const yaw=base+offset*away;
-        const q=a.world.space.stand(p.x-Math.sin(yaw)*radius,p.z-Math.cos(yaw)*radius,.44);
-        if(!q||a.lead&&a.lead!==e&&dist(q,a.lead.pos)<1.65)continue;
-        if(a.port&&!a.port.safe&&Math.hypot(q.x-2,q.z+8.4)<1.23)continue;
-        return q;
-      }
-      return e.pos;
-    }
-    update(e,dt){
-      const a=this.a,p=a.player,m=e.move,[open,close]=m.active;
-      const distance=dist(e.pos,p.pos),facing=faceDirection(e.pos,p.pos);
-      let phase='idle',drive=0,vx=0,vz=0;
-      const seen=this.visible(e);
-      e.seen=seen?(e.seen||0)+dt:0;
-      if(e.stagger>0)return {phase:'hit',drive,vx,vz};
-      if(e.mode==='wind'||e.mode==='strike'){
-        const before=e.elapsed;
-        e.elapsed+=dt;
-        if(e.elapsed<=m.track)e.yaw=rotate(e.yaw,facing,1-Math.exp(-14*dt));
-        if(before<=m.track&&e.elapsed>m.track){
-          e.aim=p.pos.clone().add(v(0,1.06,0));
-          this.event('commit',e,{yaw:e.yaw});
-        }
-        this.cue(e,e,e.elapsed);
-        if(e.mode==='wind'&&e.elapsed>=open){
-          e.mode='strike';e.duration=close-open;
-          e.stroke={struck:new Set(),last:a.bladePath(e),heavy:false};
-          this.event('active',e);
-          if(e.ranged){
-            const from=e.model.nock?.()||e.model.stageRig?.hand[1].getWorldPosition(v())||e.pos.clone().add(v(0,1.47,0));
-            if(!seen||!this.line(e,from,e.aim)){
-              this.recover(e,'holdFire');return {phase:'idle',drive,vx,vz};
-            }
-            a.launch(from,e.yaw,m.damage,'arrow',null,null,false,e.aim,true);
-            a.sound('loose',e.pos);this.event('release',e,{from:from.toArray(),aim:e.aim.toArray()});
-          }
-        }
-        if(e.mode==='wind'){
-          phase=e.ranged?'bow':'wind';drive=e.elapsed/open;e.timer=open-e.elapsed;
-        }else{
-          phase=e.ranged?'bow':'strike';drive=sat((e.elapsed-open)/(close-open));e.timer=Math.max(0,close-e.elapsed);
-          const step=m.travel*(easing(drive)-easing((before-open)/(close-open)))/dt;
-          if(!e.ranged&&(e.type==='runner'||distance>1.02)){
-            vx=-Math.sin(e.yaw)*step;vz=-Math.cos(e.yaw)*step;
-          }
-          if(e.elapsed>=close)this.recover(e,'recover');
-        }
-      }else if(e.mode==='rest'&&e.ready>0){
-        phase='recover';drive=1-e.ready/e.restDuration;
-        if(e.exposed)e.yaw+=dt*1.63*(1-drive);
-        else e.yaw=rotate(e.yaw,facing,1-Math.exp(-3*dt));
-        if(e.type==='shade'&&drive>.34){
-          vx=Math.sin(e.yaw)*1.44;vz=Math.cos(e.yaw)*1.44;
-        }
-      }else{
-        e.exposed=false;e.mode='seek';
-        e.yaw=rotate(e.yaw,facing,1-Math.exp(-9*dt));
-        const leader=e===a.lead;
-        const blocked=e.ranged?!this.line(e):a.coverBetween(e.pos,p.pos);
-        if(leader&&e.ready===0&&a.turnDelay<=0&&e.seen>=.18&&distance<=m.range&&
-            !blocked&&a.time>=this.quietUntil&&!a.arrows.some(o=>!o.friendly)){
-          this.commit(e);phase=e.ranged?'bow':'wind';
-        }else{
-          e.waiting+=dt;
-          let goal;
-          if(e.ranged)goal=blocked||distance<3.3||!seen||distance>m.range?this.lane(e):e.pos;
-          else if(leader&&(seen||distance>5.5))goal=p.pos;
-          else goal=this.flank(e,seen);
-          const space=a.world.space;
-          // At a narrow corner the next link can still be blocked when the
-          // graph considers us close to a node. Finish the approach first.
-          let next=goal;
-          if(a.level&&!space.canWalk(e.pos,goal)){
-            const wp=e.waypoint;
-            next=wp&&dist(e.pos,wp)>.025&&space.canWalk(e.pos,wp)?wp:space.steer(e.pos,goal);
-          }
-          e.waypoint=next!==goal&&next!==e.pos?next:null;
-          const d=dist(e.pos,next),stop=next!==goal?.018:goal===p.pos?1.24:.18;
-          if(d>stop){
-            const speed=Math.min(e.speed,d*(e.waypoint?6.4:3.35));
-            vx=(next.x-e.pos.x)/d*speed;vz=(next.z-e.pos.z)/d*speed;
-          }
-        }
-      }
-      return {phase,drive,vx,vz};
-    }
-    hit(e,attack,amount,point){
-      const a=this.a,p=a.player;
-      const front=Math.abs(angleNear(e.yaw,faceDirection(e.pos,p.pos)))<1.48;
-      const braced=e.type==='shade'&&e.mode==='wind'&&front;
-      const interrupt=attack==='arrow'&&e.ranged&&e.mode==='wind';
-      const cracks=braced&&attack?.move?.id==='heavy';
-      const glance=braced&&!cracks;
-      const id=glance?'glance':interrupt?'interrupt':attack==='arrow'?'pierce':attack?.move?.reaction||'cut';
-      const response=responses[id];
-      const exposed=e.exposed&&e.mode==='rest';
-      if(glance)amount=Math.min(4,amount);
-      else if(exposed)amount=Math.round(amount*1.5);
-      else if(cracks)amount+=4;
-      const effect=glance?'glance':interrupt?'interrupt':cracks?'breakBrace':exposed?'punish':'contact';
-      this.event(effect,e,{move:attack?.move?.id||'arrow',number:attack?.number,hp:Math.max(0,e.hp-amount),
-        age:attack?.t,point:point?.toArray(),reaction:id,amount});
-      if(glance)this.hint('Braced · K breaks the guard',1.1);
-      if(interrupt)this.hint('Bow interrupted',1);
-      if(cracks)this.hint('Guard broken',.72);
-      if(!glance){
-        const committed=e.mode==='wind'||e.mode==='strike';
-        if(committed)a.turnDelay=Math.max(a.turnDelay,.26);
-        e.stagger=response.stagger;
-        // A runner stays punishable through the whole stumble.
-        if(!exposed){e.mode='seek';e.ready=Math.max(e.ready,response.stagger+.16);}
-      }
-      return {amount,response,glance};
-    }
-    hint(line,seconds){
-      this.advice={line,until:this.a.time+seconds};
-    }
-    contact(kind,source,blocked,parry=false){
-      const a=this.a,p=a.player,arc=kind==='projectile'?'arrow':source.move.reaction;
-      const id=parry?'deflect':blocked?'block':arc,r=responses[id];
-      this.quietUntil=a.time+(this.story?.78:.57);
-      a.hitStop=Math.max(a.hitStop,r.pause);
-      a.sound(r.sound,source.pos);
-      const angle=angleNear(p.yaw,faceDirection(p.pos,source.pos));
-      const direction=Math.abs(angle)>2.36?'behind':Math.abs(angle)<.68?'ahead':angle>0?'left':'right';
-      this.event(id,source,{attack:arc,direction,action:p.action.kind,age:+(a.time-(p.action.start??0)).toFixed(4)});
-      if(parry){
-        this.riposte={e:source,until:a.time+(this.story?1.09:.77)};
-        this.hint('Deflected · J to riposte',this.story?1.09:.77);
-        source.exposed=false;source.restDuration=source.ready;source.stroke=null;
-        return;
-      }
-      // A held guard absorbs only part of the damage. Attribute that hit
-      // even when advice is off, without replacing an active combat cue.
-      const attack=arc==='rush'?'Runner’s rush':arc==='arrow'?'Archer’s arrow':'Shade’s swing';
-      const origin=direction==='left'||direction==='right'?'the '+direction:direction;
-      this.lastHit=attack+' from '+origin;
-      this.lastResponse=arc==='arrow'?'Take cover':arc==='rush'?'Step aside as the shoulder drops':'Face the blade and tap Q just before impact';
-      if(blocked){
-        this.lastHit+=' · Guard only reduced the damage';
-      }else{
-        this.buffer=this.riposte=null;
-        const why=p.action.kind==='guard'?'Guard faced away':p.action.kind==='melee'?'Caught during the cut':
-          arc==='rush'?'In the runner’s lane':arc==='arrow'?'In the archer’s line':'Inside the swing';
-        const response=arc==='arrow'?'Take cover or guard':arc==='rush'?'Step aside as the shoulder drops':'Face the blade and tap Q';
-        this.hint(why+' · '+direction+' · '+response,1.86);
-        if(p.action.kind==='guard'||p.action.kind==='melee')this.lastHit+=' · '+why;
-      }
-    }
-    timeline(){
-      const a=this.a,action=a.player.action;
-      const rows=[];
-      const add=(label,m,time)=>{
-        if(!m){rows.push(label);return;}
-        const [open,close]=m.active;
-        const bar=Array.from({length:26},(_,i)=>{
-          const t=i*m.end/26;
-          return i===Math.min(25,Math.floor(time/m.end*26))?'│':t<open?'·':t<close?'█':'─';
-        }).join('');
-        rows.push(label.padEnd(14)+' '+bar+'  '+(time*1000).toFixed(0)+' ms  '+(time<open?'wind':time<close?'active':'recover'));
-      };
-      add('Arun '+(action.move?.id||action.kind),action.move,action.t);
-      for(const e of a.foes)if(e.hp>0){
-        const time=e.mode==='rest'?e.move.end-e.ready:e.elapsed;
-        add(e.type+' '+e.uid+(e.mode==='seek'?' · '+(e.stagger?'hit':'seek'):''),e.mode==='seek'?null:e.move,time);
-      }
-      const events=this.log.slice(-3).map(r=>r.step+' '+r.who+' '+r.kind);
-      return ['T   COMBAT    #'+this.step+'   seed '+this.seed+'   '+(this.buffer?.code||'')+'   · wind  █ active  ─ recovery',
-        ...rows,...events].join('\n');
-    }
-  }
-  A.gateMoves=attackRows;
   // Deck fire: scorched planks, layered flame cards and embers in three draws,
   // with one light at the nearest blaze. The bright rim is the exact burn radius.
   function buildFire(world,hazards){
@@ -873,7 +547,7 @@
       this.rig=rig;
       this.node=node;
       this.settings=settings;
-      this.combat=port?new GateCombat(this):null;
+      this.combat=new A.combat.Controller(this);
       this.world.configure(settings);
       this.world.load(node.stage,settings.greybox,coast,!!port,!!market);
       this.level=this.world.level;
@@ -911,6 +585,9 @@
       this.motes=new Motes(this.world);
       // One idle ribbon keeps the shader linked, so the first swing never waits for it.
       const idle=ribbon(0xffffff).mesh;idle.geometry.setDrawRange(0,0);this.world.dynamic.add(idle);
+      // The halo also keeps the glint shader linked before the first attack.
+      this.halo=glyph('halo');this.world.dynamic.add(this.halo);
+      this.flick=0;this.flickAt=-1;
       this.fire=null;
       this.foes=[];this.markers=[];this.hazards=[];this.effects=[];this.wave=0;this.nextWave=0;
       this.stats={kills:0,parries:0,retries:0};
@@ -1019,9 +696,9 @@
       const model=A.fighter(this.world,type,kit,this.rig,this.foes.length);
       const enemy={...spec,type,max:spec.hp,model,kit,pos:model.root.position,yaw:Math.PI,mode:'seek',
         stagger:0,ready:.65+this.foes.length*.23,count:0,death:0,spawn:1,slot:this.foes.filter(f=>f.hp>0).length,velocity:v(),impulse:v(),waiting:0};
-      if(this.combat){
+      enemy.uid=++this.combat.serial;
+      if(A.combat.moves[type]){
         enemy.move=profile(type,this.combat.story);
-        enemy.uid=++this.combat.serial;
         enemy.bias=this.combat.random()*TAU;
         enemy.damage=enemy.move.damage;
       }
@@ -1084,7 +761,6 @@
       this.keys.clear();
       const a=this.player?.action;
       if(a?.kind==='draw'||a?.kind==='guard')this.setAction('idle');
-      if(a?.kind==='melee')a.queued=null;
     }
     setAction(kind,data={}) {
       this.player.action={kind,start:this.time,...data};
@@ -1124,10 +800,29 @@
     pointer(dx,dy) {
       if(!this.active||this.paused||(!dx&&!dy))return;
       const slow=this.player.action.kind==='draw'?(this.settings.aimScale??1):1;
+      // With mouse look a held lock survives small movements. A flick changes target.
+      if(this.settings.scheme==='action'&&this.lock&&this.lockedEnemy?.hp>0&&this.player.action.kind!=='draw'){
+        this.pitch=clamp(this.pitch+dy*.0047*(this.settings.lookY??1),.035,.59);
+        this.flick=(this.time-this.flickAt>.16?0:this.flick)+dx*.006*(this.settings.lookX??1);
+        this.flickAt=this.time;
+        if(Math.abs(this.flick)>.42){this.switchTarget(Math.sign(this.flick));this.flick=0;this.flickAt=this.time+.2;}
+        return;
+      }
       this.yaw-=dx*.006*(this.settings.lookX??1)*slow;
       this.pitch=clamp(this.pitch+dy*.0047*(this.settings.lookY??1)*slow,.035,.59);
       this.lock=false;this.lockedEnemy=null;
       this.port?.releaseView();
+    }
+    // Next living opponent to the right (1) or left (-1) of the current one.
+    switchTarget(side){
+      const p=this.player,from=faceDirection(p.pos,this.lockedEnemy.pos);
+      let best=null,least=Infinity;
+      for(const e of this.foes){
+        if(e.hp<=0||e===this.lockedEnemy||dist(p.pos,e.pos)>21)continue;
+        const turn=-angleNear(from,faceDirection(p.pos,e.pos))*side;
+        if(turn>.02&&turn<least){least=turn;best=e;}
+      }
+      if(best)this.lockedEnemy=best;
     }
     input(code,down,cancelled=false) {
       if(!this.active||this.paused||this.finished||this.dead||this.hall?.quiet)return;
@@ -1146,7 +841,7 @@
       }
       if(this.keys.has(code))return;
       this.keys.add(code);
-      if(this.combat&&code==='KeyT'){
+      if(code==='KeyT'){
         this.showTimeline=!this.showTimeline;
         this.hooks.timeline?.(this.showTimeline?this.combat.timeline():'');
         return;
@@ -1161,7 +856,7 @@
         if(code==='KeyN'||code==='KeyE')this.market.perform(0,true);
         return;
       }
-      if(this.combat&&commands[code]){this.combat.request(code);return;}
+      if(commands[code]){this.combat.request(code);return;}
       if(this.port&&code==='KeyN'){this.port.skip();return;}
       if(this.port&&code==='KeyE'){this.port.use();return;}
       if(this.market&&code==='KeyE'){this.market.use();return;}
@@ -1170,11 +865,6 @@
         this.world.setOverlay(this.settings.showGeometry);
         this.say(this.settings.showGeometry?'Cyan surfaces · Coral collision · Lime paths · Gold spawns and lamp':'Overlay off',1900);
       }
-      else if(code==='KeyJ'||code==='KeyK')this.requestStrike(code==='KeyK');
-      else if(code==='KeyL'&&this.hero!=='Mira'&&this.canStart('draw')){
-        this.setAction('draw');
-      } else if(code==='KeyQ'&&this.canStart('guard'))this.setAction('guard');
-      else if(code==='ShiftLeft'||code==='ShiftRight')this.dodge();
       else if(code==='Space'&&p.grounded&&COMMANDS[p.action.kind]){
         p.grounded=false;p.vy=5.75;this.sound('jump');
       }
@@ -1183,6 +873,7 @@
       else if(code==='KeyX'){
         const targets=this.foes.filter(e=>e.hp>0&&dist(p.pos,e.pos)<=21);
         if(!targets.length)return;
+        if(!this.lock&&this.settings.scheme==='action'){this.lock=true;this.lockedEnemy=this.target(21,true);return;}
         const bearing=e=>angleNear(this.yaw,faceDirection(p.pos,e.pos));
         targets.sort((a,b)=>bearing(b)-bearing(a));
         this.lockedEnemy=targets[(targets.indexOf(this.lockedEnemy)+1)%targets.length];
@@ -1254,12 +945,8 @@
       return best;
     }
     requestStrike(heavy=false) {
-      if(this.market?.ring){this.say('Catch the ring before throwing again');return;}
+      if(this.market?.ring)return this.market.reach(heavy);
       const p=this.player;
-      if(p.action.kind==='melee'){
-        if(p.action.t>(p.action.motion?.events.buffer??.055))p.action.queued=heavy?'heavy':'light';
-        return;
-      }
       if(!this.canStart('melee'))return;
       const spec=MELEE[this.kit];
       const aim=this.target(this.kit==='ring'?9:spec.reach+.83);
@@ -1269,19 +956,10 @@
         if(goal)p.yaw=faceDirection(p.pos,goal.root.position);
         else if(this.direction().lengthSq()===0)p.yaw=this.yaw;
       }
-      if(this.combat)return this.combat.strike(heavy,aim);
-      p.combo=p.comboClock>.01?(p.combo+1)%3:0;
-      p.comboClock=.88;
-      const recovery=heavy?.23:.11,active=heavy?.235:(p.combo===2?.213:.17);
-      const hitAt=spec.delay+(heavy?.125:0);
-      const motion=p.model.motion?.clips[heavy?'heavy':'light'+(p.combo+1)];
-      const timing=motion?.events;
-      this.setAction('melee',{t:0,motion,hitAt:timing?.contact??hitAt,
-        active:timing?timing.close-timing.contact:active,end:timing?.recovery??hitAt+active+recovery,
-        heavy,done:false,struck:new Set(),aim});
+      this.combat.strike(heavy,aim);
     }
     bladePath(fighter){
-      if(this.hall&&fighter.model.edge){
+      if(fighter.model.edge){
         const edge=fighter.model.edge();
         // Inside the blade reach the long pole can still shove a guard.
         if(fighter===this.player)edge.grip=fighter.model.haft().base;
@@ -1306,11 +984,11 @@
       const last=attack.last||this.bladePath(fighter),now=this.bladePath(fighter);
       attack.last=now;
       this.trail(last,now,friendly?0xffda94:0xeeb89f);
-      const strong=attack.heavy||fighter.combo===2;
+      const strong=attack.heavy||fighter.combo===2||attack.move?.reaction==='riposte';
       for(const other of friendly?this.foes:[this.player]){
         if(other.hp<=0||attack.struck.has(other))continue;
         const big=other.type==='oni';
-        let point=sweepHits(last,now,other.pos,big?.90:.55,big?3.55:2.19);
+        let point=sweepHits(last,now,other.pos,(big?.90:.55)+(attack.move?.wide||0),big?3.55:2.19);
         const haft=!point&&friendly&&last.grip&&now.grip;
         if(haft)point=sweepHits({base:last.grip,tip:last.base},{base:now.grip,tip:now.base},other.pos,.37,1.93);
         if(!point||this.coverBetween(fighter.pos,other.pos))continue;
@@ -1458,30 +1136,24 @@
       }
       if(this.hall&&e===this.hall.captain)return this.hall.contact(attack,contact);
       if(this.hall&&e.ranged&&e.mode==='wind'&&attack==='arrow')this.say('Arrow interrupted the guard’s draw',1150);
-      const hit=this.combat?.hit(e,attack,amount,contact);
-      if(hit)amount=hit.amount;
-      const feedback=hit?.response;
-      if(e.type==='oni') { if(heavy)e.stagger=Math.max(e.stagger,.16); }
+      const hit=this.combat.hit(e,attack,amount,contact);
+      amount=hit.amount;
+      const feedback=hit.response;
       if(e.armor&&!heavy&&e.mode==='wind')amount*=.57;
       if(e.type==='oni')amount*=.53;
       e.hp-=amount;
       const kick=e.pos.clone().sub(this.player.pos);kick.y=0;kick.normalize();
       this.world.impact(kick.x,kick.z,heavy?2.15:.90);
-      e.impulse.addScaledVector(kick,(feedback?.kick??(heavy?5.3:2.35))*(e.type==='oni'?.16:e.armor?.74:1));
-      e.recoil=hit?.glance ? .19 : heavy?1:.68;
+      e.impulse.addScaledVector(kick,feedback.kick*(e.type==='oni'?.16:e.armor?.74:1));
+      e.recoil=hit.glance ? .19 : heavy?1:.68;
       const localSide=contact?(contact.x-e.pos.x)*Math.cos(e.yaw)-(contact.z-e.pos.z)*Math.sin(e.yaw):0;
       e.sideHit=Math.abs(localSide)>.04?Math.sign(localSide):(this.player.combo%2?1:-1);
       e.model.ring.material.color.setHex(0xffd897);
-      if(!hit?.glance)this.player.focus=Math.min(100,this.player.focus+(heavy?13:9));
+      if(!hit.glance)this.player.focus=Math.min(100,this.player.focus+(heavy?13:9));
       this.burst(contact||e.pos,heavy?0xffb968:0xffe2aa,heavy?12:7,.30,contact?0:1.0);
       this.shake=Math.max(this.shake,heavy?.75:.38);
-      this.hitStop=Math.max(this.hitStop,feedback?.pause??(heavy?.044:.023));
-      this.sound(feedback?.sound??(heavy?'heavy':'hit'),e.pos);
-      if(!hit&&e.type!=='oni'){
-        e.stagger=heavy?.36:.12;
-        if(heavy||e.mode!=='wind')e.mode='seek';
-        e.ready=Math.max(e.ready,heavy?.55:.18);
-      }
+      this.hitStop=Math.max(this.hitStop,feedback.pause);
+      this.sound(feedback.sound,e.pos);
       if(e.hp<=0){
         if(this.port?.spare(e))return;
         if(this.market&&e.type==='paper')this.market.scatter(e);
@@ -1502,33 +1174,34 @@
       const p=this.player;
       if(p.inv>0||p.action.kind==='dodge'||this.dead||this.finished)return;
       const front=this.settings.difficulty==='story'?1.48:1.24;
-      const blocked=p.action.kind==='guard'&&attacker&&(kind==='melee'||kind==='projectile')&&
+      const covered=p.action.kind==='guard'&&attacker&&
         Math.abs(angleNear(p.yaw,faceDirection(p.pos,attacker.pos)))<=front;
-      if(blocked){
-        const windowSize=this.hall?.captain?this.hall.parryTime:
-          this.combat?(this.combat.story?.315:.195):(p.model.motion?.clips.guard.events.deflect??.29);
-        const timing=windowSize+(this.settings.timingAssist?.12:0);
-        if(kind==='melee'&&this.time-p.action.start<timing){
-          if(p.model.motion)p.deflect=p.model.motion.clips.deflect.duration;
+      // Kurogane's surge passes under a held guard, but a timed one turns it.
+      const surge=kind==='wave'&&attacker?.type==='oni';
+      if(covered&&(kind==='melee'||surge)&&this.time-p.action.start<this.combat.parryTime){
+        if(p.model.motion)p.deflect=p.model.motion.clips.deflect.duration;
+        const push=attacker.pos.clone().sub(p.pos);push.y=0;push.normalize();
+        if(!surge){
           attacker.mode='rest';attacker.ready=.8;attacker.stagger=.5;attacker.recoil=1;
-          const push=attacker.pos.clone().sub(p.pos);push.y=0;
-          attacker.impulse.addScaledVector(push.normalize(),attacker.type==='oni'?.6:2.9);
-          this.world.impact(push.x,push.z,1.35);
-          this.stats.parries++;p.focus=Math.min(100,p.focus+25);p.inv=.32;
-          this.burst(p.pos,0xffe6b6,17,.7,.9);
-          if(this.combat)this.combat.contact(kind,attacker,true,true);
-          else {this.hitStop=.065;this.say('Perfect guard',850);this.sound('parry');}
-          return;
+          attacker.impulse.addScaledVector(push,2.9);
         }
+        this.world.impact(push.x,push.z,1.35);
+        this.stats.parries++;p.focus=Math.min(100,p.focus+25);p.inv=.32;
+        this.burst(p.pos,0xffe6b6,17,.7,.9);
+        this.flare(this.bladePath(p).tip.lerp(p.pos.clone().add(v(0,1.3,0)),.5),'star',.2);
+        this.combat.contact(kind,attacker,true,true);
+        return;
+      }
+      const blocked=covered&&(kind==='melee'||kind==='projectile');
+      if(blocked){
         if(this.hall&&kind==='projectile')this.say('Arrow stopped by your raised guard',1150);
         amount*=.22;
-        if(this.combat)this.combat.contact(kind,attacker,true);
-        else this.sound('guard');
+        this.combat.contact(kind,attacker,true);
       } else {
         const angle=attacker?angleNear(p.yaw,faceDirection(p.pos,attacker.pos)):0;
         const interrupted=p.action.kind==='melee'&&p.action.heavy&&!p.action.done;
         const reaction=amount>=20||interrupted?'stagger':Math.abs(angle)>2.36?'hitBack':Math.abs(angle)<.8?'hitFront':angle>0?'hitL':'hitR';
-        if(this.combat&&attacker)this.combat.contact(kind,attacker,false);
+        if(attacker)this.combat.contact(kind,attacker,false);
         else this.sound('hurt');
         if(this.hall&&p.action.kind==='draw')this.say('Hit before release · Draw interrupted',1050);
         this.setAction('stun',{until:Math.max(this.time+.25,p.action.until||0),reaction});
@@ -1570,6 +1243,31 @@
       this.world.dynamic.add(obj);
       this.effects.push({mesh:obj,type:'shock',radius,ttl:timer,time:timer,material,damage,source,used:false});
     }
+    // 'at' may be a function, so a glint rides the moving blade.
+    flare(at,shape,life){
+      const mesh=glyph(shape);
+      this.world.dynamic.add(mesh);
+      const fx={type:'flare',mesh,material:mesh.material,at,shape,ttl:life,time:life};
+      this.effects.push(fx);this.shine(fx);
+    }
+    shine(fx){
+      const {mesh}=fx,k=1-fx.ttl/fx.time,still=this.settings.motion;
+      mesh.position.copy(typeof fx.at==='function'?fx.at():fx.at);
+      const far=.62+.055*this.world.camera.position.distanceTo(mesh.position);
+      const size=fx.shape==='clear'?1.25-.45*k:.55+.75*Math.sin(Math.PI*Math.min(1,k*1.15));
+      mesh.scale.setScalar(far*(still?1:size));
+      mesh.material.rotation=still||fx.shape==='clear'?0:.5*k;
+      mesh.material.opacity=still?.8:Math.min(1,k*9)*Math.min(1,(1-k)*4);
+    }
+    // One halo marks the cord or clasp that can break. Faint while covered.
+    highlight(point,open){
+      const h=this.halo;
+      if(!point){h.material.opacity=0;return;}
+      h.position.copy(point);
+      const beat=this.settings.motion?.5:.5+.5*Math.sin(this.time*(open?11:3));
+      h.material.opacity=open?.62+.38*beat:.13+.05*beat;
+      h.scale.setScalar((open?.62+.10*beat:.5)*(.8+.05*this.world.camera.position.distanceTo(point)));
+    }
     burst(position,color,count,life,height=0.06,kind=null) {
       const random=this.combat?.fx||Math.random,full=this.world.display?.particles!=='light';
       const tone=tones.get(color)||new T.Color(color);tones.set(color,tone);
@@ -1603,7 +1301,11 @@
     finishMarker(m){
       if(m.done)return;
       m.done=true;
-      if(this.summit&&m.type==='clasp')this.summit.release(m);
+      if(m.type==='clasp'){
+        this.summit?.release(m);
+        this.hitStop=Math.max(this.hitStop,.062);this.shake=Math.max(this.shake,.9);
+        this.flare(m.root.position.clone().add(m.core.position),'star',.24);
+      }
       if(m.type==='rope'){this.world.tethers.forEach(t=>t.visible=false);this.world.released=.01;}
       if(m.lamp){m.core.visible=false;m.stand.visible=false;m.lamp.material=mat(0xffab48,.06,.42,3.4);}
       else m.root.visible=false;
@@ -1647,11 +1349,12 @@
       const p=this.player,range=dist(e.pos,p.pos),facing=faceDirection(e.pos,p.pos);
       e.ready=Math.max(0,e.ready-dt);e.stagger=Math.max(0,e.stagger-dt);
       let phase='idle',drive=0,vx=0,vz=0;
-      if(this.combat)({phase,drive,vx,vz}=this.combat.update(e,dt));
+      if(e.move)({phase,drive,vx,vz}=this.combat.update(e,dt));
       else if(e.stagger>0)phase='hit';
       else if(e.mode==='wind'){
         e.timer=Math.max(0,e.timer-dt);drive=1-e.timer/e.duration;
         phase=e.ranged?'bow':'wind';
+        this.combat.warn(e,e.timer,()=>this.bladePath(e).tip,true);
         if(drive<.72)e.yaw=rotate(e.yaw,facing,1-Math.exp(-5*dt));
         if(e.timer===0){
           e.mode='strike';e.duration=e.type==='oni'?.41:.255;e.timer=e.duration;
@@ -1678,7 +1381,7 @@
         const leader=e===this.lead||e.type==='oni';
         const near=range<(e.ranged?e.range:e.range+.12)||(e.type==='oni'&&range<26);
         if(leader&&near&&e.ready===0&&this.turnDelay<=0&&!this.coverBetween(e.pos,p.pos)){
-          e.mode='wind';e.duration=e.wind*(this.settings.difficulty==='story'?1.21:1);
+          e.mode='wind';e.glinted=false;e.duration=e.wind*(this.settings.difficulty==='story'?1.21:1);
           if(e.type==='tomoe'&&e.hp<e.max*.48)e.duration*=.76;
           e.timer=e.duration;e.waiting=0;phase=e.ranged?'bow':'wind';this.sound('ready',e.pos);
         }else if(e.type!=='oni'||!this.summit&&range>11){
@@ -1721,7 +1424,7 @@
       ring.scale.setScalar(e.type==='oni'?2.25:1.20);
       if(this.level)this.groundRing(ring,e.pos,e.yaw);
       ring.material.color.setHex(e.mode==='wind'?0xffa36b:e.recoil>.18?0xffdf9b:0x9ee6dc);
-      const telegraph=e.mode==='wind'&&(!this.combat||this.settings.threatRings!==false&&e.elapsed>.14);
+      const telegraph=e.mode==='wind'&&this.settings.threatRings!==false&&(!e.move||e.elapsed>.14);
       ring.material.opacity=telegraph ? .32+.63*drive : e.recoil>.18?.72:(this.lock&&this.lockedEnemy===e)?.48:0;
     }
     move(p,dx,dz,radius=.34){
@@ -1778,7 +1481,7 @@
       if(busy){this.lead=busy;return;}
       const choices=this.foes.filter(e=>e.hp>0&&e.mode==='seek'&&e.stagger<=0);
       const score=e=>dist(e.pos,this.player.pos)*(e.ranged?.42:1)+e.ready*6-Math.min(5,e.waiting)*.66+
-        (this.combat?((e.seen||0)<.14?7:0)+(e.ranged&&!this.combat.line(e)?12:0):0);
+        ((e.seen||0)<.14?7:0)+(e.ranged&&!this.combat.line(e)?12:0);
       this.lead=choices.sort((a,b)=>score(a)-score(b))[0];
     }
     // Acceleration and facing use the same ground-relative intent. An about-face
@@ -1849,20 +1552,17 @@
       }else if(action.kind==='stun')phase='hit';
       else if(attack){
         attack.t+=dt;
-        if(attack.move){
-          this.combat.cue(attack,p,attack.t);
-          if(attack.motion)attack.clipTime=clipTime(attack,attack.t);
-        }
+        this.combat.cue(attack,p,attack.t);
+        if(attack.motion)attack.clipTime=clipTime(attack,attack.t);
         if(attack.t<attack.hitAt){phase='wind';drive=attack.t/attack.hitAt;}
         else{
           phase='strike';drive=clamp((attack.t-attack.hitAt)/attack.active,0,1);
           if(!attack.done){
             attack.done=true;
-            if(attack.move)this.combat.event('active',p,{move:attack.move.id,number:attack.number});
-            else this.sound('swing');
+            this.combat.event('active',p,{move:attack.move.id,number:attack.number});
             if(!attack.motion)attack.last=this.bladePath(p);
             if(this.market)attack.throwRing=true;
-            else if(this.kit==='ring')this.launch(p.pos,p.yaw,MELEE.ring[attack.heavy?'heavy':'light'],'ring',this.target(10),null,true);
+            else if(this.kit==='ring')this.launch(p.pos,p.yaw,attack.move.damage,'ring',this.target(10),null,true);
           }
         }
         const aim=attack.aim?.hp>0?attack.aim.pos:null;
@@ -1932,7 +1632,7 @@
         forward:travel>.001?-(dx*Math.sin(p.yaw)+dz*Math.cos(p.yaw))/travel:1,
         engaged:this.foes.some(e=>e.hp>0),combo:p.combo,heavy:attack?.heavy,recoil:p.recoil,sideHit:p.sideHit||0});
       if(this.market){
-        if(attack?.throwRing){attack.throwRing=false;this.market.throwRing(attack.heavy);}
+        if(attack?.throwRing){attack.throwRing=false;this.market.throwRing(attack.move);}
         if(phase==='dodge')this.market.smoke(drive);
       }
       if(p.model.motion)for(const f of p.model.motion.feet){
@@ -1954,10 +1654,7 @@
         attack.closed=true;
         this.combat.event('recover',p,{move:attack.move.id,number:attack.number,hits:attack.struck.size});
       }
-      if(attack&&attack.t>=(attack.queued?attack.motion?.events.cancel??attack.end:attack.end)){
-        this.setAction('idle');
-        if(attack.queued)this.requestStrike(attack.queued==='heavy');
-      }
+      if(attack&&attack.t>=attack.end)this.setAction('idle');
     }
     updateArrows(dt){
       const p=this.player;
@@ -2020,6 +1717,7 @@
         const old=e.ttl;
         e.ttl-=dt;
         if(e.type==='edge')drawRibbon(e,this.time);
+        else if(e.type==='flare'){if(e.ttl>0)this.shine(e);}
         else if(e.type==='shock'){
           const radius=e.radius*(1-e.ttl/e.time);
           const previous=e.radius*(1-old/e.time);
@@ -2053,6 +1751,7 @@
         this.opening=null;
       }
       const marker=this.markers.find(m=>!m.done);
+      this.highlight(marker?.type==='clasp'?marker.root.position.clone().add(marker.core.position):null,this.exposed(marker));
       for(const m of this.markers){
         if(m.done)continue;
         m.core.position.y=(m.type==='clasp'?1.1:.9)+Math.sin(this.time*2.4+m.root.position.x)*.14;
@@ -2136,9 +1835,9 @@
         name:boss.name, value:boss.type==='oni'?this.markers.filter(m=>!m.done).length/3:boss.hp/boss.max } };
     }
     simulate(skipDraw=false){
-      // Hit stop slows combat to 40% for a fixed number of real ticks.
+      // Hit stop all but freezes combat for a fixed number of real ticks.
       // Controls and the camera keep their real-time cadence.
-      const dt=this.hitStop>0?STEP*.4:STEP;
+      const dt=this.hitStop>0?STEP*.12:STEP;
       this.hitStop=Math.max(0,this.hitStop-STEP);
       this.time+=dt;
       if(this.market?.beat){this.market.perform(dt);return;}
@@ -2153,7 +1852,7 @@
         }
         return;
       }
-      this.combat?.tick();
+      this.combat.tick();
       this.pickLead(dt);
       if(this.hall?.quiet)this.hall.standDown(dt);
       else if(!this.tide?.beat)this.playerTick(dt);
@@ -2164,8 +1863,8 @@
       const hud=!this.dead&&this.checkObjective(dt);
       this.shake=damp(this.shake,0,8,STEP);
       if(!this.active)return;
-      if(this.showTimeline&&this.combat)this.hooks.timeline?.(this.combat.timeline());
-      if(hud&&this.combat?.advice?.until>this.time&&this.settings.combatHints!==false)hud.hint=this.combat.advice.line;
+      if(this.showTimeline)this.hooks.timeline?.(this.combat.timeline());
+      if(hud&&this.combat.advice?.until>this.time&&this.settings.combatHints!==false)hud.hint=this.combat.advice.line;
       if(hud&&(this.viewportFrames++%3===0||this.node.task==='oni'))this.hooks.hud?.(hud);
       const framing=this.hall?.quiet?'surrender':this.port?.channel?'channel':this.port?.view?'reunion':this.player.moveMode;
       this.world.follow(this.player.pos,this.yaw,this.pitch,STEP,this.shake,framing,this.shoulder);

@@ -197,7 +197,7 @@
       }
       this.meters(a,fight,always);this.strip(a,always,fight);this.mark(a);
       const cue=this.cue(a);
-      const threat=a.foes.find(e=>e.hp>0&&e.mode==='wind'&&(!a.combat||e.elapsed>.14));
+      const threat=a.foes.find(e=>e.hp>0&&e.mode==='wind'&&(!e.move||e.elapsed>.14));
       const {hint='',extra=''}=this.values;
       let detail='';
       if(always||a.wind||a.node.task==='oni'||a.node.task==='tower'||pin)detail=hint;

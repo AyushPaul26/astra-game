@@ -27,6 +27,10 @@ Settings let you adjust horizontal and vertical sensitivity, bow look speed and 
 
 ## PC presentation
 
+**New players start with the Action layout.** Mouse to look, left click to strike, `E` heavy, hold right click to draw the bow and let go to fire, `Q` guard, `Shift` dodge, `Space` jump, `F` use, `Tab` lock on or change target, middle click to lock or unlock, `R` Resonance. The table above is the Classic keyboard-only layout, and existing players keep it. Switch any time in **Controls → Layout**.
+
+A gold star on a weapon means the blow can be deflected. A broken red ring means move or take cover.
+
 **Controls → Change bindings** works from the main menu and pause screen. Select a slot and press a key, mouse button or controller button. A conflict leaves both actions unchanged. Escape cancels a change. Delete clears a mouse slot. Right drag, arrows, menu controls and stick axes are reserved. Use Tab, Shift+Tab, Enter, Space and Escape to navigate with the keyboard.
 
 **Settings → HUD & guidance** starts in Contextual mode. Movement clears the short lesson. Approach the object to see its action. Offscreen cues indicate direction. Pause to review the objective. Always visible keeps the command strip and gauges. Hidden removes gameplay guidance for recording. Escape or the controller Menu button still pauses. Story captions are independent. The two knocks and scrape remain captioned, including with sound off.

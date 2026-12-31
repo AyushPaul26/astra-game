@@ -216,12 +216,35 @@
       const block=this.w.space.trace(anchor,h,.13);
       return block?anchor.lerp(h,Math.max(0,block.t-.12)):h;
     }
-    throwRing(heavy){
+    // Press the throw again just as the ring lands in her palm: an exact catch
+    // goes straight back out, brighter, faster and through a raised guard.
+    get catchTime(){const c=this.a.combat;return (c.story?.24:.15)+c.assist;}
+    reach(heavy){
+      if(this.reachAt!=null)return;
+      this.reachAt=this.a.time;this.reachHeavy=heavy;
+    }
+    caught(){
+      const a=this.a,c=a.combat,at=this.reachAt;
+      this.reachAt=null;
+      if(at==null){c.sweet=a.time+this.catchTime*.8;return;}
+      if(a.time-at>this.catchTime){c.hint('Too early · J again as the ring reaches her hand',1.1);return;}
+      c.sweet=a.time+.1;
+      a.flare(()=>this.hand(),'star',.22);a.sound('parry',this.hand());
+      c.event('catch',null,{early:+(a.time-at).toFixed(4)});
+      a.requestStrike(false);
+    }
+    throwRing(move){
       if(this.ring)return;
       const a=this.a,h=this.hand();
       const target=a.target(10);
-      a.launch(h,this.p.yaw,heavy?54:43,'ring',target,null,true,null,true);
+      a.launch(h,this.p.yaw,move.damage,'ring',target,null,true,null,true);
       const r=this.ring=a.arrows.at(-1);
+      this.reachAt=null;
+      if(move.empowered){
+        r.velocity.multiplyScalar(1.45);r.returnAt=Math.max(.3,r.returnAt/1.45);
+        r.mesh.scale.setScalar(1.3);
+        a.burst(h,0xffdf9b,14,.34,0);
+      }
       this.p.model.setRingAway?.(true);
       r.route=[h.clone()];r.walk=[this.p.pos.clone().add(v(0,1.16,0))];
       r.mesh.rotation.x=1.15;
@@ -268,7 +291,7 @@
         if(dest===home&&d<=dt*19+.02){
           this.p.model.setRingAway?.(false);
           this.w.dynamic.remove(r.mesh);r.ttl=0;this.ring=null;
-          a.sound('collect',home);
+          a.sound('collect',home);this.caught();
         }
       }
       const delta=r.pos.clone().sub(old);

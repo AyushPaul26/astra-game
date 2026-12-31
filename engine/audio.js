@@ -5,7 +5,7 @@
     ['cloth','knock','scrape','voiceKavi','voiceFumi','voiceEmi'].includes(id)?'dialogue':id==='ui'?'ui':'action';
   const limits={ambience:4,dialogue:3,action:10,ui:2};
   const aliases={heavy:'hit',counterHit:'parry',glance:'guard',loose:'bow'};
-  const levels={stepWater:[186,.21,.085,41],surf:[75,.81,.034,40],boat:[124,.44,.046,76],cloth:[320,.24,.035,115],ui:[714,.085,.054,285],stepWood:[103,.087,.045,48],stepStone:[178,.064,.036,79],land:[98,.145,.08,41],
+  const levels={glint:[2093,.17,.055,2637],warn:[1240,.24,.075,720],stepWater:[186,.21,.085,41],surf:[75,.81,.034,40],boat:[124,.44,.046,76],cloth:[320,.24,.035,115],ui:[714,.085,.054,285],stepWood:[103,.087,.045,48],stepStone:[178,.064,.036,79],land:[98,.145,.08,41],
         wood:[187,.13,.09,82],ready:[1170,.115,.045,668],jump:[120,.12,.043,200],swing:[420,.16,.065,115],bow:[247,.16,.075,83],
         hit:[212,.15,.12,82],heavy:[144,.24,.18,53],guard:[582,.2,.12,116],
         parry:[783,.38,.16,460],hurt:[141,.14,.12,55],dodge:[203,.17,.065,78],
@@ -108,14 +108,14 @@
       }
       const osc=c.createOscillator();
       osc.onended=ended;
-      osc.type=['bow','collect','bell','parry'].includes(id)?'sine':'triangle';
+      osc.type=['bow','collect','bell','parry','glint'].includes(id)?'sine':'triangle';
       amp.gain.setValueAtTime(0,at);
       amp.gain.linearRampToValueAtTime(Math.max(.001,volume),at+.012);
       amp.gain.exponentialRampToValueAtTime(.0001,at+duration);
       osc.frequency.setValueAtTime(pitch,at);osc.frequency.exponentialRampToValueAtTime(end,at+duration);
       osc.connect(amp);amp.connect(output);osc.start(at);osc.stop(at+duration+.015);
       const metallic=({hit:[1381,2387,.12],heavy:[834,1741,.16],guard:[1063,2267,.17],parry:[1597,2983,.28],
-        ready:[1831,2683,.09],brace:[936,1263,.32],glance:[1404,2303,.18],crack:[610,1887,.24],
+        glint:[3136,4186,.13],warn:[1480,2217,.2],ready:[1831,2683,.09],brace:[936,1263,.32],glance:[1404,2303,.18],crack:[610,1887,.24],
         counterHit:[981,2287,.31],snap:[1170,1501,.13]})[id];
       if(metallic){
         const [low,high,decay]=metallic;

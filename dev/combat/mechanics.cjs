@@ -131,7 +131,8 @@ module.exports=({test,check,start,v})=>{
       if(choice==='release'){
         s.step(14);s.up('KeyL');s.step(26);s.down('KeyQ');
       }else{
-        s.step(32);
+        // Answer the warning glint, at the opening of the deflect window.
+        s.until(()=>s.a.foes.some(e=>e.mode==='wind'&&e.elapsed>=e.move.active[0]-.03));
         if(choice==='guard')s.down('KeyQ');else s.press('ShiftLeft');
         s.up('KeyL');
       }

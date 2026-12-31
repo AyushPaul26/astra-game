@@ -50,10 +50,10 @@
 
   // Reuse the action layer's reserved controls and duplicate checks. Preserve sparse
   // overrides on disk. A corrupt device map cannot disable the other two devices.
-  function controls(value){
+  function controls(value,scheme){
     if(!object(value)||!window.AstraActions)return;
     const selected={};
-    const original=new window.AstraActions({},{}).map;
+    const original=new window.AstraActions({scheme},{}).map;
     for(const device of Object.keys(original)){
       if(!object(value[device]))continue;
       const fields={};
@@ -63,7 +63,7 @@
         if(device==='keys'?typeof key==='string':Number.isInteger(key)||device==='mouse'&&key===null)
           fields[name]=key;
       }
-      const checked=new window.AstraActions({bindings:{[device]:fields}},{}).map[device];
+      const checked=new window.AstraActions({scheme,bindings:{[device]:fields}},{}).map[device];
       if(Object.keys(fields).every(name=>fields[name]===checked[name]))selected[device]=fields;
     }
     return selected;
@@ -100,7 +100,9 @@
       if(inRange(src.shake,0,1))d.shake=src.shake;
       if(Object.keys(d).length)prefs.display=d;
     }
-    const bindings=controls(raw.bindings);
+    // Sparse too. A profile from before the mouse layout has no scheme and stays Classic.
+    if(['action','classic'].includes(raw.scheme))prefs.scheme=raw.scheme;
+    const bindings=controls(raw.bindings,raw.scheme);
     if(bindings)prefs.bindings=bindings;
     return prefs;
   }
@@ -317,7 +319,7 @@
     }
     return {
       load,commit,parseImport,
-      get warning(){return warning;},
+      get stored(){return !!(durable||originals||backup||known);},get warning(){return warning;},
       saved:()=>copy(durable),
       previous:()=>copy(prior()),
       exportText:(doc=durable||empty)=>JSON.stringify(validate(doc),null,2),

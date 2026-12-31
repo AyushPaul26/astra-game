@@ -20,9 +20,9 @@
     turn:dock(140,key('KeyZ',0,110),key('KeyW',0,58),key('KeyA',58,75),key('KeyD',75,109)),
     aim:court(116,key('KeyL',6,68),key('KeyA',1,76),key('KeyW',1,76)),
     bow:court(106,key('KeyL',10,34)),
-    interrupt:court(258,key('KeyL',206,223)),
-    parry:court(238,key('KeyQ',210,229)),
-    defeat:court(960)
+    interrupt:court(258,key('KeyL',206,228)),
+    parry:court(238,key('KeyQ',216,235)),
+    defeat:court(2100)
   };
   function attach(a,tape){
     const {consume}=a;
