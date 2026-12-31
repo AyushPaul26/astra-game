@@ -536,7 +536,7 @@
     // Sun shafts refracted through the flooded surface. The projected pattern uses
     // world metres, so the reflection camera and the player's camera see the same light.
     function caustics(material){
-      material.customProgramCacheKey=()=> 'kitchen-flood-light-v1';
+      material.customProgramCacheKey=()=> 'kitchen-flood-light-v2';
       material.onBeforeCompile=shader=>{
         shader.uniforms.floodTime=clock;
         shader.vertexShader='varying vec3 floodPosition;\n'+shader.vertexShader.replace('#include <begin_vertex>',[
@@ -544,17 +544,16 @@
           '#ifdef USE_INSTANCING', 'fp=instanceMatrix*fp;', '#endif',
           'floodPosition=(modelMatrix*fp).xyz;'
         ].join('\n'));
-        shader.fragmentShader='varying vec3 floodPosition;\nuniform float floodTime;\n'+shader.fragmentShader.replace(
+        shader.fragmentShader='varying vec3 floodPosition;\nuniform float floodTime;\n'+AstraWater.caustic+'\n'+shader.fragmentShader.replace(
           '#include <emissivemap_fragment>',[
             '#include <emissivemap_fragment>',
+            // Flood light bends through moving water into a net of bright cells.
+            // It lights the surface's own colour and thins out above the tide line.
+            'float wet=1.-smoothstep(.54,1.9,floodPosition.y);',
             'vec2 q=floodPosition.xz+vec2(.62,.41)*floodPosition.y;',
-            'float f=.31*floodTime;',
-            'vec2 p=q+vec2(.44*sin(q.y*1.46+f),.39*cos(q.x*1.84-f));',
-            'float wave=abs(sin(4.9*p.x+1.2*p.y+f)+.85*cos(3.28*p.y-1.67*p.x+f));',
-            'float line=1.-smoothstep(.012,.21,wave);',
-            'float mask=.44+.28*sin(q.y+q.x*.31)+.28*cos(q.x*.8+.25*f);',
-            'float wet=1.-smoothstep(.54,1.55,floodPosition.y);',
-            'totalEmissiveRadiance+=vec3(.009,.069,.067)*line*mask*(.24+.76*wet);',
+            'float drift=.55+.45*sin(q.x*.37+.21*floodTime)*cos(q.y*.31-.17*floodTime);',
+            'float net=lightNet(q*.82,floodTime*.62)*drift*(.10+.90*wet);',
+            'totalEmissiveRadiance+=(diffuseColor.rgb*vec3(2.0,6.2,5.4)+vec3(.006,.044,.040))*net;',
             'diffuseColor.rgb*=mix(vec3(1.),vec3(.64,.89,.92),wet*.73);'
           ].join('\n'));
       };

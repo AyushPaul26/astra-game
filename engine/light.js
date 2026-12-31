@@ -103,7 +103,7 @@
       exposure:1.45,sky:1,fill:0.42,mist:0.18,ground:0x202a3b,air:[.10,.014,.66],
       cards:[[1.4,.06,.5,.16,0xffa24d,5],[-1.4,.06,.5,.16,0xffa24d,5],[3.1,.06,.7,.16,0xffa24d,4]]},
     fire:{sea:{deep:0x1d0f10,shallow:0x5c3626,chop:1.15},
-      exposure:1.12,sky:.85,fill:0.36,mist:0.12,wet:.5,ground:0x3a1c12,air:[.12,.018,.55],
+      exposure:1.16,sky:.62,fill:0.30,mist:0.06,wet:.4,ground:0x24120d,air:[.07,.014,.55],
       cards:[[0,.03,1.6,.20,0xff6a22,5],[1.7,.03,1,.2,0xff5a1c,5],[-1.7,.03,1,.2,0xff5a1c,5],[3.1,.03,1.2,.16,0xff7430,3]]},
     market:{sea:{deep:0x06262a,shallow:0x2a7f76,chop:.8},
       exposure:1.35,sky:.95,fill:0.42,mist:0.2,wet:.7,ground:0x0f2f2f,air:[.09,.018,.50],
@@ -148,6 +148,17 @@
     try{return maker.fromEquirectangular(map);}finally{maker.dispose();map.dispose();}
   }
 
+  // Some older phones and drivers cannot draw to float pictures. They keep the
+  // plain 8-bit ones, the flat fill light and three's own tone curve.
+  function floats(r){
+    if(r.astraFloats===undefined){
+      const gl=r.getContext();
+      r.astraFloats=!!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float'));
+    }
+    return r.astraFloats;
+  }
+  const pixels=r=>floats(r)?T.HalfFloatType:T.UnsignedByteType;
+
   // Rain film for one area. Character and cloth materials keep their own finish.
   function wetten(root,amount,coat){
     const seen=new Set();
@@ -165,5 +176,5 @@
       }
     });
   }
-  window.AstraLight={sun,bulb,looks,looksOf,capture,equirect,wetten};
+  window.AstraLight={sun,bulb,looks,looksOf,capture,equirect,wetten,floats,pixels};
 })();

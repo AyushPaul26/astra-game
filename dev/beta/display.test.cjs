@@ -1,7 +1,7 @@
 'use strict';
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const root=require('node:path').resolve(__dirname,'../../dist/astra-web/engine');
+const root=require('node:path').resolve(__dirname,'../../engine');
 global.window=globalThis;
 for(const name of ['story','controls','save','display'])require(root+'/'+name+'.js');
 const fixture=()=>{
@@ -14,7 +14,7 @@ test('legacy and auto pixel budgets stay stable',()=>{
   const profile=service.load();
   assert.equal(profile.version,2);
   assert.ok(!Object.hasOwn(profile.settings,'display'));
-  for(const [quality,scale,shadow] of [['low',.6,512],['performance',.6,512],['balanced',.8,1024],['high',1,1536],['native',1,1536],['ultra',1,2048]]){
+  for(const [quality,scale,shadow] of [['low',.6,512],['performance',.6,512],['balanced',.8,1024],['high',1,2048],['native',1,2048],['ultra',1,4096]]){
     const opts=AstraDisplay.resolve({quality});
     assert.equal(opts.scale,scale);assert.equal(opts.shadowSize,shadow);
   }

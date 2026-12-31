@@ -512,10 +512,7 @@
     const rand=A.rng(9127),clock={value:0},root=new T.Group();root.name='Deck fire';
     const blend={transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,
       blendDst:T.OneMinusSrcAlphaFactor,toneMapped:false,uniforms:{time:clock}};
-    const shown='\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
-    const noise=`float hash(vec2 p){return fract(sin(dot(p,vec2(41.7,271.9)))*43758.64);}
-      float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
-        return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}`;
+    const {shown,noise}=A.blaze;
     const make=(data,index)=>{
       const g=new T.BufferGeometry();
       for(const [name,[size,list]] of Object.entries(data))g.setAttribute(name,new T.Float32BufferAttribute(list,size));
@@ -544,34 +541,13 @@
         gl_FragColor=vec4(vec3(.006,.004,.003)*char+glow,max(char,rim*.6));${shown}
       }`})),2);
     // Flames.
-    const base=[],card=[],size=[],faces=[];
+    const tongues=[];
     for(const {pos,rad} of hazards)for(let i=0;i<15;i++){
-      const inner=i<6,a=i*2.4+rand()*.5,d=rad*(inner?.12+.2*rand():.5+.3*rand()),n=base.length/3;
-      const w=inner?.58+.18*rand():.42+.16*rand(),h=inner?.88+.32*rand():.42+.3*rand(),seed=rand();
-      for(const [x,y] of [[-1,0],[1,0],[1,1],[-1,1]]){
-        base.push(pos.x+Math.sin(a)*d,pos.y+.02,pos.z+Math.cos(a)*d);card.push(x,y,seed);size.push(w,h);
-      }
-      faces.push(n,n+1,n+2,n,n+2,n+3);
+      const inner=i<6,a=i*2.4+rand()*.5,d=rad*(inner?.12+.2*rand():.5+.3*rand());
+      const w=inner?.58+.18*rand():.42+.16*rand(),h=inner?.88+.32*rand():.42+.3*rand();
+      tongues.push([pos.x+Math.sin(a)*d,pos.y+.02,pos.z+Math.cos(a)*d,w,h,rand()]);
     }
-    add(new T.Mesh(make({position:[3,base],card:[3,card],size:[2,size]},faces),new T.ShaderMaterial({...blend,side:T.DoubleSide,
-      vertexShader:`attribute vec3 card;attribute vec2 size;varying vec3 q;varying float away;
-      void main(){
-        q=card;vec3 side=normalize(vec3(viewMatrix[0][0],0.,viewMatrix[2][0]));
-        vec4 p=viewMatrix*vec4(position+side*card.x*size.x+vec3(0.,card.y*size.y,0.),1.);
-        away=-p.z;gl_Position=projectionMatrix*p;
-      }`,
-      fragmentShader:`uniform float time;varying vec3 q;varying float away;${noise}
-      void main(){
-        float t=time*(1.+.3*q.z),y=q.y;
-        float sway=(noise(vec2(q.z*31.,y*1.4-t*1.3))-.5)*1.1*y;
-        float n=noise(vec2(q.x*1.8+q.z*17.,y*2.4-t*2.5))*.6+noise(vec2(q.x*4.2-q.z*7.,y*5.2-t*4.3))*.4;
-        float width=mix(.92,.05,pow(y,.8))*(.7+.65*n);
-        float heat=1.-abs(q.x+sway)/width-y*.42+(n-.5)*.95;
-        float a=smoothstep(.02,.4,heat)*(1.-smoothstep(.86,1.,y))*smoothstep(0.,.07,y)*smoothstep(.6,1.7,away);
-        vec3 c=mix(vec3(1.0,.055,.006),vec3(3.0,.56,.04),smoothstep(.12,.5,heat));
-        c=mix(c,vec3(5.2,2.3,.48),smoothstep(.5,1.,heat));
-        gl_FragColor=vec4(c*a,a*.62);${shown}
-      }`})),4);
+    root.add(A.blaze.flames(tongues,clock));
     // Embers.
     const spark=[],life=[];
     for(const {pos,rad} of hazards)for(let i=0;i<16;i++){
@@ -920,12 +896,15 @@
       this.player.grounded=true;
       if(this.level)this.player.pos.copy(this.world.space.spawn(...this.level.spawns[node.stage]));
       else this.player.pos.set(0,0,9.3);
+      // Chapter II shares a deck with the Prologue, so each part opens elsewhere on it.
+      const opening=node.stage==='fire'&&A.blaze?.openings[Object.keys(AstraStory.nodes).find(id=>AstraStory.nodes[id]===node)];
+      if(opening)this.player.pos.set(opening[0],0,opening[1]);
       this.player.velocity=v();this.player.impulse=v();this.player.stepDistance=0;
       this.turnDelay=0;this.lockedEnemy=null;
       this.time=0;this.wallTime=0;this.leadTime=0;this.droppedTime=0;
       this.poses.tracks.length=0;
       this.shoulder=1;this.player.moveMode='travel';
-      this.formationYaw=0;this.yaw=0;this.pitch=.24;this.shake=0;this.lock=false;
+      this.formationYaw=0;this.yaw=opening?.[2]??0;this.player.yaw=this.yaw;this.pitch=.24;this.shake=0;this.lock=false;
       this.hitStop=0;
       this.hint='';this.extra='';this.toastCooldown=0;
       this.arrows=[];
@@ -1000,6 +979,7 @@
         shaft.frustumCulled=false;shaft.position.y=10000;scene.add(shaft);
       }
       try{
+        window.AstraDisplay?.prepare?.(this.world);
         this.draw(0);
         if(shaft)scene.userData.shaftPrepared=true;
         if(leaves)scene.userData.canopyPrepared=true;

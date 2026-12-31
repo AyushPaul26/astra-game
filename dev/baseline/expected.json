@@ -13,6 +13,7 @@
     "engine/world.js",
     "engine/actors.js",
     "engine/places.js",
+    "engine/blaze.js",
     "engine/story.js",
     "engine/arena.js",
     "engine/app.js"

@@ -116,7 +116,7 @@
     storm: {sky:0x14243f, horizon:0x526477, fog:0x536071, sun:0xabc7ec, glow:0x90b8df, lamp:0xffad64, wood:true, rain:1, light:1.33, turns:1, art:'storm'},
     gate: {sky:0x2b6579, horizon:0xf2be80, fog:0xc8af97, sun:0xffd298, glow:0xeeb174, lamp:0xffad58, leaves:1, light:2.65, turns:2, art:'gate'},
     gateNight: {sky:0x203354, horizon:0x6b7d9c, fog:0x63708b, sun:0xc0d4ff, glow:0x929dcc, lamp:0xffab55, leaves:1, light:1.92, turns:2},
-    fire: {sky:0x182b47, horizon:0xd87e50, fog:0x9c5b50, sun:0xffb779, glow:0xff9956, lamp:0xff8240, wood:true, rain:.32, light:1.85, turns:3, art:'fire'},
+    fire: {sky:0x182b47, horizon:0xd87e50, fog:0x9c5b50, sun:0xcc909c, glow:0xff9956, lamp:0xff8240, wood:true, rain:.32, light:1.05, turns:3, art:'fire'},
     market: {sky:0x0e3345, horizon:0x3f8f83, fog:0x397c7c, sun:0x9cf4e3, glow:0x57e6ce, lamp:0x80f7cb, aquatic:true, light:1.95, turns:4, art:'market'},
     hall: {sky:0x131c35, horizon:0x553d46, fog:0x414557, sun:0xc0dbff, glow:0xff9a5b, lamp:0xffaf6e, wood:true, indoor:true, light:1.82, turns:5, art:'hall'},
     river: {sky:0x19365e, horizon:0x6c91a0, fog:0x698899, sun:0xbbdefb, glow:0xa3baff, lamp:0xffbb65, aquatic:true, light:1.8, turns:6, art:'river'},
@@ -158,10 +158,12 @@
     float f=(noise(p)*.53+noise(p*2.1)*.26+noise(p*4.3)*.14+noise(p*8.7)*.07);
     float cloud=smoothstep(.39,.73,f)*(smoothstep(.01,.25,y))*(1.-smoothstep(.72,1.,y));
     c=mix(c,mix(horizon*.47,sunlight,pow(s,7.)*.65),cloud*.55);
-    float size=mix(.9981,.9935,eclipse);
-    float disc=smoothstep(size,size+.00055,s);
+    // The painting brings its own moon or eclipse, so none is drawn beneath it.
+    float angle=atan(d.x,-d.z),fade=vistaReady*(1.-smoothstep(.62,1.42,abs(angle)))*smoothstep(-.13,.015,d.y)*(1.-smoothstep(.31,.43,d.y));
+    float size=mix(.9981,.9935,eclipse),bare=1.-smoothstep(0.,.35,fade);
+    float disc=smoothstep(size,size+.00055,s)*bare;
     c=mix(c,sunlight*vec3(1.2,1.12,.96),disc);
-    c=mix(c,topColor*.22,smoothstep(size+.00085,size+.00164,s)*eclipse);
+    c=mix(c,topColor*.22,smoothstep(size+.00085,size+.00164,s)*eclipse*bare);
     // Cells in sky angles keep each star round down to the horizon.
     float lift=asin(clamp(d.y,0.,1.)),ring=floor(lift*95.);
     vec2 cell=vec2(atan(d.x,-d.z)*95.*cos((ring+.5)/95.),lift*95.);
@@ -170,11 +172,10 @@
     star*=smoothstep(.05,.32,y)*night*(1.-cloud);
     c+=star*vec3(.86,.93,1.);
     if(vistaReady>.5){
-      float angle=atan(d.x,-d.z);
       vec2 uv=vec2(.5+angle*.58,.31+(d.y+.013)*1.99);
-      // Past its edge the painting carries on mirrored, thinning out gradually.
-      uv.x=1.-abs(mod(uv.x,2.)-1.);
-      float fade=(1.-smoothstep(.62,1.42,abs(angle)))*smoothstep(-.13,.015,d.y)*(1.-smoothstep(.31,.43,d.y));
+      // Past its edge the painting carries on mirrored and drawn out, thinning
+      // away before a second moon or eclipse could show.
+      uv.x=uv.x>1.?1.-(uv.x-1.)*.35:uv.x<0.?-uv.x*.35:uv.x;
       vec3 art=pow(texture2D(vista,clamp(uv,.004,.996)).rgb,vec3(2.15));
       // One painting serves dusk and night. Keep its shapes, lose its sun.
       art=mix(art,vec3(.055,.10,.21)*(.16+1.05*dot(art,vec3(.3,.58,.12))),vistaNight);
@@ -748,7 +749,7 @@
       this.renderer.shadowMap.type=T.PCFShadowMap;
       this.camera=new T.PerspectiveCamera(55,16/9,.16,260);
       this.reflectCamera=new T.PerspectiveCamera(55,16/9,.16,260);
-      this.reflectTexture=new T.WebGLRenderTarget(512,288,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,type:T.HalfFloatType});
+      this.reflectTexture=new T.WebGLRenderTarget(512,288,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,type:AstraLight.pixels(this.renderer)});
       this.reflectMatrix=new T.Matrix4();
       this.camTarget=v();this.kick=v();this.kickVelocity=v();
       this.focusFeet={value:v()};
@@ -808,7 +809,7 @@
     // Sky light for the area, evening and night where both exist. Low has none.
     bakeSky(force=false){
       if(!this.scene||!this.skyMesh)return;
-      const on=this.quality!=='performance';
+      const on=this.quality!=='performance'&&AstraLight.floats(this.renderer);
       if(!on||force||this.skyStage!==this.scene){
         for(const target of Object.values(this.skies||{}))target.dispose();
         this.skies=null;
@@ -958,7 +959,7 @@
           this.fitted.clear();
         }
       }
-      this.shore=null;this.kitchen=null;this.hall=null;this.tide=null;this.summit=null;
+      this.shore=null;this.blaze=null;this.kitchen=null;this.hall=null;this.tide=null;this.summit=null;
       this.stage=stage;
       this.resident=resident;
       this.level=river?Astra3D.Tide.level():summit?Astra3D.Summit.level():
@@ -1086,6 +1087,7 @@
       }));
       this.floor.rotation.x=-Math.PI/2;this.floor.position.set(0,0,-2.1);
       this.floor.material.color.multiplyScalar(night?.75:.94);
+      if(stage==='fire')Astra3D.blaze?.charDeck(this.floor.material,this.timeLight);
       this.floor.receiveShadow=true;
       this.scene.add(this.floor);
       this.makeMirror(theme);
@@ -1122,12 +1124,18 @@
         vertexShader:`uniform mat4 matrix;varying vec4 reflected;varying vec2 pos;
         void main(){vec4 p=modelMatrix*vec4(position,1.);reflected=matrix*p;pos=p.xz;gl_Position=projectionMatrix*viewMatrix*p;}`,
         fragmentShader:`uniform sampler2D reflection;uniform float shimmer,strength;varying vec4 reflected;varying vec2 pos;
-        void main(){vec2 uv=reflected.xy/reflected.w; float w=.0018;
-        uv+=vec2(sin(pos.x*19.+shimmer*1.6)+sin(pos.y*21.4),cos(pos.y*16.+shimmer)) * w;
-        vec3 c=texture2D(reflection,clamp(uv,.002,.998)).rgb;
-        float grain=fract(sin(dot(floor(pos*28.),vec2(44.91,12.15)))*4192.19);
+        void main(){vec2 uv=reflected.xy/reflected.w;
+        uv+=.0011*vec2(sin(pos.x*3.1+shimmer*.8+1.7*sin(pos.y*2.3)),cos(pos.y*2.7+shimmer*.6+1.4*sin(pos.x*1.9)));
+        // A rough floor draws reflections out towards the viewer and softens them.
+        vec3 c=vec3(0.);float sum=0.;
+        for(int i=-4;i<=4;i++){
+          float k=float(i),w=exp(-k*k*.11);vec2 at=uv+vec2(mod(k,2.)*.0022,k*.0068);
+          vec3 s=texture2D(reflection,clamp(at,.002,.998)).rgb;
+          c+=min(s,vec3(2.4))*w;sum+=w;
+        }
+        c/=sum;
         float puddle=.36+.53*smoothstep(.17,.7,.5+.25*sin(pos.x*1.9+pos.y)+.22*sin(pos.y*2.7-pos.x*1.8));
-        gl_FragColor=vec4(c,strength*puddle*(.55+grain*.45));
+        gl_FragColor=vec4(c,strength*puddle*.78);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
         }`
@@ -1319,6 +1327,7 @@
       this.kitchen?.update(this.time);
       this.hall?.update(this.reduced?0:this.time);
       this.summit?.update(this.reduced?0:this.time);
+      this.blaze?.update(this.time);
       if(this.moored){
         this.moored.rotation.z=.032*Math.sin(this.time*1.6);
         this.moored.position.y=-.59+.055*Math.sin(this.time*1.9);

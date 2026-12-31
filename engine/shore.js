@@ -884,7 +884,7 @@
       return g;
     });
     // Reflect just the moving flotilla. Shoreline glints and the sky are analytical.
-    const water=level.water,rt=new T.WebGLRenderTarget(320,180,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,type:T.HalfFloatType});
+    const water=level.water,rt=new T.WebGLRenderTarget(320,180,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,type:AstraLight.pixels(w.renderer)});
     const mirror=w.reflectCamera,reflection={value:0};
     tide.material.dispose();
     const sea=tide.material=w.sea(night?'gateNight':'gate',sky,{lamps:sites.map(([x,z,y])=>v(x,y+1.72,z)),

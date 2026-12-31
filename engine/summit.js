@@ -109,6 +109,8 @@
     const slate=[0x9295a4,0x9d9eac,0xb1afc0].map((c,i)=>new T.MeshStandardMaterial({
       ...(window.AstraMaterials?.stone||{}),color:new T.Color(c),
       roughness:.58+i*.09,metalness:.04,normalScale:new T.Vector2(.53,.53)}));
+    // Joints hold grit and shade, never a bright cut edge.
+    const joint=new T.MeshStandardMaterial({color:0x26242b,roughness:.98});
     for(const s of w.level.surfaces){
       const y=s.h0,z=(s.z1+s.z0)/2,d=s.z1-s.z0,width=s.x1-s.x0;
       beam(g,0,y-.47,z,width,.86,d,iron);
@@ -121,7 +123,7 @@
           const slab=new T.PlaneGeometry(right-x-.018,depth-.019),uv=slab.attributes.uv;
           for(let n=0;n<uv.count;n++)uv.setXY(n,.5+(x+(right-x)*uv.getX(n))/25,
             .5+(depth*(uv.getY(n)-.5)-z)/37);
-          beam(g,(x+right)/2,y-.046,z,right-x-.012,.084,depth-.012,stone);
+          beam(g,(x+right)/2,y-.046,z,right-x-.012,.084,depth-.012,joint);
           mesh(g,slab,slate[Math.floor(rand()*3)],(x+right)/2,y,z,1,1,1,-P/2).castShadow=false;
           x=right;
         }

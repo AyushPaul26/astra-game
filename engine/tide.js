@@ -77,6 +77,7 @@
     const tones=[0xabb9c6,0x8a9aa7,0xc7ced6].map((c,i)=>new T.MeshStandardMaterial({
       ...(window.AstraMaterials?.stone||{}),color:color(c),roughness:.48+i*.1,metalness:.045,
       normalScale:new T.Vector2(.54,.54)}));
+    const joint=new T.MeshStandardMaterial({color:0x1b242a,roughness:.98});
     // World grain is scaled to the existing deck map. Joints move from row to row.
     function slab(x,z,y,w,d,m){
       const geo=new T.PlaneGeometry(w,d);
@@ -88,6 +89,7 @@
     for(const s of world.level.surfaces){
       const d=s.z1-s.z0,z=(s.z0+s.z1)/2,y=s.h0,n=Math.max(1,Math.round(d/1.22));
       block(g,deep,0,y-.29,z,9.8,.58,d);
+      mesh(g,new T.PlaneGeometry(9.76,d),joint,0,y+.0008,z,1,1,1,-half).castShadow=false;
       for(let l=0;l<n;l++){
         let x=-4.88;
         while(x<4.87){

@@ -57,7 +57,7 @@ module.exports=({test,check,start,v})=>{
     ['wave',false,90,0],['hazard',false,90,0]
   ])test(kind+(behind?' behind':' in front')+' at impact',()=>{
     const s=start();s.down('KeyQ');s.step(3);
-    const src={pos:v(0,0,behind?11:5),impulse:v()};
+    const src={pos:s.p.pos.clone().add(v(0,0,behind?1.7:-4.3)),impulse:v()};
     s.a.takeDamage(10,src,kind);
     check(s.p.hp===hp&&s.a.stats.parries===parries&&s.p.focus===25*parries,'hp '+s.p.hp+' focus '+s.p.focus);
     if(kind==='melee'&&!behind)check(src.stagger>0,'melee parry reaction');
@@ -74,7 +74,8 @@ module.exports=({test,check,start,v})=>{
     });
   test('tower covered, then clear',()=>{
     const s=start(),m=s.a.markers[0];
-    s.aim(m.root.position);s.a.world.obstacles.push({x:-1.6,z:3.2,height:4,radius:.28});
+    s.aim(m.root.position);const half=s.p.pos.clone().lerp(m.root.position,.5);
+    s.a.world.obstacles.push({x:half.x,z:half.z,height:4,radius:.28});
     draw(s,22);s.step(45);check(!done(s),'passed through cover');
     s.a.world.obstacles.pop();draw(s,22);s.step(45);check(done(s)===1,'clear target missed');
   });
@@ -118,7 +119,7 @@ module.exports=({test,check,start,v})=>{
   test('real projectile block uses incoming direction',()=>{
     for(const z of [5,12]){
       const s=start();s.down('KeyQ');
-      s.a.launch(v(0,0,z),0,10,'arrow',s.p,null,false);s.step(24);
+      s.a.launch(s.p.pos.clone().add(v(0,0,z-9.3)),0,10,'arrow',s.p,null,false);s.step(24);
       check(s.p.hp===(z===5?97.8:90)&&!s.p.focus&&!s.a.stats.parries,'incoming arrow guard');
     }
   });

@@ -193,6 +193,8 @@ function shutter(backwards) {
 function fire(mode) {
   const c = new Check('burningPier');
   const a = c.game, h = a.hazards[0];
+  // The part opens elsewhere on the deck now. This walk keeps its own start.
+  a.player.pos.set(0, 0, 9.3); a.yaw = 0;
   const distance = () => a.player.pos.distanceTo(h.pos);
   c.key('KeyW', true);
   c.key('KeyA', true);

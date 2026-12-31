@@ -289,9 +289,9 @@
       this.drop();
       this.quad.geometry.dispose();this.quad.material.dispose();
     }
-    render(cfg){
-      const {renderer:r,camera:cam,scene}=this.w,T=window.THREE,{width,height}=r.domElement;
-      const low=cfg.quality==='performance',ao=cfg.ao==='on',haze=cfg.post!=='off'&&!low;
+    aim(cfg){
+      const r=this.w.renderer,T=window.THREE,{width,height}=r.domElement;
+      const ao=cfg.ao==='on',haze=cfg.post!=='off'&&cfg.quality!=='performance';
       const samples=cfg.aa==='hardware'?Math.min(4,r.capabilities.maxSamples):0,depth=ao||haze;
       if(!this.target||this.ms!==samples||this.depth!==depth){
         this.drop();
@@ -300,6 +300,10 @@
         this.ms=samples;this.depth=depth;
       }
       this.target.setSize(width,height);
+      return {ao,haze};
+    }
+    render(cfg){
+      const {renderer:r,camera:cam,scene}=this.w,{ao,haze}=this.aim(cfg),{width,height}=this.target;
       const u=this.u,shadows=r.shadowMap.autoUpdate;
       u.sceneColor.value=this.target.texture;u.sceneDepth.value=this.target.depthTexture;
       u.nearClip.value=cam.near;u.farClip.value=cam.far;u.pixel.value.set(1/width,1/height);
@@ -320,20 +324,23 @@
     }
   }
   // Without half-float targets the materials tone map straight to the canvas.
-  function floats(r){
-    if(r.astraFloats===undefined){
-      const gl=r.getContext();
-      r.astraFloats=!!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float'));
-    }
-    return r.astraFloats;
-  }
+  const floats=r=>AstraLight.floats(r);
   function render(w){
     if(floats(w.renderer))(w.finish??=new Finish(w)).render(w.display);
     else w.renderer.render(w.scene,w.camera);
+  }
+  // Hand every shader of a new area to the driver at once. It builds them side
+  // by side, where the first draw would wait for each in turn.
+  function prepare(w){
+    const r=w.renderer;
+    if(!r.compile||!w.display||!floats(r))return;
+    w.finish??=new Finish(w);w.finish.aim(w.display);
+    r.setRenderTarget(w.finish.target);
+    try{r.compile(w.scene,w.camera);}finally{r.setRenderTarget(null);}
   }
   function loaded(tex){
     const task=deferred.get(tex);
     if(task)texture(tex,task.level,task.max);
   }
-  window.AstraDisplay={resolve,detail,render,tiers,loaded};
+  window.AstraDisplay={resolve,detail,render,prepare,tiers,loaded};
 })();

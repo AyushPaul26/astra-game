@@ -149,8 +149,8 @@
     geo.computeVertexNormals();
     mesh(p,geo,material(key),x,y,z,1,1,1,0,rotation);
   }
-  function crane(p,x,z,dir){
-    const g=group(p,x,0,z);g.rotation.y=dir*.47;
+  function crane(p,x,z,dir,lean=0){
+    const g=group(p,x,0,z);g.rotation.set(0,dir*.47+lean*2.2,lean);
     for(const s of [-1,1]){
       strut(g,v(s*.63,0,.22),v(s*.23,3.95,0),.26);
       mesh(g,'cylinder',black,s*.56,.56,.19,.30,.15,.30);
@@ -740,6 +740,8 @@
   }
   function detail(world,p,stage,theme,r,lights){
     const dock=stage==='storm'||stage==='fire',gate=stage.startsWith('gate'),water=stage==='river';
+    // The burning harbor clears old shop rows and rope lines for its wreckage.
+    const burnt=stage==='fire'&&!!Astra3D.blaze;
     world.obstacles=[];world.loose=[];world.tethers=[];world.moored=null;
     const block=(x,z,radius,height=1.46)=>world.obstacles.push({x,z,radius,height});
     function bannerLine(ax,az,bx,bz,y){
@@ -778,7 +780,7 @@
     if(dock||gate||water){
       for(const s of [-1,1])for(let n=0;n<3;n++){
         const x=s*(dock?12.4:14.3),z=9.6-12*n+(s<0?1.4:0);
-        if(water&&n===0)continue;
+        if(water&&n===0||burnt&&(n===1||s>0&&n===2))continue;
         frontage(p,x,z,-s*Math.PI*.5,theme,(s<0||dock)?'shutters':'niche',n%2===0?3:2,dock?1.01:.96);
       }
       for(let i=0;i<4;i++)frontage(p,-22+i*13.7,-29-(i%2)*3.7,.11*Math.sin(i),theme,i%2?'shutters':'niche',3,1.04+i*.08);
@@ -803,8 +805,10 @@
           if(k<5)strut(p,v(s*3.38,.79,z),v(s*3.38,.79,z-1.32),.10,carved);
         }
       }
-      bannerLine(-10.9,5.7,11.9,-.8,5.65);
-      bannerLine(-11.9,-9.8,12.5,-12.6,5.17);
+      if(!burnt){
+        bannerLine(-10.9,5.7,11.9,-.8,5.65);
+        bannerLine(-11.9,-9.8,12.5,-12.6,5.17);
+      }
     }
     if(dock){
       for(const x of [-6.13,-2.10]){
@@ -819,15 +823,17 @@
         strut(stand,v(-.12,2.34,0),v(.81,2.58,0),.095);
         lantern(stand,.61,2.12,0,1.23,theme);block(x,z,.20);lights.unshift(v(x+.52,2.13,z));
       }
-      crane(p,-6.4,-4.4,1);block(-6.4,-4.4,.89);
-      crane(p,8.24,-12.32,-1);block(8.24,-12.32,.82);
+      crane(p,-6.4,-4.4,1,burnt?-.24:0);block(-6.4,-4.4,.89);
+      crane(p,8.24,-12.32,-1,burnt?.30:0);block(8.24,-12.32,.82);
       for(const s of [-1,1])for(let i=0;i<6;i++){
         const x=s*(8.25+.55*Math.sin(i)),z=9.4-i*4.15;
+        if(burnt&&(s<0?i<5:i!==0))continue;
         cask(p,x,0,z,.92+r()*.3);block(x,z,.48);
         if(i%2===0){cask(p,x+s*.74,0,z-.43);cask(p,x+s*.37,.76,z-.21,.81);}
       }
       // A ferry lies inside the pier opening, tied to the playable mooring.
-      const boat=group(world.dressing,-4.15,-.59,-3.95);boat.rotation.y=.18;
+      const boat=group(world.dressing,-4.15,-.59,-3.95);boat.rotation.y=burnt?-.10:.18;
+      if(burnt){world.blaze=Astra3D.blaze.dress(world,p,block,Astra3D.rng(60413));}
       const hull=[],uv=[],ix=[];
       for(let j=0;j<5;j++)for(let k=0;k<=32;k++){
         const a=k/32*TAU,h=j/4;

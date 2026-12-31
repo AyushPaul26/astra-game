@@ -68,7 +68,7 @@ def run(game,out,legacy=False):
             change('restore',dict(quality='performance',fps='0',motion=False))
             obs=data['observations']
             assert all(r['pixel']>0 and not r['error'] for r in obs.values())
-            assert [obs[k]['shadow'] for k in ('low','medium','high','ultra')]==[512,1024,1536,2048]
+            assert [obs[k]['shadow'] for k in ('low','medium','high','ultra')]==[512,1024,2048,4096]
             assert obs['ultra']['ao']==1 and obs['ultra']['ms'] and obs['ultra']['post']>0
             r=obs['reload']
             assert r['resolution']==[896,504] and r['edge']==1 and r['fov']==75 and r['shake']==0 and r['cfg']['fps']==30
