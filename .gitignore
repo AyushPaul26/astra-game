@@ -1,5 +1,6 @@
 # Built releases, recordings and scratch output stay on disk, outside history.
 /dist/
+/release-backups/
 /output/Recordings/
 /output/*.mp4
 /output/*.zip

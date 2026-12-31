@@ -105,7 +105,9 @@ document.addEventListener('DOMContentLoaded',()=>{
       key('KeyW',true);yield* step(234);key('KeyW',false);yield* step(10);key('KeyZ',false);
       yield* step(72);render('lamp');tap('KeyE');
       yield* until(()=>z.id==='bellRings',150,'light lamp');
-      yield* until(()=>z.id==='gateFight',1250,'first stroke');
+      // The recorded account of the first stroke takes longer than the caption-only performance.
+      const voiced=a.hooks.voiceLength?.('bellRings-02')>0;
+      yield* until(()=>z.id==='gateFight',voiced?1560:1250,'first stroke');
       fail(z.strokes===1&&z.lost,'shadow loss');
       yield* fight();render('sleeve');yield* walk(2.45,-8.97,.38,true);
       const pitch=.24-Math.atan2(z.target.y-pos.y-1.15,gap(pos,z.target))/1.35;
