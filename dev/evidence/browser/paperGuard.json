@@ -1,0 +1,286 @@
+{
+  "case": "paperGuard",
+  "entry": "file:///…/index.html",
+  "offline": true,
+  "browser": "158.0.8127.18",
+  "playwright": "1.65.1",
+  "log": {
+    "pageerror": [],
+    "error": [],
+    "failed": [],
+    "external": [],
+    "warning": []
+  },
+  "device": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (Intel)",
+    "context": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "webglSoftwareDetectedByGame": false,
+    "three": "128",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+  },
+  "initial": {
+    "passes": [
+      {
+        "name": "reflection",
+        "size": [
+          512,
+          288
+        ],
+        "calls": 92,
+        "triangles": 116324,
+        "points": 0,
+        "lines": 0,
+        "submitMs": 714.5
+      },
+      {
+        "name": "shadow",
+        "size": [
+          1536,
+          1536
+        ],
+        "calls": 85,
+        "triangles": 120962,
+        "points": 0,
+        "lines": 0,
+        "submitMs": 34.9
+      },
+      {
+        "name": "main",
+        "size": [
+          1580,
+          889
+        ],
+        "calls": 107,
+        "triangles": 117430,
+        "points": 185,
+        "lines": 0,
+        "submitMs": 344.6
+      }
+    ],
+    "submitMs": 1366.6,
+    "position": [
+      0,
+      0,
+      9.3
+    ],
+    "camera": [
+      1,
+      2.6036,
+      13.1072
+    ]
+  },
+  "fixedTicks": 90,
+  "cursor": "paperGuard",
+  "timeOrigin": "milliseconds after Arena.enter began",
+  "elapsedMs": 7550.8,
+  "settings": {
+    "sound": true,
+    "volume": 0.66,
+    "motion": false,
+    "cameraWide": false,
+    "difficulty": "standard",
+    "quality": "high",
+    "touch": false
+  },
+  "stage": "market",
+  "internal": [
+    1580,
+    889
+  ],
+  "canvasCss": [
+    1920,
+    1080
+  ],
+  "output": [
+    1920,
+    1080
+  ],
+  "devicePixelRatio": 1,
+  "fresh": true,
+  "camera": [
+    1,
+    2.6036,
+    13.1072
+  ],
+  "target": [
+    0.64,
+    1.54,
+    7.250000000000001
+  ],
+  "fov": 54,
+  "yaw": 0,
+  "pitch": 0.24,
+  "hud": {
+    "hero": "Mira",
+    "objective": "Pass the kitchen shutters and disperse the paper guards.",
+    "hint": "Follow the lantern to the shutter",
+    "controls": "WASDMove\nJBrass ring\nKHeavy\nShiftDodge\nQGuard\nEUse",
+    "visible": true,
+    "boss": null
+  },
+  "outcome": {
+    "kills": 0,
+    "parries": 0,
+    "hp": 100,
+    "wave": 0,
+    "active": true,
+    "death": false,
+    "complete": false
+  },
+  "events": [],
+  "rawFrames": "paperGuard-frames.json",
+  "method": {
+    "clock": "fixed 1/60 s on each app frame",
+    "timing": "performance.now() wall time at tick start and around CPU calls, including any driver waits",
+    "passes": "Camera render counters after each render. Shadow deltas before Three.js resets them.",
+    "caveat": "Main submission includes nested shadow work. No GPU timers. Load and enter excluded."
+  },
+  "lastFrame": {
+    "ms": 4851.5,
+    "passes": [
+      {
+        "name": "reflection",
+        "size": [
+          512,
+          288
+        ],
+        "calls": 91,
+        "triangles": 116516,
+        "points": 0,
+        "lines": 0,
+        "submitMs": 4.2
+      },
+      {
+        "name": "shadow",
+        "size": [
+          1536,
+          1536
+        ],
+        "calls": 72,
+        "triangles": 120338,
+        "points": 0,
+        "lines": 0,
+        "submitMs": 1.1
+      },
+      {
+        "name": "main",
+        "size": [
+          1580,
+          889
+        ],
+        "calls": 94,
+        "triangles": 116806,
+        "points": 185,
+        "lines": 0,
+        "submitMs": 5.3
+      }
+    ],
+    "loopMs": 10,
+    "arenaTime": 1.5,
+    "position": [
+      0,
+      0,
+      9.3
+    ],
+    "yaw": 0,
+    "speed": 0,
+    "hp": 100,
+    "kills": 0
+  },
+  "measured": {
+    "frames": 90,
+    "frameStartIntervalMs": {
+      "50": 36.0,
+      "95": 59.9
+    },
+    "loopMs": {
+      "50": 5.7,
+      "95": 13.6
+    },
+    "passes": {
+      "main": {
+        "count": 90,
+        "size": [
+          1580,
+          889
+        ],
+        "calls": {
+          "50": 94,
+          "95": 94
+        },
+        "triangles": {
+          "50": 116806,
+          "95": 116806
+        },
+        "points": {
+          "50": 185,
+          "95": 185
+        },
+        "lines": {
+          "50": 0,
+          "95": 0
+        },
+        "submitMs": {
+          "50": 4.8,
+          "95": 7.4
+        }
+      },
+      "reflection": {
+        "count": 30,
+        "size": [
+          512,
+          288
+        ],
+        "calls": {
+          "50": 91,
+          "95": 91
+        },
+        "triangles": {
+          "50": 116516,
+          "95": 116516
+        },
+        "points": {
+          "50": 0,
+          "95": 0
+        },
+        "lines": {
+          "50": 0,
+          "95": 0
+        },
+        "submitMs": {
+          "50": 4.6,
+          "95": 8.5
+        }
+      },
+      "shadow": {
+        "count": 90,
+        "size": [
+          1536,
+          1536
+        ],
+        "calls": {
+          "50": 72,
+          "95": 72
+        },
+        "triangles": {
+          "50": 120338,
+          "95": 120338
+        },
+        "points": {
+          "50": 0,
+          "95": 0
+        },
+        "lines": {
+          "50": 0,
+          "95": 0
+        },
+        "submitMs": {
+          "50": 1.2,
+          "95": 2
+        }
+      }
+    }
+  },
+  "status": "PASS"
+}

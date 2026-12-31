@@ -1,0 +1,127 @@
+{
+  "id": "reed-test",
+  "version": "1.0.0",
+  "file": "reed-test.glb",
+  "format": "glTF 2.0",
+  "proxy": true,
+  "source": "art/source/build-reed.cjs",
+  "creator": "ASTRA project · original procedural fixture by Codex",
+  "permission": "Created for this project. May be used, modified and distributed with ASTRA. No third-party art.",
+  "intendedUse": "Development rig only · two Drowned Armor actors in Chapter I gateFight and the local rig viewer",
+  "targets": [
+    "shade"
+  ],
+  "units": "metres",
+  "axisConversion": {
+    "up": "+Y",
+    "forward": "-Z",
+    "handedness": "right",
+    "toGame": "identity",
+    "scale": 1
+  },
+  "root": "RigRoot",
+  "skeleton": {
+    "root": "Hips",
+    "joints": [
+      "Hips",
+      "Chest",
+      "Head",
+      "Arm_L",
+      "Elbow_L",
+      "Hand_L",
+      "Thigh_L",
+      "Shin_L",
+      "Arm_R",
+      "Elbow_R",
+      "Hand_R",
+      "Thigh_R",
+      "Shin_R"
+    ]
+  },
+  "sockets": {
+    "weapon": "Weapon_R",
+    "offhand": "Offhand_L"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "clip": "idle",
+      "loop": true
+    },
+    {
+      "id": "stride",
+      "clip": "stride",
+      "loop": true
+    },
+    {
+      "id": "wind",
+      "clip": "wind",
+      "loop": false
+    },
+    {
+      "id": "strike",
+      "clip": "strike",
+      "loop": false
+    },
+    {
+      "id": "hit",
+      "clip": "hit",
+      "loop": false
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.4013715088367462,
+      2.38418573772492e-9,
+      -0.25600001215934753
+    ],
+    "max": [
+      0.4013715088367462,
+      1.909999966621399,
+      0.25600001215934753
+    ]
+  },
+  "collision": {
+    "shape": "capsule",
+    "radius": 0.34,
+    "height": 1.9,
+    "origin": "feet"
+  },
+  "materialSlots": [
+    "MAT_Reed"
+  ],
+  "textures": [
+    {
+      "name": "ReedTint",
+      "slot": "baseColor",
+      "space": "sRGB",
+      "size": [
+        8,
+        8
+      ],
+      "source": "embedded"
+    },
+    {
+      "name": "ReedSurface",
+      "slot": "metallicRoughness",
+      "space": "linear",
+      "size": [
+        8,
+        8
+      ],
+      "source": "embedded"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "mesh": "SM_Reed_LOD0",
+      "triangles": 1136
+    }
+  ],
+  "budget": {
+    "triangles": 2000,
+    "materials": 1,
+    "textureBytes": 2048
+  }
+}

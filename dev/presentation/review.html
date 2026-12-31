@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASTRA · At the red gate</title>
+<style>
+:root{color-scheme:dark;background:#09151b;color:#fff2da;font:16px/1.55 'Segoe UI',sans-serif;--gold:#eaca91;--line:#415051}
+body{max-width:1280px;margin:auto;padding:2.5% 5% 7%}
+header,.row,nav,figure>div{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:18px;border-bottom:1px solid var(--line);font:20px Georgia;letter-spacing:.18em}
+small,figcaption,header a{font:650 12px/1.5 'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--gold)}
+a{color:var(--gold);text-underline-offset:5px}
+h1,h2{font:normal clamp(34px,4.35vw,60px)/1.05 Georgia,serif;letter-spacing:-.03em;margin:.2em 0 .32em}
+h2{font-size:clamp(26px,3vw,38px);margin-top:1em}
+p{color:#bdcac9;margin:5px 0 20px;max-width:76ch}
+.lead{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(240px,1fr);gap:3.3%;align-items:center;margin:3% 0 4%}
+button{font:600 14px 'Segoe UI',sans-serif;cursor:pointer;padding:10px 15px;border:1px solid #6b746e;background:none;color:#fff2da}
+button[aria-pressed=true],button:hover{background:var(--gold);color:#09151b}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+video,img{width:100%;display:block;aspect-ratio:16/9;background:black}
+video{margin-bottom:14px}
+nav{justify-content:flex-start;gap:6px}
+aside{border-left:1px solid var(--line);padding-left:10%}
+aside a{display:block;padding:8px 0}
+section{border-top:1px solid var(--line);padding:14px 0 0}
+.pair,.beats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 32px}
+.beats{grid-template-columns:repeat(3,1fr)}
+figure{margin:0;min-width:0}
+figcaption{margin:0 0 6px}
+footer{margin-top:32px;border-top:1px solid var(--line);padding:1em 0}
+@media(max-width:850px){.lead,.pair,.beats{grid-template-columns:1fr;gap:16px}aside{padding:0;border:none}body{padding:4%}}
+</style>
+<header>ASTRA <small>The Bell of Two Shores</small><a href="@PACKAGE@/Astra-PC-Stage-11.zip">Offline game ZIP</a></header>
+<main>
+<div class="lead"><div><video playsinline preload="metadata" controls src="@COMBAT@/Gate.mp4" poster="@COMBAT@/frame-272.png"></video>
+<div class="row"><nav id="motion"><button aria-pressed="false">Quiet walk</button><button aria-pressed="true">Guided fight</button><button id="beats">Two knocks</button></nav><small>720p · 30 fps recording</small></div></div>
+<aside><small>Chapter I &nbsp; / &nbsp; PC review</small><h1>At the red gate</h1>
+<p id="description">Follow the defence of the children, the sleeve pin and Arun’s reply. Guidance is set to Always visible.</p>
+<a href="@DEVICES@/bindings.png">Keyboard and mouse bindings</a>
+<a href="@PAD@/controls.png">Gamepad layout</a>
+<a href="@DEVICES@/pulse.png">Chapter VI touch pulse</a>
+<a href="@VIEWS@/gateFight271-large-2560.png">Ultrawide with large captions</a>
+</aside></div>
+<section><small>Matching camera and input</small><h2>Where the prompts appear</h2>
+<nav id="frames"></nav>
+<div class="pair"><figure><figcaption>Previous build</figcaption><a><img alt="Previous gameplay view"></a></figure>
+<figure><figcaption>Contextual HUD</figcaption><a><img alt="Contextual HUD at the same moment"></a></figure></div></section>
+<section><h2>The signal with sound off</h2><p>Both knocks and the answering scrape from a continuous muted run. Select any frame to inspect the full view.</p>
+<div class="beats">
+<figure><figcaption>01 &nbsp; First knock</figcaption><img src="@MUTED@/muted-@BEAT0@.png" alt="First knock caption"></figure>
+<figure><figcaption>02 &nbsp; Second knock</figcaption><img src="@MUTED@/muted-@BEAT1@.png" alt="Second knock caption"></figure>
+<figure><figcaption>03 &nbsp; Answer</figcaption><img src="@MUTED@/muted-@BEAT2@.png" alt="Arun answers with a scrape"></figure>
+</div></section>
+<footer><p>Captured from the offline game with a scheduled simulation clock. Live performance and physical controller compatibility remain unmeasured. The controller run used a simulated standard Gamepad API device. The audio contains original effects and no recorded dialogue.</p>
+<a href="../../../dev/presentation/evidence/verification.json">Verification data</a></footer>
+</main>
+<script>
+const video=document.querySelector('video'),desc=document.querySelector('#description'),original=desc.textContent;
+const motion=document.querySelector('#motion'),frames=document.querySelector('#frames');
+const choose=(nav,b)=>nav.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===b));
+motion.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+  choose(motion,b);
+  desc.textContent=i===0?'A seven-second walk from Hurry, with the gameplay HUD hidden.':i===1?original:'The empty sleeve jerks. Two knocks ask if Arun is there. He replies with a scrape.';
+  const src=i===0?'@WALK@/Walk.mp4':'@COMBAT@/Gate.mp4';
+  if(video.getAttribute('src')!==src){video.removeAttribute('poster');video.src=src;}
+  video.currentTime=i===2?@KNOCK@:0;video.play().catch(()=>{});
+});
+for(const [label,key] of [['Hurry','arrival255'],['Gangway','arrival863'],['Lamp','arrival1740'],['First wave','gateFight240'],['Guard','gateFight271'],['Sleeve','twoKnocks59']]){
+  const button=document.createElement('button');
+  button.textContent=label;
+  button.onclick=()=>{choose(frames,button);document.querySelectorAll('.pair a').forEach((a,i)=>{
+    a.href=(i?'@VIEWS@/':'@BEFORE@/')+key+'.png';a.firstChild.src=a.href;
+  });};
+  frames.append(button);
+}
+frames.children[4].click();
+document.querySelectorAll('.beats img').forEach(img=>{
+ const a=document.createElement('a');a.href=img.src;img.replaceWith(a);a.append(img);
+});
+</script></html>

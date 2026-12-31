@@ -1,0 +1,522 @@
+{
+  "stage": 16,
+  "scope": "Chapter III only",
+  "result": "PARTIAL",
+  "firstTimePlayer": null,
+  "performance": null,
+  "files": {
+    "README.md": "b4f0b7d420084dacf0e3a23191fb4d47687a972502c6766e691e757a5578f554",
+    "style.css": "fc893861a0b04cd97e90bdcf2a96f80da67acbdd30147f56610378be2a0e4c1c",
+    "index.html": "38f16f20bbd68ff77de6b297c1b2beaa65ee185c926bdb38c73542e00eb8cf9f",
+    "dev/saves/control.py": "268cc4e12df4d1b93bcb171619feee37982a6cc16f1c6cc605ba389791e51acb",
+    "dev/combat/run.cjs": "f78bbfc04d4630bde1fcc6ed74798fbac6bd32f7b3ebc1bfc3b7ebea43f6f007",
+    "engine/kitchen.js": "cd41a306f2d14c37f16575142a5ca8b78339ae2e0d7a6ec1f08aa9ee5dad4d48",
+    "engine/market.js": "d9acdcc9bd2f73046db080e14128e61f2b3df94190a8f759f8bbb4c496aa37b6",
+    "engine/actors.js": "8d8f1e64ebd040ee90030c7c2a5ba876a91cccd8e68c45d347451f771ac8e812",
+    "engine/app.js": "e0b311f9c17d3d48a8284a360f08a2fa62068024532b67ce1aba5581d4f76640",
+    "engine/arena.js": "996699a32642eaa9e179c8b91c9ce30adee4ce4eb87edc7cb10a02a38c9e3aab",
+    "engine/world.js": "4eb71c6eb06a069ea31059a51ac888abf339f1fd452b4994ae947e653839f238",
+    "engine/presentation.js": "d1e8c9ee0d970c8a33726b704e91329b74edaec269b5357b6cf57a69036ba093",
+    "engine/story.js": "3424b0e399ef4380cb29c756e011951fe6f0406b738db885699f354b85ada17a",
+    "engine/save.js": "7712f28006abf6a21b5cdefa102faadf0f18efc9d7b9d0b5e8f0dcdeebde5d67",
+    "dev/market/browser.py": "1567e39b43d9e0112e58594ba3b7ad2e225fb0f438dc29a2d6cea07736fc436e",
+    "dev/market/build.py": "8e78dcda3620f268634cf4a11eef8678d078718cc970e03582a6b9fa18ec7b33",
+    "dev/market/data.cjs": "4c19f5ae2e538b7ffb37902faada59c35ccae1940a9bc63183f0111ed6a73e65",
+    "dev/market/kitchen.cjs": "c1243fcce91b688651915820b345179f68cb80a51356c5a7f274377140a8dfee",
+    "dev/market/live.py": "788ebb2900f483966d32c89f53006aa9d68fe7f03658ba79dfc14d08b5c4fdaf",
+    "dev/market/mira.cjs": "1f8428767d5ab86c5fcd7ab97174e116c1767208508cbc023a976b40807816bf",
+    "dev/market/observe.md": "28b28e343a02409231cda7b2bc02bbcbd3552cfff05b3a393cbc77e0310e2a1f",
+    "dev/market/pre-market.zip": "7279905e0938197a45df0a338c8106a079ab517fc54836e375171c0f0f1d5654",
+    "dev/market/ring.cjs": "b7ec1a20e23f74632dbbdaf88dd1bdea236f4d2b974bfe1426d11bdb0d44279b",
+    "dev/market/route.cjs": "b449c06aefb25ff665739bcd6c02a544a5beb504f11d4a2b19085ccd015779c0",
+    "dev/market/trial.js": "3ecf6198af4a87a9d96ef5f66a7b853021df4bd3089abd9e4737e2d6f481fc1b",
+    "dev/market/trial.py": "4d6a23e69ac67eda3ccbb22575e2a3671aad57e1e64bbb53d91efdfc2768b7c2"
+  },
+  "node": "v24.11.1",
+  "tests": [
+    "ok 1 - The legacy route still traverses the original 50 nodes and nine legal paths",
+    "ok 2 - All eight checkpoints support legacy migration, v2 Continue, fallback and import for either crews choice",
+    "ok 3 - All six matching orders preserve partial placements and hints through reload and export",
+    "ok 4 - Only valid Chapter III progress may replace a saved checkpoint",
+    "ok 5 - Seven unobstructed stations meet the same distance and facing test as player prompts",
+    "ok 6 - A capsule can complete the kitchen alley loop in both directions",
+    "ok 7 - Shutter sides, counter, shelves, safe and canal stop people, ring traces and the camera",
+    "ok 8 - The intact shutter retracts the orbit camera and blocks a throw until smoke crosses",
+    "ok 9 - The same room can reset its door and its visual state and unload into the legacy market",
+    "# {\"meshes\":91,\"triangles\":167646,\"boxes\":25,\"method\":\"CPU scene inventory, all world meshes before Mira spawns\"}",
+    "ok 10 - Market Mira has an independent fitted rig, and the Chapter I cameo still uses the original actor",
+    "# {\"triangles\":37008,\"vertices\":24969,\"materialGroups\":3,\"bodyBytes\":1919940}",
+    "ok 11 - The ring follows the hand. The drape clears the throwing wrist in sampled poses",
+    "ok 12 - A turn trails down the braid. Smoke resolves to the original material and the supporting feet",
+    "# {\"firstLinkTick\":4,\"finalLinkTick\":37,\"returnHeight\":-2.220446049250313e-16}",
+    "ok 13 - The free palm covers the blank pendant, including a direct skip to its concealed state",
+    "ok 14 - A thrown ring strikes the closed shutter and returns to the brass grip",
+    "# {\"frames\":53,\"blocked\":0,\"max\":7.087310614183731}",
+    "ok 15 - The safe stops the throw before it crosses the metal door",
+    "# {\"frames\":24,\"blocked\":0,\"max\":3.284791901390887}",
+    "ok 16 - Mira moves behind the jamb while the ring is outside and receives it around cover",
+    "# {\"frames\":78,\"blocked\":22,\"max\":11.000911612275708}",
+    "# tests 16",
+    "# pass 16",
+    "# fail 0"
+  ],
+  "route": {
+    "mode": "Standard, 60 Hz Arena input, choices via API, menu reading time excluded",
+    "key": [
+      "Cricket",
+      "Auntie Pickle",
+      "shell clip"
+    ],
+    "results": [
+      "PASS 012 1427 ticks 18 checkpoints",
+      "PASS 021 1620 ticks 18 checkpoints",
+      "PASS 102 1392 ticks 18 checkpoints",
+      "PASS 120 1618 ticks 18 checkpoints",
+      "PASS 201 1637 ticks 18 checkpoints",
+      "PASS 210 1622 ticks 18 checkpoints",
+      "PASS safe reached without attacking"
+    ],
+    "input": "tmp/market/package-e_9eo8au/input.json",
+    "runs": [
+      {
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "avoid": false,
+        "kills": 2,
+        "time": 1427,
+        "cutoff": 1080,
+        "boundaries": 18
+      },
+      {
+        "order": [
+          0,
+          2,
+          1
+        ],
+        "avoid": false,
+        "kills": 2,
+        "time": 1620,
+        "cutoff": 1273,
+        "boundaries": 18
+      },
+      {
+        "order": [
+          1,
+          0,
+          2
+        ],
+        "avoid": false,
+        "kills": 2,
+        "time": 1392,
+        "cutoff": 1045,
+        "boundaries": 18
+      },
+      {
+        "order": [
+          1,
+          2,
+          0
+        ],
+        "avoid": false,
+        "kills": 2,
+        "time": 1618,
+        "cutoff": 1271,
+        "boundaries": 18
+      },
+      {
+        "order": [
+          2,
+          0,
+          1
+        ],
+        "avoid": false,
+        "kills": 2,
+        "time": 1637,
+        "cutoff": 1290,
+        "boundaries": 18
+      },
+      {
+        "order": [
+          2,
+          1,
+          0
+        ],
+        "avoid": false,
+        "kills": 2,
+        "time": 1622,
+        "cutoff": 1275,
+        "boundaries": 18
+      },
+      {
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "avoid": true,
+        "kills": 0,
+        "time": 947,
+        "cutoff": 765,
+        "boundaries": 18
+      }
+    ]
+  },
+  "offlineBrowser": {
+    "final": {
+      "cursor": "reckoning",
+      "choices": {
+        "crews": true
+      },
+      "record": {
+        "kills": 9,
+        "parries": 1,
+        "retries": 0
+      }
+    },
+    "errors": [],
+    "controlCamera": [
+      1,
+      2.6036,
+      13.167200000000001
+    ]
+  },
+  "extract": {
+    "size": 23764900,
+    "sha256": "15e0882daa5558a2008389e21be70434dfc1be5201ed9dba3a96c97eb8d651cd",
+    "errors": [],
+    "final": {
+      "cursor": "reckoning",
+      "choices": {
+        "crews": true
+      },
+      "record": {
+        "kills": 9,
+        "parries": 1,
+        "retries": 0
+      }
+    },
+    "start": "opening",
+    "entries": 110,
+    "manifest": "tmp/market/package-e_9eo8au/package.json"
+  },
+  "clip": {
+    "events": [
+      {
+        "t": 4.266,
+        "event": "arrival",
+        "x": 0,
+        "z": 9.3,
+        "sim": 0,
+        "kills": 0,
+        "hp": 100,
+        "passed": false,
+        "away": false
+      },
+      {
+        "t": 5.672,
+        "event": "a released",
+        "x": -2.9041027667615547,
+        "z": 9.3,
+        "sim": 1.4333333333333331,
+        "kills": 0,
+        "hp": 100,
+        "passed": false,
+        "away": false
+      },
+      {
+        "t": 6.047,
+        "event": "e",
+        "x": -3.2067605973580817,
+        "z": 9.3,
+        "sim": 1.7999999999999985,
+        "kills": 0,
+        "hp": 100,
+        "passed": false,
+        "away": false
+      },
+      {
+        "t": 7.391,
+        "event": "Escape",
+        "x": -3.2067605973580817,
+        "z": 9.3,
+        "sim": 1.7999999999999985,
+        "kills": 0,
+        "hp": 100,
+        "passed": false,
+        "away": false
+      },
+      {
+        "t": 7.828,
+        "event": "d released",
+        "x": -0.4265235704231688,
+        "z": 9.3,
+        "sim": 2.2333333333333303,
+        "kills": 0,
+        "hp": 100,
+        "passed": false,
+        "away": false
+      },
+      {
+        "t": 9.407,
+        "event": "w released",
+        "x": -0.12368445742328854,
+        "z": 2.3362476376003345,
+        "sim": 3.816666666666658,
+        "kills": 0,
+        "hp": 100,
+        "passed": false,
+        "away": false
+      },
+      {
+        "t": 9.938,
+        "event": "Shift",
+        "x": -0.1236844574212428,
+        "z": 1.7356651138471564,
+        "sim": 4.34999999999999,
+        "kills": 0,
+        "hp": 100,
+        "passed": false,
+        "away": false
+      },
+      {
+        "t": 10.672,
+        "event": "j",
+        "x": -0.1236844574212428,
+        "z": -2.284328515986882,
+        "sim": 4.966666666666654,
+        "kills": 0,
+        "hp": 100,
+        "passed": true,
+        "away": false
+      },
+      {
+        "t": 11.297,
+        "event": "j",
+        "x": -0.1236844574212428,
+        "z": -2.284543368366135,
+        "sim": 5.586666666666653,
+        "kills": 1,
+        "hp": 100,
+        "passed": true,
+        "away": false
+      },
+      {
+        "t": 12.922,
+        "event": "caught",
+        "x": -0.1236844574212428,
+        "z": -2.284543368366135,
+        "sim": 7.173333333333314,
+        "kills": 2,
+        "hp": 100,
+        "passed": true,
+        "away": false
+      }
+    ],
+    "errors": [],
+    "webm": "tmp/market/live-0gw3jjbg/crossing.webm",
+    "capture": "1280x720 25 fps VP9, Standard, muted, real time"
+  },
+  "priorSuite": {
+    "evidence": "tmp/saves/checks-je4zvkuv/results.json",
+    "checks": [
+      {
+        "name": "control",
+        "command": "python -B dev/saves/control.py",
+        "exit": 0
+      },
+      {
+        "name": "node",
+        "command": "node --test --test-reporter=tap dev/saves/storage.cjs dev/saves/routes.cjs dev/saves/port.cjs",
+        "exit": 0,
+        "tests": [
+          "1 - Hurry to debt publishes resumable checkpoints with one lamp, bell, two knocks and one scrape",
+          "2 - Skip on either side of the first stroke saves a completed stroke exactly once",
+          "3 - Standing still in wave two causes a death and Retry restores the wave, lamp and prior kills",
+          "4 - Only decided, boolean flags enter the next chapter",
+          "5 - All 15 playable nodes still equip the correct hero and weapon in Arena.enter",
+          "6 - The 50-node graph retains nine legal paths and three blocked Shared combinations after reload",
+          "7 - Earlier legacy checkpoints remove future decisions and late inventory, preserving lifetime endings",
+          "8 - A clean profile has no Continue or unlocks and defaults to Story",
+          "9 - Legacy migration keeps exact originals, real choices, unlocks, bindings and accessibility",
+          "10 - Legacy low maps to Performance, malformed settings fall back per field",
+          "11 - Bad legacy records cannot introduce choices, invalid numbers or bogus unlocks",
+          "12 - Legacy inherited names and unknown nodes cannot manufacture a Continue",
+          "13 - Truncated story still allows valid settings and raw recovery",
+          "14 - Wave-two and post-scrape checkpoints round trip through migration, disk and import",
+          "15 - A malformed port cannot persist impossible facing, duplicate signals or late flags",
+          "16 - Denied browser storage getter and denied reads stay playable without a false save",
+          "17 - A first failed write leaves an empty title checkpoint and allows a portable export",
+          "18 - The first confirmed save remains recoverable if its primary becomes unreadable",
+          "19 - Quota failure or silent dropped writes never move the durable checkpoint",
+          "20 - In-memory edits and caller-owned copies cannot contaminate saved state",
+          "21 - Failure to rotate the previous record blocks a destructive replacement",
+          "22 - A failed publish preserves both Continue and the prior recovery slot",
+          "23 - An old tab cannot replace a newer Continue and can export its own run",
+          "24 - Truncated, wrong-version and invalid-node primaries recover the previous valid record",
+          "25 - Migration stops before replacing progress when the backup or main write fails",
+          "26 - Re-run the original migration after a broken migration without a player profile",
+          "27 - Invalid imports leave the existing campaign and every stored string untouched"
+        ],
+        "observations": [
+          "15 original boundaries committed, exported, imported and re-entered through Arena",
+          "Standard wave two, fatal blow at tick 1080, defeat finished at 1129",
+          "Subtest: The 50-node graph retains nine legal paths and three blocked Shared combinations after reload",
+          "{\"crews\":false,\"testimony\":false,\"legal\":[\"Keeper\",\"Silence\"],\"sharedBlocked\":true}",
+          "{\"crews\":false,\"testimony\":true,\"legal\":[\"Keeper\",\"Silence\"],\"sharedBlocked\":true}",
+          "{\"crews\":true,\"testimony\":false,\"legal\":[\"Keeper\",\"Silence\"],\"sharedBlocked\":true}",
+          "{\"crews\":true,\"testimony\":true,\"legal\":[\"Keeper\",\"Shared\",\"Silence\"],\"sharedBlocked\":false}",
+          "117 node boundaries committed, reloaded and imported. Graph walk only."
+        ]
+      },
+      {
+        "name": "browser",
+        "command": "python -Bu dev/saves/browser.py",
+        "exit": 0,
+        "runtime": "Chromium 158.0.8127.18 offline 1280x720",
+        "cases": [
+          {
+            "name": "Denied storage stays session-only, warns through navigation and still exports"
+          },
+          {
+            "name": "Failed publish keeps Continue at Chapter II until a verified retry saves Chapter III",
+            "caption": "Saved at Chapter II · Fire on the Water"
+          },
+          {
+            "name": "Download, reject, cancel, failed replace, successful merge, restore and explicit preferences import"
+          },
+          {
+            "name": "Broken migration rolls back from the raw legacy backup in a disposable browser profile"
+          },
+          {
+            "name": "Final choice, ending and confirmed New Story",
+            "flags": {
+              "crews": false,
+              "testimony": false
+            },
+            "shared": false
+          },
+          {
+            "name": "Final choice, ending and confirmed New Story",
+            "flags": {
+              "crews": false,
+              "testimony": true
+            },
+            "shared": false
+          },
+          {
+            "name": "Final choice, ending and confirmed New Story",
+            "flags": {
+              "crews": true,
+              "testimony": false
+            },
+            "shared": false
+          },
+          {
+            "name": "Final choice, ending and confirmed New Story",
+            "flags": {
+              "crews": true,
+              "testimony": true
+            },
+            "shared": true
+          },
+          {
+            "name": "Replay restart, simulated completion, chapter end, in-world skip and early return leave Continue intact"
+          },
+          {
+            "name": "Delayed death and duplicate completion during real loading, lamp skip then full page reload"
+          },
+          {
+            "name": "Replay-only Shared unlock survives reload while Continue retains the tower choice and tally"
+          },
+          {
+            "name": "Defeat, Retry and reload preserve wave two and count exactly one campaign retry"
+          },
+          {
+            "name": "E at the rail transfers the gate tally once and drops the resident snapshot despite late callbacks"
+          }
+        ]
+      },
+      {
+        "name": "regression",
+        "command": "python -Bu dev/slice/check.py",
+        "exit": 0,
+        "suites": [
+          {
+            "node": [
+              "--check",
+              "engine/arena.js"
+            ],
+            "exit": 0
+          },
+          {
+            "node": [
+              "--check",
+              "engine/port.js"
+            ],
+            "exit": 0
+          },
+          {
+            "node": [
+              "--check",
+              "engine/app.js"
+            ],
+            "exit": 0
+          },
+          {
+            "node": [
+              "--check",
+              "dev/slice/live.js"
+            ],
+            "exit": 0
+          },
+          {
+            "node": [
+              "dev/slice/checkpoint-review/check.cjs"
+            ],
+            "exit": 0
+          },
+          {
+            "node": [
+              "dev/slice/checkpoint-review/cases.cjs"
+            ],
+            "exit": 0
+          },
+          {
+            "node": [
+              "dev/presentation/actions.cjs"
+            ],
+            "exit": 0
+          },
+          {
+            "node": [
+              "dev/resident/route.cjs"
+            ],
+            "exit": 0
+          },
+          {
+            "node": [
+              "dev/exchange/check.cjs"
+            ],
+            "exit": 0
+          },
+          {
+            "node": [
+              "dev/combat/run.cjs"
+            ],
+            "exit": 0
+          }
+        ]
+      }
+    ],
+    "changedSinceThatRun": [],
+    "combat": {
+      "total": 78,
+      "failed": [],
+      "source": "tmp/combat-runs/run-pAbs4i/report.json"
+    }
+  },
+  "rollbackVerifiedFiles": 130
+}

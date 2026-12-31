@@ -1,0 +1,2062 @@
+{
+  "stage": 17,
+  "acceptance": "PASS on stated technical checks",
+  "artApproval": null,
+  "hardwarePerformance": null,
+  "files": {
+    "index.html": "59403fd9b3747fab1ba3b604ae0c74a64014a36337012e149810106579abffbb",
+    "README.md": "7d2e64befef73d259afd07bc4df0f4b2ae5f331f51b3b47a35437ebdb465e2cc",
+    "engine/app.js": "5b8740662fdabbdd6910401c7a09b31da05a11178556fdcd04923cbca7cdceb3",
+    "engine/arena.js": "607763c5ebabcfbd855b3323dd73cba808a9c6a6ee480ae630d662d1e545d3f5",
+    "engine/hall.js": "8ecf14d01fdd4bf59a738acb1cb003972edf961468072a547e56d273d2769db1",
+    "engine/actors.js": "3eb4666c9ffe73581de6dfb262d020d9a8e71439780ef00fbc7b9e67256f9d84",
+    "engine/places.js": "3e7f2f5a1e57adef6e5f313cf9e58cf5c130f412038be405dd6809c1dcc4390b",
+    "engine/world.js": "1da06553a128ac95336703d6c1674098c30d9698aa48f5938ff038f891426a97",
+    "engine/story.js": "31bd6253b5e898634b85d6613f2e64af68e22538593e04b12d61e17af89d811d",
+    "engine/presentation.js": "421782c3ef8a58a1f1b4c0f8a1cbd035c5ddb9b21140e0c2674dfd445de8cc9a",
+    "dev/market/build.py": "2e04b172c6481c988b22ce230247275b67a046d6e61c9c1b565fea49228ee29f",
+    "dev/market/browser.py": "67348458859f543b5589640fd4d742d15bb499734dfc04d8665c1ff10df4c340",
+    "dev/saves/control.py": "4c300279266cb1d74872e0b00d5bfbe9662fc4a16ef497dfae1f6f85ae574613",
+    "dev/combat/play.cjs": "1cfbdb7194b08041875a2ec2d511b4318f6fd9cd09c6ddaeedb004f4bd287c59",
+    "dev/combat/run.cjs": "4892e8ed162b3af741804e8565639b2e77f0df91bd6aeca8e1749a3e54829e65",
+    "dev/hall/branches.cjs": "584d5e8adb6a67f7690115a00e0c767fb25b3d6c7f5f672bdd4251967d6de8ac",
+    "dev/hall/build.py": "8986e83246b853a2f97d2b8fde8c34b4c45f17d3b3414dd2e0fbf5be36211b0d",
+    "dev/hall/drive.cjs": "66d600d3d96c6866d558acd62bd5cbde3a8bf1336773dd4e79d05a6af12d09fa",
+    "dev/hall/fight.cjs": "dd652ca532483787df2dc2fdba575d7c26e448ebd4808764ce5770ac1a201770",
+    "dev/hall/live.py": "c02ba307e6afd48486ad0c7a5553e6547b20df1ae9083cdd4037af73432f35c6",
+    "dev/hall/pre-hall.zip": "1be70d8d75417254440aad0ed62da4146defabef84db7839dec076e3130a228c",
+    "dev/hall/review.py": "4edb56f4916ac7a7159af008ada5a3f327b32d0f502f674f045237cf207396f8",
+    "dev/hall/room.cjs": "21727359f3557958c4218d1aabcb0f73bfd69a229a99828663ce14b860dba153",
+    "dev/hall/route.cjs": "0a458e27c780fa7b45ff7f442823d1c8c5a50190cb64d1a193ce27286c45ef88",
+    "dev/hall/teacher.cjs": "c49474cab84cb5a2285e682ad4b5c075fac86c863b95d01165be6eec7a6b2ad7"
+  },
+  "testCommand": "node --test --test-reporter=tap dev/hall/room.cjs dev/hall/teacher.cjs dev/hall/fight.cjs dev/hall/branches.cjs",
+  "checks": [
+    "ok 1 - Public and signed branches publish once, reload and reach lowTide with their own items",
+    "# {\"crews\":false,\"testimony\":false,\"path\":[\"reckoning\",\"duel\",\"keyConfession\",\"testimony\",\"signed\",\"lowTide\"],\"gear\":{\"hero\":\"Arun\",\"kit\":\"naginata\",\"bow\":true,\"astra\":false,\"ledger\":true,\"tokens\":43,\"roll\":true,\"seal\":true,\"confession\":true,\"gateKey\":true,\"gateOrder\":true}}",
+    "# {\"crews\":false,\"testimony\":true,\"path\":[\"reckoning\",\"duel\",\"keyConfession\",\"testimony\",\"escort\",\"escortDone\",\"lowTide\"],\"gear\":{\"hero\":\"Arun\",\"kit\":\"naginata\",\"bow\":true,\"astra\":false,\"ledger\":true,\"tokens\":43,\"roll\":true,\"seal\":true,\"confession\":false,\"gateKey\":true,\"gateOrder\":false}}",
+    "# {\"crews\":true,\"testimony\":false,\"path\":[\"reckoning\",\"duel\",\"keyConfession\",\"testimony\",\"signed\",\"lowTide\"],\"gear\":{\"hero\":\"Arun\",\"kit\":\"naginata\",\"bow\":true,\"astra\":false,\"ledger\":true,\"tokens\":43,\"roll\":true,\"seal\":true,\"confession\":true,\"gateKey\":true,\"gateOrder\":true}}",
+    "# {\"crews\":true,\"testimony\":true,\"path\":[\"reckoning\",\"duel\",\"keyConfession\",\"testimony\",\"escort\",\"escortDone\",\"lowTide\"],\"gear\":{\"hero\":\"Arun\",\"kit\":\"naginata\",\"bow\":true,\"astra\":false,\"ledger\":true,\"tokens\":43,\"roll\":true,\"seal\":true,\"confession\":false,\"gateKey\":true,\"gateOrder\":false}}",
+    "ok 2 - Legacy Continue derives decisions from the hall checkpoint and rejects contradictory imports",
+    "ok 3 - Contextual HUD shows the duel tell, remaps input, keeps the cord count and reports archer danger",
+    "ok 4 - A fresh duel presents three cords and no body damage on held, released bow shots",
+    "ok 5 - Escort has one living unarmed witness and one hostile wave. Abandoning the stair fails",
+    "ok 6 - Close check against a repeated slash · parry",
+    "ok 7 - Close check against a repeated slash · backstep",
+    "ok 8 - Close check against a repeated slash · repeat",
+    "ok 9 - Deflect, interrupt the drawn thrust, and lose a draw before release with explicit reasons",
+    "ok 10 - An unused opening closes. Pausing cannot spend it or restart a held guard",
+    "ok 11 - The solid desk interrupts a waist-high blade line in both directions",
+    "ok 12 - duel stationary five-of-thirty L and fresh Retry",
+    "ok 13 - escort stationary five-of-thirty L and fresh Retry",
+    "ok 14 - Reach the back of the desk from KeyA and draw Tomoe around it",
+    "ok 15 - Reach the back of the desk from KeyD and draw Tomoe around it",
+    "ok 16 - The desk stops a capsule from four directions and permits both loops",
+    "ok 17 - Both sides of the escort deploy without spawn correction. The ledge is reachable in either lane",
+    "ok 18 - Navigation finds an aisle from behind the desk and all the way up and down",
+    "ok 19 - Treads support feet, camera and projectile sweeps. Side walls prevent escape",
+    "ok 20 - Reset restores one ledger and hides the loose key. Other rooms unload both",
+    "# {\"meshes\":51,\"triangles\":37150,\"colliders\":11,\"points\":15,\"method\":\"World CPU inventory, no fighters\"}",
+    "ok 21 - The teacher owns the hall skeleton, equipment and laces without replacing her earlier cameo",
+    "# {\"triangles\":36526,\"vertices\":24457,\"materialGroups\":4,\"bodyBytes\":1882232}",
+    "ok 22 - Rear elbow and hand lead the shaft. Measured contacts agree with the rendered steel and ferrule",
+    "# {\"sweep\":{\"lead\":[0.17490568212600463,0.0899999999999998,0],\"base\":[-0.05904258010572416,1.4406550197363923,-1.7564984749917207],\"tip\":[-0.056790062011262465,1.471004313909132,-2.4259234868529824]},\"thrust\":{\"lead\":[0.16052969289790903,0.08600000000000001,0],\"base\":[0.0005153321777250364,1.3298875989277594,-2.2279766182721903],\"tip\":[0.03346622807210767,1.3371474525186449,-2.897243032329848]},\"check\":{\"lead\":[0.2672980354424798,0.14599999999999988,0],\"base\":[-0.10580384254710067,1.2891552234352255,-0.6770025218219726],\"tip\":[0.1116021083809031,1.1681586404130184,-1.3866492504116565]}}",
+    "ok 23 - Both hands remain on one staff through all measured turns, attacks and the player handoff",
+    "# {\"samples\":1358,\"maxGripErrorMetres\":1.159106867033638e-15}",
+    "ok 24 - Interrupted actions return from their live poses. Surrender drops the staff and opens the marked hand",
+    "# tests 24",
+    "# pass 24",
+    "# fail 0"
+  ],
+  "fixedClock": "60 Hz Arena.input only. No edits to position or damage. Full input tapes record key edges, pointer deltas, sound and toast events.",
+  "wins": {
+    "standard-parry": {
+      "tape": "tmp/hall/package-ogguw_dl/standard-parry.json",
+      "id": "duel",
+      "difficulty": "standard",
+      "result": "complete",
+      "ticks": 634,
+      "seconds": 10.5667,
+      "arenaSeconds": 10.2967,
+      "hp": 100,
+      "kills": 0,
+      "shots": 0,
+      "slams": 0,
+      "exposures": 0,
+      "markers": 0,
+      "parries": 3,
+      "phases": [
+        [
+          0,
+          "rest",
+          "sweep",
+          3,
+          6.2,
+          0,
+          100
+        ],
+        [
+          28,
+          "seek",
+          "sweep",
+          3,
+          6.15,
+          0,
+          100
+        ],
+        [
+          105,
+          "wind",
+          "sweep",
+          3,
+          2.43,
+          0,
+          100
+        ],
+        [
+          159,
+          "strike",
+          "sweep",
+          3,
+          2.43,
+          0,
+          100
+        ],
+        [
+          170,
+          "open",
+          "sweep",
+          3,
+          2.43,
+          1,
+          100
+        ],
+        [
+          198,
+          "recover",
+          "sweep",
+          2,
+          1.03,
+          1,
+          100
+        ],
+        [
+          251,
+          "wind",
+          "thrust",
+          2,
+          2.32,
+          1,
+          100
+        ],
+        [
+          300,
+          "open",
+          "thrust",
+          2,
+          2.32,
+          2,
+          100
+        ],
+        [
+          327,
+          "recover",
+          "thrust",
+          1,
+          1.02,
+          2,
+          100
+        ],
+        [
+          380,
+          "wind",
+          "sweep",
+          1,
+          2.3,
+          2,
+          100
+        ],
+        [
+          434,
+          "strike",
+          "sweep",
+          1,
+          2.3,
+          2,
+          100
+        ],
+        [
+          445,
+          "open",
+          "sweep",
+          1,
+          2.3,
+          3,
+          100
+        ],
+        [
+          475,
+          "surrender",
+          "sweep",
+          0,
+          0.93,
+          3,
+          100
+        ]
+      ],
+      "final": {
+        "captainAlive": true,
+        "cords": 0
+      },
+      "replay": true
+    },
+    "standard-feet": {
+      "tape": "tmp/hall/package-ogguw_dl/standard-feet.json",
+      "id": "duel",
+      "difficulty": "standard",
+      "result": "complete",
+      "ticks": 653,
+      "seconds": 10.8833,
+      "arenaSeconds": 10.7333,
+      "hp": 100,
+      "kills": 0,
+      "shots": 0,
+      "slams": 0,
+      "exposures": 0,
+      "markers": 0,
+      "parries": 0,
+      "phases": [
+        [
+          0,
+          "rest",
+          "sweep",
+          3,
+          6.2,
+          0,
+          100
+        ],
+        [
+          28,
+          "seek",
+          "sweep",
+          3,
+          6.15,
+          0,
+          100
+        ],
+        [
+          105,
+          "wind",
+          "sweep",
+          3,
+          2.43,
+          0,
+          100
+        ],
+        [
+          159,
+          "strike",
+          "sweep",
+          3,
+          0.92,
+          0,
+          100
+        ],
+        [
+          184,
+          "open",
+          "sweep",
+          3,
+          0.9,
+          0,
+          100
+        ],
+        [
+          195,
+          "recover",
+          "sweep",
+          2,
+          0.9,
+          0,
+          100
+        ],
+        [
+          248,
+          "wind",
+          "thrust",
+          2,
+          2.32,
+          0,
+          100
+        ],
+        [
+          297,
+          "strike",
+          "thrust",
+          2,
+          2.81,
+          0,
+          100
+        ],
+        [
+          319,
+          "open",
+          "thrust",
+          2,
+          2.56,
+          0,
+          100
+        ],
+        [
+          347,
+          "recover",
+          "thrust",
+          1,
+          1.02,
+          0,
+          100
+        ],
+        [
+          400,
+          "wind",
+          "sweep",
+          1,
+          2.32,
+          0,
+          100
+        ],
+        [
+          454,
+          "strike",
+          "sweep",
+          1,
+          0.91,
+          0,
+          100
+        ],
+        [
+          479,
+          "open",
+          "sweep",
+          1,
+          0.89,
+          0,
+          100
+        ],
+        [
+          494,
+          "surrender",
+          "sweep",
+          0,
+          0.89,
+          0,
+          100
+        ]
+      ],
+      "final": {
+        "captainAlive": true,
+        "cords": 0
+      },
+      "replay": true
+    },
+    "standard-escort": {
+      "tape": "tmp/hall/package-ogguw_dl/standard-escort.json",
+      "id": "escort",
+      "difficulty": "standard",
+      "result": "complete",
+      "ticks": 476,
+      "seconds": 7.9333,
+      "arenaSeconds": 7.7233,
+      "hp": 96,
+      "kills": 3,
+      "shots": 0,
+      "slams": 0,
+      "exposures": 0,
+      "markers": 0,
+      "parries": 0,
+      "phases": [
+        [
+          0,
+          0,
+          -12,
+          100
+        ],
+        [
+          3,
+          0,
+          -13,
+          100
+        ],
+        [
+          51,
+          0,
+          -14,
+          100
+        ],
+        [
+          78,
+          1,
+          -14,
+          100
+        ],
+        [
+          94,
+          1,
+          -15,
+          100
+        ],
+        [
+          137,
+          1,
+          -16,
+          88
+        ],
+        [
+          196,
+          2,
+          -16,
+          92
+        ],
+        [
+          202,
+          3,
+          -16,
+          96
+        ],
+        [
+          230,
+          3,
+          -17,
+          96
+        ],
+        [
+          271,
+          3,
+          -18,
+          96
+        ],
+        [
+          311,
+          3,
+          -19,
+          96
+        ],
+        [
+          352,
+          3,
+          -20,
+          96
+        ],
+        [
+          393,
+          3,
+          -21,
+          96
+        ],
+        [
+          434,
+          3,
+          -22,
+          96
+        ]
+      ],
+      "final": {
+        "landing": [
+          4.84,
+          1.44,
+          -21.88
+        ]
+      },
+      "replay": true
+    },
+    "story-parry": {
+      "tape": "tmp/hall/package-ogguw_dl/story-parry.json",
+      "id": "duel",
+      "difficulty": "story",
+      "result": "complete",
+      "ticks": 691,
+      "seconds": 11.5167,
+      "arenaSeconds": 11.2467,
+      "hp": 100,
+      "kills": 0,
+      "shots": 0,
+      "slams": 0,
+      "exposures": 0,
+      "markers": 0,
+      "parries": 3,
+      "phases": [
+        [
+          0,
+          "rest",
+          "sweep",
+          3,
+          6.2,
+          0,
+          100
+        ],
+        [
+          28,
+          "seek",
+          "sweep",
+          3,
+          6.15,
+          0,
+          100
+        ],
+        [
+          105,
+          "wind",
+          "sweep",
+          3,
+          2.43,
+          0,
+          100
+        ],
+        [
+          179,
+          "strike",
+          "sweep",
+          3,
+          2.43,
+          0,
+          100
+        ],
+        [
+          190,
+          "open",
+          "sweep",
+          3,
+          2.43,
+          1,
+          100
+        ],
+        [
+          217,
+          "recover",
+          "sweep",
+          2,
+          1.06,
+          1,
+          100
+        ],
+        [
+          270,
+          "wind",
+          "thrust",
+          2,
+          2.31,
+          1,
+          100
+        ],
+        [
+          337,
+          "open",
+          "thrust",
+          2,
+          2.31,
+          2,
+          100
+        ],
+        [
+          364,
+          "recover",
+          "thrust",
+          1,
+          1.01,
+          2,
+          100
+        ],
+        [
+          417,
+          "wind",
+          "sweep",
+          1,
+          2.32,
+          2,
+          100
+        ],
+        [
+          491,
+          "strike",
+          "sweep",
+          1,
+          2.32,
+          2,
+          100
+        ],
+        [
+          502,
+          "open",
+          "sweep",
+          1,
+          2.32,
+          3,
+          100
+        ],
+        [
+          532,
+          "surrender",
+          "sweep",
+          0,
+          0.95,
+          3,
+          100
+        ]
+      ],
+      "final": {
+        "captainAlive": true,
+        "cords": 0
+      },
+      "replay": true
+    },
+    "story-feet": {
+      "tape": "tmp/hall/package-ogguw_dl/story-feet.json",
+      "id": "duel",
+      "difficulty": "story",
+      "result": "complete",
+      "ticks": 710,
+      "seconds": 11.8333,
+      "arenaSeconds": 11.6833,
+      "hp": 100,
+      "kills": 0,
+      "shots": 0,
+      "slams": 0,
+      "exposures": 0,
+      "markers": 0,
+      "parries": 0,
+      "phases": [
+        [
+          0,
+          "rest",
+          "sweep",
+          3,
+          6.2,
+          0,
+          100
+        ],
+        [
+          28,
+          "seek",
+          "sweep",
+          3,
+          6.15,
+          0,
+          100
+        ],
+        [
+          105,
+          "wind",
+          "sweep",
+          3,
+          2.43,
+          0,
+          100
+        ],
+        [
+          179,
+          "strike",
+          "sweep",
+          3,
+          0.9,
+          0,
+          100
+        ],
+        [
+          204,
+          "open",
+          "sweep",
+          3,
+          0.9,
+          0,
+          100
+        ],
+        [
+          215,
+          "recover",
+          "sweep",
+          2,
+          0.9,
+          0,
+          100
+        ],
+        [
+          268,
+          "wind",
+          "thrust",
+          2,
+          2.32,
+          0,
+          100
+        ],
+        [
+          335,
+          "strike",
+          "thrust",
+          2,
+          2.84,
+          0,
+          100
+        ],
+        [
+          357,
+          "open",
+          "thrust",
+          2,
+          2.56,
+          0,
+          100
+        ],
+        [
+          385,
+          "recover",
+          "thrust",
+          1,
+          0.97,
+          0,
+          100
+        ],
+        [
+          438,
+          "wind",
+          "sweep",
+          1,
+          2.32,
+          0,
+          100
+        ],
+        [
+          512,
+          "strike",
+          "sweep",
+          1,
+          0.89,
+          0,
+          100
+        ],
+        [
+          537,
+          "open",
+          "sweep",
+          1,
+          0.89,
+          0,
+          100
+        ],
+        [
+          551,
+          "surrender",
+          "sweep",
+          0,
+          0.89,
+          0,
+          100
+        ]
+      ],
+      "final": {
+        "captainAlive": true,
+        "cords": 0
+      },
+      "replay": true
+    },
+    "story-escort": {
+      "tape": "tmp/hall/package-ogguw_dl/story-escort.json",
+      "id": "escort",
+      "difficulty": "story",
+      "result": "complete",
+      "ticks": 487,
+      "seconds": 8.1167,
+      "arenaSeconds": 7.8867,
+      "hp": 100,
+      "kills": 3,
+      "shots": 0,
+      "slams": 0,
+      "exposures": 0,
+      "markers": 0,
+      "parries": 0,
+      "phases": [
+        [
+          0,
+          0,
+          -12,
+          100
+        ],
+        [
+          3,
+          0,
+          -13,
+          100
+        ],
+        [
+          51,
+          0,
+          -14,
+          100
+        ],
+        [
+          78,
+          1,
+          -14,
+          100
+        ],
+        [
+          94,
+          1,
+          -15,
+          100
+        ],
+        [
+          137,
+          1,
+          -16,
+          100
+        ],
+        [
+          207,
+          2,
+          -16,
+          100
+        ],
+        [
+          212,
+          3,
+          -16,
+          100
+        ],
+        [
+          241,
+          3,
+          -17,
+          100
+        ],
+        [
+          282,
+          3,
+          -18,
+          100
+        ],
+        [
+          323,
+          3,
+          -19,
+          100
+        ],
+        [
+          363,
+          3,
+          -20,
+          100
+        ],
+        [
+          404,
+          3,
+          -21,
+          100
+        ],
+        [
+          445,
+          3,
+          -22,
+          100
+        ]
+      ],
+      "final": {
+        "landing": [
+          4.84,
+          1.44,
+          -21.88
+        ]
+      },
+      "replay": true
+    }
+  },
+  "stationary": [
+    {
+      "node": "gateFight",
+      "result": "death",
+      "tick": 870,
+      "time": 14.5,
+      "arenaTime": 14.5,
+      "hp": 0,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 1,
+      "position": [
+        0.42325,
+        0,
+        12.65
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0,
+      "openingTicks": [],
+      "openingCount": 0,
+      "releaseAttempts": 29
+    },
+    {
+      "node": "duel",
+      "result": "death",
+      "tick": 689,
+      "time": 11.48333,
+      "arenaTime": 11.48333,
+      "hp": 0,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 1,
+      "position": [
+        0,
+        0,
+        -2.37558
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0,
+      "openingTicks": [],
+      "openingCount": 0,
+      "releaseAttempts": 23
+    },
+    {
+      "node": "escort",
+      "result": "death",
+      "tick": 1111,
+      "time": 18.51667,
+      "arenaTime": 18.51667,
+      "hp": 0,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 1,
+      "position": [
+        2.9719,
+        0,
+        -11.14589
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0,
+      "openingTicks": [],
+      "openingCount": 0,
+      "releaseAttempts": 37
+    },
+    {
+      "node": "stairs",
+      "result": "death",
+      "tick": 890,
+      "time": 14.83333,
+      "arenaTime": 14.83333,
+      "hp": 0,
+      "focus": 35,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 1,
+      "position": [
+        0.4445,
+        0,
+        12.65
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0,
+      "openingTicks": [],
+      "openingCount": 0,
+      "releaseAttempts": 30
+    },
+    {
+      "node": "oniFight",
+      "result": "death",
+      "tick": 1146,
+      "time": 19.1,
+      "arenaTime": 19.1,
+      "hp": 0,
+      "focus": 35,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 0,
+      "position": [
+        0,
+        0,
+        7.62506
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 1.55,
+      "openingTicks": [
+        120,
+        366,
+        612,
+        858,
+        1104
+      ],
+      "openingCount": 5,
+      "releaseAttempts": 39
+    }
+  ],
+  "regressions": {
+    "results": "tmp/saves/checks-m415hgj6/results.json",
+    "checks": [
+      {
+        "name": "control",
+        "command": "python -B dev/saves/control.py",
+        "exit": 0
+      },
+      {
+        "name": "node",
+        "command": "node --test --test-reporter=tap dev/saves/storage.cjs dev/saves/routes.cjs dev/saves/port.cjs",
+        "exit": 0,
+        "tests": [
+          "1 - Hurry to debt publishes resumable checkpoints with one lamp, bell, two knocks and one scrape",
+          "2 - Skip on either side of the first stroke saves a completed stroke exactly once",
+          "3 - Standing still in wave two causes a death and Retry restores the wave, lamp and prior kills",
+          "4 - Only decided, boolean flags enter the next chapter",
+          "5 - All 15 playable nodes still equip the correct hero and weapon in Arena.enter",
+          "6 - The 50-node graph retains nine legal paths and three blocked Shared combinations after reload",
+          "7 - Earlier legacy checkpoints remove future decisions and late inventory, preserving lifetime endings",
+          "8 - A clean profile has no Continue or unlocks and defaults to Story",
+          "9 - Legacy migration keeps exact originals, real choices, unlocks, bindings and accessibility",
+          "10 - Legacy low maps to Performance, malformed settings fall back per field",
+          "11 - Bad legacy records cannot introduce choices, invalid numbers or bogus unlocks",
+          "12 - Legacy inherited names and unknown nodes cannot manufacture a Continue",
+          "13 - Truncated story still allows valid settings and raw recovery",
+          "14 - Wave-two and post-scrape checkpoints round trip through migration, disk and import",
+          "15 - A malformed port cannot persist impossible facing, duplicate signals or late flags",
+          "16 - Denied browser storage getter and denied reads stay playable without a false save",
+          "17 - A first failed write leaves an empty title checkpoint and allows a portable export",
+          "18 - The first confirmed save remains recoverable if its primary becomes unreadable",
+          "19 - Quota failure or silent dropped writes never move the durable checkpoint",
+          "20 - In-memory edits and caller-owned copies cannot contaminate saved state",
+          "21 - Failure to rotate the previous record blocks a destructive replacement",
+          "22 - A failed publish preserves both Continue and the prior recovery slot",
+          "23 - An old tab cannot replace a newer Continue and can export its own run",
+          "24 - Truncated, wrong-version and invalid-node primaries recover the previous valid record",
+          "25 - Migration stops before replacing progress when the backup or main write fails",
+          "26 - Re-run the original migration after a broken migration without a player profile",
+          "27 - Invalid imports leave the existing campaign and every stored string untouched"
+        ],
+        "observations": [
+          "15 original boundaries committed, exported, imported and re-entered through Arena",
+          "Standard wave two, fatal blow at tick 1080, defeat finished at 1129",
+          "Subtest: The 50-node graph retains nine legal paths and three blocked Shared combinations after reload",
+          "{\"crews\":false,\"testimony\":false,\"legal\":[\"Keeper\",\"Silence\"],\"sharedBlocked\":true}",
+          "{\"crews\":false,\"testimony\":true,\"legal\":[\"Keeper\",\"Silence\"],\"sharedBlocked\":true}",
+          "{\"crews\":true,\"testimony\":false,\"legal\":[\"Keeper\",\"Silence\"],\"sharedBlocked\":true}",
+          "{\"crews\":true,\"testimony\":true,\"legal\":[\"Keeper\",\"Shared\",\"Silence\"],\"sharedBlocked\":false}",
+          "117 node boundaries committed, reloaded and imported. Graph walk only."
+        ]
+      },
+      {
+        "name": "browser",
+        "command": "python -Bu dev/saves/browser.py",
+        "exit": 0,
+        "runtime": "Chromium 158.0.8127.18 offline 1280x720",
+        "cases": [
+          {
+            "name": "Denied storage stays session-only, warns through navigation and still exports"
+          },
+          {
+            "name": "Failed publish keeps Continue at Chapter II until a verified retry saves Chapter III",
+            "caption": "Saved at Chapter II · Fire on the Water"
+          },
+          {
+            "name": "Download, reject, cancel, failed replace, successful merge, restore and explicit preferences import"
+          },
+          {
+            "name": "Broken migration rolls back from the raw legacy backup in a disposable browser profile"
+          },
+          {
+            "name": "Final choice, ending and confirmed New Story",
+            "flags": {
+              "crews": false,
+              "testimony": false
+            },
+            "shared": false
+          },
+          {
+            "name": "Final choice, ending and confirmed New Story",
+            "flags": {
+              "crews": false,
+              "testimony": true
+            },
+            "shared": false
+          },
+          {
+            "name": "Final choice, ending and confirmed New Story",
+            "flags": {
+              "crews": true,
+              "testimony": false
+            },
+            "shared": false
+          },
+          {
+            "name": "Final choice, ending and confirmed New Story",
+            "flags": {
+              "crews": true,
+              "testimony": true
+            },
+            "shared": true
+          },
+          {
+            "name": "Replay restart, simulated completion, chapter end, in-world skip and early return leave Continue intact"
+          },
+          {
+            "name": "Delayed death and duplicate completion during real loading, lamp skip then full page reload"
+          },
+          {
+            "name": "Replay-only Shared unlock survives reload while Continue retains the tower choice and tally"
+          },
+          {
+            "name": "Defeat, Retry and reload preserve wave two and count exactly one campaign retry"
+          },
+          {
+            "name": "E at the rail transfers the gate tally once and drops the resident snapshot despite late callbacks"
+          }
+        ]
+      },
+      {
+        "name": "regression",
+        "command": "python -Bu dev/slice/check.py",
+        "exit": 0,
+        "suites": [
+          {
+            "node": [
+              "--check",
+              "engine/arena.js"
+            ],
+            "exit": 0
+          },
+          {
+            "node": [
+              "--check",
+              "engine/port.js"
+            ],
+            "exit": 0
+          },
+          {
+            "node": [
+              "--check",
+              "engine/app.js"
+            ],
+            "exit": 0
+          },
+          {
+            "node": [
+              "--check",
+              "dev/slice/live.js"
+            ],
+            "exit": 0
+          },
+          {
+            "node": [
+              "dev/slice/checkpoint-review/check.cjs"
+            ],
+            "exit": 0
+          },
+          {
+            "node": [
+              "dev/slice/checkpoint-review/cases.cjs"
+            ],
+            "exit": 0
+          },
+          {
+            "node": [
+              "dev/presentation/actions.cjs"
+            ],
+            "exit": 0
+          },
+          {
+            "node": [
+              "dev/resident/route.cjs"
+            ],
+            "exit": 0
+          },
+          {
+            "node": [
+              "dev/exchange/check.cjs"
+            ],
+            "exit": 0
+          },
+          {
+            "node": [
+              "dev/combat/run.cjs"
+            ],
+            "exit": 0
+          }
+        ]
+      }
+    ],
+    "combat": "tmp/combat-runs/run-GtEsxz/report.json",
+    "cases": 78,
+    "failed": []
+  },
+  "package": {
+    "manifest": "tmp/hall/package-ogguw_dl/package.json",
+    "sha256": "dce2302d9c908b9e494c65429fd2d0c76c36f4abf16e2ada0bd71a9473738861",
+    "size": 23781946,
+    "errors": [],
+    "traces": {
+      "after": {
+        "phase": "seek",
+        "t": 0.16666666666666666,
+        "move": "sweep",
+        "cords": 3,
+        "camera": [
+          1,
+          2.6036,
+          -0.6328
+        ],
+        "landing": null,
+        "hp": 100
+      },
+      "sweep": {
+        "phase": "wind",
+        "t": 0.703703703703704,
+        "move": "sweep",
+        "cords": 3,
+        "camera": [
+          2.039999999903433,
+          2.6036,
+          -1.1527999645068623
+        ],
+        "landing": null,
+        "hp": 100
+      },
+      "contact": {
+        "phase": "strike",
+        "t": 0.36585365853658536,
+        "move": "sweep",
+        "cords": 3,
+        "camera": [
+          2.039999999999717,
+          2.6036,
+          -1.1527999994497198
+        ],
+        "landing": null,
+        "hp": 100
+      },
+      "open": {
+        "phase": "open",
+        "t": 0.11267605633802816,
+        "move": "sweep",
+        "cords": 3,
+        "camera": [
+          2.039999999999989,
+          2.6036,
+          -1.7970065647288296
+        ],
+        "landing": null,
+        "hp": 100
+      },
+      "reset": {
+        "phase": "recover",
+        "t": 0.6944444444444446,
+        "move": "sweep",
+        "cords": 2,
+        "camera": [
+          2.039999999999999,
+          2.6036,
+          -2.685969179871705
+        ],
+        "landing": null,
+        "hp": 100
+      },
+      "thrust": {
+        "phase": "wind",
+        "t": 0.7613168724279838,
+        "move": "thrust",
+        "cords": 2,
+        "camera": [
+          2.0399999999999996,
+          2.6036,
+          -2.685969179871712
+        ],
+        "landing": null,
+        "hp": 100
+      },
+      "loose": {
+        "phase": "surrender",
+        "t": 0.07051282051282051,
+        "move": "sweep",
+        "cords": 0,
+        "camera": [
+          1.6568577991753664,
+          2.183714577353499,
+          -6.434691870985793
+        ],
+        "landing": null,
+        "hp": 100
+      },
+      "drop": {
+        "phase": "surrender",
+        "t": 0.564102564102564,
+        "move": "sweep",
+        "cords": 0,
+        "camera": [
+          1.278777782807887,
+          1.6983340675106127,
+          -6.886322981416862
+        ],
+        "landing": null,
+        "hp": 100
+      },
+      "palm": {
+        "phase": "surrender",
+        "t": 0.9294871794871781,
+        "move": "sweep",
+        "cords": 0,
+        "camera": [
+          1.270532444745118,
+          1.6819535671773498,
+          -6.931697797756629
+        ],
+        "landing": null,
+        "hp": 100
+      },
+      "inside": {
+        "phase": "strike",
+        "t": 0.36585365853658536,
+        "move": "sweep",
+        "cords": 3,
+        "camera": [
+          2.039999999999717,
+          2.6036,
+          -2.6807146366474126
+        ],
+        "landing": null,
+        "hp": 100
+      },
+      "sidestep": {
+        "phase": "strike",
+        "t": 0.46296296296296297,
+        "move": "thrust",
+        "cords": 2,
+        "camera": [
+          3.668674331933105,
+          2.6036,
+          -2.681768652682788
+        ],
+        "landing": null,
+        "hp": 100
+      },
+      "stairs": {
+        "phase": "rest",
+        "t": NaN,
+        "move": "sweep",
+        "cords": 3,
+        "camera": [
+          5.736203739613862,
+          2.6036,
+          -12.052532111455207
+        ],
+        "landing": [
+          4.84,
+          0,
+          -12.65719233935359
+        ],
+        "hp": 100
+      },
+      "hold": {
+        "phase": "rest",
+        "t": NaN,
+        "move": "sweep",
+        "cords": 3,
+        "camera": [
+          5.868552621846261,
+          2.601964814709773,
+          -13.295519518384848
+        ],
+        "landing": [
+          4.84,
+          0,
+          -14.598906672527296
+        ],
+        "hp": 100
+      },
+      "move": {
+        "phase": "rest",
+        "t": NaN,
+        "move": "sweep",
+        "cords": 3,
+        "camera": [
+          3.585879583714929,
+          2.5921950874204067,
+          -12.722137069427621
+        ],
+        "landing": [
+          4.84,
+          0,
+          -16.811476891582632
+        ],
+        "hp": 96
+      },
+      "landing": {
+        "phase": "rest",
+        "t": NaN,
+        "move": "sweep",
+        "cords": 3,
+        "camera": [
+          3.5715698556417603,
+          2.6035999999803225,
+          -12.655966993875563
+        ],
+        "landing": [
+          4.84,
+          1.44,
+          -21.5643799761065
+        ],
+        "hp": 96
+      }
+    },
+    "runtime": "158.0.8127.18",
+    "controlCamera": [
+      1,
+      2.6036,
+      13.167200000000001
+    ],
+    "signed": {
+      "campaign": {
+        "cursor": "lowTide",
+        "choices": {
+          "crews": true,
+          "testimony": false
+        },
+        "record": {
+          "kills": 7,
+          "parries": 4,
+          "retries": 0
+        }
+      },
+      "items": {
+        "hero": "Arun",
+        "kit": "naginata",
+        "bow": true,
+        "astra": false,
+        "ledger": true,
+        "tokens": 43,
+        "roll": true,
+        "seal": true,
+        "confession": true,
+        "gateKey": true,
+        "gateOrder": true
+      }
+    },
+    "public": {
+      "campaign": {
+        "cursor": "lowTide",
+        "choices": {
+          "crews": true,
+          "testimony": true
+        },
+        "record": {
+          "kills": 10,
+          "parries": 1,
+          "retries": 0
+        }
+      },
+      "items": {
+        "hero": "Arun",
+        "kit": "naginata",
+        "bow": true,
+        "astra": false,
+        "ledger": true,
+        "tokens": 43,
+        "roll": true,
+        "seal": true,
+        "confession": false,
+        "gateKey": true,
+        "gateOrder": false
+      }
+    }
+  },
+  "live": {
+    "tmp/hall/live-97jjjl7h/captain.webm": {
+      "sha256": "8042d5106afc3d99390322e1d83afabfafc81e1b2c7e434860ab453f63d4d82a",
+      "recording": {
+        "events": [
+          {
+            "seconds": 3.39,
+            "event": "duel",
+            "time": 0,
+            "t": 0,
+            "phase": "rest",
+            "move": "sweep",
+            "health": 100,
+            "cords": 3,
+            "parries": 0
+          },
+          {
+            "seconds": 6.015,
+            "event": "q down",
+            "time": 2.633333333333329,
+            "t": 0.9814814814814826,
+            "phase": "wind",
+            "move": "sweep",
+            "health": 100,
+            "cords": 3,
+            "parries": 0
+          },
+          {
+            "seconds": 6.234,
+            "event": "q up",
+            "time": 2.839999999999995,
+            "t": 0.004694835680751174,
+            "phase": "open",
+            "move": "sweep",
+            "health": 100,
+            "cords": 3,
+            "parries": 1
+          },
+          {
+            "seconds": 6.234,
+            "event": "w down",
+            "time": 2.839999999999995,
+            "t": 0.004694835680751174,
+            "phase": "open",
+            "move": "sweep",
+            "health": 100,
+            "cords": 3,
+            "parries": 1
+          },
+          {
+            "seconds": 6.469,
+            "event": "w up",
+            "time": 3.043333333333328,
+            "t": 0.14788732394366194,
+            "phase": "open",
+            "move": "sweep",
+            "health": 100,
+            "cords": 3,
+            "parries": 1
+          },
+          {
+            "seconds": 6.469,
+            "event": "j",
+            "time": 3.043333333333328,
+            "t": 0.14788732394366194,
+            "phase": "open",
+            "move": "sweep",
+            "health": 100,
+            "cords": 3,
+            "parries": 1
+          },
+          {
+            "seconds": 8.265,
+            "event": "q down",
+            "time": 4.793333333333323,
+            "t": 0.9053497942386838,
+            "phase": "wind",
+            "move": "thrust",
+            "health": 100,
+            "cords": 2,
+            "parries": 1
+          },
+          {
+            "seconds": 8.344,
+            "event": "q up",
+            "time": 4.876666666666656,
+            "t": 0,
+            "phase": "open",
+            "move": "thrust",
+            "health": 100,
+            "cords": 2,
+            "parries": 2
+          },
+          {
+            "seconds": 8.359,
+            "event": "w down",
+            "time": 4.883333333333323,
+            "t": 0.004694835680751174,
+            "phase": "open",
+            "move": "thrust",
+            "health": 100,
+            "cords": 2,
+            "parries": 2
+          },
+          {
+            "seconds": 8.594,
+            "event": "w up",
+            "time": 5.06999999999999,
+            "t": 0.13615023474178403,
+            "phase": "open",
+            "move": "thrust",
+            "health": 100,
+            "cords": 2,
+            "parries": 2
+          },
+          {
+            "seconds": 8.594,
+            "event": "j",
+            "time": 5.086666666666656,
+            "t": 0.14788732394366194,
+            "phase": "open",
+            "move": "thrust",
+            "health": 100,
+            "cords": 2,
+            "parries": 2
+          },
+          {
+            "seconds": 8.625,
+            "event": "j",
+            "time": 5.1199999999999894,
+            "t": 0.17136150234741782,
+            "phase": "open",
+            "move": "thrust",
+            "health": 100,
+            "cords": 2,
+            "parries": 2
+          },
+          {
+            "seconds": 10.562,
+            "event": "q down",
+            "time": 7.003333333333317,
+            "t": 0.9814814814814826,
+            "phase": "wind",
+            "move": "sweep",
+            "health": 100,
+            "cords": 1,
+            "parries": 2
+          },
+          {
+            "seconds": 10.765,
+            "event": "q up",
+            "time": 7.203333333333316,
+            "t": 0,
+            "phase": "open",
+            "move": "sweep",
+            "health": 100,
+            "cords": 1,
+            "parries": 3
+          },
+          {
+            "seconds": 10.765,
+            "event": "w down",
+            "time": 7.203333333333316,
+            "t": 0,
+            "phase": "open",
+            "move": "sweep",
+            "health": 100,
+            "cords": 1,
+            "parries": 3
+          },
+          {
+            "seconds": 11.0,
+            "event": "w up",
+            "time": 7.39666666666665,
+            "t": 0.13615023474178403,
+            "phase": "open",
+            "move": "sweep",
+            "health": 100,
+            "cords": 1,
+            "parries": 3
+          },
+          {
+            "seconds": 11.015,
+            "event": "j",
+            "time": 7.413333333333316,
+            "t": 0.14788732394366194,
+            "phase": "open",
+            "move": "sweep",
+            "health": 100,
+            "cords": 1,
+            "parries": 3
+          },
+          {
+            "seconds": 11.031,
+            "event": "j",
+            "time": 7.429999999999983,
+            "t": 0.15962441314553988,
+            "phase": "open",
+            "move": "sweep",
+            "health": 100,
+            "cords": 1,
+            "parries": 3
+          }
+        ],
+        "errors": []
+      },
+      "video": {
+        "streams": [
+          {
+            "codec_name": "vp9",
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "25/1"
+          }
+        ],
+        "format": {
+          "duration": "15.280000"
+        }
+      }
+    },
+    "tmp/hall/live-7khnjtwm/captain.webm": {
+      "sha256": "0b968aa5bf3660b0e1f56345bd92e6026e977c53991c2213af66e58e1ca5281b",
+      "recording": {
+        "events": [
+          {
+            "seconds": 10.64,
+            "event": "duel",
+            "time": 0,
+            "t": 0,
+            "phase": "rest",
+            "move": "sweep",
+            "health": 100,
+            "cords": 3,
+            "parries": 0,
+            "landing": null,
+            "kills": 0
+          },
+          {
+            "seconds": 13.906,
+            "event": "q down",
+            "time": 2.749999999999995,
+            "t": 0.24390243902439024,
+            "phase": "strike",
+            "move": "sweep",
+            "health": 100,
+            "cords": 3,
+            "parries": 0,
+            "landing": null,
+            "kills": 0
+          },
+          {
+            "seconds": 14.078,
+            "event": "q up",
+            "time": 2.8933333333333286,
+            "t": 0.04225352112676056,
+            "phase": "open",
+            "move": "sweep",
+            "health": 100,
+            "cords": 3,
+            "parries": 1,
+            "landing": null,
+            "kills": 0
+          },
+          {
+            "seconds": 14.109,
+            "event": "w down",
+            "time": 2.9099999999999953,
+            "t": 0.05399061032863849,
+            "phase": "open",
+            "move": "sweep",
+            "health": 100,
+            "cords": 3,
+            "parries": 1,
+            "landing": null,
+            "kills": 0
+          },
+          {
+            "seconds": 14.359,
+            "event": "w up",
+            "time": 3.1433333333333278,
+            "t": 0.21830985915492954,
+            "phase": "open",
+            "move": "sweep",
+            "health": 100,
+            "cords": 3,
+            "parries": 1,
+            "landing": null,
+            "kills": 0
+          },
+          {
+            "seconds": 14.453,
+            "event": "j",
+            "time": 3.259999999999994,
+            "t": 0.30046948356807507,
+            "phase": "open",
+            "move": "sweep",
+            "health": 100,
+            "cords": 3,
+            "parries": 1,
+            "landing": null,
+            "kills": 0
+          },
+          {
+            "seconds": 16.25,
+            "event": "q down",
+            "time": 5.009999999999989,
+            "t": 0.9876543209876553,
+            "phase": "wind",
+            "move": "thrust",
+            "health": 100,
+            "cords": 2,
+            "parries": 1,
+            "landing": null,
+            "kills": 0
+          },
+          {
+            "seconds": 16.344,
+            "event": "q up",
+            "time": 5.053333333333323,
+            "t": 0.018779342723004695,
+            "phase": "open",
+            "move": "thrust",
+            "health": 100,
+            "cords": 2,
+            "parries": 2,
+            "landing": null,
+            "kills": 0
+          },
+          {
+            "seconds": 16.422,
+            "event": "w down",
+            "time": 5.103333333333323,
+            "t": 0.05399061032863849,
+            "phase": "open",
+            "move": "thrust",
+            "health": 100,
+            "cords": 2,
+            "parries": 2,
+            "landing": null,
+            "kills": 0
+          },
+          {
+            "seconds": 16.578,
+            "event": "w up",
+            "time": 5.303333333333322,
+            "t": 0.1948356807511737,
+            "phase": "open",
+            "move": "thrust",
+            "health": 100,
+            "cords": 2,
+            "parries": 2,
+            "landing": null,
+            "kills": 0
+          },
+          {
+            "seconds": 16.609,
+            "event": "j",
+            "time": 5.319999999999989,
+            "t": 0.20657276995305163,
+            "phase": "open",
+            "move": "thrust",
+            "health": 100,
+            "cords": 2,
+            "parries": 2,
+            "landing": null,
+            "kills": 0
+          },
+          {
+            "seconds": 18.703,
+            "event": "q down",
+            "time": 7.369999999999982,
+            "t": 0.36585365853658536,
+            "phase": "strike",
+            "move": "sweep",
+            "health": 100,
+            "cords": 1,
+            "parries": 2,
+            "landing": null,
+            "kills": 0
+          },
+          {
+            "seconds": 18.765,
+            "event": "q up",
+            "time": 7.416666666666649,
+            "t": 0.009389671361502348,
+            "phase": "open",
+            "move": "sweep",
+            "health": 100,
+            "cords": 1,
+            "parries": 3,
+            "landing": null,
+            "kills": 0
+          },
+          {
+            "seconds": 18.859,
+            "event": "w down",
+            "time": 7.479999999999983,
+            "t": 0.05399061032863849,
+            "phase": "open",
+            "move": "sweep",
+            "health": 100,
+            "cords": 1,
+            "parries": 3,
+            "landing": null,
+            "kills": 0
+          },
+          {
+            "seconds": 19.062,
+            "event": "w up",
+            "time": 7.696666666666649,
+            "t": 0.20657276995305163,
+            "phase": "open",
+            "move": "sweep",
+            "health": 100,
+            "cords": 1,
+            "parries": 3,
+            "landing": null,
+            "kills": 0
+          },
+          {
+            "seconds": 19.156,
+            "event": "j",
+            "time": 7.779999999999982,
+            "t": 0.26525821596244126,
+            "phase": "open",
+            "move": "sweep",
+            "health": 100,
+            "cords": 1,
+            "parries": 3,
+            "landing": null,
+            "kills": 0
+          },
+          {
+            "seconds": 24.859,
+            "event": "escort",
+            "time": 0.05,
+            "t": NaN,
+            "phase": "rest",
+            "move": "sweep",
+            "health": 100,
+            "cords": 3,
+            "parries": 0,
+            "landing": [
+              4.84,
+              0,
+              -12.500346179468163
+            ],
+            "kills": 0
+          },
+          {
+            "seconds": 25.078,
+            "event": "w down",
+            "time": 0.2833333333333333,
+            "t": NaN,
+            "phase": "rest",
+            "move": "sweep",
+            "health": 100,
+            "cords": 3,
+            "parries": 0,
+            "landing": [
+              4.84,
+              0,
+              -12.769355403886607
+            ],
+            "kills": 0
+          },
+          {
+            "seconds": 25.344,
+            "event": "w up",
+            "time": 0.5833333333333335,
+            "t": NaN,
+            "phase": "rest",
+            "move": "sweep",
+            "health": 100,
+            "cords": 3,
+            "parries": 0,
+            "landing": [
+              4.84,
+              0,
+              -13.202805464012295
+            ],
+            "kills": 0
+          },
+          {
+            "seconds": 25.359,
+            "event": "k",
+            "time": 0.6000000000000002,
+            "t": NaN,
+            "phase": "rest",
+            "move": "sweep",
+            "health": 100,
+            "cords": 3,
+            "parries": 0,
+            "landing": [
+              4.84,
+              0,
+              -13.227244734583966
+            ],
+            "kills": 0
+          },
+          {
+            "seconds": 26.484,
+            "event": "j",
+            "time": 1.6233333333333324,
+            "t": NaN,
+            "phase": "rest",
+            "move": "sweep",
+            "health": 100,
+            "cords": 3,
+            "parries": 0,
+            "landing": [
+              4.84,
+              0,
+              -14.731209730859856
+            ],
+            "kills": 0
+          },
+          {
+            "seconds": 27.656,
+            "event": "k",
+            "time": 2.3699999999999966,
+            "t": NaN,
+            "phase": "rest",
+            "move": "sweep",
+            "health": 88,
+            "cords": 3,
+            "parries": 0,
+            "landing": [
+              4.84,
+              0,
+              -15.32512695306471
+            ],
+            "kills": 0
+          },
+          {
+            "seconds": 28.562,
+            "event": "j",
+            "time": 3.2099999999999946,
+            "t": NaN,
+            "phase": "rest",
+            "move": "sweep",
+            "health": 92,
+            "cords": 3,
+            "parries": 0,
+            "landing": [
+              4.84,
+              0,
+              -15.814974439846244
+            ],
+            "kills": 1
+          },
+          {
+            "seconds": 29.265,
+            "event": "k",
+            "time": 3.833333333333327,
+            "t": NaN,
+            "phase": "rest",
+            "move": "sweep",
+            "health": 96,
+            "cords": 3,
+            "parries": 0,
+            "landing": [
+              4.84,
+              0,
+              -16.30475185101814
+            ],
+            "kills": 2
+          }
+        ],
+        "errors": []
+      },
+      "video": {
+        "streams": [
+          {
+            "codec_name": "vp9",
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "25/1"
+          }
+        ],
+        "format": {
+          "duration": "34.000000"
+        }
+      }
+    }
+  },
+  "manualPlaytester": null
+}

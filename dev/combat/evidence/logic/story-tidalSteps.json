@@ -1,0 +1,158 @@
+{
+  "id": "tidalSteps",
+  "difficulty": "story",
+  "result": "complete",
+  "ticks": 291,
+  "seconds": 4.85,
+  "arenaSeconds": 4.85,
+  "hp": 100,
+  "kills": 0,
+  "shots": 0,
+  "slams": 0,
+  "exposures": 0,
+  "markers": 2,
+  "parries": 0,
+  "inputFormat": "Elapsed ticks before input, key code, down boolean OR pointer, dx, dy",
+  "inputs": [
+    [
+      0,
+      "pointer",
+      0,
+      0
+    ],
+    [
+      0,
+      "KeyW",
+      true
+    ],
+    [
+      15,
+      "pointer",
+      0,
+      0
+    ],
+    [
+      30,
+      "pointer",
+      0,
+      0
+    ],
+    [
+      45,
+      "pointer",
+      0,
+      0
+    ],
+    [
+      60,
+      "pointer",
+      0,
+      0
+    ],
+    [
+      75,
+      "pointer",
+      0,
+      0
+    ],
+    [
+      90,
+      "pointer",
+      0,
+      0
+    ],
+    [
+      103,
+      "KeyW",
+      false
+    ],
+    [
+      115,
+      "KeyE",
+      true
+    ],
+    [
+      115,
+      "KeyE",
+      false
+    ],
+    [
+      151,
+      "pointer",
+      -95.97873353080799,
+      0
+    ],
+    [
+      151,
+      "KeyW",
+      true
+    ],
+    [
+      166,
+      "pointer",
+      -2.1118745641146575e-7,
+      0
+    ],
+    [
+      181,
+      "pointer",
+      -1.806325459578299e-8,
+      0
+    ],
+    [
+      196,
+      "pointer",
+      -1.952586240842417e-9,
+      0
+    ],
+    [
+      211,
+      "pointer",
+      -2.9433862754520607e-10,
+      0
+    ],
+    [
+      226,
+      "pointer",
+      -8.228602984180118e-11,
+      0
+    ],
+    [
+      229,
+      "KeyW",
+      false
+    ],
+    [
+      241,
+      "KeyE",
+      true
+    ],
+    [
+      241,
+      "KeyE",
+      false
+    ]
+  ],
+  "events": [
+    [
+      115,
+      1.9167,
+      "collect"
+    ],
+    [
+      115,
+      1.9167,
+      "Set down a lamp for Kavi"
+    ],
+    [
+      241,
+      4.0167,
+      "collect"
+    ],
+    [
+      241,
+      4.0167,
+      "Join Mira at the ferry"
+    ]
+  ]
+}

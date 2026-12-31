@@ -1,0 +1,170 @@
+{
+  "current": "d5a8d5968cc80e59b6bf6b06d500e4db6ee1a06c91ec1e9b8c629b9e2b028a4f",
+  "previous": "0c74aa7a862ab9a54a8712b4df7e5e4aaa9cc257155f67c17ac37de6e55ad157",
+  "changed": [
+    "engine/actors.js",
+    "engine/app.js",
+    "engine/rig-check.js",
+    "engine/rig.js",
+    "README.md"
+  ],
+  "new": [
+    "assets/models/strait/arun-0.glb",
+    "assets/models/strait/arun-0.js",
+    "assets/models/strait/arun-0.json",
+    "assets/models/strait/arun-1.glb",
+    "assets/models/strait/arun-1.js",
+    "assets/models/strait/arun-1.json",
+    "assets/models/strait/drowned-0.glb",
+    "assets/models/strait/drowned-0.js",
+    "assets/models/strait/drowned-0.json",
+    "assets/models/strait/drowned-1.glb",
+    "assets/models/strait/drowned-1.js",
+    "assets/models/strait/drowned-1.json"
+  ],
+  "sourceBlend": "e80b5d951e18e248b0f8cb6926bc62a167e64c372572bca18213cace2f890933",
+  "backup": "d770c1c1a1acb699abb0f29880253d1b1165d2703bdadb2fada5ffb0db248643",
+  "originalArchiveUnchanged": true,
+  "film": "b94242a4a8a7f4349ce5c6797d3492453c4fd88575174ed738629827955b9cc3",
+  "differencePixels": {
+    "0": 424238,
+    "1": 419399
+  },
+  "medium": {
+    "hp": 89,
+    "actors": [
+      [
+        "shade",
+        48
+      ],
+      [
+        "shade",
+        11
+      ],
+      [
+        "runner",
+        35
+      ]
+    ],
+    "shots": 0,
+    "gripError": 2.9802327924304904e-08,
+    "cloakSamples": 51773,
+    "minClearance": 0.04065575784441,
+    "inside": 0,
+    "skinnedGeoBytes": 2188996,
+    "bodyDraws": 26,
+    "frame": {
+      "geometries": 75,
+      "textures": 30,
+      "programs": 37
+    }
+  },
+  "reduced": {
+    "hp": 89,
+    "actors": [
+      [
+        "shade",
+        48
+      ],
+      [
+        "shade",
+        11
+      ],
+      [
+        "runner",
+        35
+      ]
+    ],
+    "shots": 0,
+    "gripError": 2.9802327924304904e-08,
+    "cloakSamples": 14472,
+    "minClearance": 0.045205132170459156,
+    "inside": 0,
+    "skinnedGeoBytes": 742048,
+    "bodyDraws": 26,
+    "frame": {
+      "geometries": 75,
+      "textures": 30,
+      "programs": 37
+    }
+  },
+  "before": {
+    "hp": 89,
+    "actors": [
+      [
+        "shade",
+        48
+      ],
+      [
+        "shade",
+        11
+      ],
+      [
+        "runner",
+        35
+      ]
+    ],
+    "shots": 0,
+    "gripError": 0,
+    "skinnedGeoBytes": 2590384,
+    "bodyDraws": 12,
+    "frame": {
+      "geometries": 60,
+      "textures": 26,
+      "programs": 35
+    }
+  },
+  "attack": {
+    "hp": 63,
+    "actors": [
+      [
+        "shade",
+        48
+      ],
+      [
+        "shade",
+        21
+      ],
+      [
+        "runner",
+        35
+      ]
+    ],
+    "shots": 1,
+    "gripError": 2.9802339520152064e-08,
+    "cloakSamples": 83791,
+    "minClearance": 0.03976517984758543,
+    "inside": 0
+  },
+  "lamp": {
+    "hp": 100,
+    "actors": [],
+    "shots": 0,
+    "gripError": 2.980232269077109e-08,
+    "cloakSamples": 16052,
+    "minClearance": 0.04065575784441,
+    "inside": 0
+  },
+  "grey": {
+    "hp": 100,
+    "actors": [
+      [
+        "shade",
+        48
+      ],
+      [
+        "shade",
+        48
+      ],
+      [
+        "runner",
+        35
+      ]
+    ],
+    "shots": 0,
+    "gripError": 2.980232721042069e-08,
+    "cloakSamples": 18972,
+    "minClearance": 0.04065575784440914,
+    "inside": 0
+  }
+}

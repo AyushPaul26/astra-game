@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASTRA · The Empty Pier · Chapter I review</title>
+<style>
+*{box-sizing:border-box}html{background:#08151b;color:#faedd1;font:16px/1.52 system-ui,sans-serif}
+body{width:min(1340px,93%);margin:0 auto 4rem}
+header{display:flex;justify-content:space-between;padding:1.8rem 0 .8rem;border-bottom:1px solid #926848}
+small,header,figcaption{font:600 .78rem/1.5 system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:#ebb76f}
+h1,h2{font:400 clamp(2.35rem,5vw,4.6rem)/1.03 Georgia,serif;margin:1.45rem 0 .8rem}
+h2{font-size:clamp(1.7rem,3vw,2.55rem);margin-top:2.8rem}
+p{color:#c5d2d2;max-width:78ch;margin:.5rem 0 1.2rem}a{color:#f2c78e}
+#watch{display:grid;grid-template-columns:minmax(0,1fr) 16rem;gap:1rem;align-items:start}
+video,img{display:block;width:100%;aspect-ratio:16/9;background:#050b11}
+nav{display:flex;flex-wrap:wrap;gap:.25rem}
+button{font:inherit;font-size:.92rem;text-align:left;border:1px solid #35454a;background:#11222a;color:inherit;cursor:pointer;padding:.47rem .8rem}
+#cues button{flex:1 0 100%}button:hover,button[aria-pressed=true]{background:#723121;border-color:#e9ac68}
+button b{color:#f2c78e;display:inline-block;width:4.1em;font-variant-numeric:tabular-nums}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}figure{margin:1rem 0}figcaption{padding-bottom:.5rem}
+footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid #71523d}
+@media(max-width:950px){#watch,.pair{grid-template-columns:1fr}#cues button{flex:1 0 13rem}}
+</style>
+<header><span>Astra · The Bell of Two Shores</span><span>Chapter I &nbsp; / &nbsp; 09</span></header>
+<main>
+<h1>The Empty Pier</h1>
+<p>One uninterrupted Standard run from Hurry to Mira. Select a moment to watch it with the game HUD, captions and original sound effects.</p>
+<section id="watch">
+<video preload="metadata" playsinline controls src="Festival.mp4" poster="frame-0016.png"></video>
+<nav id="cues" aria-label="Jump to a story beat"></nav>
+</section>
+<p><small>81.6 s &nbsp; · &nbsp; 1280 × 720 &nbsp; · &nbsp; 30 fps</small><br>
+The replay follows recorded key and pointer inputs at 60 simulation ticks per second. Encoding and sound rendering ran offline. Playback speed gives no measure of hardware performance.</p>
+<h2>The approach, side by side</h2>
+<p>The same walk and camera at nine points before the wick is lit. Choose a position, then open either frame for the full-size view.</p>
+<nav id="views" aria-label="Compare a position"></nav>
+<section class="pair">
+<figure><figcaption>08 &nbsp; · &nbsp; Coastal route</figcaption><a id="a"><img alt="Earlier playable approach"></a></figure>
+<figure><figcaption>09 &nbsp; · &nbsp; Festival</figcaption><a id="b"><img alt="Resident story approach"></a></figure>
+</section>
+<h2>What to check</h2>
+<p>Nao braces against the gunwale. Tomoe reads the roll as Arun approaches the court. Follow Nao’s shadow up the plaster, then watch the children pass the gate. At the end, the sixth suit survives the arrow. Listen for the two knocks and Arun’s reply before Mira stands.</p>
+<p>The principal performances use temporary local skinned figures. Crowd movement, the retreat, the sleeve and the climb of the shadows are choreographed. Hand contact and eye lines are approximate. There are no spoken voices.</p>
+<footer><a href="Festival.mp4">Open recording</a> &nbsp; · &nbsp; <a href="verification.json">Verification</a> &nbsp; · &nbsp; <a href="take.json">Input tape and snapshots</a></footer>
+</main>
+<script>
+const v=document.querySelector('video'),byId=id=>document.getElementById(id);
+const cues=[[0,'At the gunwale'],[10.25,'Leave Hurry'],[21.25,'The missing names'],[29.5,'Mira’s lamp'],[35.8,'First stroke'],[45.5,'From the water'],[49,'Signal the children'],[53.5,'Second wave'],[62,'The sleeve'],[64.8,'Two knocks'],[68.25,'The scrape'],[71,'Mira'],[77.3,'At the rail']];
+for(const [t,text] of cues){
+ const b=document.createElement('button'),n=document.createElement('b');
+ n.textContent=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+ b.append(n,text);
+ b.onclick=()=>{v.currentTime=t;v.play().catch(()=>{});};
+ byId('cues').append(b);
+}
+v.ontimeupdate=()=>Array.from(byId('cues').children).forEach((b,i)=>b.setAttribute('aria-pressed',v.currentTime>=cues[i][0]&&v.currentTime<(cues[i+1]?.[0]??Infinity)));
+for(const [tick,name] of [[16,'Hurry'],[304,'Nao'],[664,'Jetty'],[892,'Rope rack'],[1140,'Turn'],[1256,'Steps'],[1398,'The roll'],[1554,'Court'],[1768,'Shrine']]){
+ const b=document.createElement('button');
+ b.textContent=name;
+ b.onclick=()=>{
+   for(const [id,url] of [['a','before-'+tick+'.png'],['b','frame-'+String(tick).padStart(4,'0')+'.png']]){
+     const link=byId(id);link.href=url;link.firstChild.src=url;
+   }
+   for(const button of byId('views').children)button.setAttribute('aria-pressed',b===button);
+ };
+ byId('views').append(b);if(tick===1554)b.click();
+}
+</script></html>

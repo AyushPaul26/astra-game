@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASTRA · Private observation sheet</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#f7f3e9; color:#142f35; font:1rem/1.45 system-ui,sans-serif }
+  main { max-width:54rem; margin:auto; padding:1.4rem }
+  h1 { margin:0; font:2.25rem Georgia,serif }
+  h2 { margin:1.4rem 0 .6rem; padding-top:.6rem; border-top:2px solid #974728; font-size:1.15rem }
+  p { margin:.6rem 0 }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr)); gap:.6rem }
+  .wide,fieldset { grid-column:1/-1 }
+  label { display:flex; flex-direction:column; justify-content:flex-end; min-width:0 }
+  input,select,textarea,button { font:inherit; color:inherit; border:1px solid #74807a; padding:.45rem; border-radius:3px }
+  input,select,textarea { width:100%; margin-top:.25rem; background:white }
+  textarea { resize:vertical }
+  button { color:white; background:#174950; cursor:pointer; padding:.55rem 1rem; margin:.8rem 0 }
+  fieldset { margin:.8rem 0 0; border:1px solid #74807a; min-width:0 }
+  legend { font-weight:700 }
+  @media print {
+    body { font-size:10pt; background:white; color:black }
+    main { padding:0 }
+    button,footer { display:none }
+    .grid { grid-template-columns:repeat(3,1fr) }
+    label,fieldset,h2 { break-inside:avoid }
+    #interview { break-before:page }
+  }
+</style>
+<main>
+  <h1>ASTRA · First play</h1>
+  <p><strong>Observer only.</strong> Use one fresh sheet per consenting first-time player. Leave unknowns blank. Enter zero only when observed. Times are elapsed seconds from first control beside Hurry.</p>
+  <form autocomplete="off">
+    <div class="grid">
+      <label>Session
+        <select name="id" required>
+          <option value="">Choose ID</option>
+          <option>P01</option><option>P02</option><option>P03</option><option>P04</option><option>P05</option>
+        </select>
+      </label>
+      <label>Player build / preset<input name="build"></label>
+      <label>Device / difficulty / assists<input name="setup"></label>
+    </div>
+    <h2>01 &nbsp; Watch silently</h2>
+    <div class="grid">
+      <label>First action (s)<input type="number" min="0" step="any" name="firstActionS"></label>
+      <label>What did they do?<input name="firstAction"></label>
+      <label>Shrine found / wick lit (s)<input name="shrine"></label>
+      <label>Pin observed
+        <select name="pin">
+          <option value="">Unknown</option><option>Manual</option><option>Built-in assist</option>
+          <option>Pinned, method unclear</option><option>Attempted, no pin</option><option>Did not attempt</option>
+        </select>
+      </label>
+      <label>Extra pin attempts<input type="number" min="0" name="pinRetries"></label>
+      <label>Encounter retries<input type="number" min="0" name="retries"></label>
+      <label>Second knock (s)<input type="number" min="0" step="any" name="knocksS"></label>
+      <label>Answering scrape (s)<input type="number" min="0" step="any" name="answerS"></label>
+      <label>End / early stop (s)<input type="number" min="0" step="any" name="endS"></label>
+      <label class="wide">Time and action at each defense, confusion, detour, camera issue or apparent blocker<textarea name="incidents"></textarea></label>
+      <label class="wide">Any outside help, breaks, settings changes, restarts, later progress or reason for stopping<textarea name="sessionNotes"></textarea></label>
+    </div>
+    <div id="deaths"></div>
+    <button id="add" type="button">Add another death</button>
+    <section id="interview">
+      <h2>02 &nbsp; Ask afterward in their own words</h2>
+      <p>Ask only about moments they reached. Record exact phrases. Go back to each observed death above for their explanation.</p>
+      <div class="grid">
+        <label class="wide">What do you remember most?<textarea name="recall"></textarea></label>
+        <label class="wide">What happened to Nao, if anything? What gave you that impression?<textarea name="nao"></textarea></label>
+        <label class="wide">What did you see coming in the fight? How could you tell?<textarea name="attackCues"></textarea></label>
+        <label class="wide">What did you try to do about it? What happened?<textarea name="defenseIntent"></textarea></label>
+        <label class="wide">Where did you feel unsure? What would you change?<textarea name="changes"></textarea></label>
+        <label class="wide">How did the camera feel? Any discomfort or nausea?<textarea name="comfort"></textarea></label>
+        <label class="wide">Would you like to stop or play another fight? Either is fine.
+          <select name="replay"><option value="">Not observed</option><option>Stop</option><option>Chose another fight</option><option>Chose and started another fight</option></select>
+        </label>
+      </div>
+    </section>
+    <h2>03 &nbsp; Observer assessment</h2>
+    <div class="grid">
+      <label>Independent completion
+        <select name="completion">
+          <option value="">Unknown</option><option>Yes</option><option>Coached</option><option>Incomplete</option><option>Technical interruption</option><option>Illustrated fallback</option>
+        </select>
+      </label>
+      <label>Deaths observed<input type="number" min="0" name="deathCount"></label>
+      <label>Progression blocker?<select name="blocker"><option value="">Unknown</option><option>Yes</option><option>None seen</option></select></label>
+      <label class="wide">Evidence for story understanding, distinct attacks recognized and intentional defense. Include any conflicting observations.<textarea name="assessment"></textarea></label>
+    </div>
+    <footer>
+      <p>Notes stay in this tab until you export them. No names. No autosave. A reload clears the form.</p>
+      <button type="submit">Save local JSON</button>
+    </footer>
+  </form>
+</main>
+<template id="death">
+  <fieldset class="grid">
+    <legend></legend>
+    <label>Elapsed seconds / wave<input name="when"></label>
+    <label>Visible warning and cause<input name="cause"></label>
+    <label>Cause readable?
+      <select name="clear"><option value="">Unknown</option><option>Yes</option><option>No</option></select>
+    </label>
+    <label class="wide">After play ask “What ended that attempt? What did you notice before it happened?”<input name="account"></label>
+    <label class="wide">Retry checkpoint, wave, wick, children and shadows. Any repeated beat or lost progress?<input name="checkpoint"></label>
+  </fieldset>
+</template>
+<script>
+  const sheet = document.querySelector('form');
+  const deaths = document.querySelector('#deaths');
+  function addDeath() {
+    const entry = document.querySelector('#death').content.cloneNode(true);
+    entry.querySelector('legend').textContent = 'Death ' + (deaths.childElementCount + 1) + ' · if observed';
+    deaths.append(entry);
+  }
+  addDeath();
+  document.querySelector('#add').onclick = addDeath;
+
+  function read(scope, selector) {
+    return Object.fromEntries([...scope.querySelectorAll(selector)].map(field => [
+      field.name, !field.value.trim() ? null : field.type === 'number' ? field.valueAsNumber : field.value.trim()
+    ]));
+  }
+  sheet.onsubmit = event => {
+    event.preventDefault();
+    const record = read(sheet, '[name]:not(fieldset [name])');
+    record.deaths = [...deaths.children].map(row => read(row,'[name]'))
+      .filter(row => Object.values(row).some(value => value !== null));
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
+    link.download = 'ASTRA-first-play-' + record.id + '.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+  };
+</script>
+</html>

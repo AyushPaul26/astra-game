@@ -1,0 +1,309 @@
+{
+  "source": "d37925c9379616c21c568cb1be2700beef9fddcc80b802bc29b9f2274a22d3f4",
+  "views": {
+    "16": {
+      "tick": 16,
+      "id": "lamp",
+      "area": null,
+      "phase": null,
+      "wave": null,
+      "hp": 100,
+      "alive": 0,
+      "knocks": null,
+      "scraped": null,
+      "lost": null,
+      "lit": false,
+      "opening": null,
+      "safe": null,
+      "shots": null,
+      "active": true,
+      "dead": false,
+      "pos": [
+        -6.6,
+        0.45,
+        17.55
+      ],
+      "camera": [
+        -5.6,
+        3.0536000000000003,
+        21.4172
+      ],
+      "fov": 54,
+      "caption": null,
+      "hidden": null,
+      "panels": false,
+      "rigs": null
+    },
+    "304": {
+      "tick": 304,
+      "id": "lamp",
+      "area": null,
+      "phase": null,
+      "wave": null,
+      "hp": 100,
+      "alive": 0,
+      "knocks": null,
+      "scraped": null,
+      "lost": null,
+      "lit": false,
+      "opening": null,
+      "safe": null,
+      "shots": null,
+      "active": true,
+      "dead": false,
+      "pos": [
+        -6.6,
+        0.45,
+        17.55
+      ],
+      "camera": [
+        -5.6,
+        3.0536000000000003,
+        21.4172
+      ],
+      "fov": 54,
+      "caption": null,
+      "hidden": null,
+      "panels": false,
+      "rigs": null
+    },
+    "664": {
+      "tick": 664,
+      "id": "lamp",
+      "area": null,
+      "phase": null,
+      "wave": null,
+      "hp": 100,
+      "alive": 0,
+      "knocks": null,
+      "scraped": null,
+      "lost": null,
+      "lit": false,
+      "opening": null,
+      "safe": null,
+      "shots": null,
+      "active": true,
+      "dead": false,
+      "pos": [
+        -6.6,
+        0.45,
+        16.267357157117857
+      ],
+      "camera": [
+        -5.6,
+        3.0536000000000003,
+        20.134557157117857
+      ],
+      "fov": 54,
+      "caption": null,
+      "hidden": null,
+      "panels": false,
+      "rigs": null
+    },
+    "892": {
+      "tick": 892,
+      "id": "lamp",
+      "area": null,
+      "phase": null,
+      "wave": null,
+      "hp": 100,
+      "alive": 0,
+      "knocks": null,
+      "scraped": null,
+      "lost": null,
+      "lit": false,
+      "opening": null,
+      "safe": null,
+      "shots": null,
+      "active": true,
+      "dead": false,
+      "pos": [
+        -6.6,
+        0.7298543183506807,
+        8.667360388806282
+      ],
+      "camera": [
+        -5.6,
+        3.310549484145001,
+        12.534560388806282
+      ],
+      "fov": 54,
+      "caption": null,
+      "hidden": null,
+      "panels": false,
+      "rigs": null
+    },
+    "1140": {
+      "tick": 1140,
+      "id": "lamp",
+      "area": null,
+      "phase": null,
+      "wave": null,
+      "hp": 100,
+      "alive": 0,
+      "knocks": null,
+      "scraped": null,
+      "lost": null,
+      "lit": false,
+      "opening": null,
+      "safe": null,
+      "shots": null,
+      "active": true,
+      "dead": false,
+      "pos": [
+        -6.6,
+        1.5,
+        2.0476264205497348
+      ],
+      "camera": [
+        -9.653443866337323,
+        4.179565141858383,
+        4.641910938735318
+      ],
+      "fov": 54,
+      "caption": null,
+      "hidden": null,
+      "panels": false,
+      "rigs": null
+    },
+    "1256": {
+      "tick": 1256,
+      "id": "lamp",
+      "area": null,
+      "phase": null,
+      "wave": null,
+      "hp": 100,
+      "alive": 0,
+      "knocks": null,
+      "scraped": null,
+      "lost": null,
+      "lit": false,
+      "opening": null,
+      "safe": null,
+      "shots": null,
+      "active": true,
+      "dead": false,
+      "pos": [
+        -3.7173603887864046,
+        1.5,
+        2.047626420547663
+      ],
+      "camera": [
+        -7.630640029074009,
+        4.216639892812737,
+        3.047626328670767
+      ],
+      "fov": 54,
+      "caption": null,
+      "hidden": null,
+      "panels": false,
+      "rigs": null
+    },
+    "1398": {
+      "tick": 1398,
+      "id": "lamp",
+      "area": null,
+      "phase": null,
+      "wave": null,
+      "hp": 100,
+      "alive": 0,
+      "knocks": null,
+      "scraped": null,
+      "lost": null,
+      "lit": false,
+      "opening": null,
+      "safe": null,
+      "shots": null,
+      "active": true,
+      "dead": false,
+      "pos": [
+        0.9451327309226026,
+        1.5,
+        2.047626420547663
+      ],
+      "camera": [
+        -2.968147269077321,
+        4.216639999999978,
+        3.047626420547645
+      ],
+      "fov": 54,
+      "caption": null,
+      "hidden": null,
+      "panels": false,
+      "rigs": null
+    },
+    "1554": {
+      "tick": 1554,
+      "id": "lamp",
+      "area": null,
+      "phase": null,
+      "wave": null,
+      "hp": 100,
+      "alive": 0,
+      "knocks": null,
+      "scraped": null,
+      "lost": null,
+      "lit": false,
+      "opening": null,
+      "safe": null,
+      "shots": null,
+      "active": true,
+      "dead": false,
+      "pos": [
+        0.9690402461172817,
+        1.7,
+        -0.3683465246369568
+      ],
+      "camera": [
+        1.9660247784505518,
+        4.0950715657061165,
+        3.406795229291596
+      ],
+      "fov": 54,
+      "caption": null,
+      "hidden": null,
+      "panels": false,
+      "rigs": null
+    },
+    "1768": {
+      "tick": 1768,
+      "id": "lamp",
+      "area": null,
+      "phase": null,
+      "wave": null,
+      "hp": 100,
+      "alive": 0,
+      "knocks": null,
+      "scraped": null,
+      "lost": null,
+      "lit": false,
+      "opening": null,
+      "safe": null,
+      "shots": null,
+      "active": true,
+      "dead": false,
+      "pos": [
+        0.9690402461172817,
+        2.1,
+        -5.721413825569302
+      ],
+      "camera": [
+        1.6898481273799146,
+        4.95692452471283,
+        -1.7544959377063813
+      ],
+      "fov": 54,
+      "caption": null,
+      "hidden": null,
+      "panels": false,
+      "rigs": null
+    }
+  },
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  }
+}

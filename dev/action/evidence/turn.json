@@ -1,0 +1,133 @@
+{
+  "states": [
+    [
+      1,
+      "start"
+    ],
+    [
+      11,
+      "walk"
+    ],
+    [
+      59,
+      "pivot90L"
+    ],
+    [
+      71,
+      "walk"
+    ],
+    [
+      76,
+      "pivot180R"
+    ],
+    [
+      92,
+      "walk"
+    ],
+    [
+      110,
+      "stopL"
+    ],
+    [
+      125,
+      "idle"
+    ]
+  ],
+  "surfaces": [
+    [
+      1,
+      "Hurry",
+      0.45
+    ],
+    [
+      51,
+      "jetty",
+      0.45
+    ]
+  ],
+  "hits": [],
+  "shots": [],
+  "hpLoss": [],
+  "cues": [],
+  "sweeps": 0,
+  "outsideTick": 0,
+  "flatSim": {
+    "intervals": 8,
+    "samples": 102,
+    "drift": 2.831068712794149e-15
+  },
+  "flatDisplay": {
+    "intervals": 7,
+    "samples": 47,
+    "drift": 1.942890293094024e-15
+  },
+  "grip": 2.980232398976529e-08,
+  "nock": 0,
+  "blade": 0,
+  "drawChecks": 70,
+  "stringChecks": 0,
+  "airLocks": 0,
+  "minPelvis": -0.03241269000159064,
+  "wall": [],
+  "steps": [],
+  "frames": 70,
+  "aimGaits": [],
+  "ticks": 140,
+  "pos": [
+    -5.99715032,
+    0.45,
+    15.63367538
+  ],
+  "hp": 100,
+  "parries": 0,
+  "kills": 0,
+  "active": true,
+  "dead": false,
+  "distance": 3.38584101,
+  "time": 2.33333333,
+  "motion": true,
+  "rig": true,
+  "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "internal": [
+    1280,
+    720
+  ],
+  "detail": "medium",
+  "fps": 30,
+  "stage": "lamp",
+  "options": {
+    "sound": false,
+    "volume": 0.66,
+    "motion": false,
+    "cameraWide": false,
+    "difficulty": "standard",
+    "quality": "high",
+    "lookX": 1,
+    "lookY": 1,
+    "aimScale": 1,
+    "lookDeadZone": 1,
+    "characterStudy": "medium",
+    "authoredMotion": true,
+    "touch": false,
+    "aimAssist": true,
+    "bowTap": "cancel",
+    "greybox": true
+  },
+  "mission": "Carry Mira’s lamp to the shrine.",
+  "unloaded": {
+    "entries": 0,
+    "actors": 0,
+    "refs": 0,
+    "loads": 1,
+    "unloads": 1
+  },
+  "name": "turn",
+  "authored": true,
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  }
+}

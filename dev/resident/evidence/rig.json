@@ -1,0 +1,126 @@
+{
+  "state": {
+    "tick": 80,
+    "id": "arrival",
+    "area": "arrival",
+    "phase": 1.3333333333333335,
+    "wave": null,
+    "hp": 100,
+    "alive": 0,
+    "knocks": 0,
+    "scraped": null,
+    "lost": false,
+    "lit": false,
+    "opening": null,
+    "safe": false,
+    "shots": 0,
+    "active": true,
+    "dead": false,
+    "pos": [
+      -6.6,
+      0.45,
+      17.55
+    ],
+    "caption": "\n          The Lantern StraitSeven years later. The Lantern Strait opens its festival to the public for the first time since the salt war.\n        ",
+    "hidden": false,
+    "panels": false,
+    "rigs": [
+      [
+        true,
+        true,
+        18,
+        [
+          -7.510311323907493,
+          1.6376826301040117,
+          17.006809328286767
+        ],
+        [
+          -7.534367259666574,
+          1.0382701251189255,
+          16.67831724525371
+        ],
+        [
+          -7.7696253126604455,
+          1.1219180968499745,
+          17.422937441922436
+        ]
+      ],
+      [
+        true,
+        true,
+        18,
+        [
+          -1.2966262414585439,
+          3.89807563734231,
+          -3.8735512934214356
+        ],
+        [
+          -0.8598657710356523,
+          3.593812746598647,
+          -3.6123362424193184
+        ],
+        [
+          -1.2596961599450172,
+          3.587415034187482,
+          -3.364443187924083
+        ]
+      ],
+      [
+        false,
+        true,
+        18,
+        [
+          3.02,
+          3.81,
+          -12.14
+        ],
+        [
+          2.7977,
+          3.0709,
+          -12.14
+        ],
+        [
+          3.2423,
+          3.0709,
+          -12.14
+        ]
+      ]
+    ],
+    "strokes": 0,
+    "people": [
+      "Festival · Nao",
+      "Festival · tomoe",
+      "Festival · Mira"
+    ],
+    "cast": false,
+    "study": false,
+    "inputs": [],
+    "sounds": [],
+    "samePlayer": true,
+    "sameScene": true,
+    "loads": 1,
+    "enters": 1
+  },
+  "log": {
+    "error": [
+      "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+      "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    ],
+    "warning": [
+      "Arun motion unavailable Cannot load motion.js",
+      "Optional GLB unavailable Cannot load ../assets/models/strait/arun-0.js"
+    ],
+    "pageerror": [],
+    "failed": [
+      [
+        "file:///C:/Users/Ayush%20Paul/Desktop/Astra%20Game/tmp/resident-runs/tmpx3dkt1i0/rig/engine/motion.js",
+        "net::ERR_FILE_NOT_FOUND"
+      ],
+      [
+        "file:///C:/Users/Ayush%20Paul/Desktop/Astra%20Game/tmp/resident-runs/tmpx3dkt1i0/rig/assets/models/strait/arun-0.js",
+        "net::ERR_FILE_NOT_FOUND"
+      ]
+    ],
+    "external": []
+  }
+}

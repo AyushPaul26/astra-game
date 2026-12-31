@@ -1,0 +1,47 @@
+{
+  "gateFight": {
+    "result": "death",
+    "tick": 870,
+    "time": 14.5,
+    "hp": 0,
+    "shots": 0,
+    "kills": 0,
+    "openingCount": 0
+  },
+  "duel": {
+    "result": "timeout",
+    "tick": 3000,
+    "time": 50,
+    "hp": 82,
+    "shots": 0,
+    "kills": 0,
+    "openingCount": 0
+  },
+  "escort": {
+    "result": "death",
+    "tick": 835,
+    "time": 13.91667,
+    "hp": 0,
+    "shots": 0,
+    "kills": 0,
+    "openingCount": 0
+  },
+  "stairs": {
+    "result": "death",
+    "tick": 890,
+    "time": 14.83333,
+    "hp": 0,
+    "shots": 0,
+    "kills": 0,
+    "openingCount": 0
+  },
+  "oniFight": {
+    "result": "death",
+    "tick": 1146,
+    "time": 19.1,
+    "hp": 0,
+    "shots": 0,
+    "kills": 0,
+    "openingCount": 5
+  }
+}

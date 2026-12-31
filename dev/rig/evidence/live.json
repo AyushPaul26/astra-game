@@ -1,0 +1,29 @@
+{
+  "info": {
+    "time": 1.0000000000000013,
+    "deltaZ": -3.467843859497272,
+    "greybox": false,
+    "difficulty": "story",
+    "actors": 2,
+    "times": [
+      0.42318448933099617,
+      0.726592976295559,
+      null
+    ],
+    "paused": true
+  },
+  "unloaded": {
+    "entries": 0,
+    "actors": 0,
+    "refs": 0,
+    "loads": 1,
+    "unloads": 1
+  },
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  }
+}

@@ -1,0 +1,13 @@
+browser,version,case,passed,induced_failure,failed_events,console_errors,environment_requests,note
+chrome,159.0.8154.113,fresh,True,False,0,0,4,
+chrome,159.0.8154.113,iframe,True,False,0,0,2,
+chrome,159.0.8154.113,storage,True,True,0,0,1,Storage unavailable. Progress stays in this window. Export a copy before closing.
+chrome,159.0.8154.113,webgl,True,True,0,2,1,"GRAPHICS  Astra needs WebGL  Your browser could not start the 3D renderer. Enable graphics acceleration, then reload the game in a WebGL-enabled browser.  Main menu"
+chrome,159.0.8154.113,missing,True,True,2,1,2,Surface maps unavailable · Basic materials active
+chrome,159.0.8154.113,startup,True,True,2,1,2,
+msedge,159.0.4402.78,fresh,True,False,0,0,4,
+msedge,159.0.4402.78,iframe,True,False,0,0,2,
+msedge,159.0.4402.78,storage,True,True,0,0,1,Storage unavailable. Progress stays in this window. Export a copy before closing.
+msedge,159.0.4402.78,webgl,True,True,0,2,1,"GRAPHICS  Astra needs WebGL  Your browser could not start the 3D renderer. Enable graphics acceleration, then reload the game in a WebGL-enabled browser.  Main menu"
+msedge,159.0.4402.78,missing,True,True,2,1,2,Surface maps unavailable · Basic materials active
+msedge,159.0.4402.78,startup,True,True,2,1,2,

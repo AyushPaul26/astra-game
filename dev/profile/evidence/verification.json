@@ -1,0 +1,1198 @@
+[
+ {
+  "folder": "control-arrival-high-3oceup1j",
+  "internal": [
+   1580,
+   889
+  ],
+  "budgets": [
+   {
+    "run": "warm1",
+    "median": true,
+    "p95": false,
+    "p99": true,
+    "gameplayOver50": 9,
+    "allOver50": 12
+   },
+   {
+    "run": "warm2",
+    "median": true,
+    "p95": false,
+    "p99": true,
+    "gameplayOver50": 2,
+    "allOver50": 5
+   },
+   {
+    "run": "warm3",
+    "median": true,
+    "p95": false,
+    "p99": true,
+    "gameplayOver50": 2,
+    "allOver50": 5
+   }
+  ],
+  "route": [
+   {
+    "run": "warm1",
+    "ticks": 5400,
+    "orbits": [
+     4550
+    ],
+    "inputs": 340,
+    "phases": [
+     "arrival",
+     "lamp",
+     "bellRings",
+     "gateFight/1",
+     "gateFight/2",
+     "twoKnocks/2",
+     "twoKnocks"
+    ]
+   },
+   {
+    "run": "warm2",
+    "ticks": 5400,
+    "orbits": [
+     4550
+    ],
+    "inputs": 340,
+    "phases": [
+     "arrival",
+     "lamp",
+     "bellRings",
+     "gateFight/1",
+     "gateFight/2",
+     "twoKnocks/2",
+     "twoKnocks"
+    ]
+   },
+   {
+    "run": "warm3",
+    "ticks": 5400,
+    "orbits": [
+     4550
+    ],
+    "inputs": 340,
+    "phases": [
+     "arrival",
+     "lamp",
+     "bellRings",
+     "gateFight/1",
+     "gateFight/2",
+     "twoKnocks/2",
+     "twoKnocks"
+    ]
+   }
+  ],
+  "signals": [],
+  "matchedRetries": [
+   [
+    24,
+    133,
+    35
+   ],
+   [
+    24,
+    133,
+    35
+   ],
+   [
+    24,
+    133,
+    35
+   ],
+   [
+    24,
+    133,
+    35
+   ],
+   [
+    24,
+    133,
+    35
+   ],
+   [
+    24,
+    133,
+    35
+   ],
+   [
+    24,
+    133,
+    35
+   ],
+   [
+    24,
+    133,
+    35
+   ],
+   [
+    24,
+    133,
+    35
+   ],
+   [
+    24,
+    133,
+    35
+   ],
+   [
+    24,
+    133,
+    35
+   ]
+  ],
+  "flatCounts": true
+ },
+ {
+  "folder": "tuned-arrival-performance-szbaxy01",
+  "internal": [
+   1152,
+   648
+  ],
+  "budgets": [
+   {
+    "run": "warm1",
+    "median": true,
+    "p95": false,
+    "p99": true,
+    "gameplayOver50": 7,
+    "allOver50": 10
+   },
+   {
+    "run": "warm2",
+    "median": true,
+    "p95": false,
+    "p99": true,
+    "gameplayOver50": 0,
+    "allOver50": 2
+   },
+   {
+    "run": "warm3",
+    "median": true,
+    "p95": true,
+    "p99": true,
+    "gameplayOver50": 0,
+    "allOver50": 1
+   }
+  ],
+  "route": [
+   {
+    "run": "warm1",
+    "ticks": 5400,
+    "orbits": [
+     4550
+    ],
+    "inputs": 340,
+    "phases": [
+     "arrival",
+     "lamp",
+     "bellRings",
+     "gateFight/1",
+     "gateFight/2",
+     "twoKnocks/2",
+     "twoKnocks"
+    ]
+   },
+   {
+    "run": "warm2",
+    "ticks": 5400,
+    "orbits": [
+     4550
+    ],
+    "inputs": 340,
+    "phases": [
+     "arrival",
+     "lamp",
+     "bellRings",
+     "gateFight/1",
+     "gateFight/2",
+     "twoKnocks/2",
+     "twoKnocks"
+    ]
+   },
+   {
+    "run": "warm3",
+    "ticks": 5400,
+    "orbits": [
+     4550
+    ],
+    "inputs": 340,
+    "phases": [
+     "arrival",
+     "lamp",
+     "bellRings",
+     "gateFight/1",
+     "gateFight/2",
+     "twoKnocks/2",
+     "twoKnocks"
+    ]
+   }
+  ],
+  "signals": [],
+  "matchedRetries": [
+   [
+    23,
+    137,
+    34
+   ],
+   [
+    23,
+    137,
+    34
+   ],
+   [
+    23,
+    137,
+    34
+   ],
+   [
+    23,
+    137,
+    34
+   ],
+   [
+    23,
+    137,
+    34
+   ],
+   [
+    23,
+    137,
+    34
+   ],
+   [
+    23,
+    137,
+    34
+   ],
+   [
+    23,
+    137,
+    34
+   ],
+   [
+    23,
+    137,
+    34
+   ],
+   [
+    23,
+    137,
+    34
+   ],
+   [
+    23,
+    137,
+    34
+   ]
+  ],
+  "flatCounts": true
+ },
+ {
+  "folder": "control-burningPier-high-n01l11e_",
+  "internal": [
+   1580,
+   889
+  ],
+  "budgets": [
+   {
+    "run": "warm1",
+    "median": true,
+    "p95": false,
+    "p99": false,
+    "gameplayOver50": 25,
+    "allOver50": 39
+   },
+   {
+    "run": "warm2",
+    "median": true,
+    "p95": false,
+    "p99": false,
+    "gameplayOver50": 24,
+    "allOver50": 40
+   },
+   {
+    "run": "warm3",
+    "median": true,
+    "p95": false,
+    "p99": false,
+    "gameplayOver50": 28,
+    "allOver50": 44
+   }
+  ],
+  "route": [
+   {
+    "run": "warm1",
+    "ticks": 5400,
+    "orbits": [
+     16,
+     594,
+     1172,
+     1750,
+     2328,
+     2906,
+     3484,
+     4062,
+     4640,
+     5218
+    ],
+    "inputs": 708,
+    "phases": [
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1"
+    ]
+   },
+   {
+    "run": "warm2",
+    "ticks": 5400,
+    "orbits": [
+     16,
+     594,
+     1172,
+     1750,
+     2328,
+     2906,
+     3484,
+     4062,
+     4640,
+     5218
+    ],
+    "inputs": 708,
+    "phases": [
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1"
+    ]
+   },
+   {
+    "run": "warm3",
+    "ticks": 5400,
+    "orbits": [
+     16,
+     594,
+     1172,
+     1750,
+     2328,
+     2906,
+     3484,
+     4062,
+     4640,
+     5218
+    ],
+    "inputs": 708,
+    "phases": [
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1"
+    ]
+   }
+  ],
+  "signals": [],
+  "matchedRetries": [
+   [
+    29,
+    59,
+    35
+   ],
+   [
+    29,
+    59,
+    35
+   ],
+   [
+    29,
+    59,
+    35
+   ],
+   [
+    29,
+    59,
+    35
+   ],
+   [
+    29,
+    59,
+    35
+   ],
+   [
+    29,
+    59,
+    35
+   ],
+   [
+    29,
+    59,
+    35
+   ],
+   [
+    29,
+    59,
+    35
+   ],
+   [
+    29,
+    59,
+    35
+   ],
+   [
+    29,
+    59,
+    35
+   ],
+   [
+    29,
+    59,
+    35
+   ]
+  ],
+  "flatCounts": true
+ },
+ {
+  "folder": "tuned-burningPier-performance-no9m66u5",
+  "internal": [
+   1152,
+   648
+  ],
+  "budgets": [
+   {
+    "run": "warm1",
+    "median": true,
+    "p95": true,
+    "p99": true,
+    "gameplayOver50": 0,
+    "allOver50": 12
+   },
+   {
+    "run": "warm2",
+    "median": true,
+    "p95": true,
+    "p99": true,
+    "gameplayOver50": 0,
+    "allOver50": 13
+   },
+   {
+    "run": "warm3",
+    "median": true,
+    "p95": false,
+    "p99": true,
+    "gameplayOver50": 0,
+    "allOver50": 12
+   }
+  ],
+  "route": [
+   {
+    "run": "warm1",
+    "ticks": 5400,
+    "orbits": [
+     16,
+     594,
+     1172,
+     1750,
+     2328,
+     2906,
+     3484,
+     4062,
+     4640,
+     5218
+    ],
+    "inputs": 708,
+    "phases": [
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1"
+    ]
+   },
+   {
+    "run": "warm2",
+    "ticks": 5400,
+    "orbits": [
+     16,
+     594,
+     1172,
+     1750,
+     2328,
+     2906,
+     3484,
+     4062,
+     4640,
+     5218
+    ],
+    "inputs": 708,
+    "phases": [
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1"
+    ]
+   },
+   {
+    "run": "warm3",
+    "ticks": 5400,
+    "orbits": [
+     16,
+     594,
+     1172,
+     1750,
+     2328,
+     2906,
+     3484,
+     4062,
+     4640,
+     5218
+    ],
+    "inputs": 708,
+    "phases": [
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1",
+     "burningPier",
+     "burningPier/1"
+    ]
+   }
+  ],
+  "signals": [],
+  "matchedRetries": [
+   [
+    28,
+    59,
+    19
+   ],
+   [
+    28,
+    59,
+    19
+   ],
+   [
+    28,
+    59,
+    19
+   ],
+   [
+    28,
+    59,
+    19
+   ],
+   [
+    28,
+    59,
+    19
+   ],
+   [
+    28,
+    59,
+    19
+   ],
+   [
+    28,
+    59,
+    19
+   ],
+   [
+    28,
+    59,
+    19
+   ],
+   [
+    28,
+    59,
+    19
+   ],
+   [
+    28,
+    59,
+    19
+   ],
+   [
+    28,
+    59,
+    19
+   ]
+  ],
+  "flatCounts": true
+ },
+ {
+  "folder": "tuned-arrival-native-7lfh6uby",
+  "internal": [
+   1920,
+   1080
+  ],
+  "budgets": [
+   {
+    "run": "warm1",
+    "median": true,
+    "p95": false,
+    "p99": true,
+    "gameplayOver50": 6,
+    "allOver50": 8
+   },
+   {
+    "run": "warm2",
+    "median": true,
+    "p95": false,
+    "p99": true,
+    "gameplayOver50": 0,
+    "allOver50": 2
+   },
+   {
+    "run": "warm3",
+    "median": true,
+    "p95": false,
+    "p99": true,
+    "gameplayOver50": 1,
+    "allOver50": 2
+   }
+  ],
+  "route": [
+   {
+    "run": "warm1",
+    "ticks": 5400,
+    "orbits": [
+     4550
+    ],
+    "inputs": 340,
+    "phases": [
+     "arrival",
+     "lamp",
+     "bellRings",
+     "gateFight/1",
+     "gateFight/2",
+     "twoKnocks/2",
+     "twoKnocks"
+    ]
+   },
+   {
+    "run": "warm2",
+    "ticks": 5400,
+    "orbits": [
+     4550
+    ],
+    "inputs": 340,
+    "phases": [
+     "arrival",
+     "lamp",
+     "bellRings",
+     "gateFight/1",
+     "gateFight/2",
+     "twoKnocks/2",
+     "twoKnocks"
+    ]
+   },
+   {
+    "run": "warm3",
+    "ticks": 5400,
+    "orbits": [
+     4550
+    ],
+    "inputs": 340,
+    "phases": [
+     "arrival",
+     "lamp",
+     "bellRings",
+     "gateFight/1",
+     "gateFight/2",
+     "twoKnocks/2",
+     "twoKnocks"
+    ]
+   }
+  ],
+  "signals": [
+   {
+    "run": "warm1",
+    "cues": [
+     [
+      2187,
+      "bell"
+     ],
+     [
+      3683,
+      "loose"
+     ],
+     [
+      4031,
+      "knock"
+     ],
+     [
+      4060,
+      "knock"
+     ],
+     [
+      4239,
+      "scrape"
+     ]
+    ],
+    "shot": {
+     "step": 3683,
+     "dt": 523.8000000119209,
+     "draw": 515.5999999940395,
+     "links": 1,
+     "gpu": 14.164992
+    }
+   },
+   {
+    "run": "warm2",
+    "cues": [
+     [
+      2187,
+      "bell"
+     ],
+     [
+      3683,
+      "loose"
+     ],
+     [
+      4031,
+      "knock"
+     ],
+     [
+      4060,
+      "knock"
+     ],
+     [
+      4239,
+      "scrape"
+     ]
+    ],
+    "shot": {
+     "step": 3683,
+     "dt": 16.899999976158142,
+     "draw": 11,
+     "links": 0,
+     "gpu": 9.155584
+    }
+   },
+   {
+    "run": "warm3",
+    "cues": [
+     [
+      2187,
+      "bell"
+     ],
+     [
+      3683,
+      "loose"
+     ],
+     [
+      4031,
+      "knock"
+     ],
+     [
+      4060,
+      "knock"
+     ],
+     [
+      4239,
+      "scrape"
+     ]
+    ],
+    "shot": {
+     "step": 3683,
+     "dt": 16.600000023841858,
+     "draw": 9.100000023841858,
+     "links": 0,
+     "gpu": 8.04352
+    }
+   }
+  ],
+  "matchedRetries": [
+   [
+    24,
+    137,
+    35
+   ],
+   [
+    24,
+    137,
+    35
+   ],
+   [
+    24,
+    137,
+    35
+   ],
+   [
+    24,
+    137,
+    35
+   ],
+   [
+    24,
+    137,
+    35
+   ],
+   [
+    24,
+    137,
+    35
+   ],
+   [
+    24,
+    137,
+    35
+   ],
+   [
+    24,
+    137,
+    35
+   ],
+   [
+    24,
+    137,
+    35
+   ],
+   [
+    24,
+    137,
+    35
+   ],
+   [
+    24,
+    137,
+    35
+   ]
+  ],
+  "flatCounts": true
+ },
+ {
+  "folder": "primed-arrival-native-9jds681m",
+  "internal": [
+   1920,
+   1080
+  ],
+  "budgets": [
+   {
+    "run": "warm1",
+    "median": true,
+    "p95": true,
+    "p99": true,
+    "gameplayOver50": 2,
+    "allOver50": 3
+   },
+   {
+    "run": "warm2",
+    "median": true,
+    "p95": true,
+    "p99": true,
+    "gameplayOver50": 0,
+    "allOver50": 1
+   },
+   {
+    "run": "warm3",
+    "median": true,
+    "p95": true,
+    "p99": true,
+    "gameplayOver50": 0,
+    "allOver50": 1
+   }
+  ],
+  "route": [
+   {
+    "run": "warm1",
+    "ticks": 5400,
+    "orbits": [
+     4550
+    ],
+    "inputs": 340,
+    "phases": [
+     "arrival",
+     "lamp",
+     "bellRings",
+     "gateFight/1",
+     "gateFight/2",
+     "twoKnocks/2",
+     "twoKnocks"
+    ]
+   },
+   {
+    "run": "warm2",
+    "ticks": 5400,
+    "orbits": [
+     4550
+    ],
+    "inputs": 340,
+    "phases": [
+     "arrival",
+     "lamp",
+     "bellRings",
+     "gateFight/1",
+     "gateFight/2",
+     "twoKnocks/2",
+     "twoKnocks"
+    ]
+   },
+   {
+    "run": "warm3",
+    "ticks": 5400,
+    "orbits": [
+     4550
+    ],
+    "inputs": 340,
+    "phases": [
+     "arrival",
+     "lamp",
+     "bellRings",
+     "gateFight/1",
+     "gateFight/2",
+     "twoKnocks/2",
+     "twoKnocks"
+    ]
+   }
+  ],
+  "signals": [
+   {
+    "run": "warm1",
+    "cues": [
+     [
+      2187,
+      "bell"
+     ],
+     [
+      3683,
+      "loose"
+     ],
+     [
+      4031,
+      "knock"
+     ],
+     [
+      4060,
+      "knock"
+     ],
+     [
+      4239,
+      "scrape"
+     ]
+    ],
+    "shot": {
+     "step": 3683,
+     "dt": 15.300000011920929,
+     "draw": 2.2999999821186066,
+     "links": 0,
+     "gpu": 8.856576
+    }
+   },
+   {
+    "run": "warm2",
+    "cues": [
+     [
+      2187,
+      "bell"
+     ],
+     [
+      3683,
+      "loose"
+     ],
+     [
+      4031,
+      "knock"
+     ],
+     [
+      4060,
+      "knock"
+     ],
+     [
+      4239,
+      "scrape"
+     ]
+    ],
+    "shot": {
+     "step": 3683,
+     "dt": 17.700000017881393,
+     "draw": 6.700000017881393,
+     "links": 0,
+     "gpu": 9.160704
+    }
+   },
+   {
+    "run": "warm3",
+    "cues": [
+     [
+      2187,
+      "bell"
+     ],
+     [
+      3683,
+      "loose"
+     ],
+     [
+      4031,
+      "knock"
+     ],
+     [
+      4060,
+      "knock"
+     ],
+     [
+      4239,
+      "scrape"
+     ]
+    ],
+    "shot": {
+     "step": 3683,
+     "dt": 16,
+     "draw": 4.699999988079071,
+     "links": 0,
+     "gpu": 8.114176
+    }
+   }
+  ],
+  "matchedRetries": [
+   [
+    24,
+    137,
+    35
+   ],
+   [
+    24,
+    137,
+    35
+   ],
+   [
+    24,
+    137,
+    35
+   ],
+   [
+    24,
+    137,
+    35
+   ],
+   [
+    24,
+    137,
+    35
+   ],
+   [
+    24,
+    137,
+    35
+   ],
+   [
+    24,
+    137,
+    35
+   ],
+   [
+    24,
+    137,
+    35
+   ],
+   [
+    24,
+    137,
+    35
+   ],
+   [
+    24,
+    137,
+    35
+   ],
+   [
+    24,
+    137,
+    35
+   ]
+  ],
+  "flatCounts": true
+ }
+]

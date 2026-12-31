@@ -1,0 +1,127 @@
+{
+  "states": [
+    [
+      1,
+      "idle"
+    ],
+    [
+      131,
+      "melee"
+    ],
+    [
+      213,
+      "idle"
+    ]
+  ],
+  "surfaces": [],
+  "hits": [
+    {
+      "tick": 170,
+      "strike": 2,
+      "time": 0.23333333,
+      "target": 1,
+      "before": 48,
+      "after": 26
+    },
+    {
+      "tick": 195,
+      "strike": 3,
+      "time": 0.2,
+      "target": 1,
+      "before": 26,
+      "after": 0
+    }
+  ],
+  "shots": [],
+  "hpLoss": [],
+  "cues": [],
+  "sweeps": 35,
+  "outsideTick": 0,
+  "flatSim": {
+    "intervals": 0,
+    "samples": 0,
+    "drift": 0
+  },
+  "flatDisplay": {
+    "intervals": 0,
+    "samples": 0,
+    "drift": 0
+  },
+  "grip": 0,
+  "nock": 0,
+  "blade": 0,
+  "drawChecks": 0,
+  "stringChecks": 0,
+  "airLocks": 0,
+  "minPelvis": 0,
+  "wall": [],
+  "steps": [],
+  "frames": 116,
+  "aimGaits": [],
+  "ticks": 232,
+  "pos": [
+    0,
+    0,
+    3.93545531
+  ],
+  "hp": 100,
+  "parries": 0,
+  "kills": 1,
+  "active": true,
+  "dead": false,
+  "time": 3.81666667,
+  "motion": false,
+  "rig": true,
+  "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "internal": [
+    1280,
+    720
+  ],
+  "detail": "medium",
+  "fps": 30,
+  "stage": "gateFight",
+  "options": {
+    "sound": false,
+    "volume": 0.66,
+    "motion": false,
+    "cameraWide": false,
+    "difficulty": "standard",
+    "quality": "high",
+    "lookX": 1,
+    "lookY": 1,
+    "aimScale": 1,
+    "lookDeadZone": 1,
+    "characterStudy": "medium",
+    "authoredMotion": true,
+    "touch": false,
+    "aimAssist": true,
+    "bowTap": "cancel",
+    "greybox": false
+  },
+  "mission": "Drive the drowned armor away from the gate. · Original motion active.",
+  "unloaded": {
+    "entries": 0,
+    "actors": 0,
+    "refs": 0,
+    "loads": 2,
+    "unloads": 2
+  },
+  "name": "combo",
+  "authored": true,
+  "log": {
+    "error": [
+      "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    ],
+    "warning": [
+      "Arun motion unavailable Cannot load ../assets/animations/arun-study.js"
+    ],
+    "pageerror": [],
+    "failed": [
+      [
+        "file:///C:/Users/Ayush%20Paul/Desktop/Astra%20Game/tmp/action-runs/tmp7vzfj7pt/new/assets/animations/arun-study.js",
+        "net::ERR_FILE_NOT_FOUND"
+      ]
+    ],
+    "external": []
+  }
+}

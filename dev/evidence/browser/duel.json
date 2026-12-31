@@ -1,0 +1,286 @@
+{
+  "case": "duel",
+  "entry": "file:///…/index.html",
+  "offline": true,
+  "browser": "158.0.8127.18",
+  "playwright": "1.65.1",
+  "log": {
+    "pageerror": [],
+    "error": [],
+    "failed": [],
+    "external": [],
+    "warning": []
+  },
+  "device": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (Intel)",
+    "context": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "webglSoftwareDetectedByGame": false,
+    "three": "128",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+  },
+  "initial": {
+    "passes": [
+      {
+        "name": "reflection",
+        "size": [
+          512,
+          288
+        ],
+        "calls": 60,
+        "triangles": 41772,
+        "points": 0,
+        "lines": 0,
+        "submitMs": 609
+      },
+      {
+        "name": "shadow",
+        "size": [
+          1536,
+          1536
+        ],
+        "calls": 60,
+        "triangles": 41356,
+        "points": 0,
+        "lines": 0,
+        "submitMs": 35.9
+      },
+      {
+        "name": "main",
+        "size": [
+          1580,
+          889
+        ],
+        "calls": 80,
+        "triangles": 42676,
+        "points": 185,
+        "lines": 0,
+        "submitMs": 339.3
+      }
+    ],
+    "submitMs": 1141.4,
+    "position": [
+      0,
+      0,
+      9.3
+    ],
+    "camera": [
+      1,
+      2.6036,
+      13.1072
+    ]
+  },
+  "fixedTicks": 90,
+  "cursor": "duel",
+  "timeOrigin": "milliseconds after Arena.enter began",
+  "elapsedMs": 6304.3,
+  "settings": {
+    "sound": true,
+    "volume": 0.66,
+    "motion": false,
+    "cameraWide": false,
+    "difficulty": "standard",
+    "quality": "high",
+    "touch": false
+  },
+  "stage": "hall",
+  "internal": [
+    1580,
+    889
+  ],
+  "canvasCss": [
+    1920,
+    1080
+  ],
+  "output": [
+    1920,
+    1080
+  ],
+  "devicePixelRatio": 1,
+  "fresh": true,
+  "camera": [
+    1,
+    2.6036,
+    13.1072
+  ],
+  "target": [
+    0.64,
+    1.54,
+    7.250000000000001
+  ],
+  "fov": 54,
+  "yaw": 0,
+  "pitch": 0.24,
+  "hud": {
+    "hero": "Arun",
+    "objective": "Duel Captain Tomoe.",
+    "hint": "J  Combo   ·   K  Heavy   ·   Q  Time your guard",
+    "controls": "WASDMove\nJKatana\nKHeavy\nShiftDodge\nQGuard\nLBow",
+    "visible": true,
+    "boss": "Captain Tomoe"
+  },
+  "outcome": {
+    "kills": 0,
+    "parries": 0,
+    "hp": 100,
+    "wave": 1,
+    "active": true,
+    "death": false,
+    "complete": false
+  },
+  "events": [],
+  "rawFrames": "duel-frames.json",
+  "method": {
+    "clock": "fixed 1/60 s on each app frame",
+    "timing": "performance.now() wall time at tick start and around CPU calls, including any driver waits",
+    "passes": "Camera render counters after each render. Shadow deltas before Three.js resets them.",
+    "caveat": "Main submission includes nested shadow work. No GPU timers. Load and enter excluded."
+  },
+  "lastFrame": {
+    "ms": 4181,
+    "passes": [
+      {
+        "name": "reflection",
+        "size": [
+          512,
+          288
+        ],
+        "calls": 66,
+        "triangles": 59840,
+        "points": 0,
+        "lines": 0,
+        "submitMs": 3.1
+      },
+      {
+        "name": "shadow",
+        "size": [
+          1536,
+          1536
+        ],
+        "calls": 54,
+        "triangles": 58816,
+        "points": 0,
+        "lines": 0,
+        "submitMs": 0.9
+      },
+      {
+        "name": "main",
+        "size": [
+          1580,
+          889
+        ],
+        "calls": 75,
+        "triangles": 60216,
+        "points": 185,
+        "lines": 0,
+        "submitMs": 3.8
+      }
+    ],
+    "loopMs": 7.3,
+    "arenaTime": 1.5,
+    "position": [
+      0,
+      0,
+      9.3
+    ],
+    "yaw": 0,
+    "speed": 0,
+    "hp": 100,
+    "kills": 0
+  },
+  "measured": {
+    "frames": 90,
+    "frameStartIntervalMs": {
+      "50": 29.8,
+      "95": 56.5
+    },
+    "loopMs": {
+      "50": 5.3,
+      "95": 13.1
+    },
+    "passes": {
+      "main": {
+        "count": 90,
+        "size": [
+          1580,
+          889
+        ],
+        "calls": {
+          "50": 75,
+          "95": 82
+        },
+        "triangles": {
+          "50": 60216,
+          "95": 60356
+        },
+        "points": {
+          "50": 185,
+          "95": 185
+        },
+        "lines": {
+          "50": 0,
+          "95": 0
+        },
+        "submitMs": {
+          "50": 3.9,
+          "95": 6.5
+        }
+      },
+      "reflection": {
+        "count": 30,
+        "size": [
+          512,
+          288
+        ],
+        "calls": {
+          "50": 66,
+          "95": 73
+        },
+        "triangles": {
+          "50": 59840,
+          "95": 59980
+        },
+        "points": {
+          "50": 0,
+          "95": 0
+        },
+        "lines": {
+          "50": 0,
+          "95": 0
+        },
+        "submitMs": {
+          "50": 3.4,
+          "95": 6
+        }
+      },
+      "shadow": {
+        "count": 90,
+        "size": [
+          1536,
+          1536
+        ],
+        "calls": {
+          "50": 54,
+          "95": 54
+        },
+        "triangles": {
+          "50": 58816,
+          "95": 58816
+        },
+        "points": {
+          "50": 0,
+          "95": 0
+        },
+        "lines": {
+          "50": 0,
+          "95": 0
+        },
+        "submitMs": {
+          "50": 1,
+          "95": 1.8
+        }
+      }
+    }
+  },
+  "status": "PASS"
+}

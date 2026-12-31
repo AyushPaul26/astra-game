@@ -1,0 +1,48 @@
+[
+  {
+    "passes": {
+      "reflection": 2,
+      "main": 6
+    },
+    "visible": true,
+    "weather": true,
+    "internal": [
+      1580,
+      889
+    ],
+    "shadow": 1536,
+    "quality": "high",
+    "reduced": false,
+    "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "log": {
+      "error": [],
+      "warning": [],
+      "pageerror": [],
+      "failed": [],
+      "external": []
+    }
+  },
+  {
+    "passes": {
+      "reflection": 2,
+      "main": 6
+    },
+    "visible": true,
+    "weather": true,
+    "internal": [
+      1580,
+      889
+    ],
+    "shadow": 1536,
+    "quality": "high",
+    "reduced": true,
+    "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "log": {
+      "error": [],
+      "warning": [],
+      "pageerror": [],
+      "failed": [],
+      "external": []
+    }
+  }
+]

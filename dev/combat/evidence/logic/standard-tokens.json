@@ -1,0 +1,218 @@
+{
+  "id": "tokens",
+  "difficulty": "standard",
+  "result": "complete",
+  "ticks": 416,
+  "seconds": 6.9333,
+  "arenaSeconds": 6.9333,
+  "hp": 100,
+  "kills": 0,
+  "shots": 0,
+  "slams": 0,
+  "exposures": 0,
+  "markers": 3,
+  "parries": 0,
+  "inputFormat": "Elapsed ticks before input, key code, down boolean OR pointer, dx, dy",
+  "inputs": [
+    [
+      0,
+      "pointer",
+      0,
+      0
+    ],
+    [
+      0,
+      "KeyW",
+      true
+    ],
+    [
+      15,
+      "pointer",
+      0,
+      0
+    ],
+    [
+      30,
+      "pointer",
+      0,
+      0
+    ],
+    [
+      45,
+      "pointer",
+      0,
+      0
+    ],
+    [
+      60,
+      "pointer",
+      0,
+      0
+    ],
+    [
+      75,
+      "pointer",
+      0,
+      0
+    ],
+    [
+      90,
+      "pointer",
+      0,
+      0
+    ],
+    [
+      98,
+      "KeyW",
+      false
+    ],
+    [
+      110,
+      "KeyE",
+      true
+    ],
+    [
+      110,
+      "KeyE",
+      false
+    ],
+    [
+      146,
+      "pointer",
+      -96.53987732850746,
+      0
+    ],
+    [
+      146,
+      "KeyW",
+      true
+    ],
+    [
+      161,
+      "pointer",
+      -2.2776972900355e-7,
+      0
+    ],
+    [
+      176,
+      "pointer",
+      -2.0793200494750863e-8,
+      0
+    ],
+    [
+      191,
+      "pointer",
+      -2.4727257278793027e-9,
+      0
+    ],
+    [
+      206,
+      "pointer",
+      -4.374278717023117e-10,
+      0
+    ],
+    [
+      219,
+      "KeyW",
+      false
+    ],
+    [
+      231,
+      "KeyE",
+      true
+    ],
+    [
+      231,
+      "KeyE",
+      false
+    ],
+    [
+      267,
+      "pointer",
+      266.95879420623316,
+      0
+    ],
+    [
+      267,
+      "KeyW",
+      true
+    ],
+    [
+      282,
+      "pointer",
+      3.4742742016646844e-7,
+      0
+    ],
+    [
+      297,
+      "pointer",
+      2.6994887806589908e-8,
+      0
+    ],
+    [
+      312,
+      "pointer",
+      2.5488500199344344e-9,
+      0
+    ],
+    [
+      327,
+      "pointer",
+      3.113065361048939e-10,
+      0
+    ],
+    [
+      342,
+      "pointer",
+      5.773159728050814e-11,
+      0
+    ],
+    [
+      354,
+      "KeyW",
+      false
+    ],
+    [
+      366,
+      "KeyE",
+      true
+    ],
+    [
+      366,
+      "KeyE",
+      false
+    ]
+  ],
+  "events": [
+    [
+      110,
+      1.8333,
+      "collect"
+    ],
+    [
+      110,
+      1.8333,
+      "Mango token"
+    ],
+    [
+      231,
+      3.85,
+      "collect"
+    ],
+    [
+      231,
+      3.85,
+      "Pickle jar token"
+    ],
+    [
+      366,
+      6.1,
+      "collect"
+    ],
+    [
+      366,
+      6.1,
+      "Window seat token"
+    ]
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "technical": "PASS",
+  "firstTimeHumanObservation": "OUTSTANDING",
+  "control": "67851de856a975ec6f8b561168b740b27fea9eff9bc2f6499c47adf8ce3f2717",
+  "source": "06917fcb2d79f68da1d3029a1b30574e422fa3b39068d8de580d5174315da202",
+  "checks": 20,
+  "earlierChecks": 78,
+  "originalL": {
+    "gateFight": {
+      "result": "death",
+      "tick": 870,
+      "time": 14.5,
+      "hp": 0,
+      "shots": 0,
+      "kills": 0,
+      "openingCount": 0
+    },
+    "duel": {
+      "result": "timeout",
+      "tick": 3000,
+      "time": 50,
+      "hp": 82,
+      "shots": 0,
+      "kills": 0,
+      "openingCount": 0
+    },
+    "escort": {
+      "result": "death",
+      "tick": 835,
+      "time": 13.91667,
+      "hp": 0,
+      "shots": 0,
+      "kills": 0,
+      "openingCount": 0
+    },
+    "stairs": {
+      "result": "death",
+      "tick": 890,
+      "time": 14.83333,
+      "hp": 0,
+      "shots": 0,
+      "kills": 0,
+      "openingCount": 0
+    },
+    "oniFight": {
+      "result": "death",
+      "tick": 1146,
+      "time": 19.1,
+      "hp": 0,
+      "shots": 0,
+      "kills": 0,
+      "openingCount": 5
+    }
+  },
+  "comparisonDeltasCameraAndHeroM": {
+    "120": [
+      0.0,
+      0.0
+    ],
+    "160": [
+      0.0,
+      0.0
+    ],
+    "190": [
+      0.0,
+      0.0
+    ],
+    "210": [
+      0.0,
+      0.0
+    ],
+    "228": [
+      0.0,
+      0.0
+    ],
+    "244": [
+      0.0,
+      0.0
+    ],
+    "260": [
+      0.0,
+      0.0
+    ],
+    "280": [
+      0.298757065868374,
+      0.29875706586837414
+    ],
+    "310": [
+      0.012378289086705924,
+      0.012378289086705793
+    ],
+    "340": [
+      0.00289176580439044,
+      0.0028917658043905808
+    ]
+  },
+  "displayedStills": 26,
+  "traces": [
+    [
+      "defense",
+      "standard",
+      94.58,
+      4,
+      1
+    ],
+    [
+      "aggressive",
+      "standard",
+      100,
+      0,
+      1
+    ],
+    [
+      "mixed",
+      "standard",
+      91,
+      0,
+      4
+    ],
+    [
+      "defense",
+      "story",
+      100,
+      3,
+      1
+    ],
+    [
+      "aggressive",
+      "story",
+      100,
+      0,
+      1
+    ],
+    [
+      "mixed",
+      "story",
+      100,
+      0,
+      4
+    ]
+  ],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "30/1",
+      "duration": "32.566667",
+      "nb_frames": "977",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "codec_name": "aac",
+      "avg_frame_rate": "0/0",
+      "duration": "32.566667",
+      "nb_frames": "765"
+    }
+  ],
+  "sha256": "151462d1c7be38bef14de9d6d1877aaea28056c9ce08f38a1108cb91691ee41b",
+  "mixedPeaksFirst150ms": [
+    [
+      234,
+      "brace",
+      0.066741943359375
+    ],
+    [
+      263,
+      "crack",
+      0.10748291015625
+    ],
+    [
+      311,
+      "rush",
+      0.0587158203125
+    ],
+    [
+      334,
+      "rushHit",
+      0.076690673828125
+    ],
+    [
+      721,
+      "brace",
+      0.066162109375
+    ],
+    [
+      804,
+      "bend",
+      0.03466796875
+    ],
+    [
+      837,
+      "snap",
+      0.092681884765625
+    ],
+    [
+      855,
+      "brace",
+      0.0640869140625
+    ],
+    [
+      886,
+      "crack",
+      0.108673095703125
+    ],
+    [
+      905,
+      "bend",
+      0.033599853515625
+    ],
+    [
+      949,
+      "drawCreak",
+      0.052703857421875
+    ],
+    [
+      969,
+      "loose",
+      0.08544921875
+    ],
+    [
+      1122,
+      "knock",
+      0.084320068359375
+    ],
+    [
+      1151,
+      "knock",
+      0.1005859375
+    ],
+    [
+      1236,
+      "scrape",
+      0.044830322265625
+    ]
+  ],
+  "automatedTrial": {
+    "first": {
+      "response": "Automated form validation only",
+      "events": [
+        {
+          "tick": 231,
+          "kind": "wind",
+          "who": "shade"
+        },
+        {
+          "tick": 253,
+          "kind": "commit",
+          "who": "shade"
+        },
+        {
+          "tick": 278,
+          "kind": "arc",
+          "who": "shade",
+          "action": "idle",
+          "direction": "ahead"
+        },
+        {
+          "tick": 292,
+          "kind": "recover",
+          "who": "shade"
+        }
+      ]
+    },
+    "second": {
+      "response": "Automated form validation only",
+      "events": [
+        {
+          "tick": 231,
+          "kind": "wind",
+          "who": "shade"
+        },
+        {
+          "tick": 253,
+          "kind": "commit",
+          "who": "shade"
+        },
+        {
+          "tick": 278,
+          "kind": "block",
+          "who": "shade",
+          "action": "guard",
+          "direction": "ahead"
+        },
+        {
+          "tick": 291,
+          "kind": "recover",
+          "who": "shade"
+        }
+      ]
+    }
+  },
+  "humanTesters": 0
+}

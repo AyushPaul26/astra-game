@@ -1,0 +1,262 @@
+[
+  {
+    "saved": {
+      "id": "arrival",
+      "x": -6.6,
+      "z": 17.55,
+      "face": 0,
+      "yaw": 0,
+      "pitch": 0.24,
+      "wave": 0,
+      "lost": false,
+      "safe": false,
+      "knocks": 0,
+      "scraped": false,
+      "argued": false,
+      "stats": {
+        "kills": 0,
+        "parries": 0,
+        "retries": 0
+      },
+      "t": 0
+    },
+    "after": "lamp",
+    "strokes": 0,
+    "knocks": 0,
+    "lit": false
+  },
+  {
+    "saved": {
+      "id": "lamp",
+      "x": -6.6,
+      "z": 16.60065435211515,
+      "face": 0,
+      "yaw": 0,
+      "pitch": 0.24,
+      "wave": 0,
+      "lost": false,
+      "safe": false,
+      "knocks": 0,
+      "scraped": false,
+      "argued": false,
+      "stats": {
+        "kills": 0,
+        "parries": 0,
+        "retries": 0
+      },
+      "t": 10.900000000000121
+    },
+    "after": "lamp",
+    "strokes": 0,
+    "knocks": 0,
+    "lit": false
+  },
+  {
+    "saved": {
+      "id": "bellRings",
+      "x": 0.9690402461172817,
+      "z": -5.721413825569302,
+      "face": 2.2724877535293654e-16,
+      "yaw": -0.07199999999999977,
+      "pitch": 0.33700000000000013,
+      "wave": 0,
+      "lost": false,
+      "safe": false,
+      "knocks": 0,
+      "scraped": false,
+      "argued": true,
+      "stats": {
+        "kills": 0,
+        "parries": 0,
+        "retries": 0
+      },
+      "t": 30.549999999999546
+    },
+    "after": "gateFight",
+    "strokes": 1,
+    "knocks": 0,
+    "lit": true
+  },
+  {
+    "saved": {
+      "id": "bellRings",
+      "x": 0.9690402461172817,
+      "z": -5.721413825569302,
+      "face": 2.2724877535293654e-16,
+      "yaw": -0.07199999999999977,
+      "pitch": 0.33700000000000013,
+      "wave": 0,
+      "lost": true,
+      "safe": false,
+      "knocks": 0,
+      "scraped": false,
+      "argued": true,
+      "stats": {
+        "kills": 0,
+        "parries": 0,
+        "retries": 0
+      },
+      "t": 36.46666666666588
+    },
+    "after": "gateFight",
+    "strokes": 0,
+    "knocks": 0,
+    "lit": true
+  },
+  {
+    "saved": {
+      "id": "gateFight",
+      "x": 0.9690402461172817,
+      "z": -5.721413825569302,
+      "face": 2.2724877535293654e-16,
+      "yaw": -0.07199999999999977,
+      "pitch": 0.33700000000000013,
+      "wave": 1,
+      "lost": true,
+      "safe": false,
+      "knocks": 0,
+      "scraped": false,
+      "argued": true,
+      "stats": {
+        "kills": 0,
+        "parries": 0,
+        "retries": 0
+      },
+      "t": 45.5499999999987
+    },
+    "after": "gateFight",
+    "strokes": 0,
+    "knocks": 0,
+    "lit": true
+  },
+  {
+    "saved": {
+      "id": "gateFight",
+      "x": -0.3982765222073132,
+      "z": -9.365322313692351,
+      "face": -0.31890713887435834,
+      "yaw": 0.5708367163097088,
+      "pitch": 0.24,
+      "wave": 2,
+      "lost": true,
+      "safe": true,
+      "knocks": 0,
+      "scraped": false,
+      "argued": true,
+      "stats": {
+        "kills": 3,
+        "parries": 0,
+        "retries": 0
+      },
+      "t": 53.27666666666495
+    },
+    "after": "gateFight",
+    "strokes": 0,
+    "knocks": 0,
+    "lit": true
+  },
+  {
+    "saved": {
+      "id": "twoKnocks",
+      "x": 2.4261169392595363,
+      "z": -9.063168141386553,
+      "face": -0.30564976037601016,
+      "yaw": 5.977535546803576,
+      "pitch": 0.1709216798729734,
+      "wave": 2,
+      "lost": true,
+      "safe": true,
+      "knocks": 0,
+      "scraped": false,
+      "argued": true,
+      "stats": {
+        "kills": 5,
+        "parries": 0,
+        "retries": 0
+      },
+      "t": 64.67666666666433
+    },
+    "after": "twoKnocks",
+    "strokes": 0,
+    "knocks": 2,
+    "lit": true
+  },
+  {
+    "saved": {
+      "id": "twoKnocks",
+      "x": 2.4261169392595363,
+      "z": -9.063168141386553,
+      "face": -0.30564976037601016,
+      "yaw": 5.977535546803576,
+      "pitch": 0.1709216798729734,
+      "wave": 2,
+      "lost": true,
+      "safe": true,
+      "knocks": 1,
+      "scraped": false,
+      "argued": true,
+      "stats": {
+        "kills": 5,
+        "parries": 0,
+        "retries": 0
+      },
+      "t": 65.04333333333098
+    },
+    "after": "twoKnocks",
+    "strokes": 0,
+    "knocks": 2,
+    "lit": true
+  },
+  {
+    "saved": {
+      "id": "twoKnocks",
+      "x": 2.4261169392595363,
+      "z": -9.063168141386553,
+      "face": -0.30564976037601016,
+      "yaw": 5.977535546803576,
+      "pitch": 0.1709216798729734,
+      "wave": 2,
+      "lost": true,
+      "safe": true,
+      "knocks": 2,
+      "scraped": false,
+      "argued": true,
+      "stats": {
+        "kills": 5,
+        "parries": 0,
+        "retries": 0
+      },
+      "t": 65.52666666666428
+    },
+    "after": "twoKnocks",
+    "strokes": 0,
+    "knocks": 2,
+    "lit": true
+  },
+  {
+    "saved": {
+      "id": "twoKnocks",
+      "x": 1.934542935743038,
+      "z": -11.355547799041444,
+      "face": -0.9332314170575757,
+      "yaw": 6.215004477276526,
+      "pitch": 0.24,
+      "wave": 2,
+      "lost": true,
+      "safe": true,
+      "knocks": 2,
+      "scraped": true,
+      "argued": true,
+      "stats": {
+        "kills": 5,
+        "parries": 0,
+        "retries": 0
+      },
+      "t": 68.44333333333078
+    },
+    "after": "twoKnocks",
+    "strokes": 0,
+    "knocks": 2,
+    "lit": true
+  }
+]

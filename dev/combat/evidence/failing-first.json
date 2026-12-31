@@ -1,0 +1,384 @@
+{
+  "hashes": {
+    "index.html": "7e55b6b08836fd3c862a1377fc5ef6de9e08e7d8d5c843c0bdc90b5d9da14673",
+    "style.css": "6e7196c7336f1a13480c6d48bdcac7db2d1829bc1bc45713898c4a43b24014d6",
+    "engine/arena.js": "aeae84dbeb4304641906ff4b2cc5477fb84130b084b47f5c011af8c7888b3ccf",
+    "engine/world.js": "fe32e5c0853d47f9707e0a3ae5d4cfba2c536b084539a5f6e7cd4b1dde8cd542",
+    "engine/app.js": "c8ae46287f9b54895b623ce5d9faa8bc074a278f7ab12abd43cb1e0ada42357a",
+    "engine/story.js": "5b7f153a23bdee6fb55f27d522459fa580c4c04c8d27ba64a79b4ee5357bfa1a"
+  },
+  "cases": [
+    {
+      "name": "short draw gateFight",
+      "ok": false,
+      "error": "complete with 20 shots",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:27:3"
+      ]
+    },
+    {
+      "name": "short draw duel",
+      "ok": false,
+      "error": "complete with 12 shots",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:27:3"
+      ]
+    },
+    {
+      "name": "short draw escort",
+      "ok": false,
+      "error": "complete with 13 shots",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:27:3"
+      ]
+    },
+    {
+      "name": "short draw stairs",
+      "ok": false,
+      "error": "complete with 22 shots",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:27:3"
+      ]
+    },
+    {
+      "name": "short draw oniFight",
+      "ok": false,
+      "error": "complete with 9 shots",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:27:3"
+      ]
+    },
+    {
+      "name": "short draw rescueTower",
+      "ok": false,
+      "error": "complete with 4 shots",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:27:3"
+      ]
+    },
+    {
+      "name": "short draw towerTaps",
+      "ok": false,
+      "error": "complete with 2 shots",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:27:3"
+      ]
+    },
+    {
+      "name": "floor fire none",
+      "ok": true,
+      "data": {
+        "tick": 42,
+        "time": 0.7,
+        "arenaTime": 0.7,
+        "hp": 93,
+        "focus": 0,
+        "kills": 0,
+        "parries": 0,
+        "shots": 0,
+        "wave": 1,
+        "position": [
+          -2.77985,
+          0,
+          6.52015
+        ],
+        "smokeOpen": false,
+        "objectivesDone": 0,
+        "remainingOpening": 0
+      }
+    },
+    {
+      "name": "floor fire held",
+      "ok": false,
+      "error": "[1.54,0,0]",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:32:3"
+      ]
+    },
+    {
+      "name": "floor fire timed",
+      "ok": false,
+      "error": "[0,1,25]",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:32:3"
+      ]
+    },
+    {
+      "name": "backwardSmoke",
+      "ok": false,
+      "error": "[true,true,false,1]",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:37:3"
+      ]
+    },
+    {
+      "name": "forwardSmoke",
+      "ok": false,
+      "error": "[true,true,true,1]",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:37:3"
+      ]
+    },
+    {
+      "name": "original story and script order",
+      "ok": true
+    },
+    {
+      "name": "draw threshold and recovery",
+      "ok": false,
+      "error": "released before 0.22 s",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\mechanics.cjs:7:16"
+      ]
+    },
+    {
+      "name": "optional Story tap waits, cancels on interruption",
+      "ok": false,
+      "error": "instant launch",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\mechanics.cjs:19:32"
+      ]
+    },
+    {
+      "name": "pause, blur, dodge, stun and death discard inputs",
+      "ok": false,
+      "error": "Cannot read properties of undefined (reading 'kind')",
+      "at": [
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\mechanics.cjs:34:22",
+        "    at test (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:16:18)"
+      ]
+    },
+    {
+      "name": "shutter requires crossing inside width",
+      "ok": false,
+      "error": "passed outside shutter",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\mechanics.cjs:42:5"
+      ]
+    },
+    {
+      "name": "guard cannot cover committed melee or bow recovery",
+      "ok": false,
+      "error": "held Q protected true",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\mechanics.cjs:52:7"
+      ]
+    },
+    {
+      "name": "melee in front at impact",
+      "ok": true
+    },
+    {
+      "name": "melee behind at impact",
+      "ok": false,
+      "error": "hp 100 focus 25",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\mechanics.cjs:62:5"
+      ]
+    },
+    {
+      "name": "projectile in front at impact",
+      "ok": false,
+      "error": "hp 100 focus 25",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\mechanics.cjs:62:5"
+      ]
+    },
+    {
+      "name": "projectile behind at impact",
+      "ok": false,
+      "error": "hp 100 focus 25",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\mechanics.cjs:62:5"
+      ]
+    },
+    {
+      "name": "wave in front at impact",
+      "ok": false,
+      "error": "hp 100 focus 25",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\mechanics.cjs:62:5"
+      ]
+    },
+    {
+      "name": "hazard in front at impact",
+      "ok": false,
+      "error": "hp 100 focus 25",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\mechanics.cjs:62:5"
+      ]
+    },
+    {
+      "name": "repeat guard does not refresh perfect window",
+      "ok": true
+    },
+    {
+      "name": "manual miss high",
+      "ok": false,
+      "error": "snapped to objective",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\mechanics.cjs:73:7"
+      ]
+    },
+    {
+      "name": "manual miss low",
+      "ok": false,
+      "error": "snapped to objective",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\mechanics.cjs:73:7"
+      ]
+    },
+    {
+      "name": "manual miss turned away",
+      "ok": false,
+      "error": "snapped to objective",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\mechanics.cjs:73:7"
+      ]
+    },
+    {
+      "name": "manual miss outside assist",
+      "ok": false,
+      "error": "snapped to objective",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\mechanics.cjs:73:7"
+      ]
+    },
+    {
+      "name": "tower covered, then clear",
+      "ok": false,
+      "error": "passed through cover",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\mechanics.cjs:78:27"
+      ]
+    },
+    {
+      "name": "camera-visible target closer to reticle beats nearest enemy",
+      "ok": false,
+      "error": "incorrect target",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\mechanics.cjs:85:5"
+      ]
+    },
+    {
+      "name": "steep arrow above objective misses vertically",
+      "ok": true
+    },
+    {
+      "name": "first cover or target within one substep wins",
+      "ok": false,
+      "error": "wrong contact ordering true",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\mechanics.cjs:98:17"
+      ]
+    },
+    {
+      "name": "enemy in front of clasp intercepts arrow",
+      "ok": false,
+      "error": "pierced boss or credited inactive clasp",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\mechanics.cjs:105:5"
+      ]
+    },
+    {
+      "name": "covered clasp rejects shot",
+      "ok": false,
+      "error": "covered shot scored or spent opening",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\mechanics.cjs:111:5"
+      ]
+    },
+    {
+      "name": "clasp expires during flight, retry next slam",
+      "ok": false,
+      "error": "late impact scored",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\mechanics.cjs:116:5"
+      ]
+    },
+    {
+      "name": "pre-fired shot cannot claim a new opening",
+      "ok": false,
+      "error": "pre-fired shot scored",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\mechanics.cjs:123:5"
+      ]
+    },
+    {
+      "name": "duplicate and out-of-order impacts within one slam",
+      "ok": false,
+      "error": "wrong marker scored",
+      "at": [
+        "    at check (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\run.cjs:19:46)",
+        "    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\combat\\mechanics.cjs:129:5"
+      ]
+    }
+  ],
+  "failed": [
+    "short draw gateFight",
+    "short draw duel",
+    "short draw escort",
+    "short draw stairs",
+    "short draw oniFight",
+    "short draw rescueTower",
+    "short draw towerTaps",
+    "floor fire held",
+    "floor fire timed",
+    "backwardSmoke",
+    "forwardSmoke",
+    "draw threshold and recovery",
+    "optional Story tap waits, cancels on interruption",
+    "pause, blur, dodge, stun and death discard inputs",
+    "shutter requires crossing inside width",
+    "guard cannot cover committed melee or bow recovery",
+    "melee behind at impact",
+    "projectile in front at impact",
+    "projectile behind at impact",
+    "wave in front at impact",
+    "hazard in front at impact",
+    "manual miss high",
+    "manual miss low",
+    "manual miss turned away",
+    "manual miss outside assist",
+    "tower covered, then clear",
+    "camera-visible target closer to reticle beats nearest enemy",
+    "first cover or target within one substep wins",
+    "enemy in front of clasp intercepts arrow",
+    "covered clasp rejects shot",
+    "clasp expires during flight, retry next slam",
+    "pre-fired shot cannot claim a new opening",
+    "duplicate and out-of-order impacts within one slam"
+  ],
+  "total": 38
+}

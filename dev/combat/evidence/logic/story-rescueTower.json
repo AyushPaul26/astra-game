@@ -1,0 +1,82 @@
+{
+  "id": "rescueTower",
+  "difficulty": "story",
+  "result": "complete",
+  "ticks": 185,
+  "seconds": 3.0833,
+  "arenaSeconds": 3.0833,
+  "hp": 100,
+  "kills": 0,
+  "shots": 2,
+  "slams": 0,
+  "exposures": 0,
+  "markers": 2,
+  "parries": 0,
+  "inputFormat": "Elapsed ticks before input, key code, down boolean OR pointer, dx, dy",
+  "inputs": [
+    [
+      0,
+      "pointer",
+      -42.752768774053926,
+      0
+    ],
+    [
+      0,
+      "KeyL",
+      true
+    ],
+    [
+      25,
+      "KeyL",
+      false
+    ],
+    [
+      79,
+      "pointer",
+      87.4804705917051,
+      0
+    ],
+    [
+      79,
+      "KeyL",
+      true
+    ],
+    [
+      104,
+      "KeyL",
+      false
+    ]
+  ],
+  "events": [
+    [
+      25,
+      0.4167,
+      "bow"
+    ],
+    [
+      48,
+      0.8167,
+      "heavy"
+    ],
+    [
+      48,
+      0.8167,
+      "Tank opened  ·  Aim for the next ring"
+    ],
+    [
+      104,
+      1.7333,
+      "bow"
+    ],
+    [
+      135,
+      2.2667,
+      "heavy"
+    ],
+    [
+      135,
+      2.2667,
+      "Both tanks opened"
+    ]
+  ]
+}

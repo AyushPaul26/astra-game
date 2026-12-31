@@ -1,0 +1,30 @@
+{
+  "rebuilt": {
+    "assets/models/reed-test.glb": "1d9205544ca3a2443d90d7c66214526a296d6c73f1192b214d07ba445481c5d5",
+    "assets/models/manifest.json": "244fea794ae0674a59e9bdeb8fbe23e226beb4b8526e019829913ccc52282d28",
+    "assets/models/actor.bundle.js": "ff2da28edafe40b608dfeb9dfaff477c446c145a8a8ba13b10dc4cf8dd7329e7"
+  },
+  "previous": "e63c48b1d8749a506a765d7de037dd05ae431c7fca8f5e63aee05fa1fa93113a",
+  "current": "0c74aa7a862ab9a54a8712b4df7e5e4aaa9cc257155f67c17ac37de6e55ad157",
+  "count": 109,
+  "changed": [
+    "README.md",
+    "engine/actors.js",
+    "engine/app.js",
+    "engine/arena.js"
+  ],
+  "new": [
+    "assets/animations/README.md",
+    "assets/materials/README.md",
+    "assets/models/actor.bundle.js",
+    "assets/models/manifest.json",
+    "assets/models/reed-test.glb",
+    "engine/rig-check.js",
+    "engine/rig.js",
+    "engine/vendor/ACTOR-TOOLS.md",
+    "engine/vendor/GLTFLoader-r128.js",
+    "engine/vendor/SkeletonUtils-r128.js"
+  ],
+  "backupSha256": "5398054a6780e6b855478e5da84befced9899c6991a385ba06a94a7e2d6af728",
+  "originalZipUnchanged": true
+}

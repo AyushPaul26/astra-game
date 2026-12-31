@@ -1,0 +1,159 @@
+{
+  "states": {
+    "start": {
+      "yaw": 0,
+      "pitch": 0.24,
+      "mode": "travel",
+      "lock": false,
+      "shoulder": 1,
+      "clock": 0.13333333333333333,
+      "paused": false,
+      "keys": 0,
+      "shots": 0,
+      "tick": 8
+    },
+    "rightDrag": {
+      "yaw": -0.318,
+      "pitch": 0.30110000000000003,
+      "mode": "travel",
+      "lock": false,
+      "shoulder": 1,
+      "clock": 0.21666666666666665,
+      "paused": false,
+      "keys": 0,
+      "shots": 0,
+      "tick": 13
+    },
+    "shoulder": {
+      "yaw": -0.318,
+      "pitch": 0.30110000000000003,
+      "mode": "travel",
+      "lock": false,
+      "shoulder": -1,
+      "clock": 0.24999999999999997,
+      "paused": false,
+      "keys": 0,
+      "shots": 0,
+      "tick": 15
+    },
+    "ready": {
+      "yaw": -0.318,
+      "pitch": 0.30110000000000003,
+      "mode": "aim",
+      "lock": false,
+      "shoulder": -1,
+      "clock": 0.49999999999999994,
+      "paused": false,
+      "keys": 1,
+      "shots": 0,
+      "tick": 27
+    },
+    "pause": {
+      "yaw": -0.318,
+      "pitch": 0.30110000000000003,
+      "mode": "aim",
+      "lock": false,
+      "shoulder": -1,
+      "clock": 0.8833333333333344,
+      "paused": true,
+      "keys": 0,
+      "shots": 0,
+      "tick": 45
+    },
+    "stillPaused": {
+      "yaw": -0.318,
+      "pitch": 0.30110000000000003,
+      "mode": "aim",
+      "lock": false,
+      "shoulder": -1,
+      "clock": 0.8833333333333344,
+      "paused": true,
+      "keys": 0,
+      "shots": 0,
+      "tick": 45
+    },
+    "resume": {
+      "yaw": -0.318,
+      "pitch": 0.30110000000000003,
+      "mode": "travel",
+      "lock": false,
+      "shoulder": -1,
+      "clock": 0.9000000000000011,
+      "paused": false,
+      "keys": 0,
+      "shots": 0,
+      "tick": 46
+    },
+    "captured": {
+      "yaw": -0.318,
+      "pitch": 0.30110000000000003,
+      "mode": "travel",
+      "lock": true,
+      "shoulder": -1,
+      "clock": 0.9000000000000011,
+      "paused": false,
+      "keys": 0,
+      "shots": 0,
+      "tick": 46
+    },
+    "capturedMove": {
+      "yaw": -0.2424,
+      "pitch": 0.035,
+      "mode": "travel",
+      "lock": true,
+      "shoulder": -1,
+      "clock": 0.9333333333333346,
+      "paused": false,
+      "keys": 0,
+      "shots": 0,
+      "tick": 48
+    },
+    "released": {
+      "yaw": -0.2424,
+      "pitch": 0.035,
+      "mode": "travel",
+      "lock": false,
+      "shoulder": -1,
+      "clock": 0.9500000000000013,
+      "paused": false,
+      "keys": 0,
+      "shots": 0,
+      "tick": 49
+    },
+    "escape": {
+      "yaw": -0.2424,
+      "pitch": 0.035,
+      "mode": "travel",
+      "lock": false,
+      "shoulder": -1,
+      "clock": 0.9500000000000013,
+      "paused": false,
+      "keys": 0,
+      "shots": 0,
+      "tick": 49
+    }
+  },
+  "settings": {
+    "sound": false,
+    "volume": 0.66,
+    "motion": true,
+    "cameraWide": false,
+    "difficulty": "standard",
+    "quality": "high",
+    "lookX": 1.05,
+    "lookY": 0.95,
+    "aimScale": 1,
+    "lookDeadZone": 1,
+    "touch": false,
+    "aimAssist": true,
+    "bowTap": "cancel",
+    "greybox": true
+  },
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  }
+}

@@ -1,0 +1,471 @@
+{
+ "stage18": "1816e97606da8245120f88abae4b0ab4c0fa0c14f102bd2bab2a928829b67bfe",
+ "backup": "1c32f226cd6710654a1d99752b233ba5bca9db429abf60065b1c226eaca475bd",
+ "verified_backup_files": 187,
+ "package": "d9162a4dca5f76036a69be119e118ccf53a011e5d1d0632f19147177c145dfdd",
+ "images": {
+  "assets/panels/Arun.webp": [
+   627,
+   627
+  ],
+  "assets/panels/Kurogane.webp": [
+   627,
+   627
+  ],
+  "assets/panels/Mira.webp": [
+   627,
+   627
+  ],
+  "assets/panels/Tomoe.webp": [
+   627,
+   627
+  ],
+  "assets/panels/a1.webp": [
+   506,
+   378
+  ],
+  "assets/panels/a2.webp": [
+   506,
+   378
+  ],
+  "assets/panels/a3.webp": [
+   506,
+   378
+  ],
+  "assets/panels/a4.webp": [
+   506,
+   378
+  ],
+  "assets/panels/a5.webp": [
+   506,
+   378
+  ],
+  "assets/panels/a6.webp": [
+   506,
+   378
+  ],
+  "assets/panels/a7.webp": [
+   506,
+   378
+  ],
+  "assets/panels/a8.webp": [
+   506,
+   378
+  ],
+  "assets/panels/b1.webp": [
+   506,
+   378
+  ],
+  "assets/panels/b2.webp": [
+   506,
+   378
+  ],
+  "assets/panels/b3.webp": [
+   506,
+   378
+  ],
+  "assets/panels/b4.webp": [
+   506,
+   378
+  ],
+  "assets/panels/b5.webp": [
+   506,
+   378
+  ],
+  "assets/panels/b6.webp": [
+   506,
+   378
+  ],
+  "assets/panels/b7.webp": [
+   506,
+   378
+  ],
+  "assets/panels/b8.webp": [
+   506,
+   378
+  ],
+  "assets/panels/bell.webp": [
+   980,
+   552
+  ],
+  "assets/panels/c1.webp": [
+   506,
+   378
+  ],
+  "assets/panels/c2.webp": [
+   506,
+   378
+  ],
+  "assets/panels/c3.webp": [
+   506,
+   378
+  ],
+  "assets/panels/c4.webp": [
+   506,
+   378
+  ],
+  "assets/panels/c5.webp": [
+   506,
+   378
+  ],
+  "assets/panels/c6.webp": [
+   506,
+   378
+  ],
+  "assets/panels/c7.webp": [
+   506,
+   378
+  ],
+  "assets/panels/c8.webp": [
+   506,
+   378
+  ],
+  "assets/panels/cover.webp": [
+   980,
+   552
+  ],
+  "assets/panels/d1.webp": [
+   506,
+   378
+  ],
+  "assets/panels/d2.webp": [
+   506,
+   378
+  ],
+  "assets/panels/d3.webp": [
+   506,
+   378
+  ],
+  "assets/panels/d4.webp": [
+   506,
+   378
+  ],
+  "assets/panels/d5.webp": [
+   506,
+   378
+  ],
+  "assets/panels/d6.webp": [
+   506,
+   378
+  ],
+  "assets/panels/d7.webp": [
+   506,
+   378
+  ],
+  "assets/panels/d8.webp": [
+   506,
+   378
+  ],
+  "assets/panels/e1.webp": [
+   506,
+   378
+  ],
+  "assets/panels/e2.webp": [
+   506,
+   378
+  ],
+  "assets/panels/e3.webp": [
+   506,
+   378
+  ],
+  "assets/panels/e4.webp": [
+   506,
+   378
+  ],
+  "assets/panels/e5.webp": [
+   506,
+   378
+  ],
+  "assets/panels/e6.webp": [
+   506,
+   378
+  ],
+  "assets/panels/e7.webp": [
+   506,
+   378
+  ],
+  "assets/panels/e8.webp": [
+   506,
+   378
+  ],
+  "assets/panels/f1.webp": [
+   506,
+   378
+  ],
+  "assets/panels/f2.webp": [
+   506,
+   378
+  ],
+  "assets/panels/f3.webp": [
+   506,
+   378
+  ],
+  "assets/panels/f4.webp": [
+   506,
+   378
+  ],
+  "assets/panels/f5.webp": [
+   506,
+   378
+  ],
+  "assets/panels/f6.webp": [
+   506,
+   378
+  ],
+  "assets/panels/f7.webp": [
+   506,
+   378
+  ],
+  "assets/panels/f8.webp": [
+   506,
+   378
+  ],
+  "assets/panels/g1.webp": [
+   506,
+   378
+  ],
+  "assets/panels/g2.webp": [
+   506,
+   378
+  ],
+  "assets/panels/g3.webp": [
+   506,
+   378
+  ],
+  "assets/panels/g4.webp": [
+   506,
+   378
+  ],
+  "assets/panels/g5.webp": [
+   506,
+   378
+  ],
+  "assets/panels/g6.webp": [
+   980,
+   735
+  ],
+  "assets/panels/g7.webp": [
+   506,
+   378
+  ],
+  "assets/panels/g8.webp": [
+   506,
+   378
+  ],
+  "assets/panels/gate.webp": [
+   980,
+   552
+  ],
+  "assets/panels/h1.webp": [
+   506,
+   378
+  ],
+  "assets/panels/h2.webp": [
+   506,
+   378
+  ],
+  "assets/panels/h3.webp": [
+   506,
+   378
+  ],
+  "assets/panels/h4.webp": [
+   506,
+   378
+  ],
+  "assets/panels/h5.webp": [
+   506,
+   378
+  ],
+  "assets/panels/h6.webp": [
+   506,
+   378
+  ],
+  "assets/panels/h7.webp": [
+   506,
+   378
+  ],
+  "assets/panels/h8.webp": [
+   506,
+   378
+  ],
+  "assets/panels/river.webp": [
+   980,
+   552
+  ],
+  "assets/scenes/bell.webp": [
+   1672,
+   941
+  ],
+  "assets/scenes/fire.webp": [
+   830,
+   464
+  ],
+  "assets/scenes/gate.webp": [
+   1672,
+   941
+  ],
+  "assets/scenes/hall.webp": [
+   830,
+   465
+  ],
+  "assets/scenes/market.webp": [
+   830,
+   465
+  ],
+  "assets/scenes/moon.webp": [
+   1672,
+   941
+  ],
+  "assets/scenes/river.webp": [
+   1672,
+   941
+  ],
+  "assets/scenes/storm.webp": [
+   830,
+   464
+  ],
+  "engine/vistas.js#0": [
+   830,
+   464
+  ],
+  "engine/vistas.js#1": [
+   830,
+   464
+  ],
+  "engine/vistas.js#2": [
+   830,
+   465
+  ],
+  "engine/vistas.js#3": [
+   830,
+   465
+  ],
+  "engine/surface-data.js#0": [
+   512,
+   512
+  ],
+  "engine/surface-data.js#1": [
+   512,
+   512
+  ],
+  "engine/surface-data.js#2": [
+   512,
+   512
+  ],
+  "engine/surface-data.js#3": [
+   512,
+   512
+  ],
+  "engine/surface-data.js#4": [
+   512,
+   512
+  ],
+  "engine/surface-data.js#5": [
+   512,
+   512
+  ],
+  "engine/surface-data.js#6": [
+   512,
+   128
+  ],
+  "engine/surface-data.js#7": [
+   512,
+   128
+  ],
+  "engine/surface-data.js#8": [
+   512,
+   128
+  ],
+  "engine/surface-data.js#9": [
+   512,
+   512
+  ],
+  "engine/surface-data.js#10": [
+   512,
+   512
+  ],
+  "engine/surface-data.js#11": [
+   512,
+   512
+  ],
+  "engine/surface-data.js#12": [
+   512,
+   512
+  ],
+  "engine/surface-data.js#13": [
+   512,
+   512
+  ],
+  "engine/surface-data.js#14": [
+   512,
+   512
+  ],
+  "engine/surface-data.js#15": [
+   512,
+   512
+  ],
+  "engine/surface-data.js#16": [
+   512,
+   512
+  ],
+  "engine/surface-data.js#17": [
+   512,
+   512
+  ],
+  "engine/surface-data.js#18": [
+   512,
+   512
+  ],
+  "engine/surface-data.js#19": [
+   512,
+   512
+  ],
+  "engine/surface-data.js#20": [
+   512,
+   512
+  ],
+  "engine/surface-data.js#21": [
+   512,
+   512
+  ],
+  "engine/surface-data.js#22": [
+   512,
+   512
+  ],
+  "engine/surface-data.js#23": [
+   512,
+   512
+  ]
+ },
+ "pcm_clips": [
+  "stepWood",
+  "stepStone",
+  "stepWater",
+  "bow",
+  "knock",
+  "scrape",
+  "guard",
+  "hit",
+  "parry",
+  "bell",
+  "surf",
+  "boat",
+  "cloth",
+  "ui"
+ ],
+ "before_after_gate_difference": [
+  35,
+  26,
+  234,
+  58
+ ],
+ "missing_artist_handoff": [
+  "art/source/strait/Arun-final.blend",
+  "art/source/strait/Drowned-final.blend",
+  "art/source/motion/Arun-performance.blend",
+  "art/source/motion/Arun-performance.glb",
+  "art/source/motion/Arun-performance.events.json"
+ ],
+ "web": "verified",
+ "production": "HOLD"
+}

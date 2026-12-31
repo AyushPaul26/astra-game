@@ -1,0 +1,205 @@
+{
+  "settings": {
+    "difficulty": "standard",
+    "motion": false,
+    "quality": "high",
+    "cameraWide": false
+  },
+  "tickHz": 60,
+  "initial": {
+    "tick": 0,
+    "time": 0,
+    "arenaTime": 0,
+    "hp": 100,
+    "focus": 0,
+    "kills": 0,
+    "parries": 0,
+    "shots": 0,
+    "wave": 0,
+    "position": [
+      0,
+      0,
+      9.3
+    ],
+    "smokeOpen": false,
+    "objectivesDone": 0,
+    "remainingOpening": 0
+  },
+  "summary": {
+    "node": "paperGuard",
+    "result": "observed",
+    "tick": 110,
+    "time": 1.83333,
+    "arenaTime": 1.83333,
+    "hp": 100,
+    "focus": 0,
+    "kills": 0,
+    "parries": 0,
+    "shots": 0,
+    "wave": 1,
+    "position": [
+      0,
+      0,
+      -2.77611
+    ],
+    "smokeOpen": true,
+    "objectivesDone": 1,
+    "remainingOpening": 0,
+    "openingTicks": [],
+    "start": {
+      "tick": 86,
+      "time": 1.43333,
+      "arenaTime": 1.43333,
+      "hp": 100,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 0,
+      "position": [
+        0,
+        0,
+        1.75
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0
+    },
+    "planeZ": 1.5,
+    "openedOnPress": false,
+    "minZ": -2.77611,
+    "crossedPlane": true
+  },
+  "inputConvention": "[elapsed ticks before input, key code, down/up]. Events are recorded after each tick.",
+  "inputs": [
+    [
+      0,
+      "KeyW",
+      "down"
+    ],
+    [
+      74,
+      "KeyW",
+      "up"
+    ],
+    [
+      86,
+      "KeyW",
+      "down"
+    ],
+    [
+      86,
+      "ShiftLeft",
+      "down"
+    ],
+    [
+      86,
+      "ShiftLeft",
+      "up"
+    ],
+    [
+      110,
+      "KeyW",
+      "up"
+    ]
+  ],
+  "events": [
+    {
+      "tick": 87,
+      "time": 1.45,
+      "arenaTime": 1.45,
+      "hp": 100,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 0,
+      "position": [
+        0,
+        0,
+        1.68278
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0,
+      "cues": [
+        "dodge"
+      ]
+    },
+    {
+      "tick": 89,
+      "time": 1.48333,
+      "arenaTime": 1.48333,
+      "hp": 100,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 0,
+      "position": [
+        0,
+        0,
+        1.41434
+      ],
+      "smokeOpen": true,
+      "objectivesDone": 1,
+      "remainingOpening": 0,
+      "cues": []
+    },
+    {
+      "tick": 108,
+      "time": 1.8,
+      "arenaTime": 1.8,
+      "hp": 100,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 1,
+      "position": [
+        0,
+        0,
+        -2.58091
+      ],
+      "smokeOpen": true,
+      "objectivesDone": 1,
+      "remainingOpening": 0,
+      "cues": []
+    }
+  ],
+  "objectives": [
+    {
+      "name": "Pass the shutter",
+      "done": true
+    }
+  ],
+  "enemies": [
+    {
+      "type": "paper",
+      "hp": 33,
+      "position": [
+        -3.18116,
+        0,
+        -13.25159
+      ]
+    },
+    {
+      "type": "paper",
+      "hp": 33,
+      "position": [
+        0,
+        0,
+        -11.54606
+      ]
+    },
+    {
+      "type": "paper",
+      "hp": 33,
+      "position": [
+        3.18113,
+        0,
+        -13.25161
+      ]
+    }
+  ]
+}

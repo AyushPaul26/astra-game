@@ -1,0 +1,77 @@
+[
+  {
+    "node": [
+      "--check",
+      "engine/actors.js"
+    ],
+    "exit": 0,
+    "log": ""
+  },
+  {
+    "node": [
+      "--check",
+      "engine/arena.js"
+    ],
+    "exit": 0,
+    "log": ""
+  },
+  {
+    "node": [
+      "--check",
+      "engine/app.js"
+    ],
+    "exit": 0,
+    "log": ""
+  },
+  {
+    "node": [
+      "--check",
+      "engine/world.js"
+    ],
+    "exit": 0,
+    "log": ""
+  },
+  {
+    "node": [
+      "--check",
+      "engine/shore.js"
+    ],
+    "exit": 0,
+    "log": ""
+  },
+  {
+    "node": [
+      "dev/profile/check.cjs"
+    ],
+    "exit": 0,
+    "log": "PASS preset mapping, scale, DPR, aspect, stable size, viewport limits\nPASS immutable bind geometry reuse, per-instance state, area disposal"
+  },
+  {
+    "node": [
+      "dev/presentation/actions.cjs"
+    ],
+    "exit": 0,
+    "log": "PASS three devices share one attack\nPASS cancelled touch cannot release an arrow\nPASS toggle bow accepts a second distinct press, ignores repeats\nPASS stun ends a toggle without a shot\nPASS bindings reject conflicts and restore the saved map\nPASS reconnect waits for neutral, dead zone, independent invert\nPASS each prompt belongs to the active device\nPASS a cleared mouse slot can move to another action and survive reload\nPASS keyboard look stops on release"
+  },
+  {
+    "node": [
+      "dev/exchange/check.cjs"
+    ],
+    "exit": 0,
+    "log": "[project]\\tmp\\exchange-runs\\checks-4e5x3V\nPASS An early follow-up expires instead of causing a second swing\nPASS A late evade fires at the legal cancel without waiting out the animation\nPASS Releasing a queued guard and pausing discard the pending input\nPASS Three lights commit to a longer finishing cut\nPASS No unseen windup if the player turns away at the rail\nPASS The recorded buffer accepts six ticks early and drops eight\nPASS Miss, grazes either side of the blade radius, two bodies, no repeated damage\nPASS Plaster stops a swung blade and an aimed arrow\nPASS Archer finds a firing lane around the register and fires once visible\nPASS Committed aim cannot follow a late sidestep\nPASS Lock swap leaves a committed cut on its original bearing\nPASS Late shoulder sidestep evades the runner and leaves its side exposed\nPASS Heavy caught in anticipation staggers and cannot leak a buffer\nPASS Story gives longer anticipation, recovery and draw support\nPASS Only one attacker commits, no offscreen chain, death clears actions\nPASS Stationary L at the resident gate cannot fire\nPASS A seed reproduces spacing and changing it changes the waiting slot\nPASS A shot already in flight stops at the gatepost\nPASS Repeated fixed ticks cannot start a second overlapping windup\nPASS Opting out of the keyframe study keeps the gate and parry playable"
+  },
+  {
+    "node": [
+      "dev/resident/route.cjs"
+    ],
+    "exit": 0,
+    "log": "[project]\\tmp\\resident-runs\\test-GIWpdC\nlamp [ 0.9690402461172817, 2.1, -5.721413825569302 ] bellRings true [ 'arrival', 'lamp', 'bellRings' ]\nfight 3842 [ 0.5101535680072516, 2.1, -13.56721117428717 ] 2 5 true 79  [ 0, 0, 0, 0, 0, 0 ]\nwalk 3944 [ 2.4629146070544294, 2.1, -8.941059585522726 ] 2.45 -8.97\nshot 4054 twoKnocks 1 null idle\nwalk 4217 [ 1.8749307040580419, 2.1, -11.630397649298073 ] 1.91 -11.47\nwalk 4856 [ 0.9327016564669596, 2.1, -15.496106317911543 ] 1 -15.22\nPASS standard {\n  leave: 622,\n  wick: 1833,\n  fight: 2750,\n  last: 3842,\n  draw: 3970,\n  knocks: 4054,\n  scrape: 4239,\n  water: 4790\n}\nlamp [ 0.9690402461172817, 2.1, -5.721413825569302 ] bellRings true [ 'arrival', 'lamp', 'bellRings' ]\nfight 3914 [ -0.4975232767894359, 2.1, -9.207353574631863 ] 2 5 true 93.44  [ 0, 0, 0, 0, 0, 0 ]\nwalk 3992 [ 2.35556756730846, 2.1, -8.967858586623972 ] 2.45 -8.97\nshot 4069 twoKnocks 1 null idle\nwalk 4232 [ 1.872931710027529, 2.1, -11.67813420263501 ] 1.91 -11.47\nwalk 4871 [ 0.9207841901322631, 2.1, -15.541411739141896 ] 1 -15.22\nPASS story {\n  leave: 622,\n  wick: 1833,\n  fight: 2750,\n  last: 3914,\n  draw: 4018,\n  knocks: 4069,\n  scrape: 4254,\n  water: 4805\n}\nPASS 10 checkpoint restores and skips\ndeath 1130\nfight 1571 [ -0.8434668342845177, 2.1, -13.912136354335948 ] 2 5 true 88  [ 0, 0, 0 ]\nwalk 1673 [ 2.392878398067874, 2.1, -9.05437728655621 ] 2.45 -8.97\nPASS wave-two death, same scene and hero, vertical miss, closed cuff and fresh opening"
+  },
+  {
+    "node": [
+      "dev/combat/run.cjs"
+    ],
+    "exit": 0,
+    "log": "Evidence [project]\\tmp\\combat-runs\\run-HrKGxN\n78 passed, 0 failed"
+  }
+]

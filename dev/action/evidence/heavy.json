@@ -1,0 +1,155 @@
+{
+  "states": [
+    [
+      1,
+      "start"
+    ],
+    [
+      11,
+      "run"
+    ],
+    [
+      41,
+      "stopL"
+    ],
+    [
+      56,
+      "ready"
+    ],
+    [
+      123,
+      "heavy"
+    ],
+    [
+      169,
+      "ready"
+    ]
+  ],
+  "surfaces": [],
+  "hits": [
+    {
+      "tick": 144,
+      "strike": 1,
+      "clip": "heavy",
+      "time": 0.36666667,
+      "target": 1,
+      "before": 48,
+      "after": 11
+    }
+  ],
+  "shots": [],
+  "hpLoss": [],
+  "cues": [
+    [
+      126,
+      "heavy",
+      "buffer"
+    ],
+    [
+      138,
+      "heavy",
+      "contact"
+    ],
+    [
+      148,
+      "heavy",
+      "impact"
+    ],
+    [
+      154,
+      "heavy",
+      "close"
+    ],
+    [
+      168,
+      "heavy",
+      "cancel"
+    ],
+    [
+      168,
+      "heavy",
+      "recovery"
+    ]
+  ],
+  "sweeps": 17,
+  "outsideTick": 0,
+  "flatSim": {
+    "intervals": 0,
+    "samples": 0,
+    "drift": 0
+  },
+  "flatDisplay": {
+    "intervals": 0,
+    "samples": 0,
+    "drift": 0
+  },
+  "grip": 2.9802323078910276e-08,
+  "nock": 0,
+  "blade": 0,
+  "drawChecks": 100,
+  "stringChecks": 0,
+  "airLocks": 0,
+  "minPelvis": 0,
+  "wall": [],
+  "steps": [],
+  "frames": 100,
+  "aimGaits": [],
+  "ticks": 200,
+  "pos": [
+    0,
+    0,
+    4.56199602
+  ],
+  "hp": 100,
+  "parries": 0,
+  "kills": 0,
+  "active": true,
+  "dead": false,
+  "distance": 4.71911008,
+  "time": 3.30333333,
+  "motion": true,
+  "rig": true,
+  "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "internal": [
+    1280,
+    720
+  ],
+  "detail": "medium",
+  "fps": 30,
+  "stage": "gateFight",
+  "options": {
+    "sound": false,
+    "volume": 0.66,
+    "motion": false,
+    "cameraWide": false,
+    "difficulty": "standard",
+    "quality": "high",
+    "lookX": 1,
+    "lookY": 1,
+    "aimScale": 1,
+    "lookDeadZone": 1,
+    "characterStudy": "medium",
+    "authoredMotion": true,
+    "touch": false,
+    "aimAssist": true,
+    "bowTap": "cancel",
+    "greybox": false
+  },
+  "mission": "Drive the drowned armor away from the gate.",
+  "unloaded": {
+    "entries": 0,
+    "actors": 0,
+    "refs": 0,
+    "loads": 2,
+    "unloads": 2
+  },
+  "name": "heavy",
+  "authored": true,
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  }
+}

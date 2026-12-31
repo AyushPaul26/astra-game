@@ -1,0 +1,1819 @@
+{
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  },
+  "frames": [
+    {
+      "tick": 236,
+      "id": "gateFight",
+      "pos": [
+        1,
+        2.1,
+        -5.65
+      ],
+      "camera": [
+        4.329906405619687,
+        4.703491075466131,
+        -2.214743386600816
+      ],
+      "hp": 100,
+      "lit": true,
+      "clip": "ready",
+      "threats": [
+        [
+          "shade",
+          1,
+          "wind",
+          0.08333333333333333,
+          [
+            -0.1643526170847745,
+            4.733976567642088,
+            -5.601717963627733
+          ]
+        ],
+        [
+          "shade",
+          2,
+          "seek",
+          null,
+          [
+            -0.016632831678573157,
+            4.383730996252319,
+            -9.808947627794929
+          ]
+        ],
+        [
+          "runner",
+          3,
+          "seek",
+          null,
+          [
+            3.3588073863979258,
+            4.331768434284592,
+            -8.111536848019743
+          ]
+        ]
+      ]
+    },
+    {
+      "tick": 256,
+      "id": "gateFight",
+      "pos": [
+        1,
+        2.1,
+        -5.65
+      ],
+      "camera": [
+        4.330212207632741,
+        4.703587419928347,
+        -2.214427411923873
+      ],
+      "hp": 100,
+      "lit": true,
+      "clip": "ready",
+      "threats": [
+        [
+          "shade",
+          1,
+          "wind",
+          0.41666666666666663,
+          [
+            0.0583062002481458,
+            4.936023881534579,
+            -5.755441623364337
+          ]
+        ],
+        [
+          "shade",
+          2,
+          "seek",
+          null,
+          [
+            -0.016621285353615844,
+            4.3787994497241565,
+            -9.808948116887759
+          ]
+        ],
+        [
+          "runner",
+          3,
+          "seek",
+          null,
+          [
+            3.3757158644083987,
+            4.382928382801844,
+            -8.016917156626409
+          ]
+        ]
+      ]
+    },
+    {
+      "tick": 270,
+      "id": "gateFight",
+      "pos": [
+        1,
+        2.1,
+        -5.65
+      ],
+      "camera": [
+        4.330243270132944,
+        4.703597233762577,
+        -2.2143953501854914
+      ],
+      "hp": 100,
+      "lit": true,
+      "clip": "ready",
+      "threats": [
+        [
+          "shade",
+          1,
+          "wind",
+          0.6500000000000004,
+          [
+            1.3291441803377237,
+            4.770221208811929,
+            -6.503989226490905
+          ]
+        ],
+        [
+          "shade",
+          2,
+          "seek",
+          null,
+          [
+            -0.016620835892142694,
+            4.378606789781488,
+            -9.808947823502864
+          ]
+        ],
+        [
+          "runner",
+          3,
+          "seek",
+          null,
+          [
+            3.3957941710683026,
+            4.385560718980656,
+            -7.9603889519652125
+          ]
+        ]
+      ]
+    },
+    {
+      "tick": 278,
+      "id": "gateFight",
+      "pos": [
+        1,
+        2.1,
+        -5.65
+      ],
+      "camera": [
+        4.330248339522788,
+        4.7035988365110395,
+        -2.214390119109904
+      ],
+      "hp": 100,
+      "lit": true,
+      "clip": "guard",
+      "threats": [
+        [
+          "shade",
+          1,
+          "rest",
+          0.7833333333333341,
+          [
+            1.4603147902172393,
+            4.130118483474942,
+            -5.931785401760461
+          ]
+        ],
+        [
+          "shade",
+          2,
+          "seek",
+          null,
+          [
+            -0.016620795640849728,
+            4.379827392764141,
+            -9.808947793679318
+          ]
+        ],
+        [
+          "runner",
+          3,
+          "seek",
+          null,
+          [
+            3.4071962575946317,
+            4.3846429198368355,
+            -7.923876984024884
+          ]
+        ]
+      ]
+    },
+    {
+      "tick": 282,
+      "id": "gateFight",
+      "pos": [
+        1,
+        2.1,
+        -5.65
+      ],
+      "camera": [
+        4.330249632854372,
+        4.7035992454996896,
+        -2.214388784633619
+      ],
+      "hp": 100,
+      "lit": true,
+      "clip": "deflect",
+      "threats": [
+        [
+          "shade",
+          1,
+          "rest",
+          0.7833333333333341,
+          [
+            -0.22746539385143177,
+            4.62884240360945,
+            -6.775064207406344
+          ]
+        ],
+        [
+          "shade",
+          2,
+          "seek",
+          null,
+          [
+            -0.016620791960951342,
+            4.380176482394454,
+            -9.808947790991422
+          ]
+        ],
+        [
+          "runner",
+          3,
+          "seek",
+          null,
+          [
+            3.3887017927959127,
+            4.384009985277083,
+            -7.905550786554813
+          ]
+        ]
+      ]
+    },
+    {
+      "tick": 292,
+      "id": "gateFight",
+      "pos": [
+        0.8938335830056676,
+        2.1,
+        -5.796298743111154
+      ],
+      "camera": [
+        -2.4297078651916313,
+        4.703599744537325,
+        -2.3541945933022532
+      ],
+      "hp": 100,
+      "lit": true,
+      "clip": "light2",
+      "threats": [
+        [
+          "shade",
+          2,
+          "seek",
+          null,
+          [
+            -0.021468787818291146,
+            4.382808449772185,
+            -9.812407175964768
+          ]
+        ],
+        [
+          "runner",
+          3,
+          "seek",
+          null,
+          [
+            2.9156981503759134,
+            4.289492150651272,
+            -7.62656737969374
+          ]
+        ]
+      ]
+    },
+    {
+      "tick": 304,
+      "id": "gateFight",
+      "pos": [
+        0.6236466840448628,
+        2.1,
+        -6.168619869473887
+      ],
+      "camera": [
+        -2.2668328084482092,
+        4.422373745814652,
+        -4.181526654894
+      ],
+      "hp": 100,
+      "lit": true,
+      "clip": "light2",
+      "threats": [
+        [
+          "shade",
+          2,
+          "seek",
+          null,
+          [
+            -0.04044747912091462,
+            4.384160769973117,
+            -9.868886172897305
+          ]
+        ],
+        [
+          "runner",
+          3,
+          "seek",
+          null,
+          [
+            2.394869317500214,
+            4.280378833632015,
+            -7.418109903020758
+          ]
+        ]
+      ]
+    },
+    {
+      "tick": 338,
+      "id": "gateFight",
+      "pos": [
+        0.5945640388640812,
+        2.1,
+        -6.208696139801331
+      ],
+      "camera": [
+        -2.2637205500535895,
+        4.337776793647286,
+        -4.949303673244159
+      ],
+      "hp": 100,
+      "lit": true,
+      "clip": "ready",
+      "threats": [
+        [
+          "shade",
+          2,
+          "seek",
+          null,
+          [
+            -0.03953720713371883,
+            4.387922344013072,
+            -10.158149403135099
+          ]
+        ],
+        [
+          "runner",
+          3,
+          "wind",
+          0.31666666666666665,
+          [
+            2.0697223593516,
+            4.185784144295382,
+            -6.363460386897416
+          ]
+        ]
+      ]
+    },
+    {
+      "tick": 369,
+      "id": "gateFight",
+      "pos": [
+        0.5945640388640812,
+        2.1,
+        -6.208696139801331
+      ],
+      "camera": [
+        -2.263720366661376,
+        4.337772717089378,
+        -4.949349172283162
+      ],
+      "hp": 100,
+      "lit": true,
+      "clip": "guard",
+      "threats": [
+        [
+          "shade",
+          2,
+          "seek",
+          null,
+          [
+            0.015298903018915289,
+            4.397625105117947,
+            -10.258123122132117
+          ]
+        ],
+        [
+          "runner",
+          3,
+          "rest",
+          0.8333333333333343,
+          [
+            1.0346040912403087,
+            4.089654120391906,
+            -6.101942378451946
+          ]
+        ]
+      ]
+    },
+    {
+      "tick": 382,
+      "id": "gateFight",
+      "pos": [
+        0.5884030783312365,
+        2.1,
+        -6.207129849887829
+      ],
+      "camera": [
+        1.0095426070981244,
+        4.438601196794207,
+        -2.6506612366524105
+      ],
+      "hp": 100,
+      "lit": true,
+      "clip": "light2",
+      "threats": [
+        [
+          "shade",
+          2,
+          "seek",
+          null,
+          [
+            -0.16253844234050008,
+            4.373156974206157,
+            -9.98492545721618
+          ]
+        ]
+      ]
+    },
+    {
+      "tick": 395,
+      "id": "gateFight",
+      "pos": [
+        0.9965195848485838,
+        2.1,
+        -6.310983764757546
+      ],
+      "camera": [
+        2.3515078265166993,
+        4.6387944027827,
+        -2.029829941817371
+      ],
+      "hp": 100,
+      "lit": true,
+      "clip": "light2",
+      "threats": [
+        [
+          "shade",
+          2,
+          "seek",
+          null,
+          [
+            -0.35881906542760744,
+            4.267809593388115,
+            -9.436406009427865
+          ]
+        ]
+      ]
+    },
+    {
+      "tick": 530,
+      "id": "gateFight",
+      "pos": [
+        1.03563127478265,
+        2.1,
+        -6.320936565126935
+      ],
+      "camera": [
+        5.6828053563658045,
+        4.703599971155985,
+        -5.1817299807272414
+      ],
+      "hp": 100,
+      "lit": true,
+      "clip": "guard",
+      "threats": [
+        [
+          "shade",
+          2,
+          "rest",
+          0.7833333333333341,
+          [
+            1.296992179743374,
+            4.138091412520106,
+            -6.796723007932816
+          ]
+        ]
+      ]
+    },
+    {
+      "tick": 2038,
+      "id": "debt",
+      "pos": [
+        0.9755013193580133,
+        2.1,
+        -15.321023762989219
+      ],
+      "camera": [
+        1.849554129854948,
+        5.52250939615827,
+        -13.772868952927789
+      ],
+      "hp": 94.58,
+      "lit": true,
+      "clip": "idle",
+      "threats": []
+    }
+  ],
+  "report": {
+    "events": [
+      {
+        "step": 231,
+        "time": 3.85,
+        "kind": "wind",
+        "who": "shade",
+        "uid": 1,
+        "move": "shade",
+        "wind": 0.69,
+        "track": 0.36
+      },
+      {
+        "step": 231,
+        "time": 3.85,
+        "kind": "cue",
+        "who": "shade",
+        "uid": 1,
+        "sound": "brace"
+      },
+      {
+        "step": 253,
+        "time": 4.2167,
+        "kind": "commit",
+        "who": "shade",
+        "uid": 1,
+        "yaw": -2.513889750766862
+      },
+      {
+        "step": 269,
+        "time": 4.4833,
+        "kind": "cue",
+        "who": "shade",
+        "uid": 1,
+        "sound": "finishSwing"
+      },
+      {
+        "step": 273,
+        "time": 4.55,
+        "kind": "active",
+        "who": "shade",
+        "uid": 1
+      },
+      {
+        "step": 278,
+        "time": 4.6333,
+        "kind": "deflect",
+        "who": "shade",
+        "uid": 1,
+        "attack": "arc",
+        "direction": "ahead",
+        "action": "guard",
+        "age": 0.1333
+      },
+      {
+        "step": 282,
+        "time": 4.66,
+        "kind": "start",
+        "who": "Arun",
+        "uid": 0,
+        "move": "riposte",
+        "target": 1,
+        "number": 1
+      },
+      {
+        "step": 287,
+        "time": 4.7333,
+        "kind": "cue",
+        "who": "Arun",
+        "uid": 0,
+        "sound": "counter"
+      },
+      {
+        "step": 290,
+        "time": 4.7833,
+        "kind": "active",
+        "who": "Arun",
+        "uid": 0,
+        "move": "riposte",
+        "number": 1
+      },
+      {
+        "step": 292,
+        "time": 4.8167,
+        "kind": "contact",
+        "who": "shade",
+        "uid": 1,
+        "move": "riposte",
+        "number": 1,
+        "hp": 0,
+        "age": 0.15666666666666665,
+        "point": [
+          0.35256429763248126,
+          3.6542878508129397,
+          -7.386533955107289
+        ],
+        "reaction": "riposte",
+        "amount": 51
+      },
+      {
+        "step": 303,
+        "time": 4.95,
+        "kind": "recover",
+        "who": "Arun",
+        "uid": 0,
+        "move": "riposte",
+        "number": 1,
+        "hits": 1
+      },
+      {
+        "step": 319,
+        "time": 5.2167,
+        "kind": "wind",
+        "who": "runner",
+        "uid": 3,
+        "move": "runner",
+        "wind": 0.65,
+        "track": 0.25
+      },
+      {
+        "step": 319,
+        "time": 5.2167,
+        "kind": "cue",
+        "who": "runner",
+        "uid": 3,
+        "sound": "scuff"
+      },
+      {
+        "step": 335,
+        "time": 5.4833,
+        "kind": "commit",
+        "who": "runner",
+        "uid": 3,
+        "yaw": 1.8242295150447279
+      },
+      {
+        "step": 347,
+        "time": 5.6833,
+        "kind": "cue",
+        "who": "runner",
+        "uid": 3,
+        "sound": "rush"
+      },
+      {
+        "step": 358,
+        "time": 5.8667,
+        "kind": "active",
+        "who": "runner",
+        "uid": 3
+      },
+      {
+        "step": 369,
+        "time": 6.05,
+        "kind": "deflect",
+        "who": "runner",
+        "uid": 3,
+        "attack": "rush",
+        "direction": "ahead",
+        "action": "guard",
+        "age": 0.1
+      },
+      {
+        "step": 372,
+        "time": 6.07,
+        "kind": "start",
+        "who": "Arun",
+        "uid": 0,
+        "move": "riposte",
+        "target": 3,
+        "number": 2
+      },
+      {
+        "step": 378,
+        "time": 6.15,
+        "kind": "cue",
+        "who": "Arun",
+        "uid": 0,
+        "sound": "counter"
+      },
+      {
+        "step": 380,
+        "time": 6.1833,
+        "kind": "active",
+        "who": "Arun",
+        "uid": 0,
+        "move": "riposte",
+        "number": 2
+      },
+      {
+        "step": 382,
+        "time": 6.2167,
+        "kind": "contact",
+        "who": "runner",
+        "uid": 3,
+        "move": "riposte",
+        "number": 2,
+        "hp": 0,
+        "age": 0.14666666666666664,
+        "point": [
+          1.4154356583309273,
+          3.4861052829524097,
+          -5.910180557817178
+        ],
+        "reaction": "riposte",
+        "amount": 51
+      },
+      {
+        "step": 394,
+        "time": 6.3667,
+        "kind": "recover",
+        "who": "Arun",
+        "uid": 0,
+        "move": "riposte",
+        "number": 2,
+        "hits": 1
+      },
+      {
+        "step": 483,
+        "time": 7.85,
+        "kind": "wind",
+        "who": "shade",
+        "uid": 2,
+        "move": "shade",
+        "wind": 0.69,
+        "track": 0.36
+      },
+      {
+        "step": 483,
+        "time": 7.85,
+        "kind": "cue",
+        "who": "shade",
+        "uid": 2,
+        "sound": "brace"
+      },
+      {
+        "step": 505,
+        "time": 8.2167,
+        "kind": "commit",
+        "who": "shade",
+        "uid": 2,
+        "yaw": -1.9623172524142556
+      },
+      {
+        "step": 521,
+        "time": 8.4833,
+        "kind": "cue",
+        "who": "shade",
+        "uid": 2,
+        "sound": "finishSwing"
+      },
+      {
+        "step": 525,
+        "time": 8.55,
+        "kind": "active",
+        "who": "shade",
+        "uid": 2
+      },
+      {
+        "step": 530,
+        "time": 8.6333,
+        "kind": "deflect",
+        "who": "shade",
+        "uid": 2,
+        "attack": "arc",
+        "direction": "ahead",
+        "action": "guard",
+        "age": 0.1333
+      },
+      {
+        "step": 534,
+        "time": 8.66,
+        "kind": "start",
+        "who": "Arun",
+        "uid": 0,
+        "move": "riposte",
+        "target": 2,
+        "number": 3
+      },
+      {
+        "step": 539,
+        "time": 8.7333,
+        "kind": "cue",
+        "who": "Arun",
+        "uid": 0,
+        "sound": "counter"
+      },
+      {
+        "step": 542,
+        "time": 8.7833,
+        "kind": "active",
+        "who": "Arun",
+        "uid": 0,
+        "move": "riposte",
+        "number": 3
+      },
+      {
+        "step": 544,
+        "time": 8.8167,
+        "kind": "contact",
+        "who": "shade",
+        "uid": 2,
+        "move": "riposte",
+        "number": 3,
+        "hp": 0,
+        "age": 0.15666666666666665,
+        "point": [
+          -0.41133486205677583,
+          3.6500407032428055,
+          -7.450118000778962
+        ],
+        "reaction": "riposte",
+        "amount": 51
+      },
+      {
+        "step": 555,
+        "time": 8.95,
+        "kind": "recover",
+        "who": "Arun",
+        "uid": 0,
+        "move": "riposte",
+        "number": 3,
+        "hits": 1
+      },
+      {
+        "step": 726,
+        "time": 11.8,
+        "kind": "start",
+        "who": "Arun",
+        "uid": 0,
+        "move": "light1",
+        "target": 4,
+        "number": 4
+      },
+      {
+        "step": 733,
+        "time": 11.9167,
+        "kind": "cue",
+        "who": "Arun",
+        "uid": 0,
+        "sound": "swing"
+      },
+      {
+        "step": 734,
+        "time": 11.9333,
+        "kind": "wind",
+        "who": "runner",
+        "uid": 4,
+        "move": "runner",
+        "wind": 0.65,
+        "track": 0.25
+      },
+      {
+        "step": 734,
+        "time": 11.9333,
+        "kind": "cue",
+        "who": "runner",
+        "uid": 4,
+        "sound": "scuff"
+      },
+      {
+        "step": 735,
+        "time": 11.95,
+        "kind": "active",
+        "who": "Arun",
+        "uid": 0,
+        "move": "light1",
+        "number": 4
+      },
+      {
+        "step": 735,
+        "time": 11.95,
+        "kind": "contact",
+        "who": "runner",
+        "uid": 4,
+        "move": "light1",
+        "number": 4,
+        "hp": 13,
+        "age": 0.15,
+        "point": [
+          3.6888361508458165,
+          4.223639362398267,
+          -8.416106742772396
+        ],
+        "reaction": "cut",
+        "amount": 22
+      },
+      {
+        "step": 746,
+        "time": 12.1133,
+        "kind": "recover",
+        "who": "Arun",
+        "uid": 0,
+        "move": "light1",
+        "number": 4,
+        "hits": 1
+      },
+      {
+        "step": 753,
+        "time": 12.23,
+        "kind": "wind",
+        "who": "runner",
+        "uid": 4,
+        "move": "runner",
+        "wind": 0.65,
+        "track": 0.25
+      },
+      {
+        "step": 753,
+        "time": 12.23,
+        "kind": "cue",
+        "who": "runner",
+        "uid": 4,
+        "sound": "scuff"
+      },
+      {
+        "step": 769,
+        "time": 12.4967,
+        "kind": "commit",
+        "who": "runner",
+        "uid": 4,
+        "yaw": 2.5183072831554707
+      },
+      {
+        "step": 781,
+        "time": 12.6967,
+        "kind": "cue",
+        "who": "runner",
+        "uid": 4,
+        "sound": "rush"
+      },
+      {
+        "step": 792,
+        "time": 12.88,
+        "kind": "active",
+        "who": "runner",
+        "uid": 4
+      },
+      {
+        "step": 796,
+        "time": 12.9467,
+        "kind": "rush",
+        "who": "runner",
+        "uid": 4,
+        "attack": "rush",
+        "direction": "ahead",
+        "action": "idle",
+        "age": 0.7167
+      },
+      {
+        "step": 819,
+        "time": 13.3,
+        "kind": "recover",
+        "who": "runner",
+        "uid": 4,
+        "rest": 1.02
+      },
+      {
+        "step": 836,
+        "time": 13.5833,
+        "kind": "wind",
+        "who": "archer",
+        "uid": 6,
+        "move": "archer",
+        "wind": 1.04,
+        "track": 0.71
+      },
+      {
+        "step": 836,
+        "time": 13.5833,
+        "kind": "cue",
+        "who": "archer",
+        "uid": 6,
+        "sound": "bend"
+      },
+      {
+        "step": 852,
+        "time": 13.85,
+        "kind": "start",
+        "who": "Arun",
+        "uid": 0,
+        "move": "light1",
+        "target": 5,
+        "number": 5
+      },
+      {
+        "step": 859,
+        "time": 13.9667,
+        "kind": "cue",
+        "who": "Arun",
+        "uid": 0,
+        "sound": "swing"
+      },
+      {
+        "step": 861,
+        "time": 14,
+        "kind": "active",
+        "who": "Arun",
+        "uid": 0,
+        "move": "light1",
+        "number": 5
+      },
+      {
+        "step": 863,
+        "time": 14.0333,
+        "kind": "contact",
+        "who": "shade",
+        "uid": 5,
+        "move": "light1",
+        "number": 5,
+        "hp": 26,
+        "age": 0.18333333333333332,
+        "point": [
+          1.1840847103194923,
+          4.230201526612305,
+          -11.40468161395873
+        ],
+        "reaction": "cut",
+        "amount": 22
+      },
+      {
+        "step": 871,
+        "time": 14.1467,
+        "kind": "contact",
+        "who": "archer",
+        "uid": 6,
+        "move": "light1",
+        "number": 5,
+        "hp": 18,
+        "age": 0.29666666666666663,
+        "point": [
+          1.9792689919991755,
+          3.5756484930572507,
+          -11.896502250909528
+        ],
+        "reaction": "cut",
+        "amount": 22
+      },
+      {
+        "step": 873,
+        "time": 14.16,
+        "kind": "buffer",
+        "who": "Arun",
+        "uid": 0,
+        "code": "KeyJ",
+        "wait": 0.04
+      },
+      {
+        "step": 874,
+        "time": 14.1767,
+        "kind": "recover",
+        "who": "Arun",
+        "uid": 0,
+        "move": "light1",
+        "number": 5,
+        "hits": 2
+      },
+      {
+        "step": 877,
+        "time": 14.2267,
+        "kind": "cancel",
+        "who": "Arun",
+        "uid": 0,
+        "from": "light1",
+        "to": "melee",
+        "age": 0.36
+      },
+      {
+        "step": 877,
+        "time": 14.2267,
+        "kind": "start",
+        "who": "Arun",
+        "uid": 0,
+        "move": "light2",
+        "target": 5,
+        "number": 6
+      },
+      {
+        "step": 883,
+        "time": 14.3267,
+        "kind": "cue",
+        "who": "Arun",
+        "uid": 0,
+        "sound": "swing"
+      },
+      {
+        "step": 885,
+        "time": 14.36,
+        "kind": "active",
+        "who": "Arun",
+        "uid": 0,
+        "move": "light2",
+        "number": 6
+      },
+      {
+        "step": 885,
+        "time": 14.36,
+        "kind": "contact",
+        "who": "archer",
+        "uid": 6,
+        "move": "light2",
+        "number": 6,
+        "hp": 0,
+        "age": 0.15,
+        "point": [
+          2.464892713509188,
+          3.8986519884965594,
+          -12.306759470628649
+        ],
+        "reaction": "cut",
+        "amount": 22
+      },
+      {
+        "step": 888,
+        "time": 14.39,
+        "kind": "contact",
+        "who": "shade",
+        "uid": 5,
+        "move": "light2",
+        "number": 6,
+        "hp": 4,
+        "age": 0.17999999999999997,
+        "point": [
+          1.9054114866924432,
+          3.5363931321634663,
+          -11.863176350482643
+        ],
+        "reaction": "cut",
+        "amount": 22
+      },
+      {
+        "step": 891,
+        "time": 14.42,
+        "kind": "wind",
+        "who": "runner",
+        "uid": 4,
+        "move": "runner",
+        "wind": 0.65,
+        "track": 0.25
+      },
+      {
+        "step": 891,
+        "time": 14.42,
+        "kind": "cue",
+        "who": "runner",
+        "uid": 4,
+        "sound": "scuff"
+      },
+      {
+        "step": 898,
+        "time": 14.5367,
+        "kind": "recover",
+        "who": "Arun",
+        "uid": 0,
+        "move": "light2",
+        "number": 6,
+        "hits": 2
+      },
+      {
+        "step": 907,
+        "time": 14.6867,
+        "kind": "commit",
+        "who": "runner",
+        "uid": 4,
+        "yaw": 0.4307728960119679
+      },
+      {
+        "step": 919,
+        "time": 14.8867,
+        "kind": "cue",
+        "who": "runner",
+        "uid": 4,
+        "sound": "rush"
+      },
+      {
+        "step": 930,
+        "time": 15.07,
+        "kind": "active",
+        "who": "runner",
+        "uid": 4
+      },
+      {
+        "step": 949,
+        "time": 15.3867,
+        "kind": "block",
+        "who": "runner",
+        "uid": 4,
+        "attack": "rush",
+        "direction": "ahead",
+        "action": "guard",
+        "age": 0.2167
+      },
+      {
+        "step": 956,
+        "time": 15.4833,
+        "kind": "recover",
+        "who": "runner",
+        "uid": 4,
+        "rest": 1.02
+      },
+      {
+        "step": 960,
+        "time": 15.55,
+        "kind": "start",
+        "who": "Arun",
+        "uid": 0,
+        "move": "light1",
+        "target": 4,
+        "number": 7
+      },
+      {
+        "step": 967,
+        "time": 15.6667,
+        "kind": "cue",
+        "who": "Arun",
+        "uid": 0,
+        "sound": "swing"
+      },
+      {
+        "step": 969,
+        "time": 15.7,
+        "kind": "active",
+        "who": "Arun",
+        "uid": 0,
+        "move": "light1",
+        "number": 7
+      },
+      {
+        "step": 969,
+        "time": 15.7,
+        "kind": "punish",
+        "who": "runner",
+        "uid": 4,
+        "move": "light1",
+        "number": 7,
+        "hp": 0,
+        "age": 0.15,
+        "point": [
+          2.106184830168769,
+          3.890098399656424,
+          -10.470855368252085
+        ],
+        "reaction": "cut",
+        "amount": 33
+      },
+      {
+        "step": 980,
+        "time": 15.8633,
+        "kind": "recover",
+        "who": "Arun",
+        "uid": 0,
+        "move": "light1",
+        "number": 7,
+        "hits": 1
+      },
+      {
+        "step": 992,
+        "time": 16.0633,
+        "kind": "wind",
+        "who": "shade",
+        "uid": 5,
+        "move": "shade",
+        "wind": 0.69,
+        "track": 0.36
+      },
+      {
+        "step": 992,
+        "time": 16.0633,
+        "kind": "cue",
+        "who": "shade",
+        "uid": 5,
+        "sound": "brace"
+      },
+      {
+        "step": 1014,
+        "time": 16.43,
+        "kind": "commit",
+        "who": "shade",
+        "uid": 5,
+        "yaw": 2.821685074017552
+      },
+      {
+        "step": 1030,
+        "time": 16.6967,
+        "kind": "cue",
+        "who": "shade",
+        "uid": 5,
+        "sound": "finishSwing"
+      },
+      {
+        "step": 1034,
+        "time": 16.7633,
+        "kind": "active",
+        "who": "shade",
+        "uid": 5
+      },
+      {
+        "step": 1038,
+        "time": 16.83,
+        "kind": "deflect",
+        "who": "shade",
+        "uid": 5,
+        "attack": "arc",
+        "direction": "ahead",
+        "action": "guard",
+        "age": 0.1
+      },
+      {
+        "step": 1041,
+        "time": 16.85,
+        "kind": "start",
+        "who": "Arun",
+        "uid": 0,
+        "move": "riposte",
+        "target": 5,
+        "number": 8
+      },
+      {
+        "step": 1047,
+        "time": 16.93,
+        "kind": "cue",
+        "who": "Arun",
+        "uid": 0,
+        "sound": "counter"
+      },
+      {
+        "step": 1049,
+        "time": 16.9633,
+        "kind": "active",
+        "who": "Arun",
+        "uid": 0,
+        "move": "riposte",
+        "number": 8
+      },
+      {
+        "step": 1052,
+        "time": 17.0133,
+        "kind": "contact",
+        "who": "shade",
+        "uid": 5,
+        "move": "riposte",
+        "number": 8,
+        "hp": 0,
+        "age": 0.1633333333333333,
+        "point": [
+          3.0031267754050814,
+          3.608579783702849,
+          -12.680014817193511
+        ],
+        "reaction": "riposte",
+        "amount": 51
+      },
+      {
+        "step": 1052,
+        "time": 17.0133,
+        "kind": "spared",
+        "who": "shade",
+        "uid": 5,
+        "wave": 2,
+        "kills": 5
+      },
+      {
+        "step": 1063,
+        "time": 17.1467,
+        "kind": "recover",
+        "who": "Arun",
+        "uid": 0,
+        "move": "riposte",
+        "number": 8,
+        "hits": 1
+      },
+      {
+        "step": 1186,
+        "time": 19.1967,
+        "kind": "pin",
+        "who": "Arun",
+        "uid": 0,
+        "wave": 2,
+        "opening": 1
+      }
+    ],
+    "sounds": [
+      [
+        0,
+        "wash",
+        0
+      ],
+      [
+        24,
+        "wash",
+        0
+      ],
+      [
+        120,
+        "land",
+        -0.6833333333333332
+      ],
+      [
+        149,
+        "land",
+        0.5378134711034461
+      ],
+      [
+        161,
+        "wash",
+        0
+      ],
+      [
+        179,
+        "land",
+        0.85
+      ],
+      [
+        230,
+        "brace",
+        -0.0035458872819691214
+      ],
+      [
+        268,
+        "finishSwing",
+        -0.0036563015864078396
+      ],
+      [
+        277,
+        "parry",
+        -0.0035444037563276964
+      ],
+      [
+        286,
+        "counter",
+        0
+      ],
+      [
+        291,
+        "counterHit",
+        -0.2783035643669159
+      ],
+      [
+        318,
+        "scuff",
+        0.005292065827828578
+      ],
+      [
+        328,
+        "wash",
+        0
+      ],
+      [
+        346,
+        "rush",
+        0.0023012069508516197
+      ],
+      [
+        368,
+        "parry",
+        0.0015162864716286955
+      ],
+      [
+        377,
+        "counter",
+        0
+      ],
+      [
+        381,
+        "counterHit",
+        0.13969710882624517
+      ],
+      [
+        482,
+        "brace",
+        -0.004911972849062733
+      ],
+      [
+        495,
+        "wash",
+        0
+      ],
+      [
+        520,
+        "finishSwing",
+        -0.0014108364279874497
+      ],
+      [
+        529,
+        "parry",
+        -0.0013757138328566547
+      ],
+      [
+        538,
+        "counter",
+        0
+      ],
+      [
+        543,
+        "counterHit",
+        -0.001440304411972626
+      ],
+      [
+        587,
+        "wash",
+        0
+      ],
+      [
+        662,
+        "wash",
+        0
+      ],
+      [
+        683,
+        "land",
+        0.85
+      ],
+      [
+        708,
+        "stepStone",
+        0
+      ],
+      [
+        712,
+        "land",
+        -0.85
+      ],
+      [
+        719,
+        "stepStone",
+        0
+      ],
+      [
+        732,
+        "swing",
+        0
+      ],
+      [
+        733,
+        "scuff",
+        -0.0005896181529109942
+      ],
+      [
+        734,
+        "hit",
+        -0.0005896362382397472
+      ],
+      [
+        743,
+        "land",
+        -0.7080270929028547
+      ],
+      [
+        752,
+        "scuff",
+        0.15718907808527657
+      ],
+      [
+        780,
+        "rush",
+        -0.00012669150590146247
+      ],
+      [
+        795,
+        "rushHit",
+        -9.661242785074149e-05
+      ],
+      [
+        826,
+        "wash",
+        0
+      ],
+      [
+        835,
+        "bend",
+        0.003814497401824791
+      ],
+      [
+        837,
+        "stepStone",
+        0
+      ],
+      [
+        858,
+        "swing",
+        0
+      ],
+      [
+        862,
+        "hit",
+        -0.17232242019285493
+      ],
+      [
+        870,
+        "hit",
+        0.006121169402549152
+      ],
+      [
+        882,
+        "swing",
+        0
+      ],
+      [
+        884,
+        "hit",
+        -0.003419920758394442
+      ],
+      [
+        887,
+        "hit",
+        4.802814466028926e-05
+      ],
+      [
+        890,
+        "scuff",
+        -0.058909176404814266
+      ],
+      [
+        918,
+        "rush",
+        0.0027114507631758045
+      ],
+      [
+        948,
+        "guard",
+        0.0013445452557223254
+      ],
+      [
+        966,
+        "swing",
+        0
+      ],
+      [
+        968,
+        "hit",
+        0.0017131217211080185
+      ],
+      [
+        987,
+        "stepStone",
+        0
+      ],
+      [
+        991,
+        "brace",
+        -0.0035886175175861936
+      ],
+      [
+        994,
+        "wash",
+        0
+      ],
+      [
+        1029,
+        "finishSwing",
+        -0.003220442021377612
+      ],
+      [
+        1037,
+        "parry",
+        -0.003140430279502856
+      ],
+      [
+        1046,
+        "counter",
+        0
+      ],
+      [
+        1051,
+        "counterHit",
+        -0.003271815579482279
+      ],
+      [
+        1075,
+        "stepStone",
+        0
+      ],
+      [
+        1077,
+        "stepStone",
+        0
+      ],
+      [
+        1078,
+        "stepStone",
+        0
+      ],
+      [
+        1094,
+        "stepStone",
+        0
+      ],
+      [
+        1161,
+        "wash",
+        0
+      ],
+      [
+        1179,
+        "bow",
+        0
+      ],
+      [
+        1185,
+        "wood",
+        0.002679672810411593
+      ],
+      [
+        1207,
+        "knock",
+        -4.278680412998318e-05
+      ],
+      [
+        1236,
+        "knock",
+        -4.278680412998318e-05
+      ],
+      [
+        1289,
+        "stepStone",
+        0
+      ],
+      [
+        1321,
+        "scrape",
+        0.29821788586952663
+      ],
+      [
+        1322,
+        "wash",
+        0
+      ],
+      [
+        1483,
+        "wash",
+        0
+      ],
+      [
+        1644,
+        "wash",
+        0
+      ],
+      [
+        1805,
+        "wash",
+        0
+      ],
+      [
+        1887,
+        "stepStone",
+        0
+      ],
+      [
+        1902,
+        "stepStone",
+        0
+      ],
+      [
+        1966,
+        "wash",
+        0
+      ]
+    ],
+    "save": {
+      "cursor": "debt",
+      "choices": {},
+      "seen": {
+        "1": {},
+        "2": {}
+      },
+      "endings": [],
+      "record": {
+        "kills": 5,
+        "parries": 4,
+        "retries": 0
+      }
+    },
+    "enters": 1,
+    "loads": 1,
+    "panels": false,
+    "width": 1280
+  }
+}

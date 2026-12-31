@@ -1,0 +1,427 @@
+{
+  "identity": {
+    "shared": [
+      "geometry",
+      "material",
+      "maps"
+    ],
+    "separate": [
+      "bones",
+      "skeletons",
+      "sockets",
+      "mixers"
+    ],
+    "color": 3001,
+    "data": 3000
+  },
+  "freeze": {
+    "start": [
+      {
+        "state": "stride",
+        "time": 0.3233162571448866,
+        "hand": [
+          0.34814906102794296,
+          0.9312838290090477,
+          -0.3742890914709811
+        ],
+        "q": [
+          -0.6869508100133097,
+          0,
+          0,
+          0.7267039123392831
+        ],
+        "error": 1.224203587352643e-15,
+        "tip": [
+          0.26517540894445,
+          1.7899142297685189,
+          -1.1574360697289077
+        ]
+      },
+      {
+        "state": "stride",
+        "time": 0.6267074423050916,
+        "hand": [
+          0.35996045046790304,
+          0.8347811957472544,
+          0.06442661747172274
+        ],
+        "q": [
+          -0.5816136486677597,
+          0,
+          0,
+          0.8134651919106601
+        ],
+        "error": 1.4988653308845697e-15,
+        "tip": [
+          0.3560662567578865,
+          1.3364672586449955,
+          -0.9871179775077774
+        ]
+      }
+    ],
+    "end": [
+      {
+        "state": "stride",
+        "time": 0.3233162571448866,
+        "hand": [
+          0.3481490610279412,
+          0.9312838290090477,
+          -0.3742890914709829
+        ],
+        "q": [
+          -0.6869508100133097,
+          0,
+          0,
+          0.7267039123392831
+        ],
+        "error": 1.7422566359031963e-15,
+        "tip": [
+          0.26517540894445,
+          1.7899142297685189,
+          -1.1574360697289094
+        ]
+      },
+      {
+        "state": "stride",
+        "time": 0.7598913154192802,
+        "hand": [
+          0.36651891504857725,
+          0.8482101948552461,
+          -0.1520526602640544
+        ],
+        "q": [
+          -0.633198459922717,
+          0,
+          0,
+          0.7739894681322308
+        ],
+        "error": 2.1485486924204824e-15,
+        "tip": [
+          0.3164510668947338,
+          1.5320199704366217,
+          -1.0940438383997275
+        ]
+      }
+    ],
+    "motion": [
+      {
+        "hand": 2.5121479338940403e-15,
+        "tip": 1.7763568394002505e-15,
+        "rotation": 0
+      },
+      {
+        "hand": 0.2169945371747919,
+        "tip": 0.22636997611087284,
+        "rotation": 0.06495633548808322
+      }
+    ]
+  },
+  "disposed": {
+    "geometry": 1,
+    "material": 1,
+    "texture": 1
+  },
+  "cancelOne": {
+    "entries": 0,
+    "actors": 0,
+    "refs": 0,
+    "loads": 4,
+    "unloads": 4
+  },
+  "cancelAll": {
+    "entries": 0,
+    "actors": 0,
+    "refs": 0,
+    "loads": 5,
+    "unloads": 5
+  },
+  "cycles": [
+    {
+      "loaded": {
+        "geometries": 31,
+        "textures": 11,
+        "programs": 14,
+        "children": 4,
+        "pool": {
+          "entries": 1,
+          "actors": 2,
+          "refs": 3,
+          "loads": 6,
+          "unloads": 5
+        }
+      },
+      "unloaded": {
+        "geometries": 20,
+        "textures": 5,
+        "programs": 11,
+        "children": 0,
+        "pool": {
+          "entries": 0,
+          "actors": 0,
+          "refs": 0,
+          "loads": 6,
+          "unloads": 6
+        }
+      }
+    },
+    {
+      "loaded": {
+        "geometries": 31,
+        "textures": 11,
+        "programs": 14,
+        "children": 4,
+        "pool": {
+          "entries": 1,
+          "actors": 2,
+          "refs": 3,
+          "loads": 7,
+          "unloads": 6
+        }
+      },
+      "unloaded": {
+        "geometries": 20,
+        "textures": 5,
+        "programs": 11,
+        "children": 0,
+        "pool": {
+          "entries": 0,
+          "actors": 0,
+          "refs": 0,
+          "loads": 7,
+          "unloads": 7
+        }
+      }
+    },
+    {
+      "loaded": {
+        "geometries": 31,
+        "textures": 11,
+        "programs": 14,
+        "children": 4,
+        "pool": {
+          "entries": 1,
+          "actors": 2,
+          "refs": 3,
+          "loads": 8,
+          "unloads": 7
+        }
+      },
+      "unloaded": {
+        "geometries": 20,
+        "textures": 5,
+        "programs": 11,
+        "children": 0,
+        "pool": {
+          "entries": 0,
+          "actors": 0,
+          "refs": 0,
+          "loads": 8,
+          "unloads": 8
+        }
+      }
+    },
+    {
+      "loaded": {
+        "geometries": 31,
+        "textures": 11,
+        "programs": 14,
+        "children": 4,
+        "pool": {
+          "entries": 1,
+          "actors": 2,
+          "refs": 3,
+          "loads": 9,
+          "unloads": 8
+        }
+      },
+      "unloaded": {
+        "geometries": 20,
+        "textures": 5,
+        "programs": 11,
+        "children": 0,
+        "pool": {
+          "entries": 0,
+          "actors": 0,
+          "refs": 0,
+          "loads": 9,
+          "unloads": 9
+        }
+      }
+    },
+    {
+      "loaded": {
+        "geometries": 31,
+        "textures": 11,
+        "programs": 14,
+        "children": 4,
+        "pool": {
+          "entries": 1,
+          "actors": 2,
+          "refs": 3,
+          "loads": 10,
+          "unloads": 9
+        }
+      },
+      "unloaded": {
+        "geometries": 20,
+        "textures": 5,
+        "programs": 11,
+        "children": 0,
+        "pool": {
+          "entries": 0,
+          "actors": 0,
+          "refs": 0,
+          "loads": 10,
+          "unloads": 10
+        }
+      }
+    },
+    {
+      "loaded": {
+        "geometries": 31,
+        "textures": 11,
+        "programs": 14,
+        "children": 4,
+        "pool": {
+          "entries": 1,
+          "actors": 2,
+          "refs": 3,
+          "loads": 11,
+          "unloads": 10
+        }
+      },
+      "unloaded": {
+        "geometries": 20,
+        "textures": 5,
+        "programs": 11,
+        "children": 0,
+        "pool": {
+          "entries": 0,
+          "actors": 0,
+          "refs": 0,
+          "loads": 11,
+          "unloads": 11
+        }
+      }
+    },
+    {
+      "loaded": {
+        "geometries": 31,
+        "textures": 11,
+        "programs": 14,
+        "children": 4,
+        "pool": {
+          "entries": 1,
+          "actors": 2,
+          "refs": 3,
+          "loads": 12,
+          "unloads": 11
+        }
+      },
+      "unloaded": {
+        "geometries": 20,
+        "textures": 5,
+        "programs": 11,
+        "children": 0,
+        "pool": {
+          "entries": 0,
+          "actors": 0,
+          "refs": 0,
+          "loads": 12,
+          "unloads": 12
+        }
+      }
+    },
+    {
+      "loaded": {
+        "geometries": 31,
+        "textures": 11,
+        "programs": 14,
+        "children": 4,
+        "pool": {
+          "entries": 1,
+          "actors": 2,
+          "refs": 3,
+          "loads": 13,
+          "unloads": 12
+        }
+      },
+      "unloaded": {
+        "geometries": 20,
+        "textures": 5,
+        "programs": 11,
+        "children": 0,
+        "pool": {
+          "entries": 0,
+          "actors": 0,
+          "refs": 0,
+          "loads": 13,
+          "unloads": 13
+        }
+      }
+    },
+    {
+      "loaded": {
+        "geometries": 31,
+        "textures": 11,
+        "programs": 14,
+        "children": 4,
+        "pool": {
+          "entries": 1,
+          "actors": 2,
+          "refs": 3,
+          "loads": 14,
+          "unloads": 13
+        }
+      },
+      "unloaded": {
+        "geometries": 20,
+        "textures": 5,
+        "programs": 11,
+        "children": 0,
+        "pool": {
+          "entries": 0,
+          "actors": 0,
+          "refs": 0,
+          "loads": 14,
+          "unloads": 14
+        }
+      }
+    },
+    {
+      "loaded": {
+        "geometries": 31,
+        "textures": 11,
+        "programs": 14,
+        "children": 4,
+        "pool": {
+          "entries": 1,
+          "actors": 2,
+          "refs": 3,
+          "loads": 15,
+          "unloads": 14
+        }
+      },
+      "unloaded": {
+        "geometries": 20,
+        "textures": 5,
+        "programs": 11,
+        "children": 0,
+        "pool": {
+          "entries": 0,
+          "actors": 0,
+          "refs": 0,
+          "loads": 15,
+          "unloads": 15
+        }
+      }
+    }
+  ],
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  }
+}

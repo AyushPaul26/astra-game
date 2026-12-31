@@ -1,0 +1,58 @@
+{
+  "result": "PASS",
+  "file": "reed-test.glb",
+  "sha256": "1d9205544ca3a2443d90d7c66214526a296d6c73f1192b214d07ba445481c5d5",
+  "vendor": {
+    "three.min.js": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+    "GLTFLoader-r128.js": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
+    "SkeletonUtils-r128.js": "cc2e2e1a3183ab55169d185565f86f43f80c6dfafe73610d991e741ea990ac1a",
+    "THREE-LICENSE.txt": "7dddf7c5b8fd10ee654db8857d75d104b5557889aa5a91fc4ca545ea7c07062f"
+  },
+  "stats": {
+    "vertices": 1856,
+    "triangles": 1136,
+    "materials": 1,
+    "drawCalls": 1,
+    "estimatedTextureBytes": 684,
+    "joints": 13,
+    "actions": [
+      "idle",
+      "stride",
+      "wind",
+      "strike",
+      "hit"
+    ],
+    "bounds": {
+      "min": [
+        -0.4013715088367462,
+        2.38418573772492e-9,
+        -0.25600001215934753
+      ],
+      "max": [
+        0.4013715088367462,
+        1.909999966621399,
+        0.25600001215934753
+      ]
+    }
+  },
+  "bundleMatches": true,
+  "rejected": [
+    "missing buffer",
+    "invalid view",
+    "excess actor height",
+    "oversized PNG",
+    "invalid weight",
+    "nonfinite weight",
+    "weight sum",
+    "joint out of range",
+    "duplicate action ID",
+    "missing weapon",
+    "missing offhand",
+    "wrong data space",
+    "wrong target",
+    "truncated GLB",
+    "missing external buffer"
+  ],
+  "externalBufferRoundTrip": true,
+  "externalPngRoundTrip": true
+}

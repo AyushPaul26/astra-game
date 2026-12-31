@@ -1,0 +1,446 @@
+{
+  "frame": 80,
+  "events": [
+    [
+      1,
+      "+KeyW"
+    ],
+    [
+      61,
+      "-KeyW"
+    ]
+  ],
+  "hits": [],
+  "samples": [
+    {
+      "tick": 4,
+      "phase": "stride",
+      "weapon": "sword",
+      "shells": [],
+      "cloak": {
+        "n": 1037,
+        "min": 0.04065575784441,
+        "inside": 0
+      },
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        9.11871316144916
+      ]
+    },
+    {
+      "tick": 8,
+      "phase": "stride",
+      "weapon": "sword",
+      "shells": [],
+      "cloak": {
+        "n": 1034,
+        "min": 0.045078780383525946,
+        "inside": 0
+      },
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        8.793694858883402
+      ]
+    },
+    {
+      "tick": 12,
+      "phase": "stride",
+      "weapon": "sword",
+      "shells": [],
+      "cloak": {
+        "n": 965,
+        "min": 0.05728779249122154,
+        "inside": 0
+      },
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        8.415800705657082
+      ]
+    },
+    {
+      "tick": 16,
+      "phase": "stride",
+      "weapon": "sword",
+      "shells": [],
+      "cloak": {
+        "n": 845,
+        "min": 0.06565714644330112,
+        "inside": 0
+      },
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        8.018454614038292
+      ]
+    },
+    {
+      "tick": 20,
+      "phase": "stride",
+      "weapon": "sword",
+      "shells": [],
+      "cloak": {
+        "n": 898,
+        "min": 0.06565714644329929,
+        "inside": 0
+      },
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        7.613952554193978
+      ]
+    },
+    {
+      "tick": 24,
+      "phase": "stride",
+      "weapon": "sword",
+      "shells": [],
+      "cloak": {
+        "n": 832,
+        "min": 0.06565714644330106,
+        "inside": 0
+      },
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        7.206817960757817
+      ]
+    },
+    {
+      "tick": 28,
+      "phase": "stride",
+      "weapon": "sword",
+      "shells": [],
+      "cloak": {
+        "n": 789,
+        "min": 0.06565714644330095,
+        "inside": 0
+      },
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        6.798714912335022
+      ]
+    },
+    {
+      "tick": 32,
+      "phase": "stride",
+      "weapon": "sword",
+      "shells": [],
+      "cloak": {
+        "n": 771,
+        "min": 0.06565714644330195,
+        "inside": 0
+      },
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        6.390255589232945
+      ]
+    },
+    {
+      "tick": 36,
+      "phase": "stride",
+      "weapon": "sword",
+      "shells": [],
+      "cloak": {
+        "n": 773,
+        "min": 0.06565714644330195,
+        "inside": 0
+      },
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        5.9816652000009505
+      ]
+    },
+    {
+      "tick": 40,
+      "phase": "stride",
+      "weapon": "sword",
+      "shells": [],
+      "cloak": {
+        "n": 780,
+        "min": 0.06565714644330017,
+        "inside": 0
+      },
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        5.573026594234325
+      ]
+    },
+    {
+      "tick": 44,
+      "phase": "stride",
+      "weapon": "sword",
+      "shells": [],
+      "cloak": {
+        "n": 785,
+        "min": 0.06565714644330109,
+        "inside": 0
+      },
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        5.164370250595884
+      ]
+    },
+    {
+      "tick": 48,
+      "phase": "stride",
+      "weapon": "sword",
+      "shells": [],
+      "cloak": {
+        "n": 780,
+        "min": 0.0656571464433019,
+        "inside": 0
+      },
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        4.7557073815590725
+      ]
+    },
+    {
+      "tick": 52,
+      "phase": "stride",
+      "weapon": "sword",
+      "shells": [],
+      "cloak": {
+        "n": 771,
+        "min": 0.06565714644330028,
+        "inside": 0
+      },
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        4.347042111962355
+      ]
+    },
+    {
+      "tick": 56,
+      "phase": "stride",
+      "weapon": "sword",
+      "shells": [],
+      "cloak": {
+        "n": 748,
+        "min": 0.06565714644330015,
+        "inside": 0
+      },
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        3.938375959249
+      ]
+    },
+    {
+      "tick": 60,
+      "phase": "stride",
+      "weapon": "sword",
+      "shells": [],
+      "cloak": {
+        "n": 717,
+        "min": 0.06565714644330106,
+        "inside": 0
+      },
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        3.5297094816551904
+      ]
+    },
+    {
+      "tick": 64,
+      "phase": "stride",
+      "weapon": "sword",
+      "shells": [],
+      "cloak": {
+        "n": 639,
+        "min": 0.0656571464433015,
+        "inside": 0
+      },
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        3.3451541259992417
+      ]
+    },
+    {
+      "tick": 68,
+      "phase": "stride",
+      "weapon": "sword",
+      "shells": [],
+      "cloak": {
+        "n": 622,
+        "min": 0.06565714644330073,
+        "inside": 0
+      },
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        3.2965038730479055
+      ]
+    },
+    {
+      "tick": 72,
+      "phase": "idle",
+      "weapon": "sword",
+      "shells": [],
+      "cloak": {
+        "n": 689,
+        "min": 0.06565714644330062,
+        "inside": 0
+      },
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        3.2830400079969517
+      ]
+    },
+    {
+      "tick": 76,
+      "phase": "idle",
+      "weapon": "sword",
+      "shells": [],
+      "cloak": {
+        "n": 768,
+        "min": 0.06565714644330026,
+        "inside": 0
+      },
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        3.2792651782457285
+      ]
+    },
+    {
+      "tick": 80,
+      "phase": "idle",
+      "weapon": "sword",
+      "shells": [],
+      "cloak": {
+        "n": 809,
+        "min": 0.065657146443302,
+        "inside": 0
+      },
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        3.2782030343518045
+      ]
+    }
+  ],
+  "gripError": 2.980232269077109e-08,
+  "shots": 0,
+  "start": [
+    0,
+    0,
+    9.3
+  ],
+  "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "internal": [
+    1280,
+    720
+  ],
+  "geometry": {
+    "arun": {
+      "meshes": 10,
+      "triangles": 32662,
+      "calls": 10,
+      "geometryBytes": 1340804,
+      "skeletons": 1,
+      "materials": 6,
+      "slots": [
+        "Arun_L0_Weave",
+        "Arun_L0_Urushi",
+        "Arun_L0_Bronze",
+        "Arun_L0_Hide",
+        "Arun_L0_Skin",
+        "Arun_L0_Hair"
+      ],
+      "sizes": [
+        [
+          256,
+          256,
+          3001
+        ],
+        [
+          256,
+          256,
+          3000
+        ]
+      ],
+      "textureBytes": 699052,
+      "visible": true,
+      "shadow": true
+    },
+    "meshes": [],
+    "independent": false,
+    "pools": {
+      "entries": 1,
+      "actors": 1,
+      "refs": 2,
+      "loads": 1,
+      "unloads": 0
+    },
+    "memory": {
+      "geometries": 61,
+      "textures": 21,
+      "programs": 35
+    }
+  },
+  "hp": 100,
+  "stats": {
+    "kills": 0,
+    "parries": 0,
+    "retries": 0
+  },
+  "pos": [
+    0,
+    0,
+    3.2782030343518045
+  ],
+  "actors": [],
+  "mission": "Carry Mira’s lamp to the shrine.",
+  "unloaded": {
+    "entries": 0,
+    "actors": 0,
+    "refs": 0,
+    "loads": 1,
+    "unloads": 1
+  },
+  "stage": "lamp",
+  "detail": "medium",
+  "greybox": false,
+  "attack": false,
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  }
+}

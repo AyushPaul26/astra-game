@@ -1,0 +1,82 @@
+ASTRA — THE BELL OF TWO SHORES
+Independent visual, gameplay and engineering review for Claude
+
+Act as my lead game director, real-time rendering engineer, character and environment art director, animator, combat designer and QA lead. Own your diagnosis. I want the finish of a premium third-person PC action adventure throughout a playable, emotional story. I care most about how people, materials, shadows and movement hold up while I control the camera.
+
+Your first assignment is to investigate, play, critique and propose. Work in an isolated development copy. You may run tests, record gameplay, inspect GPU draws and perform reversible experiments in a disposable copy. Leave the source, saves, release archives and deployment folder intact. Return the audit and an implementation plan for my approval. Do not deploy, buy assets, provision services or switch engines.
+
+1. Form an independent opinion
+
+Before reading earlier visual critiques, capture a first impression from the actual game. Record what you notice in the first ten seconds, the three things that most break the illusion, what already works, and where your eye goes during a fight. Rank the problems yourself. Treat the keywords below as possible tools. You may reject them or propose stronger ideas.
+
+Find the development root containing index.html and engine/story.js. On my machine it is C:\Users\Ayush Paul\Desktop\Astra Game. Check project instructions first. Identify the revision or file hashes and compare the source with dist/astra-web. If you only have the player ZIP, say which source, authoring and QA files you cannot inspect and proceed with the available build. Never pretend you opened a file or played a scene.
+
+Read README.md, REFERENCE-NOTES.md, docs/production.md, docs/shore-guide.md, docs/motion-brief-B.md, docs/release-bugs.md, docs/release-assets.md, docs/beta-readiness.md, docs/performance-optimization-report.md and the evidence under docs/beta. Consult both story PDFs in output/pdf. Use assets/panels/Arun.webp, Mira.webp, Tomoe.webp, Kurogane.webp and the chapter paintings, particularly b1–b8, as the identity and composition references. Inspect the footage and captures when present. Treat earlier reports as dated evidence. Verify what is still true.
+
+Trace the runtime from index.html through app, story, arena, actors, motion, world, display, places, shore and port. Follow the stage modules, controls, save, audio, presentation, surfaces and embedded assets. Inspect the rig adapter, asset manifests and dev/beta/build.py. Distinguish a feature present in a viewer or dev switch from one a player actually receives.
+
+2. Play the story and define the quality bar
+
+Keep the camera behind and slightly above the controlled hero. Preserve the original Japanese and Indian coastal fantasy of the Lantern Strait, both heroes, Hurry, the seven-year jump, the two knocks and scrape, all choices, nine legal paths and Shared, Keeper and Silence. Protect both difficulties, no-login Play, existing saves, remapping, muted play, captions, reduced motion and the offline fallback. Use only original or explicitly permitted assets.
+
+Make Chapter I the first continuous quality test. Board from Hurry, turn past the rope rack, climb the stairs, light Mira’s lamp, witness Nao lose his shadow, protect the retreat, fight both waves, miss and retry the sleeve pin, answer the knocks, meet Mira and reach debt. Also walk backward, orbit into a wall, swap shoulders, shoot across cover, pause, die and retry. Film a normal-speed take with real controls and the normal HUD. Label all fixtures, time stepping, edits and missing tests.
+
+Review the prologue and Chapters II–VI for consistency. Include the burning pier, both rescue outcomes, Mira’s shutter and kitchen investigation, Tomoe’s reach and two branches, the exposed steps, Kurogane’s clasp openings, the voices and all endings. Check whether camera, light, gestures and dialogue make the emotional turns understandable. Identify shots or interactions that lose the player’s attention. Give each chapter one distinctive art or staging recommendation grounded in its story.
+
+3. Diagnose the image before prescribing effects
+
+For the same camera, pose, weather, time of day and pixel count, inspect geometry and silhouettes, neutral materials, direct light, indirect light, shadows, reflections, atmosphere and final composite separately. Start with the player’s shoulder and feet. Repeat at fighting distance, in motion and with the HUD hidden for diagnosis. Normal play must retain necessary cues. For each suggestion say which visible defect it fixes, where it belongs, what stays unchanged and what would count as a failed result.
+
+• Shadows. Inspect key direction, caster and receiver flags, shadow-camera coverage, texel density at the feet, bias, normal bias, acne, detached shadows, light leaks, update cadence and camera shimmer. Test contact shadows, stable frustum fitting and texel snapping before recommending cascaded shadow maps, PCSS or increased resolution. Check that moving cloth and foliage deform consistently in depth and colour passes. At the first bell, distinguish Nao’s supernatural shadow from ordinary lighting and contact darkening.
+
+• Ambient and indirect lighting. Audit linear colour workflow, sRGB versus data maps, exposure, ACES tone mapping, sky and ground fill, occlusion and local practical falloff. Compare a calibrated key and fill with image-based lighting, a prefiltered environment map, baked bounce, light probes and restrained screen-space ambient occlusion. Explain how living characters receive light in both the sunset and post-bell states. Look for double-darkened creases, glowing walls, crushed faces and clipped flame highlights.
+
+• Characters. Compare Arun’s tied hair, loose strands, layered red cloth, navy lamellar plates, gold lotus work, cords and ferry equipment to the art. Check Mira’s floral braid, blue wave embroidery, brass ring and independent movement. Evaluate Tomoe, Nao, the hollow drowned armor and Kurogane at eye level. Inspect anatomy, silhouette, hands, eyes, facial poses, skin weights, UV layout, topology, joints, removable equipment and weapon sockets. Distinguish work that needs a sculpt, retopology, UVs, texture baking, rigging or authored clips from improvements possible in shaders. Define an editable source and export brief with justified LOD, material and texture budgets.
+
+• Surfaces and the world. Check PBR base colour, roughness variation, metallic masks, normal orientation, texel density, edge bevels, trim sheets, decals and wear caused by use. Separate wet wood, porous stone, bronze, lacquer, skin, silk and hair. Put moisture in joints, low spots and the tide line. Inspect repaired joinery, varied roof silhouettes, staining, drainage, moorings, rope tension, boats, crowds and the distant shore. Keep the red gate, oil wick, one bell and enemy silhouettes legible.
+
+• Movement and combat. Test foot locking, slope-aware IK, pelvis adjustment, planted-foot drift, turning, acceleration, hard stops, cloth and braid follow-through. Check attack anticipation, active frames, recovery, cancels, weapon trails, swept blade contact, grip and arrow release. Test enemies overlapping, attacks through cover, off-camera threats, hit reactions, directional sound, deflection, camera obstruction and deaths without a readable cause. Check that presentation changes never alter simulation timing or damage.
+
+4. Translate these ten reference keywords into ASTRA
+
+Use the reference’s method one change at a time. “Use [technique] at [specific location] to replace [observed problem] with [visible result]. Preserve [existing strength]. Verify with [test].” Keep the harbour, its culture and third-person view.
+
+01 Ancient Forest — weather-bent coastal trees with varied age, asymmetric branch forks, exposed roots and readable bark silhouettes.
+02 Dappled Light — broken light across shrine steps, moving leaf shadows, cool shade and subtle two-sided foliage transmission.
+03 Hydraulic Erosion — authored runoff channels, silt and salt wear near foundations and the tide. Maintain walkable steps and collision.
+04 Leaf Litter — curled leaves, twigs, petals and debris gathered along curb edges and sheltered corners. Use selective geometry and instancing.
+05 Temperate Rainforest — use the moisture logic for moss, ferns and damp seams in shelter. Respect the coast’s ecology.
+06 Flagstone Path — worn stair noses, chipped edges, real joints, settled stones and patches of repair. Keep both return routes viable.
+07 Autumn Season — local amber, ochre and muted red accents. Reserve the strongest red for Arun, the gate and the sleeve.
+08 Sun Shower — backlit rain, localized wetness, puddle ripples, roof drips and foot splashes, only where time and weather support them.
+09 Volumetric Lighting — sea haze, depth separation and occluded shafts through gaps. Compare lightweight fog against true scattering during motion.
+10 Ambient Wildlife — distant birds, insects at warm lanterns, small tide disturbances and subtle positional sound. Give the first bell a moment of stillness.
+
+For each keyword give a verdict of use, adapt or omit. Identify the cheapest convincing method, its visual failure mode and a fallback. Add at least three high-value ideas of your own outside this list. Include one change you would remove or simplify to make the scene stronger.
+
+5. Find bugs and prove them
+
+Rank crashes, save loss and progression blockers first, followed by unreadable combat, motion problems, lighting errors, asset failures and cosmetic issues. Test fresh Play, older saves, refresh, chapter replay versus Continue, checkpoints, both choices at the harbor, both Tomoe outcomes, locked Shared cases, every ending, missing files, muted captions, focus loss, remaps, fullscreen, resize, context loss and repeated restarts. Use disposable profiles. Recheck old QA findings before calling them current.
+
+For each issue provide severity, build, chapter, preset, exact steps and input timing, expected and observed behavior, evidence, suspected cause, file/function/line, smallest safe fix and regression test. Label reproduced defects, code risks, artistic judgments and unknowns separately. A graph traversal, a seeded checkpoint, a scripted campaign and an unassisted human playthrough are different evidence. No fabricated results or numerical “AAA percentage”.
+
+6. Measure cost and evaluate cloud options
+
+Target i5-13450HX, 24 GB RAM, RTX 3050 A Laptop GPU with 4 GB VRAM and 1920 × 1080 output. Record the actual adapter, driver, power, browser, DPR, output and internal pixels. Inspect Low through Ultra and Custom. Compare equal internal resolutions for visual experiments. Keep the existing low-cost path. Measure CPU simulation, animation, renderer submission, GPU time when valid, shader compilation, texture decode, VRAM estimates, allocations, draw calls, shadow and reflection passes, HUD paint, loading and disposal.
+
+When supported, repeat the same 90-second gate, pier and bell tapes three times after a separate cold launch. Report each run, p50/p95/p99, counts above 33.3 and 50 ms, the worst hitch, input response and ten-retry resource drift. Aim for p50 near 16.67 ms, p95 below 18 ms, p99 below 25 ms and no unexplained gameplay freeze above 50 ms. Report cold entry separately. No hidden resolution cuts or hardware predictions from software WebGL. Verify compatibility with local Three.js r128 before proposing modern features.
+
+I am considering cloud options. Evaluate static web hosting/CDN with browser rendering, cloud-assisted asset creation and offline baking, and remote GPU gameplay streaming separately. For each, explain what changes actual image quality, where rendering happens, hardware needs, input latency, bandwidth, image compression, costs, save privacy and offline impact. State assumptions. Give a preferred option, its strongest drawback and what evidence would change your mind. Do not assume an engine migration is required. If you suspect a hard runtime limit, specify a same-assets, same-device comparison that could disprove it.
+
+7. Deliver your own judgment
+
+Lock your independent ranking first. Only then read docs/ASTRA-Visual-Review.md if available. Identify agreements, disagreements, missed opportunities and what you would test to resolve uncertainty. You are free to recommend a different priority.
+
+Return the following in order.
+
+1. A one-page verdict with the five biggest obstacles, three strengths to protect and the single first investment you would make.
+2. An evidence-backed bug register and visual assessment by chapter, with references to files and gameplay observations.
+3. A ranked improvement plan. For each item include visible benefit, exact subsystem, proposed technique, required art, effort range, measured or unknown cost, lower-tier fallback, risk, acceptance test and rollback.
+4. Three alternative creative directions for one Chapter I moment. Choose one and explain why it best serves this specific story.
+5. A controlled Chapter I prototype plan with separate geometry, materials, lighting, animation and atmosphere comparisons. Specify what can be delivered in code, what needs an artist, and what requires hardware or player validation.
+6. A clear private-beta and public-release verdict, remaining unknowns, and one implementation-ready follow-up prompt for the highest-value approved change. Stop at the review so I can decide what to build next.

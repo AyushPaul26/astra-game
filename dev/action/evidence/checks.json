@@ -1,0 +1,6370 @@
+{
+  "format": "Input edges before zero-based tick, outcomes at completed tick. Distances in m, time in s.",
+  "clips": {
+    "idle": {
+      "keys": 5,
+      "duration": 3
+    },
+    "ready": {
+      "keys": 3,
+      "duration": 1.8
+    },
+    "start": {
+      "keys": 3,
+      "duration": 0.16
+    },
+    "walk": {
+      "keys": 9,
+      "duration": 0.78,
+      "stride": 1.56
+    },
+    "run": {
+      "keys": 11,
+      "duration": 0.52,
+      "stride": 3.16
+    },
+    "backpedal": {
+      "keys": 9,
+      "duration": 0.61,
+      "stride": 2.34
+    },
+    "strafeL": {
+      "keys": 5,
+      "duration": 0.54,
+      "stride": 2.63
+    },
+    "stopL": {
+      "keys": 4,
+      "duration": 0.235
+    },
+    "pivot90L": {
+      "keys": 4,
+      "duration": 0.196
+    },
+    "pivot180L": {
+      "keys": 4,
+      "duration": 0.253
+    },
+    "strafeR": {
+      "keys": 5,
+      "duration": 0.54,
+      "stride": 2.63
+    },
+    "stopR": {
+      "keys": 4,
+      "duration": 0.235
+    },
+    "pivot90R": {
+      "keys": 4,
+      "duration": 0.196
+    },
+    "pivot180R": {
+      "keys": 4,
+      "duration": 0.253
+    },
+    "jump": {
+      "keys": 5,
+      "duration": 0.61
+    },
+    "land": {
+      "keys": 4,
+      "duration": 0.19,
+      "events": {
+        "impact": 0,
+        "recovery": 0.19
+      }
+    },
+    "dodge": {
+      "keys": 5,
+      "duration": 0.32,
+      "events": {
+        "cancel": 0.32,
+        "recovery": 0.32
+      }
+    },
+    "light1": {
+      "keys": 6,
+      "duration": 0.42,
+      "events": {
+        "buffer": 0.055,
+        "contact": 0.14,
+        "impact": 0.223,
+        "close": 0.31,
+        "cancel": 0.42,
+        "recovery": 0.42
+      }
+    },
+    "light2": {
+      "keys": 6,
+      "duration": 0.42,
+      "events": {
+        "buffer": 0.055,
+        "contact": 0.14,
+        "impact": 0.222,
+        "close": 0.31,
+        "cancel": 0.42,
+        "recovery": 0.42
+      }
+    },
+    "light3": {
+      "keys": 6,
+      "duration": 0.463,
+      "events": {
+        "buffer": 0.055,
+        "contact": 0.14,
+        "impact": 0.23,
+        "close": 0.353,
+        "cancel": 0.463,
+        "recovery": 0.463
+      }
+    },
+    "heavy": {
+      "keys": 6,
+      "duration": 0.73,
+      "events": {
+        "buffer": 0.055,
+        "contact": 0.265,
+        "impact": 0.389,
+        "close": 0.5,
+        "cancel": 0.73,
+        "recovery": 0.73
+      }
+    },
+    "guard": {
+      "keys": 3,
+      "duration": 0.9,
+      "events": {
+        "deflect": 0.29
+      }
+    },
+    "deflect": {
+      "keys": 4,
+      "duration": 0.247,
+      "events": {
+        "impact": 0,
+        "recovery": 0.247
+      }
+    },
+    "draw": {
+      "keys": 3,
+      "duration": 0.22,
+      "events": {
+        "nock": 0.087,
+        "ready": 0.22,
+        "cancel": 0
+      }
+    },
+    "hold": {
+      "keys": 3,
+      "duration": 1.32
+    },
+    "release": {
+      "keys": 5,
+      "duration": 0.38,
+      "events": {
+        "release": 0,
+        "close": 0.07,
+        "recovery": 0.38
+      }
+    },
+    "hitFront": {
+      "keys": 4,
+      "duration": 0.25,
+      "events": {
+        "impact": 0,
+        "recovery": 0.25
+      }
+    },
+    "hitBack": {
+      "keys": 4,
+      "duration": 0.25,
+      "events": {
+        "impact": 0,
+        "recovery": 0.25
+      }
+    },
+    "hitL": {
+      "keys": 4,
+      "duration": 0.25,
+      "events": {
+        "impact": 0,
+        "recovery": 0.25
+      }
+    },
+    "hitR": {
+      "keys": 4,
+      "duration": 0.25,
+      "events": {
+        "impact": 0,
+        "recovery": 0.25
+      }
+    },
+    "stagger": {
+      "keys": 4,
+      "duration": 0.375
+    },
+    "defeat": {
+      "keys": 5,
+      "duration": 0.78,
+      "events": {
+        "impact": 0.635,
+        "recovery": 0.78
+      }
+    }
+  },
+  "runs": {
+    "flat": {
+      "30": {
+        "states": [
+          [
+            1,
+            "start"
+          ],
+          [
+            11,
+            "walk"
+          ],
+          [
+            117,
+            "pivot90R"
+          ],
+          [
+            129,
+            "walk"
+          ],
+          [
+            134,
+            "pivot180L"
+          ],
+          [
+            150,
+            "walk"
+          ],
+          [
+            170,
+            "pivot90L"
+          ],
+          [
+            182,
+            "walk"
+          ],
+          [
+            199,
+            "stopR"
+          ],
+          [
+            214,
+            "idle"
+          ]
+        ],
+        "surfaces": [
+          [
+            1,
+            "Hurry",
+            0.45
+          ],
+          [
+            51,
+            "jetty",
+            0.45
+          ]
+        ],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 10,
+          "samples": 185,
+          "drift": 1.3322676295501878e-15
+        },
+        "flatDisplay": {
+          "intervals": 10,
+          "samples": 86,
+          "drift": 1.2212453270876722e-15
+        },
+        "grip": 1.7763568394002505e-15,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 117,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.0524126405178067,
+        "wall": [],
+        "steps": [],
+        "frames": 117,
+        "aimGaits": [],
+        "ticks": 234,
+        "pos": [
+          -7.28393977,
+          0.45,
+          14.65258228
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 6.28495701,
+        "time": 3.9,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 234
+      },
+      "60": {
+        "states": [
+          [
+            1,
+            "start"
+          ],
+          [
+            11,
+            "walk"
+          ],
+          [
+            117,
+            "pivot90R"
+          ],
+          [
+            129,
+            "walk"
+          ],
+          [
+            134,
+            "pivot180L"
+          ],
+          [
+            150,
+            "walk"
+          ],
+          [
+            170,
+            "pivot90L"
+          ],
+          [
+            182,
+            "walk"
+          ],
+          [
+            199,
+            "stopR"
+          ],
+          [
+            214,
+            "idle"
+          ]
+        ],
+        "surfaces": [
+          [
+            1,
+            "Hurry",
+            0.45
+          ],
+          [
+            51,
+            "jetty",
+            0.45
+          ]
+        ],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 10,
+          "samples": 185,
+          "drift": 1.3322676295501878e-15
+        },
+        "flatDisplay": {
+          "intervals": 10,
+          "samples": 185,
+          "drift": 1.3322676295501878e-15
+        },
+        "grip": 1.7763568394002505e-15,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 234,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.0524126405178067,
+        "wall": [],
+        "steps": [],
+        "frames": 234,
+        "aimGaits": [],
+        "ticks": 234,
+        "pos": [
+          -7.28393977,
+          0.45,
+          14.65258228
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 6.28495701,
+        "time": 3.9,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 234
+      },
+      "120": {
+        "states": [
+          [
+            1,
+            "start"
+          ],
+          [
+            11,
+            "walk"
+          ],
+          [
+            117,
+            "pivot90R"
+          ],
+          [
+            129,
+            "walk"
+          ],
+          [
+            134,
+            "pivot180L"
+          ],
+          [
+            150,
+            "walk"
+          ],
+          [
+            170,
+            "pivot90L"
+          ],
+          [
+            182,
+            "walk"
+          ],
+          [
+            199,
+            "stopR"
+          ],
+          [
+            214,
+            "idle"
+          ]
+        ],
+        "surfaces": [
+          [
+            1,
+            "Hurry",
+            0.45
+          ],
+          [
+            51,
+            "jetty",
+            0.45
+          ]
+        ],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 10,
+          "samples": 185,
+          "drift": 1.3322676295501878e-15
+        },
+        "flatDisplay": {
+          "intervals": 10,
+          "samples": 370,
+          "drift": 0.0014062651798803694
+        },
+        "grip": 1.7763568394002505e-15,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 468,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.0524126405178067,
+        "wall": [],
+        "steps": [],
+        "frames": 468,
+        "aimGaits": [],
+        "ticks": 234,
+        "pos": [
+          -7.28393977,
+          0.45,
+          14.65258228
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 6.28495701,
+        "time": 3.9,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 234
+      }
+    },
+    "steps": {
+      "30": {
+        "states": [
+          [
+            1,
+            "start"
+          ],
+          [
+            11,
+            "walk"
+          ],
+          [
+            92,
+            "run"
+          ],
+          [
+            214,
+            "stopR"
+          ],
+          [
+            229,
+            "idle"
+          ],
+          [
+            239,
+            "start"
+          ],
+          [
+            249,
+            "run"
+          ],
+          [
+            314,
+            "stopL"
+          ],
+          [
+            329,
+            "idle"
+          ],
+          [
+            336,
+            "start"
+          ],
+          [
+            346,
+            "walk"
+          ],
+          [
+            476,
+            "pivot90R"
+          ],
+          [
+            488,
+            "walk"
+          ],
+          [
+            501,
+            "stopR"
+          ],
+          [
+            516,
+            "idle"
+          ]
+        ],
+        "surfaces": [
+          [
+            1,
+            "Hurry",
+            0.45
+          ],
+          [
+            51,
+            "jetty",
+            0.45
+          ],
+          [
+            139,
+            "gangway",
+            0.47025623
+          ],
+          [
+            187,
+            "turn",
+            1.5
+          ],
+          [
+            402,
+            "step1",
+            1.7
+          ],
+          [
+            432,
+            "step2",
+            1.9
+          ],
+          [
+            462,
+            "step3",
+            2.1
+          ]
+        ],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 7,
+          "samples": 89,
+          "drift": 1.1102230246251565e-15
+        },
+        "flatDisplay": {
+          "intervals": 7,
+          "samples": 40,
+          "drift": 1.6653345369377348e-15
+        },
+        "grip": 1.7763568394002505e-15,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 265,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.07388469630113836,
+        "wall": [],
+        "steps": [
+          [
+            392,
+            "step1",
+            "R",
+            1.7,
+            1.7
+          ],
+          [
+            438,
+            "step2",
+            "R",
+            1.9,
+            1.9
+          ],
+          [
+            462,
+            "step3",
+            "L",
+            2.1,
+            2.1
+          ]
+        ],
+        "frames": 265,
+        "aimGaits": [],
+        "ticks": 530,
+        "pos": [
+          1.77372125,
+          2.1,
+          -2.55884358
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 28.38593634,
+        "time": 8.83333333,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 530
+      },
+      "60": {
+        "states": [
+          [
+            1,
+            "start"
+          ],
+          [
+            11,
+            "walk"
+          ],
+          [
+            92,
+            "run"
+          ],
+          [
+            214,
+            "stopR"
+          ],
+          [
+            229,
+            "idle"
+          ],
+          [
+            239,
+            "start"
+          ],
+          [
+            249,
+            "run"
+          ],
+          [
+            314,
+            "stopL"
+          ],
+          [
+            329,
+            "idle"
+          ],
+          [
+            336,
+            "start"
+          ],
+          [
+            346,
+            "walk"
+          ],
+          [
+            476,
+            "pivot90R"
+          ],
+          [
+            488,
+            "walk"
+          ],
+          [
+            501,
+            "stopR"
+          ],
+          [
+            516,
+            "idle"
+          ]
+        ],
+        "surfaces": [
+          [
+            1,
+            "Hurry",
+            0.45
+          ],
+          [
+            51,
+            "jetty",
+            0.45
+          ],
+          [
+            139,
+            "gangway",
+            0.47025623
+          ],
+          [
+            187,
+            "turn",
+            1.5
+          ],
+          [
+            402,
+            "step1",
+            1.7
+          ],
+          [
+            432,
+            "step2",
+            1.9
+          ],
+          [
+            462,
+            "step3",
+            2.1
+          ]
+        ],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 7,
+          "samples": 89,
+          "drift": 1.1102230246251565e-15
+        },
+        "flatDisplay": {
+          "intervals": 7,
+          "samples": 89,
+          "drift": 1.1102230246251565e-15
+        },
+        "grip": 1.7763568394002505e-15,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 530,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.07388469630113836,
+        "wall": [],
+        "steps": [
+          [
+            392,
+            "step1",
+            "R",
+            1.7,
+            1.7
+          ],
+          [
+            438,
+            "step2",
+            "R",
+            1.9,
+            1.9
+          ],
+          [
+            462,
+            "step3",
+            "L",
+            2.1,
+            2.1
+          ]
+        ],
+        "frames": 530,
+        "aimGaits": [],
+        "ticks": 530,
+        "pos": [
+          1.77372125,
+          2.1,
+          -2.55884358
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 28.38593634,
+        "time": 8.83333333,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 530
+      },
+      "120": {
+        "states": [
+          [
+            1,
+            "start"
+          ],
+          [
+            11,
+            "walk"
+          ],
+          [
+            92,
+            "run"
+          ],
+          [
+            214,
+            "stopR"
+          ],
+          [
+            229,
+            "idle"
+          ],
+          [
+            239,
+            "start"
+          ],
+          [
+            249,
+            "run"
+          ],
+          [
+            314,
+            "stopL"
+          ],
+          [
+            329,
+            "idle"
+          ],
+          [
+            336,
+            "start"
+          ],
+          [
+            346,
+            "walk"
+          ],
+          [
+            476,
+            "pivot90R"
+          ],
+          [
+            488,
+            "walk"
+          ],
+          [
+            501,
+            "stopR"
+          ],
+          [
+            516,
+            "idle"
+          ]
+        ],
+        "surfaces": [
+          [
+            1,
+            "Hurry",
+            0.45
+          ],
+          [
+            51,
+            "jetty",
+            0.45
+          ],
+          [
+            139,
+            "gangway",
+            0.47025623
+          ],
+          [
+            187,
+            "turn",
+            1.5
+          ],
+          [
+            402,
+            "step1",
+            1.7
+          ],
+          [
+            432,
+            "step2",
+            1.9
+          ],
+          [
+            462,
+            "step3",
+            2.1
+          ]
+        ],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 7,
+          "samples": 89,
+          "drift": 1.1102230246251565e-15
+        },
+        "flatDisplay": {
+          "intervals": 7,
+          "samples": 178,
+          "drift": 0.007935840948466583
+        },
+        "grip": 1.7763568394002505e-15,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 1060,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.07388469630113836,
+        "wall": [],
+        "steps": [
+          [
+            392,
+            "step1",
+            "R",
+            1.7,
+            1.7
+          ],
+          [
+            438,
+            "step2",
+            "R",
+            1.9,
+            1.9
+          ],
+          [
+            462,
+            "step3",
+            "L",
+            2.1,
+            2.1
+          ]
+        ],
+        "frames": 1060,
+        "aimGaits": [],
+        "ticks": 530,
+        "pos": [
+          1.77372125,
+          2.1,
+          -2.55884358
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 28.38593634,
+        "time": 8.83333333,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 530
+      }
+    },
+    "wall": {
+      "30": {
+        "states": [
+          [
+            1,
+            "start"
+          ],
+          [
+            11,
+            "run"
+          ],
+          [
+            16,
+            "walk"
+          ],
+          [
+            17,
+            "idle"
+          ],
+          [
+            46,
+            "heavy"
+          ],
+          [
+            90,
+            "idle"
+          ]
+        ],
+        "surfaces": [
+          [
+            1,
+            "Hurry",
+            0.45
+          ]
+        ],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [
+          [
+            49,
+            "heavy",
+            "buffer"
+          ],
+          [
+            61,
+            "heavy",
+            "contact"
+          ],
+          [
+            69,
+            "heavy",
+            "impact"
+          ],
+          [
+            76,
+            "heavy",
+            "close"
+          ],
+          [
+            89,
+            "heavy",
+            "cancel"
+          ],
+          [
+            89,
+            "heavy",
+            "recovery"
+          ]
+        ],
+        "sweeps": 16,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 4,
+          "samples": 88,
+          "drift": 7.771561172376096e-16
+        },
+        "flatDisplay": {
+          "intervals": 4,
+          "samples": 42,
+          "drift": 7.771561172376096e-16
+        },
+        "grip": 0,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 53,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.09235345139180051,
+        "wall": [
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.83496629,
+          -7.83496629
+        ],
+        "steps": [],
+        "frames": 53,
+        "aimGaits": [],
+        "ticks": 106,
+        "pos": [
+          -7.83499914,
+          0.45,
+          17.55
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 1.2349,
+        "time": 1.76666667,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 106
+      },
+      "60": {
+        "states": [
+          [
+            1,
+            "start"
+          ],
+          [
+            11,
+            "run"
+          ],
+          [
+            16,
+            "walk"
+          ],
+          [
+            17,
+            "idle"
+          ],
+          [
+            46,
+            "heavy"
+          ],
+          [
+            90,
+            "idle"
+          ]
+        ],
+        "surfaces": [
+          [
+            1,
+            "Hurry",
+            0.45
+          ]
+        ],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [
+          [
+            49,
+            "heavy",
+            "buffer"
+          ],
+          [
+            61,
+            "heavy",
+            "contact"
+          ],
+          [
+            69,
+            "heavy",
+            "impact"
+          ],
+          [
+            76,
+            "heavy",
+            "close"
+          ],
+          [
+            89,
+            "heavy",
+            "cancel"
+          ],
+          [
+            89,
+            "heavy",
+            "recovery"
+          ]
+        ],
+        "sweeps": 16,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 4,
+          "samples": 88,
+          "drift": 7.771561172376096e-16
+        },
+        "flatDisplay": {
+          "intervals": 4,
+          "samples": 88,
+          "drift": 7.771561172376096e-16
+        },
+        "grip": 8.881784197001252e-16,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 106,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.09235345139180051,
+        "wall": [
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.83496629,
+          -7.83496629
+        ],
+        "steps": [],
+        "frames": 106,
+        "aimGaits": [],
+        "ticks": 106,
+        "pos": [
+          -7.83499914,
+          0.45,
+          17.55
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 1.2349,
+        "time": 1.76666667,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 106
+      },
+      "120": {
+        "states": [
+          [
+            1,
+            "start"
+          ],
+          [
+            11,
+            "run"
+          ],
+          [
+            16,
+            "walk"
+          ],
+          [
+            17,
+            "idle"
+          ],
+          [
+            46,
+            "heavy"
+          ],
+          [
+            90,
+            "idle"
+          ]
+        ],
+        "surfaces": [
+          [
+            1,
+            "Hurry",
+            0.45
+          ]
+        ],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [
+          [
+            49,
+            "heavy",
+            "buffer"
+          ],
+          [
+            61,
+            "heavy",
+            "contact"
+          ],
+          [
+            69,
+            "heavy",
+            "impact"
+          ],
+          [
+            76,
+            "heavy",
+            "close"
+          ],
+          [
+            89,
+            "heavy",
+            "cancel"
+          ],
+          [
+            89,
+            "heavy",
+            "recovery"
+          ]
+        ],
+        "sweeps": 16,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 4,
+          "samples": 88,
+          "drift": 7.771561172376096e-16
+        },
+        "flatDisplay": {
+          "intervals": 4,
+          "samples": 176,
+          "drift": 0.0005382341194762513
+        },
+        "grip": 8.881784197001252e-16,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 212,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.09235345139180051,
+        "wall": [
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.8349,
+          -7.83496629,
+          -7.83496629
+        ],
+        "steps": [],
+        "frames": 212,
+        "aimGaits": [],
+        "ticks": 106,
+        "pos": [
+          -7.83499914,
+          0.45,
+          17.55
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 1.2349,
+        "time": 1.76666667,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 106
+      }
+    },
+    "air": {
+      "30": {
+        "states": [
+          [
+            1,
+            "start"
+          ],
+          [
+            11,
+            "run"
+          ],
+          [
+            23,
+            "jump"
+          ],
+          [
+            60,
+            "land"
+          ],
+          [
+            72,
+            "run"
+          ],
+          [
+            94,
+            "dodge"
+          ],
+          [
+            114,
+            "run"
+          ],
+          [
+            129,
+            "stopL"
+          ],
+          [
+            144,
+            "idle"
+          ]
+        ],
+        "surfaces": [
+          [
+            1,
+            "Hurry",
+            0.45
+          ],
+          [
+            19,
+            "jetty",
+            0.45
+          ],
+          [
+            78,
+            "gangway",
+            0.46193781
+          ],
+          [
+            108,
+            "turn",
+            1.5
+          ]
+        ],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [
+          [
+            60,
+            "land",
+            "impact"
+          ],
+          [
+            113,
+            "dodge",
+            "cancel"
+          ],
+          [
+            113,
+            "dodge",
+            "recovery"
+          ]
+        ],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 2,
+          "samples": 9,
+          "drift": 9.992007221626409e-16
+        },
+        "flatDisplay": {
+          "intervals": 2,
+          "samples": 4,
+          "drift": 9.992007221626409e-16
+        },
+        "grip": 4.440892098500626e-16,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 72,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.05337038825358076,
+        "wall": [],
+        "steps": [],
+        "frames": 72,
+        "aimGaits": [],
+        "ticks": 144,
+        "pos": [
+          -6.6,
+          1.5,
+          2.48121574
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 7.0714701,
+        "time": 2.4,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 144
+      },
+      "60": {
+        "states": [
+          [
+            1,
+            "start"
+          ],
+          [
+            11,
+            "run"
+          ],
+          [
+            23,
+            "jump"
+          ],
+          [
+            60,
+            "land"
+          ],
+          [
+            72,
+            "run"
+          ],
+          [
+            94,
+            "dodge"
+          ],
+          [
+            114,
+            "run"
+          ],
+          [
+            129,
+            "stopL"
+          ],
+          [
+            144,
+            "idle"
+          ]
+        ],
+        "surfaces": [
+          [
+            1,
+            "Hurry",
+            0.45
+          ],
+          [
+            19,
+            "jetty",
+            0.45
+          ],
+          [
+            78,
+            "gangway",
+            0.46193781
+          ],
+          [
+            108,
+            "turn",
+            1.5
+          ]
+        ],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [
+          [
+            60,
+            "land",
+            "impact"
+          ],
+          [
+            113,
+            "dodge",
+            "cancel"
+          ],
+          [
+            113,
+            "dodge",
+            "recovery"
+          ]
+        ],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 2,
+          "samples": 9,
+          "drift": 9.992007221626409e-16
+        },
+        "flatDisplay": {
+          "intervals": 2,
+          "samples": 9,
+          "drift": 9.992007221626409e-16
+        },
+        "grip": 4.440892098500626e-16,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 144,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.05337038825358076,
+        "wall": [],
+        "steps": [],
+        "frames": 144,
+        "aimGaits": [],
+        "ticks": 144,
+        "pos": [
+          -6.6,
+          1.5,
+          2.48121574
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 7.0714701,
+        "time": 2.4,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 144
+      },
+      "120": {
+        "states": [
+          [
+            1,
+            "start"
+          ],
+          [
+            11,
+            "run"
+          ],
+          [
+            23,
+            "jump"
+          ],
+          [
+            60,
+            "land"
+          ],
+          [
+            72,
+            "run"
+          ],
+          [
+            94,
+            "dodge"
+          ],
+          [
+            114,
+            "run"
+          ],
+          [
+            129,
+            "stopL"
+          ],
+          [
+            144,
+            "idle"
+          ]
+        ],
+        "surfaces": [
+          [
+            1,
+            "Hurry",
+            0.45
+          ],
+          [
+            19,
+            "jetty",
+            0.45
+          ],
+          [
+            78,
+            "gangway",
+            0.46193781
+          ],
+          [
+            108,
+            "turn",
+            1.5
+          ]
+        ],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [
+          [
+            60,
+            "land",
+            "impact"
+          ],
+          [
+            113,
+            "dodge",
+            "cancel"
+          ],
+          [
+            113,
+            "dodge",
+            "recovery"
+          ]
+        ],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 2,
+          "samples": 9,
+          "drift": 9.992007221626409e-16
+        },
+        "flatDisplay": {
+          "intervals": 2,
+          "samples": 18,
+          "drift": 0.0067895306948540565
+        },
+        "grip": 1.7763568394002505e-15,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 288,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.05337038825358076,
+        "wall": [],
+        "steps": [],
+        "frames": 288,
+        "aimGaits": [],
+        "ticks": 144,
+        "pos": [
+          -6.6,
+          1.5,
+          2.48121574
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 7.0714701,
+        "time": 2.4,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 144
+      }
+    },
+    "strafe": {
+      "30": {
+        "states": [
+          [
+            1,
+            "start"
+          ],
+          [
+            11,
+            "run"
+          ],
+          [
+            50,
+            "strafeR"
+          ],
+          [
+            85,
+            "backpedal"
+          ],
+          [
+            114,
+            "stopR"
+          ],
+          [
+            129,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 2.220446049250313e-16,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 65,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.023534692946354907,
+        "wall": [],
+        "steps": [],
+        "frames": 65,
+        "aimGaits": [],
+        "ticks": 130,
+        "pos": [
+          3.43964668,
+          0,
+          5.04367448
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 10.7284374,
+        "time": 2.16666667,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 130
+      },
+      "60": {
+        "states": [
+          [
+            1,
+            "start"
+          ],
+          [
+            11,
+            "run"
+          ],
+          [
+            50,
+            "strafeR"
+          ],
+          [
+            85,
+            "backpedal"
+          ],
+          [
+            114,
+            "stopR"
+          ],
+          [
+            129,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 8.881784197001252e-16,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 130,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.023534692946354907,
+        "wall": [],
+        "steps": [],
+        "frames": 130,
+        "aimGaits": [],
+        "ticks": 130,
+        "pos": [
+          3.43964668,
+          0,
+          5.04367448
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 10.7284374,
+        "time": 2.16666667,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 130
+      },
+      "120": {
+        "states": [
+          [
+            1,
+            "start"
+          ],
+          [
+            11,
+            "run"
+          ],
+          [
+            50,
+            "strafeR"
+          ],
+          [
+            85,
+            "backpedal"
+          ],
+          [
+            114,
+            "stopR"
+          ],
+          [
+            129,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 8.881784197001252e-16,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 260,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.023534692946354907,
+        "wall": [],
+        "steps": [],
+        "frames": 260,
+        "aimGaits": [],
+        "ticks": 130,
+        "pos": [
+          3.43964668,
+          0,
+          5.04367448
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 10.7284374,
+        "time": 2.16666667,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 130
+      }
+    },
+    "combo": {
+      "30": {
+        "states": [
+          [
+            1,
+            "start"
+          ],
+          [
+            11,
+            "run"
+          ],
+          [
+            41,
+            "stopL"
+          ],
+          [
+            56,
+            "ready"
+          ],
+          [
+            131,
+            "light1"
+          ],
+          [
+            158,
+            "light2"
+          ],
+          [
+            185,
+            "light3"
+          ],
+          [
+            215,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [
+          {
+            "tick": 144,
+            "strike": 1,
+            "clip": "light1",
+            "time": 0.23333333,
+            "target": 1,
+            "before": 48,
+            "after": 26
+          },
+          {
+            "tick": 169,
+            "strike": 2,
+            "clip": "light2",
+            "time": 0.2,
+            "target": 1,
+            "before": 26,
+            "after": 4
+          },
+          {
+            "tick": 193,
+            "strike": 3,
+            "clip": "light3",
+            "time": 0.15,
+            "target": 1,
+            "before": 4,
+            "after": 0
+          }
+        ],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [
+          [
+            134,
+            "light1",
+            "buffer"
+          ],
+          [
+            139,
+            "light1",
+            "contact"
+          ],
+          [
+            144,
+            "light1",
+            "impact"
+          ],
+          [
+            150,
+            "light1",
+            "close"
+          ],
+          [
+            157,
+            "light1",
+            "cancel"
+          ],
+          [
+            157,
+            "light1",
+            "recovery"
+          ],
+          [
+            161,
+            "light2",
+            "buffer"
+          ],
+          [
+            166,
+            "light2",
+            "contact"
+          ],
+          [
+            172,
+            "light2",
+            "impact"
+          ],
+          [
+            177,
+            "light2",
+            "close"
+          ],
+          [
+            184,
+            "light2",
+            "cancel"
+          ],
+          [
+            184,
+            "light2",
+            "recovery"
+          ],
+          [
+            188,
+            "light3",
+            "buffer"
+          ],
+          [
+            193,
+            "light3",
+            "contact"
+          ],
+          [
+            200,
+            "light3",
+            "impact"
+          ],
+          [
+            207,
+            "light3",
+            "close"
+          ],
+          [
+            214,
+            "light3",
+            "cancel"
+          ],
+          [
+            214,
+            "light3",
+            "recovery"
+          ]
+        ],
+        "sweeps": 39,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 4.577566798522237e-16,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 116,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.015500965017983814,
+        "wall": [],
+        "steps": [],
+        "frames": 116,
+        "aimGaits": [],
+        "ticks": 232,
+        "pos": [
+          0.00546938,
+          0,
+          3.9420789
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 1,
+        "active": true,
+        "dead": false,
+        "distance": 5.32895182,
+        "time": 3.79666667,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 232
+      },
+      "60": {
+        "states": [
+          [
+            1,
+            "start"
+          ],
+          [
+            11,
+            "run"
+          ],
+          [
+            41,
+            "stopL"
+          ],
+          [
+            56,
+            "ready"
+          ],
+          [
+            131,
+            "light1"
+          ],
+          [
+            158,
+            "light2"
+          ],
+          [
+            185,
+            "light3"
+          ],
+          [
+            215,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [
+          {
+            "tick": 144,
+            "strike": 1,
+            "clip": "light1",
+            "time": 0.23333333,
+            "target": 1,
+            "before": 48,
+            "after": 26
+          },
+          {
+            "tick": 169,
+            "strike": 2,
+            "clip": "light2",
+            "time": 0.2,
+            "target": 1,
+            "before": 26,
+            "after": 4
+          },
+          {
+            "tick": 193,
+            "strike": 3,
+            "clip": "light3",
+            "time": 0.15,
+            "target": 1,
+            "before": 4,
+            "after": 0
+          }
+        ],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [
+          [
+            134,
+            "light1",
+            "buffer"
+          ],
+          [
+            139,
+            "light1",
+            "contact"
+          ],
+          [
+            144,
+            "light1",
+            "impact"
+          ],
+          [
+            150,
+            "light1",
+            "close"
+          ],
+          [
+            157,
+            "light1",
+            "cancel"
+          ],
+          [
+            157,
+            "light1",
+            "recovery"
+          ],
+          [
+            161,
+            "light2",
+            "buffer"
+          ],
+          [
+            166,
+            "light2",
+            "contact"
+          ],
+          [
+            172,
+            "light2",
+            "impact"
+          ],
+          [
+            177,
+            "light2",
+            "close"
+          ],
+          [
+            184,
+            "light2",
+            "cancel"
+          ],
+          [
+            184,
+            "light2",
+            "recovery"
+          ],
+          [
+            188,
+            "light3",
+            "buffer"
+          ],
+          [
+            193,
+            "light3",
+            "contact"
+          ],
+          [
+            200,
+            "light3",
+            "impact"
+          ],
+          [
+            207,
+            "light3",
+            "close"
+          ],
+          [
+            214,
+            "light3",
+            "cancel"
+          ],
+          [
+            214,
+            "light3",
+            "recovery"
+          ]
+        ],
+        "sweeps": 39,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 4.577566798522237e-16,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 232,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.015500965017983814,
+        "wall": [],
+        "steps": [],
+        "frames": 232,
+        "aimGaits": [],
+        "ticks": 232,
+        "pos": [
+          0.00546938,
+          0,
+          3.9420789
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 1,
+        "active": true,
+        "dead": false,
+        "distance": 5.32895182,
+        "time": 3.79666667,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 232
+      },
+      "120": {
+        "states": [
+          [
+            1,
+            "start"
+          ],
+          [
+            11,
+            "run"
+          ],
+          [
+            41,
+            "stopL"
+          ],
+          [
+            56,
+            "ready"
+          ],
+          [
+            131,
+            "light1"
+          ],
+          [
+            158,
+            "light2"
+          ],
+          [
+            185,
+            "light3"
+          ],
+          [
+            215,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [
+          {
+            "tick": 144,
+            "strike": 1,
+            "clip": "light1",
+            "time": 0.23333333,
+            "target": 1,
+            "before": 48,
+            "after": 26
+          },
+          {
+            "tick": 169,
+            "strike": 2,
+            "clip": "light2",
+            "time": 0.2,
+            "target": 1,
+            "before": 26,
+            "after": 4
+          },
+          {
+            "tick": 193,
+            "strike": 3,
+            "clip": "light3",
+            "time": 0.15,
+            "target": 1,
+            "before": 4,
+            "after": 0
+          }
+        ],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [
+          [
+            134,
+            "light1",
+            "buffer"
+          ],
+          [
+            139,
+            "light1",
+            "contact"
+          ],
+          [
+            144,
+            "light1",
+            "impact"
+          ],
+          [
+            150,
+            "light1",
+            "close"
+          ],
+          [
+            157,
+            "light1",
+            "cancel"
+          ],
+          [
+            157,
+            "light1",
+            "recovery"
+          ],
+          [
+            161,
+            "light2",
+            "buffer"
+          ],
+          [
+            166,
+            "light2",
+            "contact"
+          ],
+          [
+            172,
+            "light2",
+            "impact"
+          ],
+          [
+            177,
+            "light2",
+            "close"
+          ],
+          [
+            184,
+            "light2",
+            "cancel"
+          ],
+          [
+            184,
+            "light2",
+            "recovery"
+          ],
+          [
+            188,
+            "light3",
+            "buffer"
+          ],
+          [
+            193,
+            "light3",
+            "contact"
+          ],
+          [
+            200,
+            "light3",
+            "impact"
+          ],
+          [
+            207,
+            "light3",
+            "close"
+          ],
+          [
+            214,
+            "light3",
+            "cancel"
+          ],
+          [
+            214,
+            "light3",
+            "recovery"
+          ]
+        ],
+        "sweeps": 39,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 8.881784197001252e-16,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 464,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.015500965017983814,
+        "wall": [],
+        "steps": [],
+        "frames": 464,
+        "aimGaits": [],
+        "ticks": 232,
+        "pos": [
+          0.00546938,
+          0,
+          3.9420789
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 1,
+        "active": true,
+        "dead": false,
+        "distance": 5.32895182,
+        "time": 3.79666667,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 232
+      }
+    },
+    "heavy": {
+      "30": {
+        "states": [
+          [
+            1,
+            "start"
+          ],
+          [
+            11,
+            "run"
+          ],
+          [
+            41,
+            "stopL"
+          ],
+          [
+            56,
+            "ready"
+          ],
+          [
+            123,
+            "heavy"
+          ],
+          [
+            169,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [
+          {
+            "tick": 144,
+            "strike": 1,
+            "clip": "heavy",
+            "time": 0.36666667,
+            "target": 1,
+            "before": 48,
+            "after": 11
+          }
+        ],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [
+          [
+            126,
+            "heavy",
+            "buffer"
+          ],
+          [
+            138,
+            "heavy",
+            "contact"
+          ],
+          [
+            148,
+            "heavy",
+            "impact"
+          ],
+          [
+            154,
+            "heavy",
+            "close"
+          ],
+          [
+            168,
+            "heavy",
+            "cancel"
+          ],
+          [
+            168,
+            "heavy",
+            "recovery"
+          ]
+        ],
+        "sweeps": 17,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 4.440892098500626e-16,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 100,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.015500965017983814,
+        "wall": [],
+        "steps": [],
+        "frames": 100,
+        "aimGaits": [],
+        "ticks": 200,
+        "pos": [
+          0,
+          0,
+          4.56199602
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 4.71911008,
+        "time": 3.30333333,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 200
+      },
+      "60": {
+        "states": [
+          [
+            1,
+            "start"
+          ],
+          [
+            11,
+            "run"
+          ],
+          [
+            41,
+            "stopL"
+          ],
+          [
+            56,
+            "ready"
+          ],
+          [
+            123,
+            "heavy"
+          ],
+          [
+            169,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [
+          {
+            "tick": 144,
+            "strike": 1,
+            "clip": "heavy",
+            "time": 0.36666667,
+            "target": 1,
+            "before": 48,
+            "after": 11
+          }
+        ],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [
+          [
+            126,
+            "heavy",
+            "buffer"
+          ],
+          [
+            138,
+            "heavy",
+            "contact"
+          ],
+          [
+            148,
+            "heavy",
+            "impact"
+          ],
+          [
+            154,
+            "heavy",
+            "close"
+          ],
+          [
+            168,
+            "heavy",
+            "cancel"
+          ],
+          [
+            168,
+            "heavy",
+            "recovery"
+          ]
+        ],
+        "sweeps": 17,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 4.440892098500626e-16,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 200,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.015500965017983814,
+        "wall": [],
+        "steps": [],
+        "frames": 200,
+        "aimGaits": [],
+        "ticks": 200,
+        "pos": [
+          0,
+          0,
+          4.56199602
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 4.71911008,
+        "time": 3.30333333,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 200
+      },
+      "120": {
+        "states": [
+          [
+            1,
+            "start"
+          ],
+          [
+            11,
+            "run"
+          ],
+          [
+            41,
+            "stopL"
+          ],
+          [
+            56,
+            "ready"
+          ],
+          [
+            123,
+            "heavy"
+          ],
+          [
+            169,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [
+          {
+            "tick": 144,
+            "strike": 1,
+            "clip": "heavy",
+            "time": 0.36666667,
+            "target": 1,
+            "before": 48,
+            "after": 11
+          }
+        ],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [
+          [
+            126,
+            "heavy",
+            "buffer"
+          ],
+          [
+            138,
+            "heavy",
+            "contact"
+          ],
+          [
+            148,
+            "heavy",
+            "impact"
+          ],
+          [
+            154,
+            "heavy",
+            "close"
+          ],
+          [
+            168,
+            "heavy",
+            "cancel"
+          ],
+          [
+            168,
+            "heavy",
+            "recovery"
+          ]
+        ],
+        "sweeps": 17,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 8.881784197001252e-16,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 400,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.015500965017983814,
+        "wall": [],
+        "steps": [],
+        "frames": 400,
+        "aimGaits": [],
+        "ticks": 200,
+        "pos": [
+          0,
+          0,
+          4.56199602
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 4.71911008,
+        "time": 3.30333333,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 200
+      }
+    },
+    "counter": {
+      "30": {
+        "states": [
+          [
+            1,
+            "idle"
+          ],
+          [
+            33,
+            "ready"
+          ],
+          [
+            210,
+            "heavy"
+          ],
+          [
+            218,
+            "stagger"
+          ],
+          [
+            233,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [
+          [
+            217,
+            87
+          ]
+        ],
+        "cues": [
+          [
+            213,
+            "heavy",
+            "buffer"
+          ]
+        ],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 2.220446049250313e-16,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 124,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.007141505563007966,
+        "wall": [],
+        "steps": [],
+        "frames": 124,
+        "aimGaits": [],
+        "ticks": 248,
+        "pos": [
+          0.00231308,
+          0,
+          9.74915123
+        ],
+        "hp": 87,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 0.1805928,
+        "time": 4.13333333,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 248
+      },
+      "60": {
+        "states": [
+          [
+            1,
+            "idle"
+          ],
+          [
+            33,
+            "ready"
+          ],
+          [
+            210,
+            "heavy"
+          ],
+          [
+            218,
+            "stagger"
+          ],
+          [
+            233,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [
+          [
+            217,
+            87
+          ]
+        ],
+        "cues": [
+          [
+            213,
+            "heavy",
+            "buffer"
+          ]
+        ],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 2.220446049250313e-16,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 248,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.007141505563007966,
+        "wall": [],
+        "steps": [],
+        "frames": 248,
+        "aimGaits": [],
+        "ticks": 248,
+        "pos": [
+          0.00231308,
+          0,
+          9.74915123
+        ],
+        "hp": 87,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 0.1805928,
+        "time": 4.13333333,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 248
+      },
+      "120": {
+        "states": [
+          [
+            1,
+            "idle"
+          ],
+          [
+            33,
+            "ready"
+          ],
+          [
+            210,
+            "heavy"
+          ],
+          [
+            218,
+            "stagger"
+          ],
+          [
+            233,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [
+          [
+            217,
+            87
+          ]
+        ],
+        "cues": [
+          [
+            213,
+            "heavy",
+            "buffer"
+          ]
+        ],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 1.7763568394002505e-15,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 496,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.007141505563007966,
+        "wall": [],
+        "steps": [],
+        "frames": 496,
+        "aimGaits": [],
+        "ticks": 248,
+        "pos": [
+          0.00231308,
+          0,
+          9.74915123
+        ],
+        "hp": 87,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 0.1805928,
+        "time": 4.13333333,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 248
+      }
+    },
+    "rear": {
+      "30": {
+        "states": [
+          [
+            1,
+            "idle"
+          ],
+          [
+            33,
+            "ready"
+          ],
+          [
+            199,
+            "start"
+          ],
+          [
+            209,
+            "walk"
+          ],
+          [
+            210,
+            "stopL"
+          ],
+          [
+            219,
+            "hitBack"
+          ],
+          [
+            234,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [
+          [
+            218,
+            87
+          ]
+        ],
+        "cues": [
+          [
+            219,
+            "hitBack",
+            "impact"
+          ]
+        ],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 2.220446049250313e-16,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 127,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.007141505563007966,
+        "wall": [],
+        "steps": [],
+        "frames": 127,
+        "aimGaits": [],
+        "ticks": 254,
+        "pos": [
+          0.00222301,
+          0,
+          10.15965239
+        ],
+        "hp": 87,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 0.32921684,
+        "time": 4.23333333,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 254
+      },
+      "60": {
+        "states": [
+          [
+            1,
+            "idle"
+          ],
+          [
+            33,
+            "ready"
+          ],
+          [
+            199,
+            "start"
+          ],
+          [
+            209,
+            "walk"
+          ],
+          [
+            210,
+            "stopL"
+          ],
+          [
+            219,
+            "hitBack"
+          ],
+          [
+            234,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [
+          [
+            218,
+            87
+          ]
+        ],
+        "cues": [
+          [
+            219,
+            "hitBack",
+            "impact"
+          ]
+        ],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 2.220446049250313e-16,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 254,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.007141505563007966,
+        "wall": [],
+        "steps": [],
+        "frames": 254,
+        "aimGaits": [],
+        "ticks": 254,
+        "pos": [
+          0.00222301,
+          0,
+          10.15965239
+        ],
+        "hp": 87,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 0.32921684,
+        "time": 4.23333333,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 254
+      },
+      "120": {
+        "states": [
+          [
+            1,
+            "idle"
+          ],
+          [
+            33,
+            "ready"
+          ],
+          [
+            199,
+            "start"
+          ],
+          [
+            209,
+            "walk"
+          ],
+          [
+            210,
+            "stopL"
+          ],
+          [
+            219,
+            "hitBack"
+          ],
+          [
+            234,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [
+          [
+            218,
+            87
+          ]
+        ],
+        "cues": [
+          [
+            219,
+            "hitBack",
+            "impact"
+          ]
+        ],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 1.7763568394002505e-15,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 508,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.007141505563007966,
+        "wall": [],
+        "steps": [],
+        "frames": 508,
+        "aimGaits": [],
+        "ticks": 254,
+        "pos": [
+          0.00222301,
+          0,
+          10.15965239
+        ],
+        "hp": 87,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 0.32921684,
+        "time": 4.23333333,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 254
+      }
+    },
+    "left": {
+      "30": {
+        "states": [
+          [
+            1,
+            "idle"
+          ],
+          [
+            33,
+            "ready"
+          ],
+          [
+            48,
+            "start"
+          ],
+          [
+            58,
+            "strafeL"
+          ],
+          [
+            94,
+            "stopL"
+          ],
+          [
+            109,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 0,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 56,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.009846354613608832,
+        "wall": [],
+        "steps": [],
+        "frames": 56,
+        "aimGaits": [],
+        "ticks": 112,
+        "pos": [
+          -2.65514904,
+          0,
+          6.11240557
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 4.15933187,
+        "time": 1.86666667,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 112
+      },
+      "60": {
+        "states": [
+          [
+            1,
+            "idle"
+          ],
+          [
+            33,
+            "ready"
+          ],
+          [
+            48,
+            "start"
+          ],
+          [
+            58,
+            "strafeL"
+          ],
+          [
+            94,
+            "stopL"
+          ],
+          [
+            109,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 8.881784197001252e-16,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 112,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.009846354613608832,
+        "wall": [],
+        "steps": [],
+        "frames": 112,
+        "aimGaits": [],
+        "ticks": 112,
+        "pos": [
+          -2.65514904,
+          0,
+          6.11240557
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 4.15933187,
+        "time": 1.86666667,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 112
+      },
+      "120": {
+        "states": [
+          [
+            1,
+            "idle"
+          ],
+          [
+            33,
+            "ready"
+          ],
+          [
+            48,
+            "start"
+          ],
+          [
+            58,
+            "strafeL"
+          ],
+          [
+            94,
+            "stopL"
+          ],
+          [
+            109,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 8.881784197001252e-16,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 224,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.009846354613608832,
+        "wall": [],
+        "steps": [],
+        "frames": 224,
+        "aimGaits": [],
+        "ticks": 112,
+        "pos": [
+          -2.65514904,
+          0,
+          6.11240557
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 4.15933187,
+        "time": 1.86666667,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 112
+      }
+    },
+    "turn": {
+      "30": {
+        "states": [
+          [
+            1,
+            "start"
+          ],
+          [
+            11,
+            "walk"
+          ],
+          [
+            59,
+            "pivot90L"
+          ],
+          [
+            71,
+            "walk"
+          ],
+          [
+            76,
+            "pivot180R"
+          ],
+          [
+            92,
+            "walk"
+          ],
+          [
+            110,
+            "stopL"
+          ],
+          [
+            125,
+            "idle"
+          ]
+        ],
+        "surfaces": [
+          [
+            1,
+            "Hurry",
+            0.45
+          ],
+          [
+            51,
+            "jetty",
+            0.45
+          ]
+        ],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 8,
+          "samples": 102,
+          "drift": 1.1102230246251565e-15
+        },
+        "flatDisplay": {
+          "intervals": 7,
+          "samples": 47,
+          "drift": 1.2212453270876722e-15
+        },
+        "grip": 1.7763568394002505e-15,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 70,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.0524126405178067,
+        "wall": [],
+        "steps": [],
+        "frames": 70,
+        "aimGaits": [],
+        "ticks": 140,
+        "pos": [
+          -5.99715032,
+          0.45,
+          15.63367538
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 3.38584101,
+        "time": 2.33333333,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 140
+      },
+      "60": {
+        "states": [
+          [
+            1,
+            "start"
+          ],
+          [
+            11,
+            "walk"
+          ],
+          [
+            59,
+            "pivot90L"
+          ],
+          [
+            71,
+            "walk"
+          ],
+          [
+            76,
+            "pivot180R"
+          ],
+          [
+            92,
+            "walk"
+          ],
+          [
+            110,
+            "stopL"
+          ],
+          [
+            125,
+            "idle"
+          ]
+        ],
+        "surfaces": [
+          [
+            1,
+            "Hurry",
+            0.45
+          ],
+          [
+            51,
+            "jetty",
+            0.45
+          ]
+        ],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 8,
+          "samples": 102,
+          "drift": 1.1102230246251565e-15
+        },
+        "flatDisplay": {
+          "intervals": 8,
+          "samples": 102,
+          "drift": 1.1102230246251565e-15
+        },
+        "grip": 1.7763568394002505e-15,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 140,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.0524126405178067,
+        "wall": [],
+        "steps": [],
+        "frames": 140,
+        "aimGaits": [],
+        "ticks": 140,
+        "pos": [
+          -5.99715032,
+          0.45,
+          15.63367538
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 3.38584101,
+        "time": 2.33333333,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 140
+      },
+      "120": {
+        "states": [
+          [
+            1,
+            "start"
+          ],
+          [
+            11,
+            "walk"
+          ],
+          [
+            59,
+            "pivot90L"
+          ],
+          [
+            71,
+            "walk"
+          ],
+          [
+            76,
+            "pivot180R"
+          ],
+          [
+            92,
+            "walk"
+          ],
+          [
+            110,
+            "stopL"
+          ],
+          [
+            125,
+            "idle"
+          ]
+        ],
+        "surfaces": [
+          [
+            1,
+            "Hurry",
+            0.45
+          ],
+          [
+            51,
+            "jetty",
+            0.45
+          ]
+        ],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 8,
+          "samples": 102,
+          "drift": 1.1102230246251565e-15
+        },
+        "flatDisplay": {
+          "intervals": 8,
+          "samples": 204,
+          "drift": 0.0014062651798803694
+        },
+        "grip": 1.7763568394002505e-15,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 280,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.0524126405178067,
+        "wall": [],
+        "steps": [],
+        "frames": 280,
+        "aimGaits": [],
+        "ticks": 140,
+        "pos": [
+          -5.99715032,
+          0.45,
+          15.63367538
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 3.38584101,
+        "time": 2.33333333,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 140
+      }
+    },
+    "aim": {
+      "30": {
+        "states": [
+          [
+            1,
+            "idle"
+          ],
+          [
+            2,
+            "start"
+          ],
+          [
+            7,
+            "draw"
+          ],
+          [
+            20,
+            "hold"
+          ],
+          [
+            69,
+            "release"
+          ],
+          [
+            91,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [],
+        "shots": [
+          [
+            69,
+            "arrow",
+            35,
+            [
+              -1.47393336,
+              1.57,
+              7.38109331
+            ],
+            0
+          ]
+        ],
+        "hpLoss": [],
+        "cues": [
+          [
+            7,
+            "draw",
+            "cancel"
+          ],
+          [
+            12,
+            "draw",
+            "nock"
+          ],
+          [
+            69,
+            "release",
+            "release"
+          ],
+          [
+            73,
+            "release",
+            "close"
+          ]
+        ],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 8.881784197001252e-16,
+        "nock": 1.8038988979531736e-15,
+        "blade": 0,
+        "drawChecks": 58,
+        "stringChecks": 29,
+        "airLocks": 0,
+        "minPelvis": -0.026980261954083873,
+        "wall": [],
+        "steps": [],
+        "frames": 58,
+        "aimGaits": [
+          "strafeL"
+        ],
+        "ticks": 116,
+        "pos": [
+          -1.91359717,
+          0,
+          7.38640283
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 2.69743271,
+        "time": 1.93333333,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 116
+      },
+      "60": {
+        "states": [
+          [
+            1,
+            "idle"
+          ],
+          [
+            2,
+            "start"
+          ],
+          [
+            7,
+            "draw"
+          ],
+          [
+            20,
+            "hold"
+          ],
+          [
+            69,
+            "release"
+          ],
+          [
+            91,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [],
+        "shots": [
+          [
+            69,
+            "arrow",
+            35,
+            [
+              -1.47393336,
+              1.57,
+              7.38109331
+            ],
+            0
+          ]
+        ],
+        "hpLoss": [],
+        "cues": [
+          [
+            7,
+            "draw",
+            "cancel"
+          ],
+          [
+            12,
+            "draw",
+            "nock"
+          ],
+          [
+            69,
+            "release",
+            "release"
+          ],
+          [
+            73,
+            "release",
+            "close"
+          ]
+        ],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 8.881784197001252e-16,
+        "nock": 1.8038988979531736e-15,
+        "blade": 0,
+        "drawChecks": 116,
+        "stringChecks": 57,
+        "airLocks": 0,
+        "minPelvis": -0.026980261954083873,
+        "wall": [],
+        "steps": [],
+        "frames": 116,
+        "aimGaits": [
+          "strafeL"
+        ],
+        "ticks": 116,
+        "pos": [
+          -1.91359717,
+          0,
+          7.38640283
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 2.69743271,
+        "time": 1.93333333,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 116
+      },
+      "120": {
+        "states": [
+          [
+            1,
+            "idle"
+          ],
+          [
+            2,
+            "start"
+          ],
+          [
+            7,
+            "draw"
+          ],
+          [
+            20,
+            "hold"
+          ],
+          [
+            69,
+            "release"
+          ],
+          [
+            91,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [],
+        "shots": [
+          [
+            69,
+            "arrow",
+            35,
+            [
+              -1.47393336,
+              1.57,
+              7.38109331
+            ],
+            0
+          ]
+        ],
+        "hpLoss": [],
+        "cues": [
+          [
+            7,
+            "draw",
+            "cancel"
+          ],
+          [
+            12,
+            "draw",
+            "nock"
+          ],
+          [
+            69,
+            "release",
+            "release"
+          ],
+          [
+            73,
+            "release",
+            "close"
+          ]
+        ],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 1.7763568394002505e-15,
+        "nock": 3.580361673049448e-15,
+        "blade": 0,
+        "drawChecks": 232,
+        "stringChecks": 114,
+        "airLocks": 0,
+        "minPelvis": -0.026980261954083873,
+        "wall": [],
+        "steps": [],
+        "frames": 232,
+        "aimGaits": [
+          "strafeL"
+        ],
+        "ticks": 116,
+        "pos": [
+          -1.91359717,
+          0,
+          7.38640283
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 2.69743271,
+        "time": 1.93333333,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 116
+      }
+    },
+    "bow": {
+      "30": {
+        "states": [
+          [
+            1,
+            "idle"
+          ],
+          [
+            11,
+            "draw"
+          ],
+          [
+            24,
+            "hold"
+          ],
+          [
+            35,
+            "release"
+          ],
+          [
+            58,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [
+          {
+            "tick": 49,
+            "strike": 0,
+            "time": null,
+            "target": 1,
+            "before": 48,
+            "after": 21
+          }
+        ],
+        "shots": [
+          [
+            35,
+            "arrow",
+            27,
+            [
+              0.224,
+              1.57,
+              9.07664018
+            ],
+            0
+          ]
+        ],
+        "hpLoss": [],
+        "cues": [
+          [
+            11,
+            "draw",
+            "cancel"
+          ],
+          [
+            16,
+            "draw",
+            "nock"
+          ],
+          [
+            35,
+            "release",
+            "release"
+          ],
+          [
+            39,
+            "release",
+            "close"
+          ]
+        ],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 2.220446049250313e-16,
+        "nock": 1.8312370734470878e-15,
+        "blade": 0,
+        "drawChecks": 53,
+        "stringChecks": 10,
+        "airLocks": 0,
+        "minPelvis": -0.001055100097562045,
+        "wall": [],
+        "steps": [],
+        "frames": 53,
+        "aimGaits": [
+          "idle",
+          "ready"
+        ],
+        "ticks": 106,
+        "pos": [
+          0,
+          0,
+          9.3
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 0,
+        "time": 1.74666667,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 106
+      },
+      "60": {
+        "states": [
+          [
+            1,
+            "idle"
+          ],
+          [
+            11,
+            "draw"
+          ],
+          [
+            24,
+            "hold"
+          ],
+          [
+            35,
+            "release"
+          ],
+          [
+            58,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [
+          {
+            "tick": 49,
+            "strike": 0,
+            "time": null,
+            "target": 1,
+            "before": 48,
+            "after": 21
+          }
+        ],
+        "shots": [
+          [
+            35,
+            "arrow",
+            27,
+            [
+              0.224,
+              1.57,
+              9.07664018
+            ],
+            0
+          ]
+        ],
+        "hpLoss": [],
+        "cues": [
+          [
+            11,
+            "draw",
+            "cancel"
+          ],
+          [
+            16,
+            "draw",
+            "nock"
+          ],
+          [
+            35,
+            "release",
+            "release"
+          ],
+          [
+            39,
+            "release",
+            "close"
+          ]
+        ],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 2.220446049250313e-16,
+        "nock": 1.8312370734470878e-15,
+        "blade": 0,
+        "drawChecks": 106,
+        "stringChecks": 19,
+        "airLocks": 0,
+        "minPelvis": -0.001055100097562045,
+        "wall": [],
+        "steps": [],
+        "frames": 106,
+        "aimGaits": [
+          "idle",
+          "ready"
+        ],
+        "ticks": 106,
+        "pos": [
+          0,
+          0,
+          9.3
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 0,
+        "time": 1.74666667,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 106
+      },
+      "120": {
+        "states": [
+          [
+            1,
+            "idle"
+          ],
+          [
+            11,
+            "draw"
+          ],
+          [
+            24,
+            "hold"
+          ],
+          [
+            35,
+            "release"
+          ],
+          [
+            58,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [
+          {
+            "tick": 49,
+            "strike": 0,
+            "time": null,
+            "target": 1,
+            "before": 48,
+            "after": 21
+          }
+        ],
+        "shots": [
+          [
+            35,
+            "arrow",
+            27,
+            [
+              0.224,
+              1.57,
+              9.07664018
+            ],
+            0
+          ]
+        ],
+        "hpLoss": [],
+        "cues": [
+          [
+            11,
+            "draw",
+            "cancel"
+          ],
+          [
+            16,
+            "draw",
+            "nock"
+          ],
+          [
+            35,
+            "release",
+            "release"
+          ],
+          [
+            39,
+            "release",
+            "close"
+          ]
+        ],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 2.220446049250313e-16,
+        "nock": 3.559754017076216e-15,
+        "blade": 0,
+        "drawChecks": 212,
+        "stringChecks": 38,
+        "airLocks": 0,
+        "minPelvis": -0.001055100097562045,
+        "wall": [],
+        "steps": [],
+        "frames": 212,
+        "aimGaits": [
+          "idle",
+          "ready"
+        ],
+        "ticks": 106,
+        "pos": [
+          0,
+          0,
+          9.3
+        ],
+        "hp": 100,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 0,
+        "time": 1.74666667,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 106
+      }
+    },
+    "interrupt": {
+      "30": {
+        "states": [
+          [
+            1,
+            "idle"
+          ],
+          [
+            33,
+            "ready"
+          ],
+          [
+            207,
+            "draw"
+          ],
+          [
+            218,
+            "hitFront"
+          ],
+          [
+            233,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [
+          [
+            217,
+            87
+          ]
+        ],
+        "cues": [
+          [
+            207,
+            "draw",
+            "cancel"
+          ],
+          [
+            212,
+            "draw",
+            "nock"
+          ],
+          [
+            218,
+            "hitFront",
+            "impact"
+          ]
+        ],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 2.220446049250313e-16,
+        "nock": 4.449557262054371e-16,
+        "blade": 0,
+        "drawChecks": 129,
+        "stringChecks": 3,
+        "airLocks": 0,
+        "minPelvis": -0.007141505563007966,
+        "wall": [],
+        "steps": [],
+        "frames": 129,
+        "aimGaits": [],
+        "ticks": 258,
+        "pos": [
+          0.0027052,
+          0,
+          9.82529386
+        ],
+        "hp": 87,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 0,
+        "time": 4.3,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 258
+      },
+      "60": {
+        "states": [
+          [
+            1,
+            "idle"
+          ],
+          [
+            33,
+            "ready"
+          ],
+          [
+            207,
+            "draw"
+          ],
+          [
+            218,
+            "hitFront"
+          ],
+          [
+            233,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [
+          [
+            217,
+            87
+          ]
+        ],
+        "cues": [
+          [
+            207,
+            "draw",
+            "cancel"
+          ],
+          [
+            212,
+            "draw",
+            "nock"
+          ],
+          [
+            218,
+            "hitFront",
+            "impact"
+          ]
+        ],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 2.220446049250313e-16,
+        "nock": 1.7903959895615594e-15,
+        "blade": 0,
+        "drawChecks": 258,
+        "stringChecks": 6,
+        "airLocks": 0,
+        "minPelvis": -0.007141505563007966,
+        "wall": [],
+        "steps": [],
+        "frames": 258,
+        "aimGaits": [],
+        "ticks": 258,
+        "pos": [
+          0.0027052,
+          0,
+          9.82529386
+        ],
+        "hp": 87,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 0,
+        "time": 4.3,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 258
+      },
+      "120": {
+        "states": [
+          [
+            1,
+            "idle"
+          ],
+          [
+            33,
+            "ready"
+          ],
+          [
+            207,
+            "draw"
+          ],
+          [
+            218,
+            "hitFront"
+          ],
+          [
+            233,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [
+          [
+            217,
+            87
+          ]
+        ],
+        "cues": [
+          [
+            207,
+            "draw",
+            "cancel"
+          ],
+          [
+            212,
+            "draw",
+            "nock"
+          ],
+          [
+            218,
+            "hitFront",
+            "impact"
+          ]
+        ],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 1.7763568394002505e-15,
+        "nock": 3.552713678800501e-15,
+        "blade": 0,
+        "drawChecks": 516,
+        "stringChecks": 12,
+        "airLocks": 0,
+        "minPelvis": -0.007141505563007966,
+        "wall": [],
+        "steps": [],
+        "frames": 516,
+        "aimGaits": [],
+        "ticks": 258,
+        "pos": [
+          0.0027052,
+          0,
+          9.82529386
+        ],
+        "hp": 87,
+        "parries": 0,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 0,
+        "time": 4.3,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 258
+      }
+    },
+    "parry": {
+      "30": {
+        "states": [
+          [
+            1,
+            "idle"
+          ],
+          [
+            33,
+            "ready"
+          ],
+          [
+            211,
+            "guard"
+          ],
+          [
+            218,
+            "deflect"
+          ],
+          [
+            236,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [
+          [
+            218,
+            "deflect",
+            "impact"
+          ]
+        ],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 2.220446049250313e-16,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 119,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.007141505563007966,
+        "wall": [],
+        "steps": [],
+        "frames": 119,
+        "aimGaits": [],
+        "ticks": 238,
+        "pos": [
+          0,
+          0,
+          9.3
+        ],
+        "hp": 100,
+        "parries": 1,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 0,
+        "time": 3.92666667,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 238
+      },
+      "60": {
+        "states": [
+          [
+            1,
+            "idle"
+          ],
+          [
+            33,
+            "ready"
+          ],
+          [
+            211,
+            "guard"
+          ],
+          [
+            218,
+            "deflect"
+          ],
+          [
+            236,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [
+          [
+            218,
+            "deflect",
+            "impact"
+          ]
+        ],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 2.220446049250313e-16,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 238,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.007141505563007966,
+        "wall": [],
+        "steps": [],
+        "frames": 238,
+        "aimGaits": [],
+        "ticks": 238,
+        "pos": [
+          0,
+          0,
+          9.3
+        ],
+        "hp": 100,
+        "parries": 1,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 0,
+        "time": 3.92666667,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 238
+      },
+      "120": {
+        "states": [
+          [
+            1,
+            "idle"
+          ],
+          [
+            33,
+            "ready"
+          ],
+          [
+            211,
+            "guard"
+          ],
+          [
+            218,
+            "deflect"
+          ],
+          [
+            236,
+            "ready"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [],
+        "cues": [
+          [
+            218,
+            "deflect",
+            "impact"
+          ]
+        ],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 1.7763568394002505e-15,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 476,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.007141505563007966,
+        "wall": [],
+        "steps": [],
+        "frames": 476,
+        "aimGaits": [],
+        "ticks": 238,
+        "pos": [
+          0,
+          0,
+          9.3
+        ],
+        "hp": 100,
+        "parries": 1,
+        "kills": 0,
+        "active": true,
+        "dead": false,
+        "distance": 0,
+        "time": 3.92666667,
+        "motion": true,
+        "rig": false,
+        "matchedTicks": 238
+      }
+    },
+    "defeat": {
+      "30": {
+        "states": [
+          [
+            1,
+            "idle"
+          ],
+          [
+            33,
+            "ready"
+          ],
+          [
+            218,
+            "hitFront"
+          ],
+          [
+            233,
+            "ready"
+          ],
+          [
+            290,
+            "hitL"
+          ],
+          [
+            305,
+            "ready"
+          ],
+          [
+            370,
+            "hitR"
+          ],
+          [
+            385,
+            "ready"
+          ],
+          [
+            439,
+            "hitL"
+          ],
+          [
+            454,
+            "ready"
+          ],
+          [
+            537,
+            "hitFront"
+          ],
+          [
+            551,
+            "ready"
+          ],
+          [
+            622,
+            "hitFront"
+          ],
+          [
+            636,
+            "ready"
+          ],
+          [
+            690,
+            "hitFront"
+          ],
+          [
+            704,
+            "ready"
+          ],
+          [
+            786,
+            "hitFront"
+          ],
+          [
+            800,
+            "ready"
+          ],
+          [
+            871,
+            "defeat"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [
+          [
+            217,
+            87
+          ],
+          [
+            289,
+            76
+          ],
+          [
+            369,
+            63
+          ],
+          [
+            438,
+            52
+          ],
+          [
+            536,
+            39
+          ],
+          [
+            621,
+            26
+          ],
+          [
+            689,
+            15
+          ],
+          [
+            785,
+            2
+          ],
+          [
+            870,
+            0
+          ]
+        ],
+        "cues": [
+          [
+            218,
+            "hitFront",
+            "impact"
+          ],
+          [
+            290,
+            "hitL",
+            "impact"
+          ],
+          [
+            370,
+            "hitR",
+            "impact"
+          ],
+          [
+            439,
+            "hitL",
+            "impact"
+          ],
+          [
+            537,
+            "hitFront",
+            "impact"
+          ],
+          [
+            622,
+            "hitFront",
+            "impact"
+          ],
+          [
+            690,
+            "hitFront",
+            "impact"
+          ],
+          [
+            786,
+            "hitFront",
+            "impact"
+          ],
+          [
+            909,
+            "defeat",
+            "impact"
+          ],
+          [
+            917,
+            "defeat",
+            "recovery"
+          ]
+        ],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 1.7763568394002505e-15,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 459,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.007141505563007966,
+        "wall": [],
+        "steps": [],
+        "frames": 459,
+        "aimGaits": [],
+        "ticks": 917,
+        "pos": [
+          0.42280189,
+          0,
+          12.65
+        ],
+        "hp": 0,
+        "parries": 0,
+        "kills": 0,
+        "active": false,
+        "dead": true,
+        "distance": 0,
+        "time": 15.28333333,
+        "motion": true,
+        "rig": false,
+        "reset": {
+          "state": "idle",
+          "hp": 100,
+          "keys": 0,
+          "arrows": 0
+        },
+        "matchedTicks": 917
+      },
+      "60": {
+        "states": [
+          [
+            1,
+            "idle"
+          ],
+          [
+            33,
+            "ready"
+          ],
+          [
+            218,
+            "hitFront"
+          ],
+          [
+            233,
+            "ready"
+          ],
+          [
+            290,
+            "hitL"
+          ],
+          [
+            305,
+            "ready"
+          ],
+          [
+            370,
+            "hitR"
+          ],
+          [
+            385,
+            "ready"
+          ],
+          [
+            439,
+            "hitL"
+          ],
+          [
+            454,
+            "ready"
+          ],
+          [
+            537,
+            "hitFront"
+          ],
+          [
+            551,
+            "ready"
+          ],
+          [
+            622,
+            "hitFront"
+          ],
+          [
+            636,
+            "ready"
+          ],
+          [
+            690,
+            "hitFront"
+          ],
+          [
+            704,
+            "ready"
+          ],
+          [
+            786,
+            "hitFront"
+          ],
+          [
+            800,
+            "ready"
+          ],
+          [
+            871,
+            "defeat"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [
+          [
+            217,
+            87
+          ],
+          [
+            289,
+            76
+          ],
+          [
+            369,
+            63
+          ],
+          [
+            438,
+            52
+          ],
+          [
+            536,
+            39
+          ],
+          [
+            621,
+            26
+          ],
+          [
+            689,
+            15
+          ],
+          [
+            785,
+            2
+          ],
+          [
+            870,
+            0
+          ]
+        ],
+        "cues": [
+          [
+            218,
+            "hitFront",
+            "impact"
+          ],
+          [
+            290,
+            "hitL",
+            "impact"
+          ],
+          [
+            370,
+            "hitR",
+            "impact"
+          ],
+          [
+            439,
+            "hitL",
+            "impact"
+          ],
+          [
+            537,
+            "hitFront",
+            "impact"
+          ],
+          [
+            622,
+            "hitFront",
+            "impact"
+          ],
+          [
+            690,
+            "hitFront",
+            "impact"
+          ],
+          [
+            786,
+            "hitFront",
+            "impact"
+          ],
+          [
+            909,
+            "defeat",
+            "impact"
+          ],
+          [
+            917,
+            "defeat",
+            "recovery"
+          ]
+        ],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 1.7763568394002505e-15,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 917,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.007141505563007966,
+        "wall": [],
+        "steps": [],
+        "frames": 917,
+        "aimGaits": [],
+        "ticks": 917,
+        "pos": [
+          0.42280189,
+          0,
+          12.65
+        ],
+        "hp": 0,
+        "parries": 0,
+        "kills": 0,
+        "active": false,
+        "dead": true,
+        "distance": 0,
+        "time": 15.28333333,
+        "motion": true,
+        "rig": false,
+        "reset": {
+          "state": "idle",
+          "hp": 100,
+          "keys": 0,
+          "arrows": 0
+        },
+        "matchedTicks": 917
+      },
+      "120": {
+        "states": [
+          [
+            1,
+            "idle"
+          ],
+          [
+            33,
+            "ready"
+          ],
+          [
+            218,
+            "hitFront"
+          ],
+          [
+            233,
+            "ready"
+          ],
+          [
+            290,
+            "hitL"
+          ],
+          [
+            305,
+            "ready"
+          ],
+          [
+            370,
+            "hitR"
+          ],
+          [
+            385,
+            "ready"
+          ],
+          [
+            439,
+            "hitL"
+          ],
+          [
+            454,
+            "ready"
+          ],
+          [
+            537,
+            "hitFront"
+          ],
+          [
+            551,
+            "ready"
+          ],
+          [
+            622,
+            "hitFront"
+          ],
+          [
+            636,
+            "ready"
+          ],
+          [
+            690,
+            "hitFront"
+          ],
+          [
+            704,
+            "ready"
+          ],
+          [
+            786,
+            "hitFront"
+          ],
+          [
+            800,
+            "ready"
+          ],
+          [
+            871,
+            "defeat"
+          ]
+        ],
+        "surfaces": [],
+        "hits": [],
+        "shots": [],
+        "hpLoss": [
+          [
+            217,
+            87
+          ],
+          [
+            289,
+            76
+          ],
+          [
+            369,
+            63
+          ],
+          [
+            438,
+            52
+          ],
+          [
+            536,
+            39
+          ],
+          [
+            621,
+            26
+          ],
+          [
+            689,
+            15
+          ],
+          [
+            785,
+            2
+          ],
+          [
+            870,
+            0
+          ]
+        ],
+        "cues": [
+          [
+            218,
+            "hitFront",
+            "impact"
+          ],
+          [
+            290,
+            "hitL",
+            "impact"
+          ],
+          [
+            370,
+            "hitR",
+            "impact"
+          ],
+          [
+            439,
+            "hitL",
+            "impact"
+          ],
+          [
+            537,
+            "hitFront",
+            "impact"
+          ],
+          [
+            622,
+            "hitFront",
+            "impact"
+          ],
+          [
+            690,
+            "hitFront",
+            "impact"
+          ],
+          [
+            786,
+            "hitFront",
+            "impact"
+          ],
+          [
+            909,
+            "defeat",
+            "impact"
+          ],
+          [
+            917,
+            "defeat",
+            "recovery"
+          ]
+        ],
+        "sweeps": 0,
+        "outsideTick": 0,
+        "flatSim": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "flatDisplay": {
+          "intervals": 0,
+          "samples": 0,
+          "drift": 0
+        },
+        "grip": 1.7763568394002505e-15,
+        "nock": 0,
+        "blade": 0,
+        "drawChecks": 1833,
+        "stringChecks": 0,
+        "airLocks": 0,
+        "minPelvis": -0.007141505563007966,
+        "wall": [],
+        "steps": [],
+        "frames": 1833,
+        "aimGaits": [],
+        "ticks": 917,
+        "pos": [
+          0.42280189,
+          0,
+          12.65
+        ],
+        "hp": 0,
+        "parries": 0,
+        "kills": 0,
+        "active": false,
+        "dead": true,
+        "distance": 0,
+        "time": 15.28333333,
+        "motion": true,
+        "rig": false,
+        "reset": {
+          "state": "idle",
+          "hp": 100,
+          "keys": 0,
+          "arrows": 0
+        },
+        "matchedTicks": 917
+      }
+    }
+  },
+  "inputs": {
+    "flat": {
+      "stage": "lamp",
+      "greybox": true,
+      "ticks": 234,
+      "edges": [
+        [
+          0,
+          "KeyZ",
+          true
+        ],
+        [
+          0,
+          "KeyW",
+          true
+        ],
+        [
+          116,
+          "KeyW",
+          false
+        ],
+        [
+          116,
+          "KeyD",
+          true
+        ],
+        [
+          133,
+          "KeyD",
+          false
+        ],
+        [
+          133,
+          "KeyA",
+          true
+        ],
+        [
+          169,
+          "KeyA",
+          false
+        ],
+        [
+          169,
+          "KeyS",
+          true
+        ],
+        [
+          198,
+          "KeyS",
+          false
+        ],
+        [
+          200,
+          "KeyZ",
+          false
+        ]
+      ]
+    },
+    "steps": {
+      "stage": "lamp",
+      "greybox": true,
+      "ticks": 530,
+      "edges": [
+        [
+          0,
+          "KeyZ",
+          true
+        ],
+        [
+          0,
+          "KeyW",
+          true
+        ],
+        [
+          90,
+          "KeyZ",
+          false
+        ],
+        [
+          213,
+          "KeyW",
+          false
+        ],
+        [
+          238,
+          "KeyD",
+          true
+        ],
+        [
+          313,
+          "KeyD",
+          false
+        ],
+        [
+          335,
+          "KeyZ",
+          true
+        ],
+        [
+          335,
+          "KeyW",
+          true
+        ],
+        [
+          475,
+          "KeyW",
+          false
+        ],
+        [
+          475,
+          "KeyD",
+          true
+        ],
+        [
+          500,
+          "KeyD",
+          false
+        ],
+        [
+          505,
+          "KeyZ",
+          false
+        ]
+      ]
+    },
+    "wall": {
+      "stage": "lamp",
+      "greybox": true,
+      "ticks": 106,
+      "edges": [
+        [
+          0,
+          "KeyA",
+          true
+        ],
+        [
+          45,
+          "KeyK",
+          true
+        ],
+        [
+          46,
+          "KeyK",
+          false
+        ],
+        [
+          82,
+          "KeyA",
+          false
+        ]
+      ]
+    },
+    "air": {
+      "stage": "lamp",
+      "greybox": true,
+      "ticks": 144,
+      "edges": [
+        [
+          0,
+          "KeyW",
+          true
+        ],
+        [
+          22,
+          "Space",
+          true
+        ],
+        [
+          23,
+          "Space",
+          false
+        ],
+        [
+          93,
+          "ShiftLeft",
+          true
+        ],
+        [
+          94,
+          "ShiftLeft",
+          false
+        ],
+        [
+          128,
+          "KeyW",
+          false
+        ]
+      ]
+    },
+    "strafe": {
+      "stage": "gateFight",
+      "greybox": false,
+      "ticks": 130,
+      "edges": [
+        [
+          0,
+          "KeyW",
+          true
+        ],
+        [
+          45,
+          "KeyF",
+          true
+        ],
+        [
+          46,
+          "KeyF",
+          false
+        ],
+        [
+          46,
+          "KeyD",
+          true
+        ],
+        [
+          82,
+          "KeyW",
+          false
+        ],
+        [
+          82,
+          "KeyD",
+          false
+        ],
+        [
+          82,
+          "KeyS",
+          true
+        ],
+        [
+          113,
+          "KeyS",
+          false
+        ]
+      ]
+    },
+    "combo": {
+      "stage": "gateFight",
+      "greybox": false,
+      "ticks": 232,
+      "edges": [
+        [
+          0,
+          "KeyW",
+          true
+        ],
+        [
+          40,
+          "KeyW",
+          false
+        ],
+        [
+          45,
+          "KeyF",
+          true
+        ],
+        [
+          46,
+          "KeyF",
+          false
+        ],
+        [
+          130,
+          "KeyJ",
+          true
+        ],
+        [
+          131,
+          "KeyJ",
+          false
+        ],
+        [
+          146,
+          "KeyJ",
+          true
+        ],
+        [
+          147,
+          "KeyJ",
+          false
+        ],
+        [
+          172,
+          "KeyJ",
+          true
+        ],
+        [
+          173,
+          "KeyJ",
+          false
+        ]
+      ]
+    },
+    "heavy": {
+      "stage": "gateFight",
+      "greybox": false,
+      "ticks": 200,
+      "edges": [
+        [
+          0,
+          "KeyW",
+          true
+        ],
+        [
+          40,
+          "KeyW",
+          false
+        ],
+        [
+          45,
+          "KeyF",
+          true
+        ],
+        [
+          46,
+          "KeyF",
+          false
+        ],
+        [
+          122,
+          "KeyK",
+          true
+        ],
+        [
+          123,
+          "KeyK",
+          false
+        ]
+      ]
+    },
+    "counter": {
+      "stage": "gateFight",
+      "greybox": false,
+      "ticks": 248,
+      "edges": [
+        [
+          209,
+          "KeyK",
+          true
+        ],
+        [
+          210,
+          "KeyK",
+          false
+        ]
+      ]
+    },
+    "rear": {
+      "stage": "gateFight",
+      "greybox": false,
+      "ticks": 254,
+      "edges": [
+        [
+          198,
+          "KeyZ",
+          true
+        ],
+        [
+          198,
+          "KeyS",
+          true
+        ],
+        [
+          209,
+          "KeyZ",
+          false
+        ],
+        [
+          209,
+          "KeyS",
+          false
+        ]
+      ]
+    },
+    "left": {
+      "stage": "gateFight",
+      "greybox": false,
+      "ticks": 112,
+      "edges": [
+        [
+          45,
+          "KeyF",
+          true
+        ],
+        [
+          46,
+          "KeyF",
+          false
+        ],
+        [
+          47,
+          "KeyA",
+          true
+        ],
+        [
+          47,
+          "KeyW",
+          true
+        ],
+        [
+          93,
+          "KeyA",
+          false
+        ],
+        [
+          93,
+          "KeyW",
+          false
+        ]
+      ]
+    },
+    "turn": {
+      "stage": "lamp",
+      "greybox": true,
+      "ticks": 140,
+      "edges": [
+        [
+          0,
+          "KeyZ",
+          true
+        ],
+        [
+          0,
+          "KeyW",
+          true
+        ],
+        [
+          58,
+          "KeyW",
+          false
+        ],
+        [
+          58,
+          "KeyA",
+          true
+        ],
+        [
+          75,
+          "KeyA",
+          false
+        ],
+        [
+          75,
+          "KeyD",
+          true
+        ],
+        [
+          109,
+          "KeyD",
+          false
+        ],
+        [
+          110,
+          "KeyZ",
+          false
+        ]
+      ]
+    },
+    "aim": {
+      "stage": "gateFight",
+      "greybox": false,
+      "ticks": 116,
+      "edges": [
+        [
+          1,
+          "KeyA",
+          true
+        ],
+        [
+          1,
+          "KeyW",
+          true
+        ],
+        [
+          6,
+          "KeyL",
+          true
+        ],
+        [
+          68,
+          "KeyL",
+          false
+        ],
+        [
+          76,
+          "KeyA",
+          false
+        ],
+        [
+          76,
+          "KeyW",
+          false
+        ]
+      ]
+    },
+    "bow": {
+      "stage": "gateFight",
+      "greybox": false,
+      "ticks": 106,
+      "edges": [
+        [
+          10,
+          "KeyL",
+          true
+        ],
+        [
+          34,
+          "KeyL",
+          false
+        ]
+      ]
+    },
+    "interrupt": {
+      "stage": "gateFight",
+      "greybox": false,
+      "ticks": 258,
+      "edges": [
+        [
+          206,
+          "KeyL",
+          true
+        ],
+        [
+          223,
+          "KeyL",
+          false
+        ]
+      ]
+    },
+    "parry": {
+      "stage": "gateFight",
+      "greybox": false,
+      "ticks": 238,
+      "edges": [
+        [
+          210,
+          "KeyQ",
+          true
+        ],
+        [
+          229,
+          "KeyQ",
+          false
+        ]
+      ]
+    },
+    "defeat": {
+      "stage": "gateFight",
+      "greybox": false,
+      "ticks": 960,
+      "edges": []
+    }
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "source": "67851de856a975ec6f8b561168b740b27fea9eff9bc2f6499c47adf8ce3f2717",
+  "control": "d37925c9379616c21c568cb1be2700beef9fddcc80b802bc29b9f2274a22d3f4",
+  "movieSHA256": "4587c5cb78b2c7ec2a0ba4b16414351001fe21a2fc56e8d1fad3bdeeb93d1adc",
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "30/1",
+      "duration": "81.600000",
+      "nb_frames": "2448",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "24000",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "duration": "81.600000",
+      "nb_frames": "1914"
+    }
+  ],
+  "liveBrowser": "158.0.8127.18",
+  "liveRenderer": [
+    1280,
+    720,
+    "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  ],
+  "compared": [
+    {
+      "tick": 16,
+      "playerDeltaM": 0.0,
+      "silentCameraDeltaM": 0.0,
+      "silentFovDeltaDegrees": 0
+    },
+    {
+      "tick": 304,
+      "playerDeltaM": 0.0,
+      "silentCameraDeltaM": 0.0,
+      "silentFovDeltaDegrees": 0
+    },
+    {
+      "tick": 664,
+      "playerDeltaM": 0.0,
+      "silentCameraDeltaM": 0.0,
+      "silentFovDeltaDegrees": 0
+    },
+    {
+      "tick": 892,
+      "playerDeltaM": 0.0,
+      "silentCameraDeltaM": 0.0,
+      "silentFovDeltaDegrees": 0
+    },
+    {
+      "tick": 1140,
+      "playerDeltaM": 0.0,
+      "silentCameraDeltaM": 0.0,
+      "silentFovDeltaDegrees": 0
+    },
+    {
+      "tick": 1256,
+      "playerDeltaM": 0.0,
+      "silentCameraDeltaM": 0.0,
+      "silentFovDeltaDegrees": 0
+    },
+    {
+      "tick": 1398,
+      "playerDeltaM": 0.0,
+      "silentCameraDeltaM": 0.0,
+      "silentFovDeltaDegrees": 0
+    },
+    {
+      "tick": 1554,
+      "playerDeltaM": 0.0,
+      "silentCameraDeltaM": 0.0,
+      "silentFovDeltaDegrees": 0
+    },
+    {
+      "tick": 1768,
+      "playerDeltaM": 0.0,
+      "silentCameraDeltaM": 0.0,
+      "silentFovDeltaDegrees": 0
+    }
+  ],
+  "inGamePrincipalStudy": {
+    "Nao": {
+      "bones": 18,
+      "headAndHandsWorldDeltasM": [
+        0.3710347466392827,
+        0.3848697182253709,
+        0.31611284740848083
+      ]
+    },
+    "Tomoe": {
+      "bones": 18,
+      "headAndHandsWorldDeltasM": [
+        0.04885967584258222,
+        0.06159184349424572,
+        0.08856832745797907
+      ]
+    },
+    "Mira": {
+      "bones": 18,
+      "headAndHandsWorldDeltasM": [
+        0.007763496827328976,
+        0.007502195340366068,
+        0.008210801727301029
+      ]
+    }
+  },
+  "entryTicks": [
+    [
+      "arrival",
+      1
+    ],
+    [
+      "lamp",
+      654
+    ],
+    [
+      "bellRings",
+      1833
+    ],
+    [
+      "gateFight",
+      2733
+    ],
+    [
+      "twoKnocks",
+      3901
+    ]
+  ],
+  "cues": [
+    {
+      "tick": 1832,
+      "seconds": 30.5333,
+      "cue": "collect",
+      "mixedPeakFirst200ms": 0.035980224609375
+    },
+    {
+      "tick": 2187,
+      "seconds": 36.45,
+      "cue": "bell",
+      "mixedPeakFirst200ms": 0.078948974609375
+    },
+    {
+      "tick": 3895,
+      "seconds": 64.9167,
+      "cue": "bow",
+      "mixedPeakFirst200ms": 0.043060302734375
+    },
+    {
+      "tick": 3922,
+      "seconds": 65.3667,
+      "cue": "knock",
+      "mixedPeakFirst200ms": 0.079376220703125
+    },
+    {
+      "tick": 3951,
+      "seconds": 65.85,
+      "cue": "knock",
+      "mixedPeakFirst200ms": 0.088775634765625
+    },
+    {
+      "tick": 4127,
+      "seconds": 68.7833,
+      "cue": "scrape",
+      "mixedPeakFirst200ms": 0.04864501953125
+    }
+  ],
+  "soundOffCaptionSamples": [
+    "The Lantern StraitSeven years later. The Lantern Strait opens its festival to the public for the first time since the salt war.",
+    "NaoI built a racer. I call her Hurry. Get in.",
+    "TomoeWe remember those who stood watch, and those who never came home.",
+    "ArunCaptain. The lower pier. You skipped everyone on it.",
+    "TomoeThere’s no entry for the pier, Arun.",
+    "NaoWho’s it for?",
+    "NaoWho’s it for?",
+    "ArunMira. She always made me light hers. Said I owed her for losing at dice.",
+    "First stroke[The bell sounds. The festival falls silent.]",
+    "The Lantern StraitThe bell invites the dead to visit until dawn. This year, forty-three shadows tear loose from the living.",
+    "The Lantern StraitThe bell invites the dead to visit until dawn. This year, forty-three shadows tear loose from the living.",
+    "NaoMine just climbed a wall. Can a shadow do that?",
+    "At the water[Water splashes. Iron scrapes over stone.]",
+    "At the water[Water splashes. Iron scrapes over stone.]",
+    "NaoGet between them and the children! Call them through!",
+    "ArunGo! Both of you, behind the gate!",
+    "Inside the armour[Knock. Knock.]",
+    "Arun[The blade scrapes along the post.]",
+    "Arun[The blade scrapes along the post.]",
+    "MiraSeven years, and you still aim for the expensive sleeve.",
+    "MiraArun, look at the water.",
+    "MiraArun, look at the water."
+  ],
+  "unplannedPanel": false,
+  "enterCount": 1,
+  "loadCount": 1,
+  "exit": {
+    "cursor": "debt",
+    "choices": {},
+    "seen": {
+      "1": {},
+      "2": {}
+    },
+    "endings": [],
+    "record": {
+      "kills": 5,
+      "parries": 0,
+      "retries": 0
+    }
+  },
+  "traces": [
+    {
+      "difficulty": "standard",
+      "end": "debt",
+      "ticks": 4894,
+      "seconds": 81.5667,
+      "hp": 80,
+      "kills": 5,
+      "shots": 1
+    },
+    {
+      "difficulty": "story",
+      "end": "debt",
+      "ticks": 4741,
+      "seconds": 79.0167,
+      "hp": 100,
+      "kills": 5,
+      "shots": 1
+    }
+  ],
+  "offlineReloadAndSkip": [
+    "arrival",
+    "lamp",
+    "bellRings",
+    "gateFight",
+    "twoKnocks"
+  ],
+  "restores": 10,
+  "intentionalFileFailures": {
+    "script": [
+      "port.js"
+    ],
+    "shore": [
+      "shore.js",
+      "shore.js"
+    ],
+    "rig": [
+      "motion.js",
+      "arun-0.js"
+    ],
+    "illustrated": []
+  },
+  "deathTick": 966,
+  "retryWave": 2,
+  "sameHero": true,
+  "sameScene": true,
+  "missWindow": 1,
+  "successfulWindow": 2,
+  "playerCheck": "offline load, compare, seek, play, pause"
+}

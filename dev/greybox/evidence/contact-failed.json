@@ -1,0 +1,11 @@
+{
+  "failed": 1,
+  "total": 24,
+  "failures": [
+    {
+      "name": "graph access from supported floor samples and approach to occupied cover",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: roundoff at the gate\n    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\greybox\\check.cjs:286:10\n    at test (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\greybox\\check.cjs:13:20)\n    at Object.<anonymous> (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\greybox\\check.cjs:275:1)\n    at Module._compile (node:internal/modules/cjs/loader:1761:14)\n    at Object..js (node:internal/modules/cjs/loader:1893:10)\n    at Module.load (node:internal/modules/cjs/loader:1481:32)\n    at Module._load (node:internal/modules/cjs/loader:1300:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:328:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)"
+    }
+  ]
+}

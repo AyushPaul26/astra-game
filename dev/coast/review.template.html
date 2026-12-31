@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASTRA · The east port</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101819;color:#fcf1d8;font:15px/1.5 system-ui,sans-serif}
+main{width:min(1320px,95vw);margin:0 auto 4em}header,nav,.lane,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;padding:19px 0 17px;border-bottom:1px solid #415051}
+h1{font:normal 31px Georgia,serif;margin:4px 0 0}small,.label{color:#efbd84;text-transform:uppercase;letter-spacing:.19em;font-size:11px}
+button,select,a{font:inherit;color:inherit;border-radius:5px}
+a{color:#ffd79d;text-underline-offset:4px}
+button,select{background:#182426;border:1px solid #425052;cursor:pointer;padding:7px 12px;font-size:14px}
+button[aria-pressed=true],button:hover,select:hover{background:#693626;border-color:#cf825d;color:#fff3d6}
+.lane{gap:7px;margin:13px 0}#options{flex:1;display:flex;flex-wrap:wrap;gap:6px}
+select{padding:7px 22px 7px 10px}
+#frame{position:relative;background:#080f11;border-radius:6px;overflow:hidden;box-shadow:0 12px 24px #0004;max-width:min(100%,calc(126vh - 243px));margin:auto;aspect-ratio:16/9}
+img,video{display:block;width:100%;height:100%;object-fit:contain}
+#top{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut))}#divider{position:absolute;left:var(--cut);inset-block:0;border-left:2px solid #ffe6bd;box-shadow:0 0 5px #000}
+input{flex:1;accent-color:#e4ad70;min-width:80px;cursor:ew-resize}
+[hidden]{display:none!important}
+footer{justify-content:space-between;color:#bacbc7;line-height:1.6;margin-top:13px}#caption{max-width:980px}details{margin:24px 0;border-block:1px solid #415051;padding:14px 0;overflow:auto}
+summary{cursor:pointer}table{font-size:14px;border-collapse:collapse;min-width:725px;width:100%;font-variant-numeric:tabular-nums}th,td{padding:9px;border-bottom:1px solid #3c4a49;text-align:right}th:first-child,td:first-child{text-align:left}
+p{color:#bfd1cc;max-width:90ch}
+@media(max-width:780px){nav{gap:5px}#frame{max-width:100%}nav button{font-size:13px;padding:6px 9px}}
+</style>
+<main>
+<header><div><small>ASTRA &nbsp; / &nbsp; The Bell of Two Shores &nbsp; · &nbsp; 08</small><h1>Hurry to the red gate</h1></div>
+<nav aria-label="Evidence"></nav></header>
+<section class="lane" id="bar"><select id="view" aria-label="Bookmark"></select><div id="options"></div><button id="compare" type="button">Split view</button></section>
+<section id="frame" style="--cut:50%"><img id="base" alt=""><img id="top" hidden alt=""><div id="divider" hidden></div>
+<video controls playsinline hidden preload="none" src="Hurry.mp4"></video></section>
+<section id="slider" class="lane" hidden><span id="left"></span><input aria-label="Split position" type="range" value="50" min="0" max="100"><span id="right"></span></section>
+<footer><div id="caption"></div><a id="raw" href="">Full size ↗</a></footer>
+<details><summary>Render cost and test conditions</summary>
+<p>Chromium @BROWSER@ · @DEVICE@. Output 1920 × 1080. High draws at 1580 × 889 and Low at 640 × 360. The medium cast study is enabled except in the default and missing-file views.</p>
+<table><thead><tr><th>View and pass</th><th>Target</th><th>Passes / frames</th><th>Calls</th><th>Triangles</th><th>CPU ms p50 / p95</th></tr></thead><tbody>@ROWS@</tbody></table>
+<p>Counts are medians per executed pass. The main pass excludes the nested shadow work. A single key casts shadows. The four local lights and contact marks add no auxiliary passes. The High water target refreshes every third displayed frame when a nearby skiff is in view.</p>
+<p>Submission time uses performance.now() around renderer calls. Whole-frame diagnostics include a one-pixel readback. These short measurements do not establish sustained frame rate. <a href="metrics.json">View measurements</a> · <a href="walk.json">Walk and inputs</a> · <a href="chapter.json">Encounter inputs</a></p>
+</details>
+</main>
+<script>
+const q=s=>document.querySelector(s),nav=q('nav'),view=q('#view'),opts=q('#options'),split=q('#compare'),video=q('video');
+const points={'Hurry':'0','Fairlead':'55','Gangway':'112','Rope rack':'202','Stair foot':'275','Steps':'304','Shrine':'358','Oil flame':'398','Profile · gangway':'side-112','Profile · steps':'side-304'};
+const pages={
+'Layers':[points,{'07 greybox':'before','Geometry':'geometry','Materials':'materials','Lighting':'lights','Atmosphere':'atmosphere','Reflections off':'off'},4,
+'Same inputs, lens, player and camera. The environment changes one layer at a time. The cast study and HUD stay visible. Side views use the 03 inspection camera without planar reflections.'],
+'First bell':[{'Approach':'65','Pursuit':'202','Entry':'0'},{'Sunset test':'sunset','First bell':'foes','07 greybox':'battle07'},1,
+'The story spawns enemies after the bell. Sunset is a lighting test with identical enemies and camera. At entry the first wave has yet to spawn. Watch the two suits converge during pursuit.'],
+'Surfaces':[null,{'Wood':'wood','Stone':'stone','Finish':'finish'},0,
+'Neutral key and sky. Wet on the left, dry on the right, at identical UVs. The finish pair compares lacquer and bronze. The game HUD remains over the test scene.'],
+'Skiffs':[null,{'Off':'mirror-off','Hull and sail':'mirror-proxy','Full boats':'mirror-full','Four seconds later':'mirror-later'},1,
+'The same right-drag view across the channel. The cheaper pass tracks hulls and sails. Select the last view to check their movement.'],
+'Controls':[null,{'Default':'default','Missing shore':'missing','01 lamp':'01-original-lamp','01 lamp · coast':'01-coast-lamp','01 battle':'01-original-gateFight','01 battle · coast':'01-coast-gateFight'},0,
+'The first two checks use normal browser timing and keyboard input. The remaining views reuse the exact 01 camera coordinates. The new route starts on a different part of the map.'],
+'20 s walk':[null,{},0,'One continuous input replay with the real HUD. 1,200 ticks at 60 Hz, sampled at 30 fps. W and Z, two turns and E at the lamp. Silent, normal simulation speed.']
+};
+let tab,chosen,pair=false;
+function button(area,text,fn){
+ const b=document.createElement('button');b.textContent=text;b.onclick=fn;area.appendChild(b);return b;
+}
+function mark(area,name){for(const b of area.children)b.setAttribute('aria-pressed',b.textContent===name);}
+function present(){
+ const [points,stages,,note]=pages[tab],names=Object.keys(stages),movie=!names.length;
+ const file=n=>stages[n]+(points?'-'+view.value:'')+'.png';
+ const previous=tab==='Layers'&&chosen==='Reflections off'?'Atmosphere':names[0];
+ const show=pair&&chosen!==previous&&!movie;
+ q('#caption').textContent=note;
+ mark(nav,tab);mark(opts,chosen);
+ q('#bar').hidden=movie;video.hidden=!movie;
+ q('#base').hidden=movie;
+ q('#top').hidden=q('#divider').hidden=q('#slider').hidden=!show;
+ split.hidden=chosen===previous||!['Layers','First bell','Skiffs'].includes(tab);
+ split.setAttribute('aria-pressed',show);
+ q('#raw').href=movie?'Hurry.mp4':file(chosen);
+ q('#raw').textContent=movie?'Open MP4 ↗':'Full size ↗';
+ if(movie)return;
+ video.pause();
+ const a=show?previous:chosen;
+ q('#base').src=file(a);q('#base').alt=a;
+ if(show){q('#top').src=file(chosen);q('#top').alt=chosen;q('#left').textContent=a;q('#right').textContent=chosen;}
+}
+function select(name){
+ tab=name;pair=false;const [points,stages,index]=pages[tab];
+ opts.replaceChildren();view.replaceChildren();view.hidden=!points;
+ if(points)for(const [n,t] of Object.entries(points))view.add(new Option(n,t));
+ chosen=Object.keys(stages)[index];
+ for(const n of Object.keys(stages))button(opts,n,()=>{chosen=n;present()});
+ present();
+}
+for(const n of Object.keys(pages))button(nav,n,()=>select(n));
+split.onclick=()=>{pair=!pair;present()};view.onchange=present;
+q('input').oninput=e=>q('#frame').style.setProperty('--cut',e.target.value+'%');
+select('Layers');
+</script></html>

@@ -1,0 +1,85 @@
+{
+  "settings": {
+    "difficulty": "standard",
+    "motion": false,
+    "quality": "high",
+    "cameraWide": false
+  },
+  "tickHz": 60,
+  "initial": {
+    "tick": 0,
+    "time": 0,
+    "arenaTime": 0,
+    "hp": 100,
+    "focus": 0,
+    "kills": 0,
+    "parries": 0,
+    "shots": 0,
+    "wave": 0,
+    "position": [
+      0,
+      0,
+      9.3
+    ],
+    "smokeOpen": false,
+    "objectivesDone": 0,
+    "remainingOpening": 0
+  },
+  "summary": {
+    "node": "rescueTower",
+    "result": "timeout",
+    "tick": 3000,
+    "time": 50,
+    "arenaTime": 50,
+    "hp": 100,
+    "focus": 0,
+    "kills": 0,
+    "parries": 0,
+    "shots": 0,
+    "wave": 0,
+    "position": [
+      0,
+      0,
+      9.3
+    ],
+    "smokeOpen": false,
+    "objectivesDone": 0,
+    "remainingOpening": 0,
+    "openingTicks": []
+  },
+  "inputConvention": "[elapsed ticks before input, key code, down/up]. Events are recorded after each tick.",
+  "inputs": [
+    [
+      0,
+      "KeyL",
+      "down"
+    ],
+    [
+      0,
+      "KeyL",
+      "up"
+    ],
+    [
+      30,
+      "KeyL",
+      "down"
+    ],
+    [
+      30,
+      "KeyL",
+      "up"
+    ]
+  ],
+  "events": [],
+  "objectives": [
+    {
+      "name": "Water tank",
+      "done": false
+    },
+    {
+      "name": "Water tank",
+      "done": false
+    }
+  ],
+  "enemies": []
+}

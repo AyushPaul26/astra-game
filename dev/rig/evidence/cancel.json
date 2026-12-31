@@ -1,0 +1,15 @@
+{
+  "result": {
+    "aborted": true,
+    "title": true,
+    "staleArena": false,
+    "veil": false
+  },
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  }
+}

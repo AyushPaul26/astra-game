@@ -1,0 +1,551 @@
+{
+  "checks": [
+    {
+      "name": "desk",
+      "pass": true,
+      "result": {
+        "id": "duel",
+        "difficulty": "standard",
+        "result": "running",
+        "ticks": 270,
+        "seconds": 4.5,
+        "arenaSeconds": 4.5,
+        "hp": 82,
+        "kills": 0,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 0,
+        "parries": 0,
+        "inputFormat": "Elapsed ticks before input, key code, down boolean OR pointer, dx, dy",
+        "inputs": [
+          [
+            0,
+            "KeyW",
+            true
+          ]
+        ],
+        "events": [
+          [
+            31,
+            0.5333,
+            "Enemies ahead"
+          ],
+          [
+            83,
+            1.4,
+            "ready"
+          ],
+          [
+            127,
+            2.1333,
+            "swing"
+          ],
+          [
+            128,
+            2.15,
+            "hurt"
+          ],
+          [
+            186,
+            3.1167,
+            "ready"
+          ],
+          [
+            230,
+            3.85,
+            "swing"
+          ]
+        ],
+        "feet": [
+          -0.049,
+          0,
+          -12.2349
+        ]
+      }
+    },
+    {
+      "name": "counter",
+      "pass": true,
+      "result": {
+        "id": "tokens",
+        "difficulty": "standard",
+        "result": "running",
+        "ticks": 155,
+        "seconds": 2.5833,
+        "arenaSeconds": 2.5833,
+        "hp": 100,
+        "kills": 0,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 0,
+        "parries": 0,
+        "inputFormat": "Elapsed ticks before input, key code, down boolean OR pointer, dx, dy",
+        "inputs": [
+          [
+            0,
+            "KeyW",
+            true
+          ],
+          [
+            30,
+            "KeyW",
+            false
+          ],
+          [
+            30,
+            "KeyD",
+            true
+          ]
+        ],
+        "events": [],
+        "feet": [
+          8.3649,
+          0,
+          6.06
+        ]
+      }
+    },
+    {
+      "name": "stairs and lower path back",
+      "pass": true,
+      "result": {
+        "floors": [
+          "Hurry",
+          "jetty",
+          "gangway",
+          "turn",
+          "step1",
+          "step2",
+          "step3",
+          "apron",
+          "court"
+        ],
+        "lamp": [
+          1,
+          2.1,
+          -7.25
+        ],
+        "ticks": 1285
+      }
+    },
+    {
+      "name": "lower path and stairs back",
+      "pass": true,
+      "result": {
+        "floors": [
+          "Hurry",
+          "jetty",
+          "gangway",
+          "turn",
+          "lower",
+          "sideRamp",
+          "court"
+        ],
+        "lamp": [
+          1,
+          2.1,
+          -7.25
+        ],
+        "ticks": 1441
+      }
+    },
+    {
+      "name": "sweep and wall slide",
+      "pass": true,
+      "result": {
+        "a": [
+          -4.6151,
+          0.45,
+          13.0603
+        ],
+        "b": [
+          -4.6151,
+          0.45,
+          11.9777
+        ]
+      }
+    },
+    {
+      "name": "diagonal dash and edge jump",
+      "pass": true,
+      "result": [
+        -8.5849,
+        0.45,
+        10.5666
+      ]
+    },
+    {
+      "name": "balustrade and jump on the court",
+      "pass": true,
+      "result": [
+        9.5849,
+        2.1,
+        -7.9514
+      ]
+    },
+    {
+      "name": "height of the low screen",
+      "pass": true,
+      "result": {
+        "low": {
+          "id": "lowCover",
+          "t": 0.4909276973333494
+        },
+        "high": null
+      }
+    },
+    {
+      "name": "old layout selectable",
+      "pass": true
+    },
+    {
+      "name": "spawns, support normal, graph and recovery",
+      "pass": true,
+      "result": {
+        "surfaces": 11,
+        "boxes": 66,
+        "points": 23,
+        "links": 32,
+        "normal": [
+          0,
+          0.9787,
+          0.2055
+        ],
+        "fallback": [
+          1,
+          2.1,
+          -6.45
+        ],
+        "safe": [
+          -6.5,
+          0.45,
+          12
+        ],
+        "fast": [
+          9.5849,
+          2.1,
+          -8.6
+        ]
+      }
+    },
+    {
+      "name": "foreground occlusion and gate reveal",
+      "pass": true,
+      "result": {
+        "1": [
+          "post",
+          "post",
+          "gateLintel",
+          "gateLintel",
+          "gateLintel"
+        ],
+        "112": [
+          "post",
+          "post",
+          "post",
+          "post",
+          "post"
+        ],
+        "202": [
+          "gateLintel",
+          "gateLintel",
+          "gateLintel",
+          "gateLintel",
+          "gateLintel"
+        ],
+        "304": [
+          "gateLintel",
+          "gateLintel",
+          "gateLintel",
+          "gateLintel",
+          "gateLintel"
+        ]
+      }
+    },
+    {
+      "name": "orbit and shortened camera boom",
+      "pass": true,
+      "result": {
+        "shortest": 0.8659,
+        "longest": 4.1193
+      }
+    },
+    {
+      "name": "arrow clears angled cover",
+      "pass": true,
+      "result": {
+        "contact": null,
+        "elapsedTicks": 112,
+        "last": [
+          -59.9626,
+          -6.588,
+          -8.9725
+        ]
+      }
+    },
+    {
+      "name": "arrow strikes angled cover",
+      "pass": true,
+      "result": {
+        "contact": {
+          "id": "lowCover",
+          "t": 0.7987634275734183
+        },
+        "elapsedTicks": 4,
+        "last": [
+          -4.0726,
+          2.3086,
+          -8.9725
+        ]
+      }
+    },
+    {
+      "name": "pursuit down three treads, around rack and back to Hurry",
+      "pass": true,
+      "result": {
+        "paths": [
+          [
+            "court",
+            "apron",
+            "step3",
+            "step2",
+            "step1",
+            "turn",
+            "gangway",
+            "jetty"
+          ],
+          [
+            "court",
+            "apron",
+            "step3",
+            "step2",
+            "step1",
+            "turn",
+            "gangway",
+            "jetty"
+          ],
+          [
+            "court",
+            "apron",
+            "step3",
+            "step2",
+            "step1",
+            "turn",
+            "gangway",
+            "jetty",
+            "Hurry"
+          ]
+        ],
+        "maxRise": 0.2,
+        "ticks": 538,
+        "hp": 89
+      }
+    },
+    {
+      "name": "greybox gate fight on standard",
+      "pass": true,
+      "result": {
+        "hp": 97,
+        "ticks": 580,
+        "kills": 6
+      }
+    },
+    {
+      "name": "greybox gate fight on story",
+      "pass": true,
+      "result": {
+        "hp": 100,
+        "ticks": 552,
+        "kills": 6
+      }
+    },
+    {
+      "name": "desk lip rejects a jump below desk height",
+      "pass": true,
+      "result": {
+        "maxHeight": 0.9183,
+        "land": [
+          -0.049,
+          0,
+          -12.2349
+        ]
+      }
+    },
+    {
+      "name": "Mira vaults onto the low counter and steps back down",
+      "pass": true,
+      "result": {
+        "top": [
+          10.25,
+          0.845,
+          6.06
+        ],
+        "land": [
+          4.6689,
+          0,
+          6.06
+        ]
+      }
+    },
+    {
+      "name": "angled cover supports a landing without edge clipping",
+      "pass": true,
+      "result": {
+        "top": [
+          -4.6414,
+          2.87,
+          -8.8029
+        ],
+        "land": [
+          -1.1595,
+          2.1,
+          -8.8029
+        ]
+      }
+    },
+    {
+      "name": "switch layout and toggle overlay during the same session",
+      "pass": true,
+      "result": [
+        [
+          "lamp",
+          true,
+          [
+            -6.6,
+            0.45,
+            17.55
+          ]
+        ],
+        [
+          "lamp",
+          false,
+          [
+            0,
+            0,
+            9.3
+          ]
+        ],
+        [
+          "lamp",
+          true,
+          [
+            -6.6,
+            0.45,
+            17.55
+          ]
+        ],
+        [
+          "gateFight",
+          true,
+          [
+            1,
+            2.1,
+            -5.65
+          ]
+        ],
+        [
+          "tokens",
+          true,
+          [
+            0,
+            0,
+            9.3
+          ]
+        ],
+        [
+          "duel",
+          true,
+          [
+            0,
+            0,
+            9.3
+          ]
+        ],
+        [
+          "oniFight",
+          true,
+          [
+            0,
+            0,
+            5.5
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "pursuit to the rail KeyD",
+      "pass": true,
+      "result": {
+        "rail": [
+          -5.3651,
+          0.45,
+          17.5148
+        ],
+        "hp": 52,
+        "ticks": 856,
+        "foes": [
+          [
+            -5.9539,
+            0.45,
+            18.1215
+          ],
+          [
+            -5.365,
+            0.45,
+            17.0629
+          ],
+          [
+            -5.9307,
+            0.45,
+            19.3514
+          ]
+        ]
+      }
+    },
+    {
+      "name": "pursuit to the rail KeyS",
+      "pass": true,
+      "result": {
+        "rail": [
+          -6.5468,
+          0.45,
+          19.3849
+        ],
+        "hp": 41,
+        "ticks": 856,
+        "foes": [
+          [
+            -7.7311,
+            0.45,
+            18.4613
+          ],
+          [
+            -7.3322,
+            0.45,
+            16.5549
+          ],
+          [
+            -6.9383,
+            0.45,
+            19.385
+          ]
+        ]
+      }
+    },
+    {
+      "name": "graph access from supported floor samples and approach to occupied cover",
+      "pass": true,
+      "result": {
+        "count": 31784,
+        "approach": [
+          -3.2796,
+          2.1,
+          -9.6089
+        ]
+      }
+    }
+  ],
+  "failed": 0
+}

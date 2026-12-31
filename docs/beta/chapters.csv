@@ -1,0 +1,127 @@
+route,chapter,checkpoints,difficulty,device,preset,profile,wall_clock,ticks,seconds_60Hz,renders,skips,retries,end_hp,trace
+standard-11-shared,0,opening moor cut,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,255,4.25,2,0,0,100,standard-11-shared.json
+standard-11-shared,1,arrival lamp bellRings gateFight twoKnocks,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,5090,84.833,7,0,0,79,standard-11-shared.json
+standard-11-shared,2,debt burningPier harborTurn rescueCrews crewsSafe blackWater,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,1182,19.7,8,0,0,97,standard-11-shared.json
+standard-11-shared,3,market paperGuard hatch tokens cricketToken fumiToken emiToken seal,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,1253,20.883,5,0,0,100,standard-11-shared.json
+standard-11-shared,4,reckoning duel keyConfession testimony escort escortDone,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,1110,18.5,9,0,0,96,standard-11-shared.json
+standard-11-shared,5,lowTide tidalSteps exchange astra oneMinute,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,615,10.25,6,0,0,100,standard-11-shared.json
+standard-11-shared,6,dawn stairs ironTalk oniFight names flame lowerBow lastChoice shared endShared,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,2438,40.633,11,0,0,100,standard-11-shared.json
+story-00-silence,0,opening moor cut,story,Playwright keyboard and mouse,performance,fresh v2,stepped,255,4.25,2,0,0,100,story-00-silence.json
+story-00-silence,1,arrival lamp bellRings gateFight twoKnocks,story,Playwright keyboard and mouse,performance,fresh v2,stepped,4970,82.833,7,0,0,100,story-00-silence.json
+story-00-silence,2,debt burningPier harborTurn rescueTower towerSafe blackWater,story,Playwright keyboard and mouse,performance,fresh v2,stepped,822,13.7,5,0,0,100,story-00-silence.json
+story-00-silence,3,market paperGuard hatch tokens cricketToken fumiToken emiToken seal,story,Playwright keyboard and mouse,performance,fresh v2,stepped,1253,20.883,5,0,0,100,story-00-silence.json
+story-00-silence,4,reckoning duel keyConfession testimony signed,story,Playwright keyboard and mouse,performance,fresh v2,stepped,691,11.517,5,0,0,100,story-00-silence.json
+story-00-silence,5,lowTide tidalSteps exchange astra oneMinute,story,Playwright keyboard and mouse,performance,fresh v2,stepped,615,10.25,6,0,0,100,story-00-silence.json
+story-00-silence,6,dawn stairs ironTalk oniFight names flame lowerBow lastChoice silence endSilence,story,Playwright keyboard and mouse,performance,fresh v2,stepped,2517,41.95,11,0,0,100,story-00-silence.json
+standard-01-keeper,0,opening moor cut,standard,Playwright keyboard and mouse,native,fresh v2,stepped,255,4.25,2,0,0,100,standard-01-keeper.json
+standard-01-keeper,1,arrival lamp bellRings gateFight twoKnocks,standard,Playwright keyboard and mouse,native,fresh v2,stepped,5090,84.833,7,0,0,79,standard-01-keeper.json
+standard-01-keeper,2,debt burningPier harborTurn rescueTower towerSafe blackWater,standard,Playwright keyboard and mouse,native,fresh v2,stepped,846,14.1,5,0,0,100,standard-01-keeper.json
+standard-01-keeper,3,market paperGuard hatch tokens cricketToken fumiToken emiToken seal,standard,Playwright keyboard and mouse,native,fresh v2,stepped,1253,20.883,5,0,0,100,standard-01-keeper.json
+standard-01-keeper,4,reckoning duel keyConfession testimony escort escortDone,standard,Playwright keyboard and mouse,native,fresh v2,stepped,1110,18.5,9,0,0,96,standard-01-keeper.json
+standard-01-keeper,5,lowTide tidalSteps exchange astra oneMinute,standard,Playwright keyboard and mouse,native,fresh v2,stepped,615,10.25,6,0,0,100,standard-01-keeper.json
+standard-01-keeper,6,dawn stairs ironTalk oniFight names flame lowerBow lastChoice keeper endKeeper,standard,Playwright keyboard and mouse,native,fresh v2,stepped,2438,40.633,11,0,0,100,standard-01-keeper.json
+story-10-silence,0,opening moor cut,story,Playwright keyboard and mouse,auto,fresh v2,stepped,255,4.25,2,0,0,100,story-10-silence.json
+story-10-silence,1,arrival lamp bellRings gateFight twoKnocks,story,Playwright keyboard and mouse,auto,fresh v2,stepped,4970,82.833,7,0,0,100,story-10-silence.json
+story-10-silence,2,debt burningPier harborTurn rescueCrews crewsSafe blackWater,story,Playwright keyboard and mouse,auto,fresh v2,stepped,1178,19.633,8,0,0,100,story-10-silence.json
+story-10-silence,3,market paperGuard hatch tokens cricketToken fumiToken emiToken seal,story,Playwright keyboard and mouse,auto,fresh v2,stepped,1253,20.883,5,0,0,100,story-10-silence.json
+story-10-silence,4,reckoning duel keyConfession testimony signed,story,Playwright keyboard and mouse,auto,fresh v2,stepped,691,11.517,5,0,0,100,story-10-silence.json
+story-10-silence,5,lowTide tidalSteps exchange astra oneMinute,story,Playwright keyboard and mouse,auto,fresh v2,stepped,615,10.25,6,0,0,100,story-10-silence.json
+story-10-silence,6,dawn stairs ironTalk oniFight names flame lowerBow lastChoice silence endSilence,story,Playwright keyboard and mouse,auto,fresh v2,stepped,2517,41.95,11,0,0,100,story-10-silence.json
+standard-11-keeper,0,opening moor cut,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,255,4.25,2,0,0,100,standard-11-keeper.json
+standard-11-keeper,1,arrival lamp bellRings gateFight twoKnocks,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,5090,84.833,7,0,0,79,standard-11-keeper.json
+standard-11-keeper,2,debt burningPier harborTurn rescueCrews crewsSafe blackWater,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,1182,19.7,8,0,0,97,standard-11-keeper.json
+standard-11-keeper,3,market paperGuard hatch tokens cricketToken fumiToken emiToken seal,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,1253,20.883,5,0,0,100,standard-11-keeper.json
+standard-11-keeper,4,reckoning duel keyConfession testimony escort escortDone,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,1110,18.5,9,0,0,96,standard-11-keeper.json
+standard-11-keeper,5,lowTide tidalSteps exchange astra oneMinute,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,615,10.25,6,0,0,100,standard-11-keeper.json
+standard-11-keeper,6,dawn stairs ironTalk oniFight names flame lowerBow lastChoice keeper endKeeper,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,2438,40.633,11,0,0,100,standard-11-keeper.json
+story-00-keeper,0,opening moor cut,story,Playwright keyboard and mouse,performance,fresh v2,stepped,255,4.25,2,0,0,100,story-00-keeper.json
+story-00-keeper,1,arrival lamp bellRings gateFight twoKnocks,story,Playwright keyboard and mouse,performance,fresh v2,stepped,4970,82.833,7,0,0,100,story-00-keeper.json
+story-00-keeper,2,debt burningPier harborTurn rescueTower towerSafe blackWater,story,Playwright keyboard and mouse,performance,fresh v2,stepped,822,13.7,5,0,0,100,story-00-keeper.json
+story-00-keeper,3,market paperGuard hatch tokens cricketToken fumiToken emiToken seal,story,Playwright keyboard and mouse,performance,fresh v2,stepped,1253,20.883,5,0,0,100,story-00-keeper.json
+story-00-keeper,4,reckoning duel keyConfession testimony signed,story,Playwright keyboard and mouse,performance,fresh v2,stepped,691,11.517,5,0,0,100,story-00-keeper.json
+story-00-keeper,5,lowTide tidalSteps exchange astra oneMinute,story,Playwright keyboard and mouse,performance,fresh v2,stepped,615,10.25,6,0,0,100,story-00-keeper.json
+story-00-keeper,6,dawn stairs ironTalk oniFight names flame lowerBow lastChoice keeper endKeeper,story,Playwright keyboard and mouse,performance,fresh v2,stepped,2517,41.95,11,0,0,100,story-00-keeper.json
+standard-01-silence,0,opening moor cut,standard,Playwright keyboard and mouse,native,fresh v2,stepped,255,4.25,2,0,0,100,standard-01-silence.json
+standard-01-silence,1,arrival lamp bellRings gateFight twoKnocks,standard,Playwright keyboard and mouse,native,fresh v2,stepped,5090,84.833,7,0,0,79,standard-01-silence.json
+standard-01-silence,2,debt burningPier harborTurn rescueTower towerSafe blackWater,standard,Playwright keyboard and mouse,native,fresh v2,stepped,846,14.1,5,0,0,100,standard-01-silence.json
+standard-01-silence,3,market paperGuard hatch tokens cricketToken fumiToken emiToken seal,standard,Playwright keyboard and mouse,native,fresh v2,stepped,1253,20.883,5,0,0,100,standard-01-silence.json
+standard-01-silence,4,reckoning duel keyConfession testimony escort escortDone,standard,Playwright keyboard and mouse,native,fresh v2,stepped,1110,18.5,9,0,0,96,standard-01-silence.json
+standard-01-silence,5,lowTide tidalSteps exchange astra oneMinute,standard,Playwright keyboard and mouse,native,fresh v2,stepped,615,10.25,6,0,0,100,standard-01-silence.json
+standard-01-silence,6,dawn stairs ironTalk oniFight names flame lowerBow lastChoice silence endSilence,standard,Playwright keyboard and mouse,native,fresh v2,stepped,2438,40.633,11,0,0,100,standard-01-silence.json
+story-10-keeper,0,opening moor cut,story,Playwright keyboard and mouse,auto,fresh v2,stepped,255,4.25,2,0,0,100,story-10-keeper.json
+story-10-keeper,1,arrival lamp bellRings gateFight twoKnocks,story,Playwright keyboard and mouse,auto,fresh v2,stepped,4970,82.833,7,0,0,100,story-10-keeper.json
+story-10-keeper,2,debt burningPier harborTurn rescueCrews crewsSafe blackWater,story,Playwright keyboard and mouse,auto,fresh v2,stepped,1178,19.633,8,0,0,100,story-10-keeper.json
+story-10-keeper,3,market paperGuard hatch tokens cricketToken fumiToken emiToken seal,story,Playwright keyboard and mouse,auto,fresh v2,stepped,1253,20.883,5,0,0,100,story-10-keeper.json
+story-10-keeper,4,reckoning duel keyConfession testimony signed,story,Playwright keyboard and mouse,auto,fresh v2,stepped,691,11.517,5,0,0,100,story-10-keeper.json
+story-10-keeper,5,lowTide tidalSteps exchange astra oneMinute,story,Playwright keyboard and mouse,auto,fresh v2,stepped,615,10.25,6,0,0,100,story-10-keeper.json
+story-10-keeper,6,dawn stairs ironTalk oniFight names flame lowerBow lastChoice keeper endKeeper,story,Playwright keyboard and mouse,auto,fresh v2,stepped,2517,41.95,11,0,0,100,story-10-keeper.json
+standard-11-silence,0,opening moor cut,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,255,4.25,2,0,0,100,standard-11-silence.json
+standard-11-silence,1,arrival lamp bellRings gateFight twoKnocks,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,5090,84.833,7,0,0,79,standard-11-silence.json
+standard-11-silence,2,debt burningPier harborTurn rescueCrews crewsSafe blackWater,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,1182,19.7,8,0,0,97,standard-11-silence.json
+standard-11-silence,3,market paperGuard hatch tokens cricketToken fumiToken emiToken seal,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,1253,20.883,5,0,0,100,standard-11-silence.json
+standard-11-silence,4,reckoning duel keyConfession testimony escort escortDone,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,1110,18.5,9,0,0,96,standard-11-silence.json
+standard-11-silence,5,lowTide tidalSteps exchange astra oneMinute,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,615,10.25,6,0,0,100,standard-11-silence.json
+standard-11-silence,6,dawn stairs ironTalk oniFight names flame lowerBow lastChoice silence endSilence,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,2438,40.633,11,0,0,100,standard-11-silence.json
+story-11-shared,0,opening moor cut,story,Playwright keyboard and mouse,performance,fresh v2,stepped,255,4.25,2,2,0,100,story-11-shared.json
+story-11-shared,1,arrival lamp bellRings gateFight twoKnocks,story,Playwright keyboard and mouse,performance,fresh v2,stepped,4970,82.833,7,0,0,100,story-11-shared.json
+story-11-shared,2,debt burningPier harborTurn rescueCrews crewsSafe blackWater,story,Playwright keyboard and mouse,performance,fresh v2,stepped,1178,19.633,8,3,0,100,story-11-shared.json
+story-11-shared,3,market paperGuard hatch tokens cricketToken fumiToken emiToken seal,story,Playwright keyboard and mouse,performance,fresh v2,stepped,1253,20.883,5,3,0,100,story-11-shared.json
+story-11-shared,4,reckoning duel keyConfession testimony escort escortDone,story,Playwright keyboard and mouse,performance,fresh v2,stepped,1178,19.633,9,3,0,100,story-11-shared.json
+story-11-shared,5,lowTide tidalSteps exchange astra oneMinute,story,Playwright keyboard and mouse,performance,fresh v2,stepped,615,10.25,6,3,0,100,story-11-shared.json
+story-11-shared,6,dawn stairs ironTalk oniFight names flame lowerBow lastChoice shared endShared,story,Playwright keyboard and mouse,performance,fresh v2,stepped,2517,41.95,11,4,0,100,story-11-shared.json
+standard-00-silence,0,opening moor cut,standard,Playwright keyboard and mouse,native,fresh v2,stepped,255,4.25,2,2,0,100,standard-00-silence.json
+standard-00-silence,1,arrival lamp bellRings gateFight twoKnocks,standard,Playwright keyboard and mouse,native,fresh v2,stepped,5090,84.833,7,0,0,79,standard-00-silence.json
+standard-00-silence,2,debt burningPier harborTurn rescueTower towerSafe blackWater,standard,Playwright keyboard and mouse,native,fresh v2,stepped,846,14.1,5,3,0,100,standard-00-silence.json
+standard-00-silence,3,market paperGuard hatch tokens cricketToken fumiToken emiToken seal,standard,Playwright keyboard and mouse,native,fresh v2,stepped,1253,20.883,5,3,0,100,standard-00-silence.json
+standard-00-silence,4,reckoning duel keyConfession testimony signed,standard,Playwright keyboard and mouse,native,fresh v2,stepped,634,10.567,5,3,0,100,standard-00-silence.json
+standard-00-silence,5,lowTide tidalSteps exchange astra oneMinute,standard,Playwright keyboard and mouse,native,fresh v2,stepped,615,10.25,6,3,0,100,standard-00-silence.json
+standard-00-silence,6,dawn stairs ironTalk oniFight names flame lowerBow lastChoice silence endSilence,standard,Playwright keyboard and mouse,native,fresh v2,stepped,2438,40.633,11,4,0,100,standard-00-silence.json
+story-01-keeper,0,opening moor cut,story,Playwright keyboard and mouse,auto,fresh v2,stepped,255,4.25,2,2,0,100,story-01-keeper.json
+story-01-keeper,1,arrival lamp bellRings gateFight twoKnocks,story,Playwright keyboard and mouse,auto,fresh v2,stepped,4970,82.833,7,0,0,100,story-01-keeper.json
+story-01-keeper,2,debt burningPier harborTurn rescueTower towerSafe blackWater,story,Playwright keyboard and mouse,auto,fresh v2,stepped,822,13.7,5,3,0,100,story-01-keeper.json
+story-01-keeper,3,market paperGuard hatch tokens cricketToken fumiToken emiToken seal,story,Playwright keyboard and mouse,auto,fresh v2,stepped,1253,20.883,5,3,0,100,story-01-keeper.json
+story-01-keeper,4,reckoning duel keyConfession testimony escort escortDone,story,Playwright keyboard and mouse,auto,fresh v2,stepped,1178,19.633,9,3,0,100,story-01-keeper.json
+story-01-keeper,5,lowTide tidalSteps exchange astra oneMinute,story,Playwright keyboard and mouse,auto,fresh v2,stepped,615,10.25,6,3,0,100,story-01-keeper.json
+story-01-keeper,6,dawn stairs ironTalk oniFight names flame lowerBow lastChoice keeper endKeeper,story,Playwright keyboard and mouse,auto,fresh v2,stepped,2517,41.95,11,4,0,100,story-01-keeper.json
+standard-10-silence,0,opening moor cut,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,255,4.25,2,2,0,100,standard-10-silence.json
+standard-10-silence,1,arrival lamp bellRings gateFight twoKnocks,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,5090,84.833,7,0,0,79,standard-10-silence.json
+standard-10-silence,2,debt burningPier harborTurn rescueCrews crewsSafe blackWater,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,1182,19.7,8,3,0,97,standard-10-silence.json
+standard-10-silence,3,market paperGuard hatch tokens cricketToken fumiToken emiToken seal,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,1253,20.883,5,3,0,100,standard-10-silence.json
+standard-10-silence,4,reckoning duel keyConfession testimony signed,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,634,10.567,5,3,0,100,standard-10-silence.json
+standard-10-silence,5,lowTide tidalSteps exchange astra oneMinute,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,615,10.25,6,3,0,100,standard-10-silence.json
+standard-10-silence,6,dawn stairs ironTalk oniFight names flame lowerBow lastChoice silence endSilence,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,2438,40.633,11,4,0,100,standard-10-silence.json
+story-11-keeper,0,opening moor cut,story,Playwright keyboard and mouse,performance,fresh v2,stepped,255,4.25,2,2,0,100,story-11-keeper.json
+story-11-keeper,1,arrival lamp bellRings gateFight twoKnocks,story,Playwright keyboard and mouse,performance,fresh v2,stepped,4970,82.833,7,0,0,100,story-11-keeper.json
+story-11-keeper,2,debt burningPier harborTurn rescueCrews crewsSafe blackWater,story,Playwright keyboard and mouse,performance,fresh v2,stepped,1178,19.633,8,3,0,100,story-11-keeper.json
+story-11-keeper,3,market paperGuard hatch tokens cricketToken fumiToken emiToken seal,story,Playwright keyboard and mouse,performance,fresh v2,stepped,1253,20.883,5,3,0,100,story-11-keeper.json
+story-11-keeper,4,reckoning duel keyConfession testimony escort escortDone,story,Playwright keyboard and mouse,performance,fresh v2,stepped,1178,19.633,9,3,0,100,story-11-keeper.json
+story-11-keeper,5,lowTide tidalSteps exchange astra oneMinute,story,Playwright keyboard and mouse,performance,fresh v2,stepped,615,10.25,6,3,0,100,story-11-keeper.json
+story-11-keeper,6,dawn stairs ironTalk oniFight names flame lowerBow lastChoice keeper endKeeper,story,Playwright keyboard and mouse,performance,fresh v2,stepped,2517,41.95,11,4,0,100,story-11-keeper.json
+standard-00-keeper,0,opening moor cut,standard,Playwright keyboard and mouse,native,fresh v2,stepped,255,4.25,2,2,0,100,standard-00-keeper.json
+standard-00-keeper,1,arrival lamp bellRings gateFight twoKnocks,standard,Playwright keyboard and mouse,native,fresh v2,stepped,5090,84.833,7,0,0,79,standard-00-keeper.json
+standard-00-keeper,2,debt burningPier harborTurn rescueTower towerSafe blackWater,standard,Playwright keyboard and mouse,native,fresh v2,stepped,846,14.1,5,3,0,100,standard-00-keeper.json
+standard-00-keeper,3,market paperGuard hatch tokens cricketToken fumiToken emiToken seal,standard,Playwright keyboard and mouse,native,fresh v2,stepped,1253,20.883,5,3,0,100,standard-00-keeper.json
+standard-00-keeper,4,reckoning duel keyConfession testimony signed,standard,Playwright keyboard and mouse,native,fresh v2,stepped,634,10.567,5,3,0,100,standard-00-keeper.json
+standard-00-keeper,5,lowTide tidalSteps exchange astra oneMinute,standard,Playwright keyboard and mouse,native,fresh v2,stepped,615,10.25,6,3,0,100,standard-00-keeper.json
+standard-00-keeper,6,dawn stairs ironTalk oniFight names flame lowerBow lastChoice keeper endKeeper,standard,Playwright keyboard and mouse,native,fresh v2,stepped,2438,40.633,11,4,0,100,standard-00-keeper.json
+story-01-silence,0,opening moor cut,story,Playwright keyboard and mouse,auto,fresh v2,stepped,255,4.25,2,2,0,100,story-01-silence.json
+story-01-silence,1,arrival lamp bellRings gateFight twoKnocks,story,Playwright keyboard and mouse,auto,fresh v2,stepped,4970,82.833,7,0,0,100,story-01-silence.json
+story-01-silence,2,debt burningPier harborTurn rescueTower towerSafe blackWater,story,Playwright keyboard and mouse,auto,fresh v2,stepped,822,13.7,5,3,0,100,story-01-silence.json
+story-01-silence,3,market paperGuard hatch tokens cricketToken fumiToken emiToken seal,story,Playwright keyboard and mouse,auto,fresh v2,stepped,1253,20.883,5,3,0,100,story-01-silence.json
+story-01-silence,4,reckoning duel keyConfession testimony escort escortDone,story,Playwright keyboard and mouse,auto,fresh v2,stepped,1178,19.633,9,3,0,100,story-01-silence.json
+story-01-silence,5,lowTide tidalSteps exchange astra oneMinute,story,Playwright keyboard and mouse,auto,fresh v2,stepped,615,10.25,6,3,0,100,story-01-silence.json
+story-01-silence,6,dawn stairs ironTalk oniFight names flame lowerBow lastChoice silence endSilence,story,Playwright keyboard and mouse,auto,fresh v2,stepped,2517,41.95,11,4,0,100,story-01-silence.json
+standard-10-keeper,0,opening moor cut,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,255,4.25,2,2,0,100,standard-10-keeper.json
+standard-10-keeper,1,arrival lamp bellRings gateFight twoKnocks,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,5090,84.833,7,0,0,79,standard-10-keeper.json
+standard-10-keeper,2,debt burningPier harborTurn rescueCrews crewsSafe blackWater,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,1182,19.7,8,3,0,97,standard-10-keeper.json
+standard-10-keeper,3,market paperGuard hatch tokens cricketToken fumiToken emiToken seal,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,1253,20.883,5,3,0,100,standard-10-keeper.json
+standard-10-keeper,4,reckoning duel keyConfession testimony signed,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,634,10.567,5,3,0,100,standard-10-keeper.json
+standard-10-keeper,5,lowTide tidalSteps exchange astra oneMinute,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,615,10.25,6,3,0,100,standard-10-keeper.json
+standard-10-keeper,6,dawn stairs ironTalk oniFight names flame lowerBow lastChoice keeper endKeeper,standard,Playwright keyboard and mouse,balanced,fresh v2,stepped,2438,40.633,11,4,0,100,standard-10-keeper.json
+story-11-silence,0,opening moor cut,story,Playwright keyboard and mouse,performance,fresh v2,stepped,255,4.25,2,2,0,100,story-11-silence.json
+story-11-silence,1,arrival lamp bellRings gateFight twoKnocks,story,Playwright keyboard and mouse,performance,fresh v2,stepped,4970,82.833,7,0,0,100,story-11-silence.json
+story-11-silence,2,debt burningPier harborTurn rescueCrews crewsSafe blackWater,story,Playwright keyboard and mouse,performance,fresh v2,stepped,1178,19.633,8,3,0,100,story-11-silence.json
+story-11-silence,3,market paperGuard hatch tokens cricketToken fumiToken emiToken seal,story,Playwright keyboard and mouse,performance,fresh v2,stepped,1253,20.883,5,3,0,100,story-11-silence.json
+story-11-silence,4,reckoning duel keyConfession testimony escort escortDone,story,Playwright keyboard and mouse,performance,fresh v2,stepped,1178,19.633,9,3,0,100,story-11-silence.json
+story-11-silence,5,lowTide tidalSteps exchange astra oneMinute,story,Playwright keyboard and mouse,performance,fresh v2,stepped,615,10.25,6,3,0,100,story-11-silence.json
+story-11-silence,6,dawn stairs ironTalk oniFight names flame lowerBow lastChoice silence endSilence,story,Playwright keyboard and mouse,performance,fresh v2,stepped,2517,41.95,11,4,0,100,story-11-silence.json

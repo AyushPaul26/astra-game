@@ -1,0 +1,190 @@
+{
+  "settings": {
+    "difficulty": "standard",
+    "motion": false,
+    "quality": "high",
+    "cameraWide": false
+  },
+  "tickHz": 60,
+  "initial": {
+    "tick": 0,
+    "time": 0,
+    "arenaTime": 0,
+    "hp": 100,
+    "focus": 0,
+    "kills": 0,
+    "parries": 0,
+    "shots": 0,
+    "wave": 0,
+    "position": [
+      0,
+      0,
+      9.3
+    ],
+    "smokeOpen": false,
+    "objectivesDone": 0,
+    "remainingOpening": 0
+  },
+  "summary": {
+    "node": "duel",
+    "result": "observed",
+    "tick": 259,
+    "time": 4.31667,
+    "arenaTime": 4.31667,
+    "hp": 82,
+    "focus": 0,
+    "kills": 0,
+    "parries": 0,
+    "shots": 0,
+    "wave": 1,
+    "position": [
+      -0.04902,
+      0,
+      -14.21648
+    ],
+    "smokeOpen": false,
+    "objectivesDone": 0,
+    "remainingOpening": 0,
+    "openingTicks": [],
+    "box": {
+      "x": 0,
+      "z": -13.35,
+      "w": 4.5,
+      "d": 1.55,
+      "top": 0.975
+    },
+    "surfaces": [
+      0.975,
+      0.013,
+      0
+    ],
+    "furniturePresent": true,
+    "entered": {
+      "tick": 243,
+      "time": 4.05,
+      "arenaTime": 4.05,
+      "hp": 82,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 1,
+      "position": [
+        -0.04902,
+        0,
+        -12.58181
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0
+    },
+    "closest": {
+      "tick": 251,
+      "time": 4.18333,
+      "arenaTime": 4.18333,
+      "hp": 82,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 1,
+      "position": [
+        -0.04902,
+        0,
+        -13.39914
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0
+    },
+    "left": {
+      "tick": 259,
+      "time": 4.31667,
+      "arenaTime": 4.31667,
+      "hp": 82,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 1,
+      "position": [
+        -0.04902,
+        0,
+        -14.21648
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0
+    },
+    "groundOverlap": true
+  },
+  "inputConvention": "[elapsed ticks before input, key code, down/up]. Events are recorded after each tick.",
+  "inputs": [
+    [
+      0,
+      "KeyW",
+      "down"
+    ],
+    [
+      259,
+      "KeyW",
+      "up"
+    ]
+  ],
+  "events": [
+    {
+      "tick": 32,
+      "time": 0.53333,
+      "arenaTime": 0.53333,
+      "hp": 100,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 1,
+      "position": [
+        0,
+        0,
+        6.39026
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0,
+      "cues": []
+    },
+    {
+      "tick": 129,
+      "time": 2.15,
+      "arenaTime": 2.15,
+      "hp": 82,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 1,
+      "position": [
+        0,
+        0,
+        -3.10222
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0,
+      "cues": [
+        "hurt"
+      ]
+    }
+  ],
+  "objectives": [],
+  "enemies": [
+    {
+      "type": "tomoe",
+      "hp": 168,
+      "position": [
+        0.96183,
+        0,
+        -6.36564
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1820 @@
+{
+  "hashes": {
+    "index.html": "409b6befc9557c1080ef0b1b2b20d56bdd4f9e03d3a0c7cf9b751535e17f1635",
+    "style.css": "45db3acb580c13ed2b133a35aaf13cb6758438c2fd6c26d479de7b15c1864bbf",
+    "engine/arena.js": "6cef5cd3bb3b17cfa7fc0258db8b5588b8c0a37dbd3d381bcb71138137486056",
+    "engine/world.js": "b1f638403f01255679de62f8f77e000c0bcf29e2fdc2fbb48885eda335650943",
+    "engine/places.js": "48518a5cfd06d268da3e4ed448810ce6cee91d42ea889ff96270c86c3ddefc13",
+    "engine/app.js": "96060a6cafe0c0dc977ae3ba44a0d6ec01957a8002a212c09773c6a1debe5557",
+    "engine/story.js": "5b7f153a23bdee6fb55f27d522459fa580c4c04c8d27ba64a79b4ee5357bfa1a"
+  },
+  "cases": [
+    {
+      "name": "short draw gateFight",
+      "ok": true,
+      "data": {
+        "node": "gateFight",
+        "result": "death",
+        "tick": 870,
+        "time": 14.5,
+        "arenaTime": 14.5,
+        "hp": 0,
+        "focus": 0,
+        "kills": 0,
+        "parries": 0,
+        "shots": 0,
+        "wave": 1,
+        "position": [
+          0.42118,
+          0,
+          12.65
+        ],
+        "smokeOpen": false,
+        "objectivesDone": 0,
+        "remainingOpening": 0,
+        "openingTicks": [],
+        "openingCount": 0,
+        "releaseAttempts": 29
+      }
+    },
+    {
+      "name": "short draw duel",
+      "ok": true,
+      "data": {
+        "node": "duel",
+        "result": "timeout",
+        "tick": 3000,
+        "time": 50,
+        "arenaTime": 50,
+        "hp": 82,
+        "focus": 0,
+        "kills": 0,
+        "parries": 0,
+        "shots": 0,
+        "wave": 1,
+        "position": [
+          0,
+          0,
+          9.82973
+        ],
+        "smokeOpen": false,
+        "objectivesDone": 0,
+        "remainingOpening": 0,
+        "openingTicks": [],
+        "openingCount": 0,
+        "releaseAttempts": 100
+      }
+    },
+    {
+      "name": "short draw escort",
+      "ok": true,
+      "data": {
+        "node": "escort",
+        "result": "death",
+        "tick": 835,
+        "time": 13.91667,
+        "arenaTime": 13.91667,
+        "hp": 0,
+        "focus": 0,
+        "kills": 0,
+        "parries": 0,
+        "shots": 0,
+        "wave": 1,
+        "position": [
+          0.173,
+          0,
+          12.36896
+        ],
+        "smokeOpen": false,
+        "objectivesDone": 0,
+        "remainingOpening": 0,
+        "openingTicks": [],
+        "openingCount": 0,
+        "releaseAttempts": 28
+      }
+    },
+    {
+      "name": "short draw stairs",
+      "ok": true,
+      "data": {
+        "node": "stairs",
+        "result": "death",
+        "tick": 890,
+        "time": 14.83333,
+        "arenaTime": 14.83333,
+        "hp": 0,
+        "focus": 35,
+        "kills": 0,
+        "parries": 0,
+        "shots": 0,
+        "wave": 1,
+        "position": [
+          0.4457,
+          0,
+          12.65
+        ],
+        "smokeOpen": false,
+        "objectivesDone": 0,
+        "remainingOpening": 0,
+        "openingTicks": [],
+        "openingCount": 0,
+        "releaseAttempts": 30
+      }
+    },
+    {
+      "name": "short draw oniFight",
+      "ok": true,
+      "data": {
+        "node": "oniFight",
+        "result": "death",
+        "tick": 1146,
+        "time": 19.1,
+        "arenaTime": 19.1,
+        "hp": 0,
+        "focus": 35,
+        "kills": 0,
+        "parries": 0,
+        "shots": 0,
+        "wave": 0,
+        "position": [
+          0,
+          0,
+          7.61893
+        ],
+        "smokeOpen": false,
+        "objectivesDone": 0,
+        "remainingOpening": 1.55,
+        "openingTicks": [
+          120,
+          366,
+          612,
+          858,
+          1104
+        ],
+        "openingCount": 5,
+        "releaseAttempts": 39
+      }
+    },
+    {
+      "name": "short draw rescueTower",
+      "ok": true,
+      "data": {
+        "node": "rescueTower",
+        "result": "timeout",
+        "tick": 3000,
+        "time": 50,
+        "arenaTime": 50,
+        "hp": 100,
+        "focus": 0,
+        "kills": 0,
+        "parries": 0,
+        "shots": 0,
+        "wave": 0,
+        "position": [
+          0,
+          0,
+          9.3
+        ],
+        "smokeOpen": false,
+        "objectivesDone": 0,
+        "remainingOpening": 0,
+        "openingTicks": [],
+        "openingCount": 0,
+        "releaseAttempts": 100
+      }
+    },
+    {
+      "name": "short draw towerTaps",
+      "ok": true,
+      "data": {
+        "node": "rescueTower",
+        "result": "timeout",
+        "tick": 3000,
+        "time": 50,
+        "arenaTime": 50,
+        "hp": 100,
+        "focus": 0,
+        "kills": 0,
+        "parries": 0,
+        "shots": 0,
+        "wave": 0,
+        "position": [
+          0,
+          0,
+          9.3
+        ],
+        "smokeOpen": false,
+        "objectivesDone": 0,
+        "remainingOpening": 0,
+        "openingTicks": []
+      }
+    },
+    {
+      "name": "floor fire none",
+      "ok": true,
+      "data": {
+        "tick": 42,
+        "time": 0.7,
+        "arenaTime": 0.7,
+        "hp": 93,
+        "focus": 0,
+        "kills": 0,
+        "parries": 0,
+        "shots": 0,
+        "wave": 1,
+        "position": [
+          -2.77985,
+          0,
+          6.52015
+        ],
+        "smokeOpen": false,
+        "objectivesDone": 0,
+        "remainingOpening": 0
+      }
+    },
+    {
+      "name": "floor fire held",
+      "ok": true,
+      "data": {
+        "tick": 92,
+        "time": 1.53333,
+        "arenaTime": 1.53333,
+        "hp": 93,
+        "focus": 0,
+        "kills": 0,
+        "parries": 0,
+        "shots": 0,
+        "wave": 1,
+        "position": [
+          -2.71112,
+          0,
+          6.58888
+        ],
+        "smokeOpen": false,
+        "objectivesDone": 0,
+        "remainingOpening": 0
+      }
+    },
+    {
+      "name": "floor fire timed",
+      "ok": true,
+      "data": {
+        "tick": 43,
+        "time": 0.71667,
+        "arenaTime": 0.71667,
+        "hp": 93,
+        "focus": 0,
+        "kills": 0,
+        "parries": 0,
+        "shots": 0,
+        "wave": 1,
+        "position": [
+          -2.74859,
+          0,
+          6.55141
+        ],
+        "smokeOpen": false,
+        "objectivesDone": 0,
+        "remainingOpening": 0
+      }
+    },
+    {
+      "name": "backwardSmoke",
+      "ok": true,
+      "data": {
+        "node": "paperGuard",
+        "result": "observed",
+        "tick": 110,
+        "time": 1.83333,
+        "arenaTime": 1.83333,
+        "hp": 100,
+        "focus": 0,
+        "kills": 0,
+        "parries": 0,
+        "shots": 0,
+        "wave": 0,
+        "position": [
+          0,
+          0,
+          6.27407
+        ],
+        "smokeOpen": false,
+        "objectivesDone": 0,
+        "remainingOpening": 0,
+        "openingTicks": [],
+        "start": {
+          "tick": 86,
+          "time": 1.43333,
+          "arenaTime": 1.43333,
+          "hp": 100,
+          "focus": 0,
+          "kills": 0,
+          "parries": 0,
+          "shots": 0,
+          "wave": 0,
+          "position": [
+            0,
+            0,
+            1.75
+          ],
+          "smokeOpen": false,
+          "objectivesDone": 0,
+          "remainingOpening": 0
+        },
+        "planeZ": 1.5,
+        "openedOnPress": false,
+        "minZ": 1.75,
+        "crossedPlane": false
+      }
+    },
+    {
+      "name": "forwardSmoke",
+      "ok": true,
+      "data": {
+        "node": "paperGuard",
+        "result": "observed",
+        "tick": 110,
+        "time": 1.83333,
+        "arenaTime": 1.83333,
+        "hp": 100,
+        "focus": 0,
+        "kills": 0,
+        "parries": 0,
+        "shots": 0,
+        "wave": 1,
+        "position": [
+          0,
+          0,
+          -2.77611
+        ],
+        "smokeOpen": true,
+        "objectivesDone": 1,
+        "remainingOpening": 0,
+        "openingTicks": [],
+        "start": {
+          "tick": 86,
+          "time": 1.43333,
+          "arenaTime": 1.43333,
+          "hp": 100,
+          "focus": 0,
+          "kills": 0,
+          "parries": 0,
+          "shots": 0,
+          "wave": 0,
+          "position": [
+            0,
+            0,
+            1.75
+          ],
+          "smokeOpen": false,
+          "objectivesDone": 0,
+          "remainingOpening": 0
+        },
+        "planeZ": 1.5,
+        "openedOnPress": false,
+        "minZ": -2.77611,
+        "crossedPlane": true
+      }
+    },
+    {
+      "name": "original story and script order",
+      "ok": true
+    },
+    {
+      "name": "draw threshold and recovery",
+      "ok": true,
+      "data": {
+        "id": "rescueTower",
+        "difficulty": "standard",
+        "result": "running",
+        "ticks": 68,
+        "seconds": 1.1333,
+        "arenaSeconds": 1.1333,
+        "hp": 100,
+        "kills": 0,
+        "shots": 2,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 0,
+        "parries": 0,
+        "inputFormat": "Elapsed ticks before input, key code, down boolean OR pointer, dx, dy",
+        "inputs": [
+          [
+            0,
+            "KeyL",
+            true
+          ],
+          [
+            13,
+            "KeyL",
+            false
+          ],
+          [
+            13,
+            "KeyL",
+            true
+          ],
+          [
+            26,
+            "KeyL",
+            true
+          ],
+          [
+            27,
+            "KeyL",
+            false
+          ],
+          [
+            27,
+            "KeyL",
+            false
+          ],
+          [
+            49,
+            "KeyL",
+            true
+          ],
+          [
+            54,
+            "KeyL",
+            false
+          ],
+          [
+            54,
+            "KeyL",
+            true
+          ],
+          [
+            68,
+            "KeyL",
+            false
+          ]
+        ],
+        "events": [
+          [
+            27,
+            0.45,
+            "bow"
+          ],
+          [
+            68,
+            1.1333,
+            "bow"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "optional Story tap waits, cancels on interruption",
+      "ok": true,
+      "data": {
+        "id": "rescueTower",
+        "difficulty": "story",
+        "result": "running",
+        "ticks": 64,
+        "seconds": 1.0667,
+        "arenaSeconds": 1.0667,
+        "hp": 100,
+        "kills": 0,
+        "shots": 1,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 1,
+        "parries": 0,
+        "inputFormat": "Elapsed ticks before input, key code, down boolean OR pointer, dx, dy",
+        "inputs": [
+          [
+            0,
+            "KeyL",
+            true
+          ],
+          [
+            0,
+            "KeyL",
+            false
+          ],
+          [
+            44,
+            "KeyL",
+            true
+          ],
+          [
+            44,
+            "KeyL",
+            false
+          ]
+        ],
+        "events": [
+          [
+            13,
+            0.2333,
+            "bow"
+          ],
+          [
+            37,
+            0.6333,
+            "heavy"
+          ],
+          [
+            37,
+            0.6333,
+            "Tank opened  ·  Aim for the next ring"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "pause, blur, dodge, stun and death discard inputs",
+      "ok": true
+    },
+    {
+      "name": "shutter requires crossing inside width",
+      "ok": true,
+      "data": {
+        "id": "paperGuard",
+        "difficulty": "standard",
+        "result": "running",
+        "ticks": 128,
+        "seconds": 2.1333,
+        "arenaSeconds": 2.1333,
+        "hp": 100,
+        "kills": 0,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 0,
+        "parries": 0,
+        "inputFormat": "Elapsed ticks before input, key code, down boolean OR pointer, dx, dy",
+        "inputs": [
+          [
+            0,
+            "KeyD",
+            true
+          ],
+          [
+            22,
+            "KeyD",
+            false
+          ],
+          [
+            22,
+            "KeyW",
+            true
+          ],
+          [
+            100,
+            "ShiftLeft",
+            true
+          ],
+          [
+            100,
+            "ShiftLeft",
+            false
+          ]
+        ],
+        "events": [
+          [
+            100,
+            1.6667,
+            "dodge"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "guard cannot cover committed melee or bow recovery",
+      "ok": true
+    },
+    {
+      "name": "melee in front at impact",
+      "ok": true
+    },
+    {
+      "name": "melee behind at impact",
+      "ok": true
+    },
+    {
+      "name": "projectile in front at impact",
+      "ok": true
+    },
+    {
+      "name": "projectile behind at impact",
+      "ok": true
+    },
+    {
+      "name": "wave in front at impact",
+      "ok": true
+    },
+    {
+      "name": "hazard in front at impact",
+      "ok": true
+    },
+    {
+      "name": "repeat guard does not refresh perfect window",
+      "ok": true
+    },
+    {
+      "name": "manual miss high",
+      "ok": true
+    },
+    {
+      "name": "manual miss low",
+      "ok": true
+    },
+    {
+      "name": "manual miss turned away",
+      "ok": true
+    },
+    {
+      "name": "manual miss outside assist",
+      "ok": true
+    },
+    {
+      "name": "tower covered, then clear",
+      "ok": true
+    },
+    {
+      "name": "camera-visible target closer to reticle beats nearest enemy",
+      "ok": true
+    },
+    {
+      "name": "steep arrow above objective misses vertically",
+      "ok": true
+    },
+    {
+      "name": "manual long shot with elevation, no assistance",
+      "ok": true,
+      "data": {
+        "range": 24.79542569612752,
+        "id": "oniFight",
+        "difficulty": "standard",
+        "result": "running",
+        "ticks": 206,
+        "seconds": 3.4333,
+        "arenaSeconds": 3.4333,
+        "hp": 100,
+        "kills": 0,
+        "shots": 1,
+        "slams": 1,
+        "exposures": 1,
+        "markers": 1,
+        "parries": 0,
+        "inputFormat": "Elapsed ticks before input, key code, down boolean OR pointer, dx, dy",
+        "inputs": [
+          [
+            0,
+            "KeyS",
+            true
+          ],
+          [
+            0,
+            "KeyD",
+            true
+          ],
+          [
+            102,
+            "KeyS",
+            false
+          ],
+          [
+            102,
+            "KeyD",
+            false
+          ],
+          [
+            120,
+            "pointer",
+            -84.86133842077068,
+            0
+          ],
+          [
+            120,
+            "pointer",
+            0,
+            -6
+          ],
+          [
+            120,
+            "KeyL",
+            true
+          ],
+          [
+            148,
+            "KeyL",
+            false
+          ]
+        ],
+        "events": [
+          [
+            56,
+            0.95,
+            "ready"
+          ],
+          [
+            119,
+            2,
+            "First iron clasp exposed"
+          ],
+          [
+            119,
+            2,
+            "slam"
+          ],
+          [
+            148,
+            2.4667,
+            "bow"
+          ],
+          [
+            194,
+            3.25,
+            "heavy"
+          ],
+          [
+            194,
+            3.25,
+            "Iron released  ·  Wait for the next slam"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "no aim correction with assist off",
+      "ok": true
+    },
+    {
+      "name": "high shot passes above actor",
+      "ok": true
+    },
+    {
+      "name": "real projectile block uses incoming direction",
+      "ok": true
+    },
+    {
+      "name": "first gate windup standard guard",
+      "ok": true,
+      "data": {
+        "id": "gateFight",
+        "difficulty": "standard",
+        "result": "running",
+        "ticks": 237,
+        "seconds": 3.95,
+        "arenaSeconds": 3.91,
+        "hp": 100,
+        "kills": 0,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 0,
+        "parries": 1,
+        "inputFormat": "Elapsed ticks before input, key code, down boolean OR pointer, dx, dy",
+        "inputs": [
+          [
+            177,
+            "pointer",
+            -0.8583061677654061,
+            0
+          ],
+          [
+            177,
+            "KeyL",
+            true
+          ],
+          [
+            209,
+            "KeyQ",
+            true
+          ],
+          [
+            209,
+            "KeyL",
+            false
+          ]
+        ],
+        "events": [
+          [
+            31,
+            0.5333,
+            "Wave 1 / 2"
+          ],
+          [
+            176,
+            2.95,
+            "ready"
+          ],
+          [
+            211,
+            3.5333,
+            "swing"
+          ],
+          [
+            216,
+            3.6167,
+            "Perfect guard"
+          ],
+          [
+            216,
+            3.6167,
+            "parry"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "first gate windup standard dodge",
+      "ok": true,
+      "data": {
+        "id": "gateFight",
+        "difficulty": "standard",
+        "result": "running",
+        "ticks": 237,
+        "seconds": 3.95,
+        "arenaSeconds": 3.95,
+        "hp": 100,
+        "kills": 0,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 0,
+        "parries": 0,
+        "inputFormat": "Elapsed ticks before input, key code, down boolean OR pointer, dx, dy",
+        "inputs": [
+          [
+            177,
+            "pointer",
+            -0.8583061677654061,
+            0
+          ],
+          [
+            177,
+            "KeyL",
+            true
+          ],
+          [
+            209,
+            "ShiftLeft",
+            true
+          ],
+          [
+            209,
+            "ShiftLeft",
+            false
+          ],
+          [
+            209,
+            "KeyL",
+            false
+          ]
+        ],
+        "events": [
+          [
+            31,
+            0.5333,
+            "Wave 1 / 2"
+          ],
+          [
+            176,
+            2.95,
+            "ready"
+          ],
+          [
+            209,
+            3.4833,
+            "dodge"
+          ],
+          [
+            211,
+            3.5333,
+            "swing"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "first gate windup standard release",
+      "ok": true,
+      "data": {
+        "id": "gateFight",
+        "difficulty": "standard",
+        "result": "running",
+        "ticks": 245,
+        "seconds": 4.0833,
+        "arenaSeconds": 4.0233,
+        "hp": 100,
+        "kills": 0,
+        "shots": 1,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 0,
+        "parries": 1,
+        "inputFormat": "Elapsed ticks before input, key code, down boolean OR pointer, dx, dy",
+        "inputs": [
+          [
+            177,
+            "pointer",
+            -0.8583061677654061,
+            0
+          ],
+          [
+            177,
+            "KeyL",
+            true
+          ],
+          [
+            191,
+            "KeyL",
+            false
+          ],
+          [
+            217,
+            "KeyQ",
+            true
+          ]
+        ],
+        "events": [
+          [
+            31,
+            0.5333,
+            "Wave 1 / 2"
+          ],
+          [
+            176,
+            2.95,
+            "ready"
+          ],
+          [
+            191,
+            3.1833,
+            "bow"
+          ],
+          [
+            193,
+            3.2333,
+            "hit"
+          ],
+          [
+            219,
+            3.6467,
+            "swing"
+          ],
+          [
+            225,
+            3.7467,
+            "Perfect guard"
+          ],
+          [
+            225,
+            3.7467,
+            "parry"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "first gate windup story guard",
+      "ok": true,
+      "data": {
+        "id": "gateFight",
+        "difficulty": "story",
+        "result": "running",
+        "ticks": 237,
+        "seconds": 3.95,
+        "arenaSeconds": 3.91,
+        "hp": 100,
+        "kills": 0,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 0,
+        "parries": 1,
+        "inputFormat": "Elapsed ticks before input, key code, down boolean OR pointer, dx, dy",
+        "inputs": [
+          [
+            177,
+            "pointer",
+            -0.8583061677654061,
+            0
+          ],
+          [
+            177,
+            "KeyL",
+            true
+          ],
+          [
+            209,
+            "KeyQ",
+            true
+          ],
+          [
+            209,
+            "KeyL",
+            false
+          ]
+        ],
+        "events": [
+          [
+            31,
+            0.5333,
+            "Wave 1 / 2"
+          ],
+          [
+            176,
+            2.95,
+            "ready"
+          ],
+          [
+            218,
+            3.65,
+            "swing"
+          ],
+          [
+            223,
+            3.7333,
+            "Perfect guard"
+          ],
+          [
+            223,
+            3.7333,
+            "parry"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "first gate windup story dodge",
+      "ok": true,
+      "data": {
+        "id": "gateFight",
+        "difficulty": "story",
+        "result": "running",
+        "ticks": 237,
+        "seconds": 3.95,
+        "arenaSeconds": 3.95,
+        "hp": 100,
+        "kills": 0,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 0,
+        "parries": 0,
+        "inputFormat": "Elapsed ticks before input, key code, down boolean OR pointer, dx, dy",
+        "inputs": [
+          [
+            177,
+            "pointer",
+            -0.8583061677654061,
+            0
+          ],
+          [
+            177,
+            "KeyL",
+            true
+          ],
+          [
+            209,
+            "ShiftLeft",
+            true
+          ],
+          [
+            209,
+            "ShiftLeft",
+            false
+          ],
+          [
+            209,
+            "KeyL",
+            false
+          ]
+        ],
+        "events": [
+          [
+            31,
+            0.5333,
+            "Wave 1 / 2"
+          ],
+          [
+            176,
+            2.95,
+            "ready"
+          ],
+          [
+            209,
+            3.4833,
+            "dodge"
+          ],
+          [
+            218,
+            3.65,
+            "swing"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "first gate windup story release",
+      "ok": true,
+      "data": {
+        "id": "gateFight",
+        "difficulty": "story",
+        "result": "running",
+        "ticks": 245,
+        "seconds": 4.0833,
+        "arenaSeconds": 4.0233,
+        "hp": 100,
+        "kills": 0,
+        "shots": 1,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 0,
+        "parries": 1,
+        "inputFormat": "Elapsed ticks before input, key code, down boolean OR pointer, dx, dy",
+        "inputs": [
+          [
+            177,
+            "pointer",
+            -0.8583061677654061,
+            0
+          ],
+          [
+            177,
+            "KeyL",
+            true
+          ],
+          [
+            191,
+            "KeyL",
+            false
+          ],
+          [
+            217,
+            "KeyQ",
+            true
+          ]
+        ],
+        "events": [
+          [
+            31,
+            0.5333,
+            "Wave 1 / 2"
+          ],
+          [
+            176,
+            2.95,
+            "ready"
+          ],
+          [
+            191,
+            3.1833,
+            "bow"
+          ],
+          [
+            193,
+            3.2333,
+            "hit"
+          ],
+          [
+            226,
+            3.7633,
+            "swing"
+          ],
+          [
+            232,
+            3.8633,
+            "Perfect guard"
+          ],
+          [
+            232,
+            3.8633,
+            "parry"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "first cover or target within one substep wins",
+      "ok": true
+    },
+    {
+      "name": "enemy in front of clasp intercepts arrow",
+      "ok": true
+    },
+    {
+      "name": "covered clasp rejects shot",
+      "ok": true
+    },
+    {
+      "name": "clasp expires during flight, retry next slam",
+      "ok": true
+    },
+    {
+      "name": "pre-fired shot cannot claim a new opening",
+      "ok": true
+    },
+    {
+      "name": "duplicate and out-of-order impacts within one slam",
+      "ok": true
+    },
+    {
+      "name": "input win standard-moor",
+      "ok": true,
+      "data": {
+        "id": "moor",
+        "difficulty": "standard",
+        "result": "complete",
+        "ticks": 190,
+        "seconds": 3.1667,
+        "arenaSeconds": 3.1667,
+        "hp": 100,
+        "kills": 0,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 1,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win standard-lamp",
+      "ok": true,
+      "data": {
+        "id": "lamp",
+        "difficulty": "standard",
+        "result": "complete",
+        "ticks": 165,
+        "seconds": 2.75,
+        "arenaSeconds": 2.75,
+        "hp": 100,
+        "kills": 0,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 1,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win standard-gateFight",
+      "ok": true,
+      "data": {
+        "id": "gateFight",
+        "difficulty": "standard",
+        "result": "complete",
+        "ticks": 783,
+        "seconds": 13.05,
+        "arenaSeconds": 12.74,
+        "hp": 100,
+        "kills": 6,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 0,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win standard-burningPier",
+      "ok": true,
+      "data": {
+        "id": "burningPier",
+        "difficulty": "standard",
+        "result": "complete",
+        "ticks": 658,
+        "seconds": 10.9667,
+        "arenaSeconds": 10.8267,
+        "hp": 84,
+        "kills": 3,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 2,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win standard-rescueCrews",
+      "ok": true,
+      "data": {
+        "id": "rescueCrews",
+        "difficulty": "standard",
+        "result": "complete",
+        "ticks": 518,
+        "seconds": 8.6333,
+        "arenaSeconds": 8.5433,
+        "hp": 97,
+        "kills": 2,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 2,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win standard-rescueTower",
+      "ok": true,
+      "data": {
+        "id": "rescueTower",
+        "difficulty": "standard",
+        "result": "complete",
+        "ticks": 185,
+        "seconds": 3.0833,
+        "arenaSeconds": 3.0833,
+        "hp": 100,
+        "kills": 0,
+        "shots": 2,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 2,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win standard-paperGuard",
+      "ok": true,
+      "data": {
+        "id": "paperGuard",
+        "difficulty": "standard",
+        "result": "complete",
+        "ticks": 604,
+        "seconds": 10.0667,
+        "arenaSeconds": 9.7367,
+        "hp": 92,
+        "kills": 5,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 1,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win standard-tokens",
+      "ok": true,
+      "data": {
+        "id": "tokens",
+        "difficulty": "standard",
+        "result": "complete",
+        "ticks": 416,
+        "seconds": 6.9333,
+        "arenaSeconds": 6.9333,
+        "hp": 100,
+        "kills": 0,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 3,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win standard-duel",
+      "ok": true,
+      "data": {
+        "id": "duel",
+        "difficulty": "standard",
+        "result": "complete",
+        "ticks": 400,
+        "seconds": 6.6667,
+        "arenaSeconds": 6.4767,
+        "hp": 86,
+        "kills": 1,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 0,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win standard-escort",
+      "ok": true,
+      "data": {
+        "id": "escort",
+        "difficulty": "standard",
+        "result": "complete",
+        "ticks": 697,
+        "seconds": 11.6167,
+        "arenaSeconds": 11.4167,
+        "hp": 57,
+        "kills": 3,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 0,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win standard-tidalSteps",
+      "ok": true,
+      "data": {
+        "id": "tidalSteps",
+        "difficulty": "standard",
+        "result": "complete",
+        "ticks": 291,
+        "seconds": 4.85,
+        "arenaSeconds": 4.85,
+        "hp": 100,
+        "kills": 0,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 2,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win standard-astra",
+      "ok": true,
+      "data": {
+        "id": "astra",
+        "difficulty": "standard",
+        "result": "complete",
+        "ticks": 291,
+        "seconds": 4.85,
+        "arenaSeconds": 4.85,
+        "hp": 100,
+        "kills": 0,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 2,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win standard-stairs",
+      "ok": true,
+      "data": {
+        "id": "stairs",
+        "difficulty": "standard",
+        "result": "complete",
+        "ticks": 722,
+        "seconds": 12.0333,
+        "arenaSeconds": 11.7533,
+        "hp": 84,
+        "kills": 6,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 0,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win standard-oniFight",
+      "ok": true,
+      "data": {
+        "id": "oniFight",
+        "difficulty": "standard",
+        "result": "complete",
+        "ticks": 791,
+        "seconds": 13.1833,
+        "arenaSeconds": 13.1833,
+        "hp": 100,
+        "kills": 0,
+        "shots": 3,
+        "slams": 3,
+        "exposures": 3,
+        "markers": 3,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win standard-flame",
+      "ok": true,
+      "data": {
+        "id": "flame",
+        "difficulty": "standard",
+        "result": "complete",
+        "ticks": 416,
+        "seconds": 6.9333,
+        "arenaSeconds": 6.9333,
+        "hp": 100,
+        "kills": 0,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 3,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win story-moor",
+      "ok": true,
+      "data": {
+        "id": "moor",
+        "difficulty": "story",
+        "result": "complete",
+        "ticks": 190,
+        "seconds": 3.1667,
+        "arenaSeconds": 3.1667,
+        "hp": 100,
+        "kills": 0,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 1,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win story-lamp",
+      "ok": true,
+      "data": {
+        "id": "lamp",
+        "difficulty": "story",
+        "result": "complete",
+        "ticks": 165,
+        "seconds": 2.75,
+        "arenaSeconds": 2.75,
+        "hp": 100,
+        "kills": 0,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 1,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win story-gateFight",
+      "ok": true,
+      "data": {
+        "id": "gateFight",
+        "difficulty": "story",
+        "result": "complete",
+        "ticks": 908,
+        "seconds": 15.1333,
+        "arenaSeconds": 14.8133,
+        "hp": 96.4,
+        "kills": 6,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 0,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win story-burningPier",
+      "ok": true,
+      "data": {
+        "id": "burningPier",
+        "difficulty": "story",
+        "result": "complete",
+        "ticks": 632,
+        "seconds": 10.5333,
+        "arenaSeconds": 10.3833,
+        "hp": 100,
+        "kills": 3,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 2,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win story-rescueCrews",
+      "ok": true,
+      "data": {
+        "id": "rescueCrews",
+        "difficulty": "story",
+        "result": "complete",
+        "ticks": 537,
+        "seconds": 8.95,
+        "arenaSeconds": 8.86,
+        "hp": 100,
+        "kills": 2,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 2,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win story-rescueTower",
+      "ok": true,
+      "data": {
+        "id": "rescueTower",
+        "difficulty": "story",
+        "result": "complete",
+        "ticks": 185,
+        "seconds": 3.0833,
+        "arenaSeconds": 3.0833,
+        "hp": 100,
+        "kills": 0,
+        "shots": 2,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 2,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win story-paperGuard",
+      "ok": true,
+      "data": {
+        "id": "paperGuard",
+        "difficulty": "story",
+        "result": "complete",
+        "ticks": 578,
+        "seconds": 9.6333,
+        "arenaSeconds": 9.3033,
+        "hp": 100,
+        "kills": 5,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 1,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win story-tokens",
+      "ok": true,
+      "data": {
+        "id": "tokens",
+        "difficulty": "story",
+        "result": "complete",
+        "ticks": 416,
+        "seconds": 6.9333,
+        "arenaSeconds": 6.9333,
+        "hp": 100,
+        "kills": 0,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 3,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win story-duel",
+      "ok": true,
+      "data": {
+        "id": "duel",
+        "difficulty": "story",
+        "result": "complete",
+        "ticks": 439,
+        "seconds": 7.3167,
+        "arenaSeconds": 7.1167,
+        "hp": 97.92,
+        "kills": 1,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 0,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win story-escort",
+      "ok": true,
+      "data": {
+        "id": "escort",
+        "difficulty": "story",
+        "result": "complete",
+        "ticks": 783,
+        "seconds": 13.05,
+        "arenaSeconds": 12.85,
+        "hp": 93.76,
+        "kills": 3,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 0,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win story-tidalSteps",
+      "ok": true,
+      "data": {
+        "id": "tidalSteps",
+        "difficulty": "story",
+        "result": "complete",
+        "ticks": 291,
+        "seconds": 4.85,
+        "arenaSeconds": 4.85,
+        "hp": 100,
+        "kills": 0,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 2,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win story-astra",
+      "ok": true,
+      "data": {
+        "id": "astra",
+        "difficulty": "story",
+        "result": "complete",
+        "ticks": 291,
+        "seconds": 4.85,
+        "arenaSeconds": 4.85,
+        "hp": 100,
+        "kills": 0,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 2,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win story-stairs",
+      "ok": true,
+      "data": {
+        "id": "stairs",
+        "difficulty": "story",
+        "result": "complete",
+        "ticks": 834,
+        "seconds": 13.9,
+        "arenaSeconds": 13.6,
+        "hp": 100,
+        "kills": 6,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 0,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win story-oniFight",
+      "ok": true,
+      "data": {
+        "id": "oniFight",
+        "difficulty": "story",
+        "result": "complete",
+        "ticks": 829,
+        "seconds": 13.8167,
+        "arenaSeconds": 13.8167,
+        "hp": 100,
+        "kills": 0,
+        "shots": 3,
+        "slams": 3,
+        "exposures": 3,
+        "markers": 3,
+        "parries": 0,
+        "replayMatched": true
+      }
+    },
+    {
+      "name": "input win story-flame",
+      "ok": true,
+      "data": {
+        "id": "flame",
+        "difficulty": "story",
+        "result": "complete",
+        "ticks": 416,
+        "seconds": 6.9333,
+        "arenaSeconds": 6.9333,
+        "hp": 100,
+        "kills": 0,
+        "shots": 0,
+        "slams": 0,
+        "exposures": 0,
+        "markers": 3,
+        "parries": 0,
+        "replayMatched": true
+      }
+    }
+  ],
+  "failed": [],
+  "total": 78
+}

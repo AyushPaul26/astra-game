@@ -1,0 +1,56 @@
+{
+  "archive": "3cfb84e1c5b77545094cc1dc442a3be234337b7bca9bd4ccdbb6066d7f3b26d1",
+  "release": "HOLD",
+  "assetGate": "FAIL",
+  "assetIssues": [
+    {
+      "code": "provisional",
+      "detail": "engine/actors.js \u00b7 Provisional procedural cast"
+    },
+    {
+      "code": "provisional",
+      "detail": "assets/animations/arun-study.js \u00b7 Development motion bank"
+    },
+    {
+      "code": "provisional",
+      "detail": "engine/audio.js \u00b7 Synthesized voice substitutes"
+    },
+    {
+      "code": "development-label",
+      "detail": "Start here.txt identifies review content"
+    }
+  ],
+  "verifiedScriptedChapters": 199,
+  "untestedScriptedChapters": 4337,
+  "witnessedHumanEndings": [],
+  "physicalPeripheralTests": "unobserved",
+  "warmRunsNeedingReview": [
+    {
+      "scene": "arrival",
+      "series": "Concurrent",
+      "run": "warm1",
+      "p95": "18",
+      "over50": "4"
+    },
+    {
+      "scene": "arrival",
+      "series": "Concurrent",
+      "run": "warm3",
+      "p95": "18",
+      "over50": "3"
+    },
+    {
+      "scene": "arrival",
+      "series": "Separate",
+      "run": "warm1",
+      "p95": "18.3",
+      "over50": "6"
+    }
+  ],
+  "saveSuites": {
+    "node": 27,
+    "browser": 13,
+    "regression": 10
+  },
+  "deviceAssertions": 54
+}

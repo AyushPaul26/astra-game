@@ -1,0 +1,286 @@
+{
+  "case": "gateFight",
+  "entry": "file:///…/index.html",
+  "offline": true,
+  "browser": "158.0.8127.18",
+  "playwright": "1.65.1",
+  "log": {
+    "pageerror": [],
+    "error": [],
+    "failed": [],
+    "external": [],
+    "warning": []
+  },
+  "device": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (Intel)",
+    "context": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "webglSoftwareDetectedByGame": false,
+    "three": "128",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+  },
+  "initial": {
+    "passes": [
+      {
+        "name": "reflection",
+        "size": [
+          512,
+          288
+        ],
+        "calls": 103,
+        "triangles": 345714,
+        "points": 0,
+        "lines": 0,
+        "submitMs": 780.7
+      },
+      {
+        "name": "shadow",
+        "size": [
+          1536,
+          1536
+        ],
+        "calls": 101,
+        "triangles": 350142,
+        "points": 0,
+        "lines": 0,
+        "submitMs": 37.6
+      },
+      {
+        "name": "main",
+        "size": [
+          1580,
+          889
+        ],
+        "calls": 122,
+        "triangles": 331932,
+        "points": 270,
+        "lines": 0,
+        "submitMs": 415.6
+      }
+    ],
+    "submitMs": 1747.8,
+    "position": [
+      0,
+      0,
+      9.3
+    ],
+    "camera": [
+      1,
+      2.6036,
+      13.1072
+    ]
+  },
+  "fixedTicks": 90,
+  "cursor": "gateFight",
+  "timeOrigin": "milliseconds after Arena.enter began",
+  "elapsedMs": 9905.7,
+  "settings": {
+    "sound": true,
+    "volume": 0.66,
+    "motion": false,
+    "cameraWide": false,
+    "difficulty": "standard",
+    "quality": "high",
+    "touch": false
+  },
+  "stage": "gateNight",
+  "internal": [
+    1580,
+    889
+  ],
+  "canvasCss": [
+    1920,
+    1080
+  ],
+  "output": [
+    1920,
+    1080
+  ],
+  "devicePixelRatio": 1,
+  "fresh": true,
+  "camera": [
+    1,
+    2.6036,
+    13.1072
+  ],
+  "target": [
+    0.64,
+    1.54,
+    7.250000000000001
+  ],
+  "fov": 54,
+  "yaw": 0,
+  "pitch": 0.24,
+  "hud": {
+    "hero": "Arun",
+    "objective": "Drive the drowned armor away from the gate.",
+    "hint": "J  Combo   ·   K  Heavy   ·   Q  Time your guard",
+    "controls": "WASDMove\nJKatana\nKHeavy\nShiftDodge\nQGuard\nLBow",
+    "visible": true,
+    "boss": null
+  },
+  "outcome": {
+    "kills": 0,
+    "parries": 0,
+    "hp": 100,
+    "wave": 1,
+    "active": true,
+    "death": false,
+    "complete": false
+  },
+  "events": [],
+  "rawFrames": "gateFight-frames.json",
+  "method": {
+    "clock": "fixed 1/60 s on each app frame",
+    "timing": "performance.now() wall time at tick start and around CPU calls, including any driver waits",
+    "passes": "Camera render counters after each render. Shadow deltas before Three.js resets them.",
+    "caveat": "Main submission includes nested shadow work. No GPU timers. Load and enter excluded."
+  },
+  "lastFrame": {
+    "ms": 7030.8,
+    "passes": [
+      {
+        "name": "reflection",
+        "size": [
+          512,
+          288
+        ],
+        "calls": 140,
+        "triangles": 395598,
+        "points": 0,
+        "lines": 0,
+        "submitMs": 7
+      },
+      {
+        "name": "shadow",
+        "size": [
+          1536,
+          1536
+        ],
+        "calls": 124,
+        "triangles": 399258,
+        "points": 0,
+        "lines": 0,
+        "submitMs": 1.8
+      },
+      {
+        "name": "main",
+        "size": [
+          1580,
+          889
+        ],
+        "calls": 148,
+        "triangles": 381288,
+        "points": 270,
+        "lines": 0,
+        "submitMs": 7.1
+      }
+    ],
+    "loopMs": 15,
+    "arenaTime": 1.5,
+    "position": [
+      0,
+      0,
+      9.3
+    ],
+    "yaw": 0,
+    "speed": 0,
+    "hp": 100,
+    "kills": 0
+  },
+  "measured": {
+    "frames": 90,
+    "frameStartIntervalMs": {
+      "50": 54.6,
+      "95": 80.8
+    },
+    "loopMs": {
+      "50": 8.2,
+      "95": 20.8
+    },
+    "passes": {
+      "main": {
+        "count": 90,
+        "size": [
+          1580,
+          889
+        ],
+        "calls": {
+          "50": 148,
+          "95": 169
+        },
+        "triangles": {
+          "50": 381288,
+          "95": 381708
+        },
+        "points": {
+          "50": 270,
+          "95": 270
+        },
+        "lines": {
+          "50": 0,
+          "95": 0
+        },
+        "submitMs": {
+          "50": 6.6,
+          "95": 10.6
+        }
+      },
+      "reflection": {
+        "count": 30,
+        "size": [
+          512,
+          288
+        ],
+        "calls": {
+          "50": 140,
+          "95": 161
+        },
+        "triangles": {
+          "50": 395598,
+          "95": 396018
+        },
+        "points": {
+          "50": 0,
+          "95": 0
+        },
+        "lines": {
+          "50": 0,
+          "95": 0
+        },
+        "submitMs": {
+          "50": 6.1,
+          "95": 8.7
+        }
+      },
+      "shadow": {
+        "count": 90,
+        "size": [
+          1536,
+          1536
+        ],
+        "calls": {
+          "50": 124,
+          "95": 124
+        },
+        "triangles": {
+          "50": 399258,
+          "95": 399258
+        },
+        "points": {
+          "50": 0,
+          "95": 0
+        },
+        "lines": {
+          "50": 0,
+          "95": 0
+        },
+        "submitMs": {
+          "50": 1.7,
+          "95": 3
+        }
+      }
+    }
+  },
+  "status": "PASS"
+}

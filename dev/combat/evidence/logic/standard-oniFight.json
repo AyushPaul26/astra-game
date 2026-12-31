@@ -1,0 +1,246 @@
+{
+  "id": "oniFight",
+  "difficulty": "standard",
+  "result": "complete",
+  "ticks": 791,
+  "seconds": 13.1833,
+  "arenaSeconds": 13.1833,
+  "hp": 100,
+  "kills": 0,
+  "shots": 3,
+  "slams": 3,
+  "exposures": 3,
+  "markers": 3,
+  "parries": 0,
+  "inputFormat": "Elapsed ticks before input, key code, down boolean OR pointer, dx, dy",
+  "inputs": [
+    [
+      0,
+      "KeyA",
+      true
+    ],
+    [
+      55,
+      "KeyA",
+      false
+    ],
+    [
+      80,
+      "pointer",
+      8.076589028085577,
+      0
+    ],
+    [
+      152,
+      "Space",
+      true
+    ],
+    [
+      152,
+      "Space",
+      false
+    ],
+    [
+      191,
+      "pointer",
+      0.00044300480724300073,
+      0
+    ],
+    [
+      191,
+      "KeyL",
+      true
+    ],
+    [
+      216,
+      "KeyL",
+      false
+    ],
+    [
+      270,
+      "pointer",
+      40.4467228695011,
+      0
+    ],
+    [
+      398,
+      "Space",
+      true
+    ],
+    [
+      398,
+      "Space",
+      false
+    ],
+    [
+      437,
+      "pointer",
+      0,
+      0
+    ],
+    [
+      437,
+      "KeyL",
+      true
+    ],
+    [
+      462,
+      "KeyL",
+      false
+    ],
+    [
+      516,
+      "pointer",
+      59.51033413104945,
+      0
+    ],
+    [
+      644,
+      "Space",
+      true
+    ],
+    [
+      644,
+      "Space",
+      false
+    ],
+    [
+      683,
+      "pointer",
+      1.850371707708594e-14,
+      0
+    ],
+    [
+      683,
+      "KeyL",
+      true
+    ],
+    [
+      708,
+      "KeyL",
+      false
+    ]
+  ],
+  "events": [
+    [
+      56,
+      0.95,
+      "ready"
+    ],
+    [
+      119,
+      2,
+      "First iron clasp exposed"
+    ],
+    [
+      119,
+      2,
+      "slam"
+    ],
+    [
+      152,
+      2.5333,
+      "jump"
+    ],
+    [
+      189,
+      3.1667,
+      "land"
+    ],
+    [
+      216,
+      3.6,
+      "bow"
+    ],
+    [
+      243,
+      4.0667,
+      "heavy"
+    ],
+    [
+      243,
+      4.0667,
+      "Iron released  ·  Wait for the next slam"
+    ],
+    [
+      302,
+      5.05,
+      "ready"
+    ],
+    [
+      365,
+      6.1,
+      "Second iron clasp exposed"
+    ],
+    [
+      365,
+      6.1,
+      "slam"
+    ],
+    [
+      398,
+      6.6333,
+      "jump"
+    ],
+    [
+      435,
+      7.2667,
+      "land"
+    ],
+    [
+      462,
+      7.7,
+      "bow"
+    ],
+    [
+      500,
+      8.35,
+      "heavy"
+    ],
+    [
+      500,
+      8.35,
+      "Iron released  ·  Wait for the next slam"
+    ],
+    [
+      548,
+      9.15,
+      "ready"
+    ],
+    [
+      611,
+      10.2,
+      "Third iron clasp exposed"
+    ],
+    [
+      611,
+      10.2,
+      "slam"
+    ],
+    [
+      644,
+      10.7333,
+      "jump"
+    ],
+    [
+      681,
+      11.3667,
+      "land"
+    ],
+    [
+      708,
+      11.8,
+      "bow"
+    ],
+    [
+      741,
+      12.3667,
+      "heavy"
+    ],
+    [
+      741,
+      12.3667,
+      "Last clasp released"
+    ]
+  ]
+}

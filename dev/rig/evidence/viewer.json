@@ -1,0 +1,14 @@
+{
+  "status": "A + B / shared mesh / separate skeletons",
+  "freeze": [
+    "A 0.14 s / B 0.47 s",
+    "A 0.14 s / B 0.82 s"
+  ],
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  }
+}

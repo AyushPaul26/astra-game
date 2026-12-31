@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>ASTRA · Campaign observation</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:clamp(14px,4vw,48px);width:min(990px,100%);color:#142c34;background:#f9f4e9;font:16px/1.4 system-ui}
+h1,h2{font:500 clamp(26px,5vw,42px) Georgia;margin:.5em 0}
+h2{font-size:25px}p{max-width:73ch}
+b{font-size:13px;letter-spacing:.09em;text-transform:uppercase}
+section{border-top:1px solid #85795b;padding:10px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px 16px}
+input:not([type=checkbox]),textarea,select,button{font:inherit;padding:.6em;border-radius:.3em;border:1px solid #68644d}
+input:not([type=checkbox]),textarea,select{width:100%;display:block;background:#fff;color:inherit}
+button{color:#fff;background:#0f474a;cursor:pointer;font-weight:600}
+button:disabled{background:#e5dfd1;color:#57544b;cursor:default}
+label{display:block;margin:.3em 0}
+input[type=checkbox]{width:19px;height:19px;vertical-align:middle}
+:focus-visible{outline:3px solid #a0370e;outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:15px 0}
+#clock{font:29px monospace}
+ol{padding-left:2em}li{overflow-wrap:anywhere}li:nth-child(even){background:#ede7d8}
+#notice{min-height:1.6em;color:#72310f}
+@media print{body{padding:0;background:white;font-size:12px}button,#notice{display:none}section{break-inside:avoid;padding-bottom:8px}}
+</style>
+<body>
+<b>ASTRA · Observer only</b>
+<h1>One campaign from Play</h1>
+<p>This blank sheet is for a separate device or a printout. Keep the form out of the player's view. Leave every choice to the player. Do not record names, account details or other identifying information.</p>
+<p>Ask for consent, then offer the player this invitation.</p>
+<blockquote>“Please play at your own pace. Use the game’s menus however you like. I’ll observe quietly. You may stop at any time.”</blockquote>
+<form autocomplete="off" onsubmit="return false">
+<section>
+<h2>Session conditions</h2>
+<label><input type="checkbox" id="consent"> The player consented to anonymous notes before play.</label>
+<div class="grid">
+<label>Build or archive digest<input id="build" placeholder="Enter tested build"></label>
+<label>Starting profile<select id="save"><option>Unknown</option><option>Fresh from Play</option><option>Upgrade or Continue</option><option>Chapter replay</option></select></label>
+<label>Difficulty<select id="difficulty"><option>Unknown</option><option>Story</option><option>Standard</option><option>Changed during play</option></select></label>
+<label>Input device<select id="device"><option>Unknown</option><option>Keyboard and mouse</option><option>Keyboard</option><option>Gamepad</option><option>Touch</option><option>Multiple</option></select></label>
+<label>Graphics<select id="preset"><option>Unknown</option><option>Auto</option><option>Native</option><option>Balanced</option><option>Performance</option><option>Custom</option></select></label>
+<label>Assists and settings<input id="assists" placeholder="Defaults or changes"></label>
+</div>
+</section>
+<section>
+<h2>Observed time and events</h2>
+<p>Start when Play is pressed. Finish when credits appear or the player stops. Elapsed time includes pauses. Mark pauses and resumes separately. Record incidents as they happen, including a repeated failure after a retry.</p>
+<div class="bar">
+<output id="clock">00:00:00</output>
+<button id="start" type="button" disabled>Start clock</button>
+<button id="stop" type="button" disabled>Finish observation</button>
+</div>
+<div class="grid">
+<label>Location<select id="location"><option>Prologue</option><option>Chapter I</option><option>Chapter II</option><option>Chapter III</option><option>Chapter IV</option><option>Chapter V</option><option>Chapter VI</option><option>Ending</option><option>Menus</option></select></label>
+<label>Event<select id="kind"><option>First action</option><option>Chapter entry</option><option>Decision</option><option>Death</option><option>Retry</option><option>Skip</option><option>Confusion</option><option>Camera or motion</option><option>Sequence break</option><option>Blocker</option><option>Pause</option><option>Resume</option><option>Settings change</option><option>Other</option></select></label>
+</div>
+<label>What happened<input id="note" placeholder="Action, outcome, checkpoint or exact words without personal details"></label>
+<button type="button" id="mark" disabled>Log event</button>
+<ol id="events"></ol>
+</section>
+<section>
+<h2>Debrief after stopping</h2>
+<div class="grid">
+<label>Harbor<select id="harbor"><option>Unobserved</option><option>Crews</option><option>Tower</option></select></label>
+<label>Tomoe<select id="tomoe"><option>Unobserved</option><option>Public</option><option>Signed</option></select></label>
+<label>Outcome<select id="ending"><option>Unobserved</option><option>Stopped early</option><option>Blocked</option><option>Shared</option><option>Keeper</option><option>Silence</option></select></label>
+<label>Retries observed<input type="number" min="0" id="retries" placeholder="Unknown"></label>
+<label>Skips observed<input type="number" min="0" id="skips" placeholder="Unknown"></label>
+</div>
+<label>What felt unclear, what was remembered, and what would the player change?
+<textarea rows="4" id="recall"></textarea></label>
+<label>Explain any help, interruptions, save anomalies, unclear hits, discomfort or gaps in observation.
+<textarea rows="3" id="limits"></textarea></label>
+<label><input type="checkbox" id="witness"> I directly witnessed the recorded human play.</label>
+<label><input type="checkbox" id="whole"> I observed the complete run from a fresh Play through credits.</label>
+<label><input type="checkbox" id="independent"> The player received no coaching, outside help, scripted input, injected state or debug transitions.</label>
+<p id="notice" role="status">Unobserved. This form never reads game data. No record has been saved.</p>
+<button type="button" id="export" disabled>Save local observation JSON</button>
+<p>Notes exist only in this tab until exported. A file still needs review before it counts as evidence. Open a new blank form for a new observation.</p>
+</section>
+</form>
+<script>
+const el=id=>document.getElementById(id),events=[];
+let start=null,finish=null;
+const now=()=>Math.floor((performance.now()-start)/1000);
+const fmt=s=>[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,'0')).join(':');
+function enable(){
+  el('start').disabled=start!==null||!el('consent').checked;
+  el('stop').disabled=el('mark').disabled=start===null||finish!==null;
+  el('export').disabled=finish===null||!el('witness').checked||!el('consent').checked||!el('build').value.trim()||el('ending').value==='Unobserved';
+}
+document.addEventListener('input',enable);
+el('start').onclick=()=>{
+ start=performance.now();
+ el('notice').textContent='Timing only. No file saved.';
+ enable();
+};
+setInterval(()=>{if(start!==null&&finish===null)el('clock').textContent=fmt(now());},500);
+el('mark').onclick=()=>{
+ const row={elapsed:now(),chapter:el('location').value,event:el('kind').value,notes:el('note').value};
+ events.push(row);
+ const li=document.createElement('li');
+ li.textContent=[fmt(row.elapsed),row.chapter,row.event,row.notes].filter(Boolean).join(' · ');
+ el('events').append(li);el('note').value='';
+};
+el('stop').onclick=()=>{
+ finish=now();el('clock').textContent=fmt(finish);
+ el('notice').textContent='Complete the build, outcome and observer declaration to enable export.';
+ enable();
+};
+el('export').onclick=()=>{
+ const data={source:'manual observation, requires review',elapsedSeconds:finish,events};
+ for(const id of ['build','save','difficulty','device','preset','assists','harbor','tomoe','ending','retries','skips','recall','limits'])
+   data[id]=el(id).value.trim()||null;
+ for(const id of ['consent','witness','whole','independent'])data[id]=el(id).checked;
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ a.download='astra-observation.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ el('notice').textContent='Local download requested. Check the file before closing this tab.';
+};
+enable();
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>ASTRA · Release coverage</title>
+<style>
+:root{--ink:#182e30;--rust:#983a22;--sand:#faf8f1;--line:#d5d9ce;--teal:#116053}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--sand);font:15px/1.5 system-ui,sans-serif}
+main,header>div{width:min(1520px,94vw);margin:auto}
+header{background:#12292b;color:#fff9e8;border-top:4px solid #bc6243;padding:27px 0}
+header>div{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font:400 clamp(30px,3.5vw,50px)/1.08 Georgia,serif;margin:9px 0}
+small,.tag{font:600 12px/1.5 system-ui;letter-spacing:.1em;text-transform:uppercase}
+small{color:#edbe8b}
+.tag{border:1px solid #eac59b;padding:8px 15px;color:#ffcc99}
+h2{font:400 26px/1.3 Georgia,serif;margin:0 0 9px}
+a{color:var(--teal);text-underline-offset:3px;font-weight:600}
+:focus-visible{outline:3px solid #cf581e;outline-offset:3px}
+nav,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px 25px;justify-content:space-between}
+nav{justify-content:start;padding:15px 0;border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:24px 0;gap:18px}
+.stats>div{border-left:3px solid var(--teal);padding-left:16px}
+.stats strong{display:block;font:400 34px Georgia,serif}
+.stats>div:last-child{border-color:var(--rust)}
+p{max-width:105ch}
+details{margin:18px 0 24px;background:#f5e9db;color:#742f19;padding:12px 17px}
+summary{font-weight:650;cursor:pointer}
+code{word-break:break-all}
+form{display:flex;flex-wrap:wrap;gap:10px;padding:15px 0 18px;align-items:end}
+label{font-weight:600;font-size:13px;flex:auto}
+button,select{font:inherit;border:1px solid #82918b;color:var(--ink);background:white;border-radius:3px;padding:8px;cursor:pointer}
+select{font-size:14px;display:block;margin-top:5px;width:100%;height:39px;font-weight:400}
+button{background:var(--ink);color:white;height:39px;padding:0 18px}
+.roll{overflow:auto;max-height:63vh;margin:9px 0 28px;border:1px solid var(--line);background:#fff}
+table{border-collapse:separate;border-spacing:0;width:100%;white-space:nowrap;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}
+th{font-weight:550;position:sticky;top:0;background:#234347;color:white;z-index:1}
+th,td{padding:10px 13px;border-bottom:1px solid var(--line)}
+tbody tr:nth-child(even){background:#f3f5ef}
+tbody tr:hover{background:#fff0d7}
+td.ok{color:var(--teal);font-weight:700}
+td.pending{color:#6d5241}
+footer{margin-bottom:38px;font-size:13px}
+@media(max-width:800px){.stats{grid-template-columns:1fr 1fr}.stats strong{font-size:27px}header{padding:18px 0}label{min-width:42%}}
+@media(min-width:900px) and (max-height:800px){
+header{padding:13px 0}h1{font-size:35px;margin:4px 0}nav{padding:10px 0}
+.stats{margin:14px 0}.stats strong{font-size:28px}details{margin:12px 0;padding:8px 14px}
+p{margin:6px 0;max-width:120ch}form{padding:8px 0}th,td{padding:8px 11px}
+}
+</style>
+</head>
+<body>
+<header><div><div><small>ASTRA &nbsp; / &nbsp; The Bell of Two Shores &nbsp; / &nbsp; QA 19</small><h1>Release coverage</h1></div><span class="tag">Hold for review</span></div></header>
+<main>
+<nav><a href="matrix.csv">Chapter matrix CSV</a><a href="fixtures.csv">Checkpoint tests CSV</a><a id="primary">Fresh routes</a><a id="continued">Upgrade runs</a><a href="timing.csv">Timing CSV</a><a href="hitches.csv">Hitches CSV</a><a href="minutes.csv">Soak CSV</a><a id="human">Human observation form</a></nav>
+<section class="stats" aria-label="Test totals">
+<div><strong id="fresh"></strong>fresh routes on each difficulty</div>
+<div><strong id="upgrade"></strong>in-place upgrades at Chapter II</div>
+<div><strong id="cross"></strong>additional preset repeats</div>
+<div><strong>0 / 3</strong>endings observed in human play</div>
+</section>
+<details><summary id="gate"></summary><ul id="issues"></ul><a id="audit">Read the asset audit</a></details>
+<section>
+<h2>Chapter coverage</h2>
+<p>Each row represents one chapter on a legal route. Branch and ending identify the entire route, including decisions made later. Shared requires crews and public testimony. Keeper and Silence remain available in all four histories.</p>
+<p>Scripted runs used browser inputs, a stepped clock and selected renders. Seconds count playable ticks and exclude reading time. Upgrades count Chapter II onward. Human completion, physical devices and player confusion remain unobserved.</p>
+<form id="filters" aria-label="Chapter filters"></form>
+<div class="bar"><strong id="count" aria-live="polite"></strong><a href="#fixtures">See checkpoint tests ↓</a></div>
+<div class="roll" tabindex="0" aria-label="Chapter rows"><table><thead></thead><tbody></tbody></table></div>
+</section>
+<section id="fixtures">
+<div class="bar"><h2>Checkpoint and device tests</h2><a href="#filters">Return to filters ↑</a></div>
+<p>These separate tests use isolated profiles, including prepared saves and simulated hardware. They cover a specific interaction, recovery or reload. Chapter filters apply only to the table above.</p>
+<div class="roll" tabindex="0" aria-label="Additional checks"><table><thead></thead><tbody></tbody></table></div>
+</section>
+<footer><b>Archive SHA-256</b> <code id="sha"></code><br>Local evidence links require the project folders. No results are sent online.</footer>
+</main>
+<script>
+'use strict';
+const d=/*DATA*/;
+const el=id=>document.getElementById(id);
+for(const k of ['primary','continued','human','audit'])el(k).href=d[k];
+el('sha').textContent=d.sha;
+el('fresh').textContent=d.verified.runs/2+' / 9';
+el('upgrade').textContent=d.cells.filter(x=>x.set==='In-place upgrade'&&x.chapter==='VI').length+' / 9';
+el('cross').textContent=d.cells.filter(x=>x.set==='Preset repeat'&&x.chapter==='VI').length;
+el('gate').textContent='Production check · '+d.assets+' · '+d.issues.length+' findings';
+for(const x of d.issues){const li=document.createElement('li');li.textContent=x.detail;el('issues').append(li)}
+const labels={scripted:'Scripted',chapter:'Chapter',branch:'Harbor / Tomoe',ending:'Ending',difficulty:'Difficulty',device:'Device',preset:'Preset',save:'Save version',seconds_60Hz:'Seconds',skips:'Skips',retries:'Retries',hp:'End HP',trace:'Evidence',fixture:'Checkpoint',check:'Check',suite:'Suite',result:'Result'};
+const axes=Object.keys(d.axes);
+function table(t,fields){
+  const heading=t.tHead.insertRow();
+  for(const f of fields){let th=document.createElement('th');th.scope='col';th.textContent=labels[f];heading.append(th)}
+  const body=t.tBodies[0];
+  return rows=>{
+    body.replaceChildren();
+    const frag=document.createDocumentFragment();
+    for(const r of rows){
+      const tr=document.createElement('tr');
+      for(const f of fields){
+        const td=tr.insertCell();
+        if(f==='trace'&&r.trace){const a=document.createElement('a');a.textContent='Trace';a.href=r.trace;td.append(a)}
+        else td.textContent=r[f]??'—';
+        if(f==='scripted'||f==='result')td.className=r[f]==='PASS'?'ok':'pending';
+      }
+      frag.append(tr);
+    }
+    body.append(frag);
+    if(!rows.length){const td=body.insertRow().insertCell();td.colSpan=fields.length;td.textContent='No matching rows. Check the branch or show untested combinations.'}
+  };
+}
+const tables=document.querySelectorAll('table');
+const render=table(tables[0],['scripted',...axes,'seconds_60Hz','skips','retries','hp','trace']);
+table(tables[1],['chapter','fixture','branch','suite','check','difficulty','device','preset','save','result','trace'])(d.fixtures);
+const form=el('filters');
+const controls={};
+for(const [key,values] of Object.entries({scripted:['PASS','Not run'],...d.axes})){
+  const label=document.createElement('label');label.textContent=labels[key];
+  const s=controls[key]=document.createElement('select');s.name=key;
+  s.add(new Option('All',''));
+  for(const v of values)s.add(new Option(v,v));
+  if(key==='scripted')s.value='PASS';
+  label.append(s);form.append(label);
+}
+const reset=document.createElement('button');reset.type='button';reset.textContent='Reset';form.append(reset);
+const id=x=>axes.map(k=>x[k]).join('|');
+const played=new Map(d.cells.map(x=>[id(x),x]));
+const all=axes.reduce((prev,k)=>prev.flatMap(r=>d.axes[k].map(v=>({...r,[k]:v}))),[{}])
+ .filter(r=>r.ending!=='Shared'||r.branch==='crews / public').map(r=>played.get(id(r))||{...r,scripted:'Not run'});
+function update(){
+  const possible=all.filter(r=>axes.every(k=>!controls[k].value||controls[k].value===r[k]));
+  const selected=possible.filter(r=>!controls.scripted.value||controls.scripted.value===r.scripted);
+  const n=possible.filter(r=>r.scripted==='PASS').length;
+  el('count').textContent=selected.length+' displayed · '+n+' scripted passes across '+possible.length+' matching combinations';
+  render(selected);
+}
+reset.addEventListener('click',()=>{form.reset();controls.scripted.value='PASS';update()});
+form.addEventListener('submit',e=>e.preventDefault());
+form.addEventListener('change',update);
+update();
+</script>
+</body>
+</html>

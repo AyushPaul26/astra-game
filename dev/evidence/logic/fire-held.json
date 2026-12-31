@@ -1,0 +1,217 @@
+{
+  "settings": {
+    "difficulty": "standard",
+    "motion": false,
+    "quality": "high",
+    "cameraWide": false
+  },
+  "tickHz": 60,
+  "initial": {
+    "tick": 0,
+    "time": 0,
+    "arenaTime": 0,
+    "hp": 100,
+    "focus": 0,
+    "kills": 0,
+    "parries": 0,
+    "shots": 0,
+    "wave": 0,
+    "position": [
+      0,
+      0,
+      9.3
+    ],
+    "smokeOpen": false,
+    "objectivesDone": 0,
+    "remainingOpening": 0
+  },
+  "summary": {
+    "node": "burningPier",
+    "result": "observed",
+    "tick": 95,
+    "time": 1.58333,
+    "arenaTime": 1.58333,
+    "hp": 98.46,
+    "focus": 0,
+    "kills": 0,
+    "parries": 0,
+    "shots": 0,
+    "wave": 1,
+    "position": [
+      -2.75865,
+      0,
+      6.54135
+    ],
+    "smokeOpen": false,
+    "objectivesDone": 0,
+    "remainingOpening": 0,
+    "openingTicks": [],
+    "approach": {
+      "tick": 85,
+      "time": 1.41667,
+      "arenaTime": 1.41667,
+      "hp": 100,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 1,
+      "position": [
+        -2.49663,
+        0,
+        6.80337
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0
+    },
+    "contact": {
+      "tick": 92,
+      "time": 1.53333,
+      "arenaTime": 1.53333,
+      "hp": 98.46,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 1,
+      "position": [
+        -2.71112,
+        0,
+        6.58888
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0
+    },
+    "enemyDistances": [
+      7.67611,
+      5.30514,
+      7.43674
+    ],
+    "insideFire": true,
+    "fireCenter": [
+      -3.8,
+      0,
+      6
+    ],
+    "radius": 1.24,
+    "damage": 1.54
+  },
+  "inputConvention": "[elapsed ticks before input, key code, down/up]. Events are recorded after each tick.",
+  "inputs": [
+    [
+      0,
+      "KeyW",
+      "down"
+    ],
+    [
+      0,
+      "KeyA",
+      "down"
+    ],
+    [
+      0,
+      "KeyQ",
+      "down"
+    ],
+    [
+      92,
+      "KeyW",
+      "up"
+    ],
+    [
+      92,
+      "KeyA",
+      "up"
+    ],
+    [
+      95,
+      "KeyQ",
+      "up"
+    ]
+  ],
+  "events": [
+    {
+      "tick": 32,
+      "time": 0.53333,
+      "arenaTime": 0.53333,
+      "hp": 100,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 1,
+      "position": [
+        -0.87268,
+        0,
+        8.42732
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0,
+      "cues": []
+    },
+    {
+      "tick": 92,
+      "time": 1.53333,
+      "arenaTime": 1.53333,
+      "hp": 98.46,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 1,
+      "position": [
+        -2.71112,
+        0,
+        6.58888
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0,
+      "cues": [
+        "guard"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "name": "Loose the first pulley",
+      "done": false
+    },
+    {
+      "name": "Cut the burning mast",
+      "done": false
+    }
+  ],
+  "enemies": [
+    {
+      "type": "runner",
+      "hp": 35,
+      "position": [
+        -6.47,
+        0,
+        0.02057
+      ]
+    },
+    {
+      "type": "archer",
+      "hp": 40,
+      "position": [
+        -1.76,
+        0,
+        1.37498
+      ]
+    },
+    {
+      "type": "shade",
+      "hp": 48,
+      "position": [
+        0.38082,
+        0,
+        -0.02434
+      ]
+    }
+  ]
+}

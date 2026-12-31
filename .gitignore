@@ -1,0 +1,11 @@
+# Built releases, recordings and scratch output stay on disk, outside history.
+/dist/
+/output/Recordings/
+/output/*.mp4
+/output/*.zip
+/tmp/
+*.zip
+*.mp4
+*.webm
+*.log
+__pycache__/

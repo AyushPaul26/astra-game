@@ -1,0 +1,285 @@
+{
+  "device": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (Intel)",
+    "context": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "webglSoftwareDetectedByGame": false,
+    "three": "128",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+  },
+  "initial": {
+    "passes": [
+      {
+        "name": "reflection",
+        "size": [
+          512,
+          288
+        ],
+        "calls": 116,
+        "triangles": 174608,
+        "points": 0,
+        "lines": 0,
+        "submitMs": 279.9
+      },
+      {
+        "name": "shadow",
+        "size": [
+          1536,
+          1536
+        ],
+        "calls": 110,
+        "triangles": 179010,
+        "points": 0,
+        "lines": 0,
+        "submitMs": 11.4
+      },
+      {
+        "name": "main",
+        "size": [
+          1580,
+          889
+        ],
+        "calls": 137,
+        "triangles": 175520,
+        "points": 420,
+        "lines": 0,
+        "submitMs": 123.4
+      }
+    ],
+    "submitMs": 548.1,
+    "position": [
+      0,
+      0,
+      9.3
+    ],
+    "camera": [
+      1,
+      2.6036,
+      13.1072
+    ]
+  },
+  "fixedTicks": 100,
+  "cursor": "rescueTower",
+  "timeOrigin": "milliseconds after Arena.enter began",
+  "elapsedMs": 5570.6,
+  "settings": {
+    "sound": true,
+    "volume": 0.66,
+    "motion": false,
+    "cameraWide": false,
+    "difficulty": "standard",
+    "quality": "high",
+    "touch": false,
+    "aimAssist": true,
+    "bowTap": "cancel"
+  },
+  "stage": "fire",
+  "internal": [
+    1580,
+    889
+  ],
+  "canvasCss": [
+    1920,
+    1080
+  ],
+  "output": [
+    1920,
+    1080
+  ],
+  "devicePixelRatio": 1,
+  "fresh": true,
+  "camera": [
+    1.926842220453584,
+    2.6036,
+    12.73149737912754
+  ],
+  "target": [
+    0.10044004492722323,
+    1.54,
+    7.154963463019479
+  ],
+  "fov": 54,
+  "yaw": 0.25651661264432357,
+  "pitch": 0.24,
+  "hud": {
+    "hero": "Arun",
+    "objective": "Shoot the water tanks above the signal tower.",
+    "hint": "Hold L  ·  Drag to aim at the gold ring  ·  Release when ready",
+    "controls": "WASDMove\nJKatana\nKHeavy\nShiftDodge\nQGuard\nLBow",
+    "visible": true,
+    "boss": null
+  },
+  "outcome": {
+    "kills": 0,
+    "parries": 0,
+    "hp": 100,
+    "wave": 0,
+    "active": true,
+    "death": false,
+    "complete": false
+  },
+  "events": [
+    {
+      "ms": 3106.5,
+      "frame": 66,
+      "arenaTime": 1.1,
+      "type": "pointer",
+      "dx": -42.752768774053926,
+      "dy": 0
+    },
+    {
+      "ms": 3106.6,
+      "frame": 66,
+      "arenaTime": 1.1,
+      "type": "input",
+      "code": "KeyL",
+      "down": true
+    }
+  ],
+  "lastFrame": {
+    "ms": 4534.8,
+    "passes": [
+      {
+        "name": "shadow",
+        "size": [
+          1536,
+          1536
+        ],
+        "calls": 101,
+        "triangles": 178346,
+        "points": 0,
+        "lines": 0,
+        "submitMs": 1.5
+      },
+      {
+        "name": "main",
+        "size": [
+          1580,
+          889
+        ],
+        "calls": 129,
+        "triangles": 174858,
+        "points": 420,
+        "lines": 0,
+        "submitMs": 3.9
+      }
+    ],
+    "loopMs": 5.1,
+    "arenaTime": 1.667,
+    "position": [
+      0,
+      0,
+      9.3
+    ],
+    "yaw": 0.257,
+    "speed": 0,
+    "hp": 100,
+    "kills": 0
+  },
+  "measured": {
+    "frames": 100,
+    "frameStartIntervalMs": {
+      "50": 38.5,
+      "95": 51.0
+    },
+    "loopMs": {
+      "50": 5.1,
+      "95": 9.4
+    },
+    "passes": {
+      "main": {
+        "count": 100,
+        "size": [
+          1580,
+          889
+        ],
+        "calls": {
+          "50": 123,
+          "95": 130
+        },
+        "triangles": {
+          "50": 174608,
+          "95": 174860
+        },
+        "points": {
+          "50": 420,
+          "95": 420
+        },
+        "lines": {
+          "50": 0,
+          "95": 0
+        },
+        "submitMs": {
+          "50": 3.4,
+          "95": 4.9
+        }
+      },
+      "reflection": {
+        "count": 33,
+        "size": [
+          512,
+          288
+        ],
+        "calls": {
+          "50": 113,
+          "95": 117
+        },
+        "triangles": {
+          "50": 174224,
+          "95": 174324
+        },
+        "points": {
+          "50": 0,
+          "95": 0
+        },
+        "lines": {
+          "50": 0,
+          "95": 0
+        },
+        "submitMs": {
+          "50": 3.3,
+          "95": 5.7
+        }
+      },
+      "shadow": {
+        "count": 100,
+        "size": [
+          1536,
+          1536
+        ],
+        "calls": {
+          "50": 96,
+          "95": 101
+        },
+        "triangles": {
+          "50": 178098,
+          "95": 178346
+        },
+        "points": {
+          "50": 0,
+          "95": 0
+        },
+        "lines": {
+          "50": 0,
+          "95": 0
+        },
+        "submitMs": {
+          "50": 0.8,
+          "95": 1.5
+        }
+      }
+    }
+  },
+  "log": {
+    "error": [],
+    "pageerror": [],
+    "failed": [],
+    "external": [],
+    "warning": []
+  },
+  "aim": {
+    "text": "READY",
+    "classes": "assisted ready",
+    "visible": true
+  }
+}

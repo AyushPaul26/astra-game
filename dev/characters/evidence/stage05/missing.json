@@ -1,0 +1,127 @@
+{
+  "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "resolution": [
+    1580,
+    889
+  ],
+  "quality": "high",
+  "settings": {
+    "sound": false,
+    "volume": 0.66,
+    "motion": false,
+    "cameraWide": false,
+    "difficulty": "standard",
+    "quality": "high",
+    "lookX": 1,
+    "lookY": 1,
+    "aimScale": 1,
+    "lookDeadZone": 1,
+    "characterStudy": "off",
+    "touch": false,
+    "aimAssist": true,
+    "bowTap": "cancel",
+    "greybox": true,
+    "rigTest": true
+  },
+  "originalScripts": [
+    "three.min.js",
+    "vistas.js",
+    "surface-data.js",
+    "surfaces.js",
+    "world.js",
+    "actors.js",
+    "places.js",
+    "story.js",
+    "arena.js",
+    "app.js",
+    "GLTFLoader-r128.js",
+    "SkeletonUtils-r128.js",
+    "rig-check.js",
+    "rig.js"
+  ],
+  "hud": true,
+  "mission": "Drive the drowned armor away from the gate. · GLB unavailable. Original fighters active.",
+  "foes": [
+    [
+      "shade",
+      false,
+      48,
+      "function",
+      "function",
+      true
+    ],
+    [
+      "shade",
+      false,
+      48,
+      "function",
+      "function",
+      true
+    ],
+    [
+      "runner",
+      false,
+      35,
+      "function",
+      "function",
+      true
+    ]
+  ],
+  "frames": 60,
+  "events": [
+    [
+      2,
+      "+KeyW"
+    ],
+    [
+      24,
+      "-KeyW"
+    ],
+    [
+      43,
+      "+KeyF"
+    ],
+    [
+      46,
+      "-KeyF"
+    ]
+  ],
+  "hits": [],
+  "hp": 100,
+  "start": [
+    1,
+    2.1,
+    -5.65
+  ],
+  "pos": [
+    1,
+    2.1,
+    -6.4799
+  ],
+  "samples": 0,
+  "actions": [],
+  "maxTipError": 0,
+  "pool": {
+    "entries": 0,
+    "actors": 0,
+    "refs": 0,
+    "loads": 0,
+    "unloads": 0
+  },
+  "log": {
+    "error": [
+      "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    ],
+    "warning": [
+      "Optional GLB unavailable Cannot load ../assets/models/actor.bundle.js"
+    ],
+    "pageerror": [],
+    "failed": [
+      [
+        "file:///C:/Users/Ayush%20Paul/Desktop/Astra%20Game/tmp/rig-runs/tmp7fzzqpl8/current/assets/models/actor.bundle.js",
+        "net::ERR_FILE_NOT_FOUND"
+      ]
+    ],
+    "external": []
+  }
+}

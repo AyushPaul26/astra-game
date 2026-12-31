@@ -1,0 +1,241 @@
+{
+  "states": [
+    [
+      1,
+      "start"
+    ],
+    [
+      11,
+      "run"
+    ],
+    [
+      41,
+      "stopL"
+    ],
+    [
+      56,
+      "ready"
+    ],
+    [
+      131,
+      "light1"
+    ],
+    [
+      158,
+      "light2"
+    ],
+    [
+      185,
+      "light3"
+    ],
+    [
+      215,
+      "ready"
+    ]
+  ],
+  "surfaces": [],
+  "hits": [
+    {
+      "tick": 144,
+      "strike": 1,
+      "clip": "light1",
+      "time": 0.23333333,
+      "target": 1,
+      "before": 48,
+      "after": 26
+    },
+    {
+      "tick": 169,
+      "strike": 2,
+      "clip": "light2",
+      "time": 0.2,
+      "target": 1,
+      "before": 26,
+      "after": 4
+    },
+    {
+      "tick": 193,
+      "strike": 3,
+      "clip": "light3",
+      "time": 0.15,
+      "target": 1,
+      "before": 4,
+      "after": 0
+    }
+  ],
+  "shots": [],
+  "hpLoss": [],
+  "cues": [
+    [
+      134,
+      "light1",
+      "buffer"
+    ],
+    [
+      139,
+      "light1",
+      "contact"
+    ],
+    [
+      144,
+      "light1",
+      "impact"
+    ],
+    [
+      150,
+      "light1",
+      "close"
+    ],
+    [
+      157,
+      "light1",
+      "cancel"
+    ],
+    [
+      157,
+      "light1",
+      "recovery"
+    ],
+    [
+      161,
+      "light2",
+      "buffer"
+    ],
+    [
+      166,
+      "light2",
+      "contact"
+    ],
+    [
+      172,
+      "light2",
+      "impact"
+    ],
+    [
+      177,
+      "light2",
+      "close"
+    ],
+    [
+      184,
+      "light2",
+      "cancel"
+    ],
+    [
+      184,
+      "light2",
+      "recovery"
+    ],
+    [
+      188,
+      "light3",
+      "buffer"
+    ],
+    [
+      193,
+      "light3",
+      "contact"
+    ],
+    [
+      200,
+      "light3",
+      "impact"
+    ],
+    [
+      207,
+      "light3",
+      "close"
+    ],
+    [
+      214,
+      "light3",
+      "cancel"
+    ],
+    [
+      214,
+      "light3",
+      "recovery"
+    ]
+  ],
+  "sweeps": 39,
+  "outsideTick": 0,
+  "flatSim": {
+    "intervals": 0,
+    "samples": 0,
+    "drift": 0
+  },
+  "flatDisplay": {
+    "intervals": 0,
+    "samples": 0,
+    "drift": 0
+  },
+  "grip": 2.9802323078910276e-08,
+  "nock": 0,
+  "blade": 0,
+  "drawChecks": 116,
+  "stringChecks": 0,
+  "airLocks": 0,
+  "minPelvis": 0,
+  "wall": [],
+  "steps": [],
+  "frames": 116,
+  "aimGaits": [],
+  "ticks": 232,
+  "pos": [
+    0.00546938,
+    0,
+    3.9420789
+  ],
+  "hp": 100,
+  "parries": 0,
+  "kills": 1,
+  "active": true,
+  "dead": false,
+  "distance": 5.32895182,
+  "time": 3.79666667,
+  "motion": true,
+  "rig": true,
+  "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "internal": [
+    1280,
+    720
+  ],
+  "detail": "reduced",
+  "fps": 30,
+  "stage": "gateFight",
+  "options": {
+    "sound": false,
+    "volume": 0.66,
+    "motion": false,
+    "cameraWide": false,
+    "difficulty": "standard",
+    "quality": "high",
+    "lookX": 1,
+    "lookY": 1,
+    "aimScale": 1,
+    "lookDeadZone": 1,
+    "characterStudy": "reduced",
+    "authoredMotion": true,
+    "touch": false,
+    "aimAssist": true,
+    "bowTap": "cancel",
+    "greybox": false
+  },
+  "mission": "Drive the drowned armor away from the gate.",
+  "unloaded": {
+    "entries": 0,
+    "actors": 0,
+    "refs": 0,
+    "loads": 2,
+    "unloads": 2
+  },
+  "name": "combo",
+  "authored": true,
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  }
+}

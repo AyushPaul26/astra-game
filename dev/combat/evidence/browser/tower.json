@@ -1,0 +1,462 @@
+{
+  "device": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (Intel)",
+    "context": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "webglSoftwareDetectedByGame": false,
+    "three": "128",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+  },
+  "initial": {
+    "passes": [
+      {
+        "name": "reflection",
+        "size": [
+          512,
+          288
+        ],
+        "calls": 116,
+        "triangles": 174608,
+        "points": 0,
+        "lines": 0,
+        "submitMs": 377.3
+      },
+      {
+        "name": "shadow",
+        "size": [
+          1536,
+          1536
+        ],
+        "calls": 110,
+        "triangles": 179010,
+        "points": 0,
+        "lines": 0,
+        "submitMs": 16.3
+      },
+      {
+        "name": "main",
+        "size": [
+          1580,
+          889
+        ],
+        "calls": 137,
+        "triangles": 175520,
+        "points": 420,
+        "lines": 0,
+        "submitMs": 154.7
+      }
+    ],
+    "submitMs": 672.1,
+    "position": [
+      0,
+      0,
+      9.3
+    ],
+    "camera": [
+      1,
+      2.6036,
+      13.1072
+    ]
+  },
+  "fixedTicks": 0,
+  "cursor": "rescueTower",
+  "timeOrigin": "milliseconds after Arena.enter began",
+  "elapsedMs": 5518.7,
+  "settings": {
+    "sound": true,
+    "volume": 0.66,
+    "motion": false,
+    "cameraWide": false,
+    "difficulty": "standard",
+    "quality": "high",
+    "touch": false,
+    "aimAssist": true,
+    "bowTap": "cancel"
+  },
+  "stage": "fire",
+  "internal": [
+    1580,
+    889
+  ],
+  "canvasCss": [
+    1920,
+    1080
+  ],
+  "output": [
+    1920,
+    1080
+  ],
+  "devicePixelRatio": 1,
+  "fresh": true,
+  "camera": [
+    -0.05172893372503418,
+    2.6036,
+    13.235999981463621
+  ],
+  "target": [
+    1.1636128165007116,
+    1.54,
+    7.494977780775164
+  ],
+  "fov": 54,
+  "yaw": -0.26999999999999996,
+  "pitch": 0.24,
+  "hud": {
+    "hero": "Arun",
+    "objective": "Shoot the water tanks above the signal tower.",
+    "hint": "",
+    "controls": "WASDMoveJKatanaKHeavyShiftDodgeQGuardLBow",
+    "visible": false,
+    "boss": null
+  },
+  "outcome": {
+    "kills": 0,
+    "parries": 0,
+    "hp": 100,
+    "wave": 0,
+    "active": false,
+    "death": false,
+    "complete": true
+  },
+  "events": [
+    {
+      "ms": 877.9,
+      "frame": 4,
+      "arenaTime": 0.343,
+      "type": "input",
+      "code": "KeyL",
+      "down": true
+    },
+    {
+      "ms": 1209.4,
+      "frame": 11,
+      "arenaTime": 0.643,
+      "type": "input",
+      "code": "KeyL",
+      "down": false
+    },
+    {
+      "ms": 1294.1,
+      "frame": 11,
+      "arenaTime": 0.643,
+      "type": "input",
+      "code": "KeyL",
+      "down": true
+    },
+    {
+      "ms": 1611.2,
+      "frame": 18,
+      "arenaTime": 0.943,
+      "type": "input",
+      "code": "KeyL",
+      "down": false
+    },
+    {
+      "ms": 1616.3,
+      "frame": 18,
+      "arenaTime": 0.943,
+      "type": "input",
+      "code": "KeyL",
+      "down": true
+    },
+    {
+      "ms": 1683.6,
+      "frame": 19,
+      "arenaTime": 0.993,
+      "type": "pointer",
+      "dx": -6.14288330078125,
+      "dy": 0
+    },
+    {
+      "ms": 1727.5,
+      "frame": 20,
+      "arenaTime": 1.043,
+      "type": "pointer",
+      "dx": -6.142822265625,
+      "dy": 0
+    },
+    {
+      "ms": 1772.1,
+      "frame": 21,
+      "arenaTime": 1.077,
+      "type": "pointer",
+      "dx": -6.14288330078125,
+      "dy": 0
+    },
+    {
+      "ms": 1816.7,
+      "frame": 22,
+      "arenaTime": 1.127,
+      "type": "pointer",
+      "dx": -6.142822265625,
+      "dy": 0
+    },
+    {
+      "ms": 1857.7,
+      "frame": 23,
+      "arenaTime": 1.176,
+      "type": "pointer",
+      "dx": -6.14288330078125,
+      "dy": 0
+    },
+    {
+      "ms": 1905.2,
+      "frame": 24,
+      "arenaTime": 1.21,
+      "type": "pointer",
+      "dx": -6.142822265625,
+      "dy": 0
+    },
+    {
+      "ms": 1953.7,
+      "frame": 25,
+      "arenaTime": 1.26,
+      "type": "pointer",
+      "dx": -6.14288330078125,
+      "dy": 0
+    },
+    {
+      "ms": 2464.2,
+      "frame": 35,
+      "arenaTime": 1.793,
+      "type": "input",
+      "code": "KeyL",
+      "down": false
+    },
+    {
+      "ms": 2465.1,
+      "frame": 35,
+      "arenaTime": 1.793,
+      "type": "cue",
+      "id": "bow"
+    },
+    {
+      "ms": 3288.5,
+      "frame": 40,
+      "arenaTime": 2.195,
+      "type": "cue",
+      "id": "heavy"
+    },
+    {
+      "ms": 3306.1,
+      "frame": 41,
+      "arenaTime": 2.22,
+      "type": "input",
+      "code": "KeyL",
+      "down": true
+    },
+    {
+      "ms": 3379.2,
+      "frame": 42,
+      "arenaTime": 2.27,
+      "type": "pointer",
+      "dx": 12.5714111328125,
+      "dy": 0
+    },
+    {
+      "ms": 3427,
+      "frame": 43,
+      "arenaTime": 2.303,
+      "type": "pointer",
+      "dx": 12.57147216796875,
+      "dy": 0
+    },
+    {
+      "ms": 3479,
+      "frame": 44,
+      "arenaTime": 2.353,
+      "type": "pointer",
+      "dx": 12.5714111328125,
+      "dy": 0
+    },
+    {
+      "ms": 3543.8,
+      "frame": 45,
+      "arenaTime": 2.403,
+      "type": "pointer",
+      "dx": 12.5714111328125,
+      "dy": 0
+    },
+    {
+      "ms": 3607.7,
+      "frame": 46,
+      "arenaTime": 2.47,
+      "type": "pointer",
+      "dx": 12.5714111328125,
+      "dy": 0
+    },
+    {
+      "ms": 3648.6,
+      "frame": 47,
+      "arenaTime": 2.536,
+      "type": "pointer",
+      "dx": 12.57147216796875,
+      "dy": 0
+    },
+    {
+      "ms": 3695.3,
+      "frame": 48,
+      "arenaTime": 2.586,
+      "type": "pointer",
+      "dx": 12.5714111328125,
+      "dy": 0
+    },
+    {
+      "ms": 4188.8,
+      "frame": 58,
+      "arenaTime": 3.086,
+      "type": "input",
+      "code": "KeyL",
+      "down": false
+    },
+    {
+      "ms": 4189.2,
+      "frame": 58,
+      "arenaTime": 3.086,
+      "type": "cue",
+      "id": "bow"
+    },
+    {
+      "ms": 4693.1,
+      "frame": 68,
+      "arenaTime": 3.595,
+      "type": "cue",
+      "id": "heavy"
+    }
+  ],
+  "log": {
+    "error": [],
+    "pageerror": [],
+    "failed": [],
+    "external": [],
+    "warning": []
+  },
+  "checks": {
+    "pause": [
+      "idle",
+      0,
+      0,
+      0
+    ],
+    "blur": [
+      "idle",
+      0,
+      0,
+      0
+    ],
+    "shot1": [
+      "idle",
+      0,
+      1,
+      1
+    ],
+    "shot2": [
+      "idle",
+      0,
+      2,
+      2
+    ]
+  },
+  "measured": {
+    "frames": 83,
+    "frameStartIntervalMs": {
+      "50": 48.6,
+      "95": 83.2
+    },
+    "loopMs": {
+      "50": 3.8,
+      "95": 10.4
+    },
+    "passes": {
+      "main": {
+        "count": 82,
+        "size": [
+          1580,
+          889
+        ],
+        "calls": {
+          "50": 128,
+          "95": 140
+        },
+        "triangles": {
+          "50": 174844,
+          "95": 175002
+        },
+        "points": {
+          "50": 420,
+          "95": 420
+        },
+        "lines": {
+          "50": 0,
+          "95": 0
+        },
+        "submitMs": {
+          "50": 2.3,
+          "95": 4.5
+        }
+      },
+      "reflection": {
+        "count": 27,
+        "size": [
+          512,
+          288
+        ],
+        "calls": {
+          "50": 115,
+          "95": 128
+        },
+        "triangles": {
+          "50": 174288,
+          "95": 174466
+        },
+        "points": {
+          "50": 0,
+          "95": 0
+        },
+        "lines": {
+          "50": 0,
+          "95": 0
+        },
+        "submitMs": {
+          "50": 2,
+          "95": 3.5
+        }
+      },
+      "shadow": {
+        "count": 82,
+        "size": [
+          1536,
+          1536
+        ],
+        "calls": {
+          "50": 98,
+          "95": 101
+        },
+        "triangles": {
+          "50": 178034,
+          "95": 178346
+        },
+        "points": {
+          "50": 0,
+          "95": 0
+        },
+        "lines": {
+          "50": 0,
+          "95": 0
+        },
+        "submitMs": {
+          "50": 0.6,
+          "95": 1.1
+        }
+      }
+    }
+  },
+  "video": {
+    "codec_name": "h264",
+    "width": 1920,
+    "height": 1080,
+    "avg_frame_rate": "25/1",
+    "duration": "6.640000",
+    "nb_frames": "166"
+  }
+}

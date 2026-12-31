@@ -1,0 +1,409 @@
+{
+  "frame": 80,
+  "events": [
+    [
+      1,
+      "+KeyW"
+    ],
+    [
+      39,
+      "-KeyW"
+    ],
+    [
+      45,
+      "+KeyF"
+    ],
+    [
+      47,
+      "-KeyF"
+    ]
+  ],
+  "hits": [],
+  "samples": [
+    {
+      "tick": 4,
+      "weapon": "sword",
+      "shells": [],
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        9.11871316144916
+      ]
+    },
+    {
+      "tick": 8,
+      "weapon": "sword",
+      "shells": [],
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        8.793694858883402
+      ]
+    },
+    {
+      "tick": 12,
+      "weapon": "sword",
+      "shells": [],
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        8.415800705657082
+      ]
+    },
+    {
+      "tick": 16,
+      "weapon": "sword",
+      "shells": [],
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        8.018454614038292
+      ]
+    },
+    {
+      "tick": 20,
+      "weapon": "sword",
+      "shells": [],
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        7.613952554193978
+      ]
+    },
+    {
+      "tick": 24,
+      "weapon": "sword",
+      "shells": [],
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        7.206817960757817
+      ]
+    },
+    {
+      "tick": 28,
+      "weapon": "sword",
+      "shells": [],
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        6.798714912335022
+      ]
+    },
+    {
+      "tick": 32,
+      "weapon": "sword",
+      "shells": [],
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        6.390255589232945
+      ]
+    },
+    {
+      "tick": 36,
+      "weapon": "sword",
+      "shells": [],
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        5.9816652000009505
+      ]
+    },
+    {
+      "tick": 40,
+      "weapon": "sword",
+      "shells": [],
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        5.654628421638852
+      ]
+    },
+    {
+      "tick": 44,
+      "weapon": "sword",
+      "shells": [],
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        5.560874155141647
+      ]
+    },
+    {
+      "tick": 48,
+      "weapon": "sword",
+      "shells": [],
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        5.535354253148578
+      ]
+    },
+    {
+      "tick": 52,
+      "weapon": "sword",
+      "shells": [],
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        5.5282311329050975
+      ]
+    },
+    {
+      "tick": 56,
+      "weapon": "sword",
+      "shells": [],
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        5.526229347548519
+      ]
+    },
+    {
+      "tick": 60,
+      "weapon": "sword",
+      "shells": [],
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        5.52566572432249
+      ]
+    },
+    {
+      "tick": 64,
+      "weapon": "sword",
+      "shells": [],
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        5.525506945788739
+      ]
+    },
+    {
+      "tick": 68,
+      "weapon": "sword",
+      "shells": [],
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        5.525462209507773
+      ]
+    },
+    {
+      "tick": 72,
+      "weapon": "sword",
+      "shells": [],
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        5.525449604406763
+      ]
+    },
+    {
+      "tick": 76,
+      "weapon": "sword",
+      "shells": [],
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        5.5254460526930105
+      ]
+    },
+    {
+      "tick": 80,
+      "weapon": "sword",
+      "shells": [],
+      "hp": 100,
+      "pos": [
+        0,
+        0,
+        5.525445051930469
+      ]
+    }
+  ],
+  "gripError": 0,
+  "shots": 0,
+  "start": [
+    0,
+    0,
+    9.3
+  ],
+  "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "internal": [
+    1280,
+    720
+  ],
+  "geometry": {
+    "arun": {
+      "meshes": 1,
+      "triangles": 17956,
+      "calls": 4,
+      "geometryBytes": 919792,
+      "skeletons": 1,
+      "materials": 4,
+      "slots": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sizes": [
+        [
+          512,
+          128,
+          3001
+        ],
+        [
+          512,
+          128,
+          3000
+        ],
+        [
+          512,
+          512,
+          3001
+        ],
+        [
+          512,
+          512,
+          3000
+        ]
+      ],
+      "textureBytes": 3495256,
+      "visible": true,
+      "shadow": true
+    },
+    "shell": {
+      "meshes": 1,
+      "triangles": 16204,
+      "calls": 4,
+      "geometryBytes": 835296,
+      "skeletons": 1,
+      "materials": 4,
+      "slots": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sizes": [
+        [
+          512,
+          128,
+          3001
+        ],
+        [
+          512,
+          128,
+          3000
+        ],
+        [
+          512,
+          512,
+          3001
+        ],
+        [
+          512,
+          512,
+          3000
+        ]
+      ],
+      "textureBytes": 3495256,
+      "visible": true,
+      "shadow": true
+    },
+    "meshes": [
+      [
+        "shade",
+        false
+      ],
+      [
+        "shade",
+        false
+      ],
+      [
+        "runner",
+        false
+      ]
+    ],
+    "independent": false,
+    "pools": {
+      "entries": 0,
+      "actors": 0,
+      "refs": 0,
+      "loads": 2,
+      "unloads": 1
+    },
+    "memory": {
+      "geometries": 60,
+      "textures": 26,
+      "programs": 35
+    }
+  },
+  "hp": 100,
+  "stats": {
+    "kills": 0,
+    "parries": 0,
+    "retries": 0
+  },
+  "pos": [
+    0,
+    0,
+    5.525445051930469
+  ],
+  "actors": [
+    [
+      "shade",
+      48
+    ],
+    [
+      "shade",
+      48
+    ],
+    [
+      "runner",
+      35
+    ]
+  ],
+  "mission": "Drive the drowned armor away from the gate. · GLB unavailable. Original fighters active.",
+  "unloaded": {
+    "entries": 0,
+    "actors": 0,
+    "refs": 0,
+    "loads": 2,
+    "unloads": 1
+  },
+  "stage": "gateFight",
+  "detail": "medium",
+  "greybox": false,
+  "attack": false,
+  "log": {
+    "error": [],
+    "warning": [
+      "Optional GLB unavailable Unsafe GLB size"
+    ],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  }
+}

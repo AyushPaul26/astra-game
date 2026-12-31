@@ -1,0 +1,45 @@
+{
+  "python": "3.12.10",
+  "os": "Windows-11-10.0.26300-SP0",
+  "failures": [],
+  "id": "1f04c4f953cd955a36754d471241f9b1c0557e976586ccc6c1966cedcf1fad92",
+  "node": "v24.11.1",
+  "logic": {
+    "matched": {
+      "three": true,
+      "scripts": true,
+      "graph": true,
+      "backwardSmoke": true,
+      "duel": true,
+      "escort": true,
+      "fire-held": true,
+      "fire-none": true,
+      "fire-timed": true,
+      "forwardSmoke": true,
+      "gateFight": true,
+      "hallDesk": true,
+      "marketCounter": true,
+      "oniFight": true,
+      "rescueTower": true,
+      "stairs": true,
+      "towerTaps": true
+    },
+    "differences": {}
+  },
+  "inventory": {
+    "rows": 112,
+    "missingPanels": [],
+    "decodedImages": 109
+  },
+  "browser": {
+    "offline": "PASS",
+    "moor": "PASS",
+    "lamp": "PASS",
+    "gateFight": "PASS",
+    "paperGuard": "PASS",
+    "duel": "PASS",
+    "oniFight": "PASS",
+    "walk-turn-stop-fight": "PASS"
+  },
+  "status": "PASS"
+}

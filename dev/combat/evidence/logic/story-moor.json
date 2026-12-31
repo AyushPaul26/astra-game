@@ -1,0 +1,103 @@
+{
+  "id": "moor",
+  "difficulty": "story",
+  "result": "complete",
+  "ticks": 190,
+  "seconds": 3.1667,
+  "arenaSeconds": 3.1667,
+  "hp": 100,
+  "kills": 0,
+  "shots": 0,
+  "slams": 0,
+  "exposures": 0,
+  "markers": 1,
+  "parries": 0,
+  "inputFormat": "Elapsed ticks before input, key code, down boolean OR pointer, dx, dy",
+  "inputs": [
+    [
+      0,
+      "pointer",
+      0,
+      0
+    ],
+    [
+      0,
+      "KeyW",
+      true
+    ],
+    [
+      15,
+      "pointer",
+      0,
+      0
+    ],
+    [
+      30,
+      "pointer",
+      0,
+      0
+    ],
+    [
+      45,
+      "pointer",
+      0,
+      0
+    ],
+    [
+      60,
+      "pointer",
+      0,
+      0
+    ],
+    [
+      75,
+      "pointer",
+      0,
+      0
+    ],
+    [
+      90,
+      "pointer",
+      0,
+      0
+    ],
+    [
+      105,
+      "pointer",
+      0,
+      0
+    ],
+    [
+      116,
+      "KeyW",
+      false
+    ],
+    [
+      128,
+      "KeyJ",
+      true
+    ],
+    [
+      128,
+      "KeyJ",
+      false
+    ]
+  ],
+  "events": [
+    [
+      136,
+      2.2833,
+      "swing"
+    ],
+    [
+      140,
+      2.35,
+      "collect"
+    ],
+    [
+      140,
+      2.35,
+      "Cut the mooring"
+    ]
+  ]
+}

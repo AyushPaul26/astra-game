@@ -1,0 +1,29 @@
+chapter,fixture,branch,difficulty,device,preset,save,suite,check,result,trace
+Prologue,new game,Unspecified,story,scripted keyboard and mouse,auto,fresh,devices,remap,PASS,../../tmp/release/devices-jqf9wqki/devices.json
+VI,stairs,crews / public,standard,scripted keyboard and mouse,balanced,legacy 01 to 02,devices,hit,PASS,../../tmp/release/devices-jqf9wqki/devices.json
+VI,stairs,crews / public,standard,scripted keyboard and mouse,balanced,legacy 01 to 02,devices,reduced,PASS,../../tmp/release/devices-jqf9wqki/devices.json
+VI,oniFight,crews / public,standard,touch emulation,performance,legacy 01 to 02,devices,resonance,PASS,../../tmp/release/devices-jqf9wqki/devices.json
+VI,flame,crews / public,story,scripted keyboard and mouse,native,legacy 01 to 02,devices,captions,PASS,../../tmp/release/devices-jqf9wqki/devices.json
+I,gateFight,Unspecified,story,standard Gamepad API double,auto,legacy 01 to 02,devices,controller,PASS,../../tmp/release/devices-jqf9wqki/devices.json
+VI,lastChoice,tower / signed / Keeper,story,Browser UI,native,Stage 17 v2 to QA v2,endings,Keeper,PASS,../../tmp/release/upgrade-finals/endings.json
+VI,lastChoice,tower / signed / Silence,standard,Browser UI,performance,Stage 17 v2 to QA v2,endings,Silence,PASS,../../tmp/release/upgrade-finals/endings.json
+VI,lastChoice,tower / public / Keeper,story,Browser UI,balanced,Stage 17 v2 to QA v2,endings,Keeper,PASS,../../tmp/release/upgrade-finals/endings.json
+VI,lastChoice,tower / public / Silence,standard,Browser UI,auto,Stage 17 v2 to QA v2,endings,Silence,PASS,../../tmp/release/upgrade-finals/endings.json
+VI,lastChoice,crews / signed / Keeper,story,Browser UI,native,Stage 17 v2 to QA v2,endings,Keeper,PASS,../../tmp/release/upgrade-finals/endings.json
+VI,lastChoice,crews / signed / Silence,standard,Browser UI,performance,Stage 17 v2 to QA v2,endings,Silence,PASS,../../tmp/release/upgrade-finals/endings.json
+VI,lastChoice,crews / public / Shared,story,Browser UI,balanced,Stage 17 v2 to QA v2,endings,Shared,PASS,../../tmp/release/upgrade-finals/endings.json
+VI,lastChoice,crews / public / Keeper,standard,Browser UI,auto,Stage 17 v2 to QA v2,endings,Keeper,PASS,../../tmp/release/upgrade-finals/endings.json
+VI,lastChoice,crews / public / Silence,story,Browser UI,native,Stage 17 v2 to QA v2,endings,Silence,PASS,../../tmp/release/upgrade-finals/endings.json
+VI,lastChoice,crews / public / Shared,standard,Browser UI,balanced,Stage 17 v2 to QA v2,faults,upgrade,PASS,../../tmp/release/faults3/faults.json
+I,gateFight,Unspecified,standard,Browser UI,balanced,Legacy 01 to v2,faults,port,PASS,../../tmp/release/faults3/faults.json
+I,gateFight,Unspecified,standard,Browser UI,balanced,Legacy 01 to v2,faults,dressing,PASS,../../tmp/release/faults3/faults.json
+I,gateFight,Unspecified,standard,Browser UI,balanced,Legacy 01 to v2,faults,material,PASS,../../tmp/release/faults3/faults.json
+I,gateFight,Unspecified,standard,Browser UI,balanced,Legacy 01 to v2,faults,motion,PASS,../../tmp/release/faults3/faults.json
+VI,oniFight,Unspecified,standard,Browser UI,balanced,Legacy 01 to v2,faults,audio,PASS,../../tmp/release/faults3/faults.json
+V,exchange,Unspecified,standard,Browser UI,balanced,Legacy 01 to v2,faults,panel,PASS,../../tmp/release/faults3/faults.json
+II,burningPier,Unspecified,standard,Browser UI,balanced,Legacy 01 to v2,faults,vista,PASS,../../tmp/release/faults3/faults.json
+Prologue,moor,Unspecified,standard,Browser UI,balanced,Legacy 01 to v2,faults,textures,PASS,../../tmp/release/faults3/faults.json
+VI,oniFight,Unspecified,standard,Browser UI,balanced,Legacy 01 to v2,faults,finale,PASS,../../tmp/release/faults3/faults.json
+VI,oniFight,Unspecified,standard,Browser UI,performance,Legacy 01 to v2,recovery,loss + 10 restarts,PASS,../../tmp/release/recovery3/recovery.json
+II,burningPier,Unspecified,standard,Browser UI,native,Legacy 01 to v2,recovery,loss + 10 restarts,PASS,../../tmp/release/recovery3/recovery.json
+I,gateFight,Unspecified,standard,Browser UI,balanced,Legacy 01 to v2,recovery,loss + 10 restarts,PASS,../../tmp/release/recovery3/recovery.json

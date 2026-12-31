@@ -1,0 +1,79 @@
+{
+  "states": [
+    {
+      "id": "arrival",
+      "time": 0.016666666666666666,
+      "pos": [
+        -6.6,
+        0.45,
+        17.55
+      ],
+      "keys": [],
+      "paused": false,
+      "line": "The Lantern StraitSeven years later. The Lantern Strait opens its festival to the public for the first time since the salt war.",
+      "same": true,
+      "panel": false,
+      "cursor": "arrival"
+    },
+    {
+      "id": "lamp",
+      "time": 0.3,
+      "pos": [
+        -6.6,
+        0.45,
+        16.46851396989687
+      ],
+      "keys": [
+        "KeyW"
+      ],
+      "paused": false,
+      "line": "",
+      "same": true,
+      "panel": false,
+      "cursor": "lamp"
+    },
+    {
+      "id": "lamp",
+      "time": 0.31666666666666665,
+      "pos": [
+        -6.6,
+        0.45,
+        16.39869241647006
+      ],
+      "keys": [],
+      "paused": true,
+      "line": "",
+      "same": true,
+      "panel": false,
+      "cursor": "lamp"
+    },
+    {
+      "id": "lamp",
+      "time": 0.44999999999999996,
+      "pos": [
+        -6.6,
+        0.45,
+        15.709582476164424
+      ],
+      "keys": [],
+      "paused": false,
+      "line": "",
+      "same": true,
+      "panel": false,
+      "cursor": "lamp"
+    }
+  ],
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  },
+  "browser": "158.0.8127.18",
+  "renderer": [
+    1280,
+    720,
+    "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  ]
+}

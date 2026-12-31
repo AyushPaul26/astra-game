@@ -1,0 +1,19 @@
+{
+  "candidate": "patch3",
+  "campaign": "campaign-aqvn5gav",
+  "cross": "campaign-cross-o_k2kksb",
+  "continuity": "continuity",
+  "endings": "upgrade-finals",
+  "devices": "devices-jqf9wqki",
+  "faults": "faults3",
+  "recovery": "recovery3",
+  "pacing": "pacing",
+  "gate": "pacing-gate",
+  "solo": "solo",
+  "death": "death",
+  "negative": "negative",
+  "soak": "soak-fixed",
+  "baseline": "soak-bell",
+  "saves": "checks-gx4rpvyl",
+  "deathGate": "death-gate"
+}

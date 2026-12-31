@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASTRA · Arun motion studies</title>
+<style>
+*{box-sizing:border-box}body{background:#0e1922;color:#f3e8d9;margin:0;font:15px system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr auto;min-height:540px;height:100dvh}
+header,footer,.row{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap}header,footer{padding:16px 3vw;background:#121e28;justify-content:space-between}
+h1{font:25px Georgia,serif;margin:0}small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#ebb274}
+main{position:relative;min-height:0;overflow:hidden}canvas{width:100%;height:100%;touch-action:none;display:block;cursor:grab}
+aside{pointer-events:none;position:absolute;top:20px;left:3vw;max-width:260px;background:#0c1923dc;border-left:2px solid #efbd80;padding:16px;line-height:1.7}
+output{font:14px ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:pre-wrap}
+button,select{border:1px solid #5e757e;background:#1d303c;color:inherit;font:inherit;padding:8px;border-radius:4px;cursor:pointer}
+button:hover,select:hover{border-color:#efbd80}input{accent-color:#edb974;vertical-align:middle}
+footer{display:block}footer>.row{justify-content:space-between}#scrub{width:100%;margin:0 0 15px}#events{display:block;margin-top:10px;color:#ffd299}
+#time{color:#fff}#note{position:absolute;bottom:13px;left:3vw;color:#ddedf0;text-shadow:0 1px 4px #000}#feet{color:#78ebca}
+#play{background:#edbe83;color:#182631;font-weight:600;min-width:84px}
+@media(max-width:780px){aside{font-size:12px;max-width:185px;padding:8px}output{font-size:12px}}
+</style>
+<script defer src="../../engine/vendor/three.min.js"></script>
+<script defer src="../../engine/world.js"></script>
+<script defer src="../../engine/actors.js"></script>
+<script defer src="../../assets/animations/arun-study.js"></script>
+<script defer src="../../engine/motion.js"></script>
+<script defer src="viewer.js"></script>
+<header>
+<div><small>ASTRA &nbsp; / &nbsp; Chapter I &nbsp; / &nbsp; Study 07</small><h1>Arun · Motion lab</h1></div>
+<div class="row">
+<label>Clip &nbsp;<select id="clip"></select></label>
+<label>View &nbsp;<select id="view"><option>Quarter</option><option>Back</option><option>Side</option><option>Front</option><option>Above</option></select></label>
+<label><input type="checkbox" id="plants" checked> Feet</label>
+<label><input type="checkbox" id="trails" checked> Blade path</label>
+<label><input type="checkbox" id="rig"> Bones</label>
+</div></header>
+<main><canvas></canvas>
+<aside><small>Contact inspector</small><br><output id="time"></output><br><output id="feet"></output><output id="events"></output></aside>
+<div id="note" role="status">Opening the local rig…</div>
+</main>
+<footer>
+<input type="range" id="scrub" aria-label="Clip time" min="0" max="1" value="0" step=".0001">
+<div class="row"><div class="row"><button id="play">Pause</button><button id="prev">−1 frame</button><button id="next">+1 frame</button>
+<select id="rate" aria-label="Speed"><option value=".125">⅛ speed</option><option value=".25" selected>¼ speed</option><option value=".5">½ speed</option><option value="1">Real time</option></select></div>
+<span>Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Space to pause &nbsp; · &nbsp; ← → to step</span></div>
+</footer>
+</html>

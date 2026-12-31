@@ -1,0 +1,397 @@
+{
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  },
+  "views": {
+    "front0": {
+      "view": "Front",
+      "lighting": "Neutral",
+      "action": "idle",
+      "t": 0.22,
+      "actors": [
+        {
+          "name": "Arun",
+          "props": [
+            "Cloak",
+            "Ferry"
+          ],
+          "action": "idle"
+        },
+        {
+          "name": "shade",
+          "props": [
+            "Crest",
+            "Ropes"
+          ],
+          "action": "idle"
+        }
+      ]
+    },
+    "back0": {
+      "view": "Back",
+      "lighting": "Sunset",
+      "action": "idle",
+      "t": 0.22,
+      "actors": [
+        {
+          "name": "Arun",
+          "props": [
+            "Cloak",
+            "Ferry"
+          ],
+          "action": "idle"
+        },
+        {
+          "name": "shade",
+          "props": [
+            "Crest",
+            "Ropes"
+          ],
+          "action": "idle"
+        }
+      ]
+    },
+    "side0": {
+      "view": "Side",
+      "lighting": "Neutral",
+      "action": "idle",
+      "t": 0.22,
+      "actors": [
+        {
+          "name": "Arun",
+          "props": [
+            "Cloak",
+            "Ferry"
+          ],
+          "action": "idle"
+        },
+        {
+          "name": "shade",
+          "props": [
+            "Crest",
+            "Ropes"
+          ],
+          "action": "idle"
+        }
+      ]
+    },
+    "flex0": {
+      "view": "Side",
+      "lighting": "Neutral",
+      "action": "fold",
+      "t": 1,
+      "actors": [
+        {
+          "name": "Arun",
+          "props": [
+            "Cloak",
+            "Ferry"
+          ],
+          "action": "fold"
+        },
+        {
+          "name": "shade",
+          "props": [
+            "Crest",
+            "Ropes"
+          ],
+          "action": "fold"
+        }
+      ]
+    },
+    "overhead0": {
+      "view": "Front",
+      "lighting": "Neutral",
+      "action": "overhead",
+      "t": 1,
+      "actors": [
+        {
+          "name": "Arun",
+          "props": [
+            "Cloak",
+            "Ferry"
+          ],
+          "action": "overhead"
+        },
+        {
+          "name": "shade",
+          "props": [
+            "Crest",
+            "Ropes"
+          ],
+          "action": "overhead"
+        }
+      ]
+    },
+    "bell0": {
+      "view": "Front",
+      "lighting": "First bell",
+      "action": "stride",
+      "t": 0.6,
+      "actors": [
+        {
+          "name": "Arun",
+          "props": [
+            "Cloak",
+            "Ferry"
+          ],
+          "action": "stride"
+        },
+        {
+          "name": "shade",
+          "props": [
+            "Crest",
+            "Ropes"
+          ],
+          "action": "stride"
+        }
+      ]
+    },
+    "face0": {
+      "view": "Arun",
+      "lighting": "Neutral",
+      "action": "idle",
+      "t": 0.17,
+      "actors": [
+        {
+          "name": "Arun",
+          "props": [
+            "Cloak",
+            "Ferry"
+          ],
+          "action": "idle"
+        },
+        {
+          "name": "shade",
+          "props": [
+            "Crest",
+            "Ropes"
+          ],
+          "action": "idle"
+        }
+      ]
+    },
+    "neck0": {
+      "view": "Shell",
+      "lighting": "First bell",
+      "action": "idle",
+      "t": 0.34,
+      "actors": [
+        {
+          "name": "Arun",
+          "props": [
+            "Cloak",
+            "Ferry"
+          ],
+          "action": "idle"
+        },
+        {
+          "name": "shade",
+          "props": [
+            "Crest",
+            "Ropes"
+          ],
+          "action": "idle"
+        }
+      ]
+    },
+    "front1": {
+      "view": "Front",
+      "lighting": "Neutral",
+      "action": "idle",
+      "t": 0.22,
+      "actors": [
+        {
+          "name": "Arun",
+          "props": [
+            "Cloak",
+            "Ferry"
+          ],
+          "action": "idle"
+        },
+        {
+          "name": "shade",
+          "props": [
+            "Crest",
+            "Ropes"
+          ],
+          "action": "idle"
+        }
+      ]
+    },
+    "back1": {
+      "view": "Back",
+      "lighting": "Sunset",
+      "action": "idle",
+      "t": 0.22,
+      "actors": [
+        {
+          "name": "Arun",
+          "props": [
+            "Cloak",
+            "Ferry"
+          ],
+          "action": "idle"
+        },
+        {
+          "name": "shade",
+          "props": [
+            "Crest",
+            "Ropes"
+          ],
+          "action": "idle"
+        }
+      ]
+    },
+    "side1": {
+      "view": "Side",
+      "lighting": "Neutral",
+      "action": "idle",
+      "t": 0.22,
+      "actors": [
+        {
+          "name": "Arun",
+          "props": [
+            "Cloak",
+            "Ferry"
+          ],
+          "action": "idle"
+        },
+        {
+          "name": "shade",
+          "props": [
+            "Crest",
+            "Ropes"
+          ],
+          "action": "idle"
+        }
+      ]
+    },
+    "flex1": {
+      "view": "Side",
+      "lighting": "Neutral",
+      "action": "fold",
+      "t": 1,
+      "actors": [
+        {
+          "name": "Arun",
+          "props": [
+            "Cloak",
+            "Ferry"
+          ],
+          "action": "fold"
+        },
+        {
+          "name": "shade",
+          "props": [
+            "Crest",
+            "Ropes"
+          ],
+          "action": "fold"
+        }
+      ]
+    },
+    "overhead1": {
+      "view": "Front",
+      "lighting": "Neutral",
+      "action": "overhead",
+      "t": 1,
+      "actors": [
+        {
+          "name": "Arun",
+          "props": [
+            "Cloak",
+            "Ferry"
+          ],
+          "action": "overhead"
+        },
+        {
+          "name": "shade",
+          "props": [
+            "Crest",
+            "Ropes"
+          ],
+          "action": "overhead"
+        }
+      ]
+    },
+    "bell1": {
+      "view": "Front",
+      "lighting": "First bell",
+      "action": "stride",
+      "t": 0.6,
+      "actors": [
+        {
+          "name": "Arun",
+          "props": [
+            "Cloak",
+            "Ferry"
+          ],
+          "action": "stride"
+        },
+        {
+          "name": "shade",
+          "props": [
+            "Crest",
+            "Ropes"
+          ],
+          "action": "stride"
+        }
+      ]
+    },
+    "face1": {
+      "view": "Arun",
+      "lighting": "Neutral",
+      "action": "idle",
+      "t": 0.17,
+      "actors": [
+        {
+          "name": "Arun",
+          "props": [
+            "Cloak",
+            "Ferry"
+          ],
+          "action": "idle"
+        },
+        {
+          "name": "shade",
+          "props": [
+            "Crest",
+            "Ropes"
+          ],
+          "action": "idle"
+        }
+      ]
+    },
+    "neck1": {
+      "view": "Shell",
+      "lighting": "First bell",
+      "action": "idle",
+      "t": 0.34,
+      "actors": [
+        {
+          "name": "Arun",
+          "props": [
+            "Cloak",
+            "Ferry"
+          ],
+          "action": "idle"
+        },
+        {
+          "name": "shade",
+          "props": [
+            "Crest",
+            "Ropes"
+          ],
+          "action": "idle"
+        }
+      ]
+    }
+  },
+  "shadowPixels0": 24523,
+  "shadowPixels1": 24207
+}

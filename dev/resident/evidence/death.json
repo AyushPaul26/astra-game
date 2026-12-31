@@ -1,0 +1,213 @@
+{
+  "before": {
+    "tick": 966,
+    "id": "gateFight",
+    "area": "gateFight",
+    "phase": 15.30000000000034,
+    "wave": 2,
+    "hp": 0,
+    "alive": 3,
+    "knocks": 0,
+    "scraped": null,
+    "lost": true,
+    "lit": true,
+    "opening": null,
+    "safe": true,
+    "shots": 0,
+    "active": false,
+    "dead": true,
+    "pos": [
+      -0.8660557612630775,
+      2.1,
+      -6.060966063854089
+    ],
+    "caption": "\n          \n        ",
+    "hidden": true,
+    "panels": false,
+    "rigs": [
+      [
+        true,
+        true,
+        18,
+        [
+          -1.18,
+          3.6159572381386482,
+          -7.82
+        ],
+        [
+          -0.9087735386243335,
+          2.976617585067601,
+          -7.836602475337739
+        ],
+        [
+          -1.440407186482749,
+          2.976617585067601,
+          -7.742362813253927
+        ]
+      ],
+      [
+        true,
+        true,
+        18,
+        [
+          -1.255237332128308,
+          3.90424675293173,
+          -3.8896045266517483
+        ],
+        [
+          -0.8355373929769001,
+          3.582242420035154,
+          -3.6217723240511455
+        ],
+        [
+          -1.2349805429479677,
+          3.602855109161511,
+          -3.374029465274834
+        ]
+      ],
+      [
+        false,
+        true,
+        18,
+        [
+          3.02,
+          3.81,
+          -12.14
+        ],
+        [
+          2.7977,
+          3.0709,
+          -12.14
+        ],
+        [
+          3.2423,
+          3.0709,
+          -12.14
+        ]
+      ]
+    ],
+    "strokes": 0,
+    "people": [
+      "Festival · Nao",
+      "Festival · tomoe",
+      "Festival · Mira"
+    ],
+    "cast": false,
+    "study": true,
+    "inputs": [],
+    "sounds": [],
+    "samePlayer": true,
+    "sameScene": true,
+    "loads": 1,
+    "enters": 1
+  },
+  "after": {
+    "tick": 1036,
+    "id": "gateFight",
+    "area": "gateFight",
+    "phase": 1.1666666666666674,
+    "wave": 2,
+    "hp": 100,
+    "alive": 0,
+    "knocks": 0,
+    "scraped": null,
+    "lost": true,
+    "lit": true,
+    "opening": null,
+    "safe": true,
+    "shots": 0,
+    "active": true,
+    "dead": false,
+    "pos": [
+      -0.3982765222073132,
+      2.1,
+      -9.365322313692351
+    ],
+    "caption": "\n          At the water[Water splashes. Iron scrapes over stone.]\n        ",
+    "hidden": false,
+    "panels": false,
+    "rigs": [
+      [
+        true,
+        true,
+        18,
+        [
+          -1.18,
+          3.6064951264067977,
+          -7.82
+        ],
+        [
+          -1.4046691635210173,
+          2.9671554733357506,
+          -7.972850261695793
+        ],
+        [
+          -0.9265365771646831,
+          2.9671554733357506,
+          -7.72204220897595
+        ]
+      ],
+      [
+        true,
+        true,
+        18,
+        [
+          -1.3048583707984291,
+          3.892978737728429,
+          -3.870358353708508
+        ],
+        [
+          -0.8648205388948549,
+          3.5923713490138947,
+          -3.6104144704921777
+        ],
+        [
+          -1.2645524800809504,
+          3.580599536263765,
+          -3.3625596002421476
+        ]
+      ],
+      [
+        false,
+        true,
+        18,
+        [
+          3.02,
+          3.81,
+          -12.14
+        ],
+        [
+          2.7977,
+          3.0709,
+          -12.14
+        ],
+        [
+          3.2423,
+          3.0709,
+          -12.14
+        ]
+      ]
+    ],
+    "strokes": 0,
+    "people": [
+      "Festival · Nao",
+      "Festival · tomoe",
+      "Festival · Mira"
+    ],
+    "cast": false,
+    "study": true,
+    "inputs": [],
+    "sounds": [],
+    "samePlayer": true,
+    "sameScene": true,
+    "loads": 1,
+    "enters": 1
+  },
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  }
+}

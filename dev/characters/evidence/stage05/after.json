@@ -1,0 +1,148 @@
+{
+  "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "resolution": [
+    1580,
+    889
+  ],
+  "quality": "high",
+  "settings": {
+    "sound": false,
+    "volume": 0.66,
+    "motion": false,
+    "cameraWide": false,
+    "difficulty": "standard",
+    "quality": "high",
+    "lookX": 1,
+    "lookY": 1,
+    "aimScale": 1,
+    "lookDeadZone": 1,
+    "characterStudy": "off",
+    "touch": false,
+    "aimAssist": true,
+    "bowTap": "cancel",
+    "greybox": true,
+    "rigTest": true
+  },
+  "originalScripts": [
+    "three.min.js",
+    "vistas.js",
+    "surface-data.js",
+    "surfaces.js",
+    "world.js",
+    "actors.js",
+    "places.js",
+    "story.js",
+    "arena.js",
+    "app.js",
+    "GLTFLoader-r128.js",
+    "SkeletonUtils-r128.js",
+    "rig-check.js",
+    "rig.js",
+    "actor.bundle.js"
+  ],
+  "hud": true,
+  "mission": "Drive the drowned armor away from the gate. · GLB test proxy",
+  "foes": [
+    [
+      "shade",
+      true,
+      4,
+      "function",
+      "function",
+      true
+    ],
+    [
+      "shade",
+      true,
+      48,
+      "function",
+      "function",
+      true
+    ],
+    [
+      "runner",
+      false,
+      0,
+      "function",
+      "function",
+      true
+    ]
+  ],
+  "frames": 240,
+  "events": [
+    [
+      2,
+      "+KeyW"
+    ],
+    [
+      24,
+      "-KeyW"
+    ],
+    [
+      43,
+      "+KeyF"
+    ],
+    [
+      46,
+      "-KeyF"
+    ],
+    [
+      184,
+      "+KeyJ"
+    ],
+    [
+      190,
+      "-KeyJ"
+    ],
+    [
+      210,
+      "+KeyJ"
+    ],
+    [
+      216,
+      "-KeyJ"
+    ]
+  ],
+  "hits": [
+    [
+      157,
+      "shade",
+      100,
+      87
+    ]
+  ],
+  "hp": 91,
+  "start": [
+    1,
+    2.1,
+    -5.65
+  ],
+  "pos": [
+    1.1058187925318252,
+    2.1,
+    -6.392585414030825
+  ],
+  "samples": 209,
+  "actions": [
+    "idle",
+    "stride",
+    "wind",
+    "strike",
+    "hit"
+  ],
+  "maxTipError": 3.535786906475115e-15,
+  "pool": {
+    "entries": 1,
+    "actors": 2,
+    "refs": 3,
+    "loads": 1,
+    "unloads": 0
+  },
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  }
+}

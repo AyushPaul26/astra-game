@@ -1,0 +1,200 @@
+{
+  "id": "drowned-1",
+  "version": "0.6.0",
+  "profile": "strait-v1",
+  "file": "drowned-1.glb",
+  "format": "glTF 2.0",
+  "proxy": true,
+  "source": "art/source/strait/Strait.blend",
+  "creator": "ASTRA project / original proxy geometry and materials by Codex",
+  "permission": "Original ASTRA study based on supplied panels. May be used, modified and distributed with this project.",
+  "intendedUse": "Chapter I optional development proxy and local review only",
+  "targets": [
+    "shade"
+  ],
+  "units": "metres",
+  "axisConversion": {
+    "up": "+Y",
+    "forward": "-Z",
+    "handedness": "right",
+    "toGame": "identity",
+    "scale": 1,
+    "fromBlender": "x,z,-y"
+  },
+  "root": "RigRoot",
+  "skeleton": {
+    "root": "Hips",
+    "joints": [
+      "Hips",
+      "Chest",
+      "Head",
+      "Pony",
+      "Arm_L",
+      "Elbow_L",
+      "Hand_L",
+      "Arm_R",
+      "Elbow_R",
+      "Hand_R",
+      "Scarf1",
+      "Scarf2",
+      "Cord",
+      "Thigh_L",
+      "Shin_L",
+      "Foot_L",
+      "Thigh_R",
+      "Shin_R",
+      "Foot_R"
+    ]
+  },
+  "sockets": {
+    "weapon": "Weapon_R",
+    "offhand": "Offhand_L"
+  },
+  "actions": [
+    {
+      "id": "fold",
+      "clip": "fold",
+      "loop": false
+    },
+    {
+      "id": "hit",
+      "clip": "hit",
+      "loop": false
+    },
+    {
+      "id": "idle",
+      "clip": "idle",
+      "loop": true
+    },
+    {
+      "id": "overhead",
+      "clip": "overhead",
+      "loop": false
+    },
+    {
+      "id": "stride",
+      "clip": "stride",
+      "loop": true
+    },
+    {
+      "id": "strike",
+      "clip": "strike",
+      "loop": false
+    },
+    {
+      "id": "wind",
+      "clip": "wind",
+      "loop": false
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.5344542860984802,
+      0.0,
+      -0.2770000100135803
+    ],
+    "max": [
+      0.5344811677932739,
+      2.2334883213043213,
+      0.2532450556755066
+    ]
+  },
+  "collision": {
+    "shape": "capsule",
+    "radius": 0.34,
+    "height": 1.9,
+    "origin": "feet"
+  },
+  "materialSlots": [
+    "Drowned_L1_Bronze",
+    "Drowned_L1_Tide",
+    "Drowned_L1_Urushi",
+    "Drowned_L1_Hide",
+    "Drowned_L1_Weave"
+  ],
+  "textures": [
+    {
+      "name": "Drowned_L1_Salt",
+      "slot": "baseColor",
+      "space": "sRGB",
+      "size": [
+        64,
+        64
+      ],
+      "source": "embedded"
+    },
+    {
+      "name": "Drowned_L1_Patina",
+      "slot": "metallicRoughness",
+      "space": "linear",
+      "size": [
+        64,
+        64
+      ],
+      "source": "embedded"
+    }
+  ],
+  "lods": [
+    {
+      "level": 1,
+      "mesh": "SM_Drowned_L1_Body",
+      "triangles": 7058
+    }
+  ],
+  "budget": {
+    "triangles": 13000,
+    "materials": 6,
+    "textureBytes": 180000
+  },
+  "parts": [
+    {
+      "part": "Crest",
+      "triangles": 158,
+      "removable": true
+    },
+    {
+      "part": "Cuirass",
+      "triangles": 1070,
+      "removable": false
+    },
+    {
+      "part": "Grips",
+      "triangles": 672,
+      "removable": false
+    },
+    {
+      "part": "Helmet",
+      "triangles": 960,
+      "removable": false
+    },
+    {
+      "part": "Legs",
+      "triangles": 832,
+      "removable": false
+    },
+    {
+      "part": "Pauldrons",
+      "triangles": 1574,
+      "removable": false
+    },
+    {
+      "part": "Ropes",
+      "triangles": 454,
+      "removable": true
+    },
+    {
+      "part": "Sash",
+      "triangles": 794,
+      "removable": false
+    },
+    {
+      "part": "Sleeves",
+      "triangles": 544,
+      "removable": false
+    }
+  ],
+  "props": {
+    "Crest": "SM_Drowned_L1_Crest",
+    "Ropes": "SM_Drowned_L1_Ropes"
+  }
+}

@@ -1,0 +1,299 @@
+{
+  "device": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (Intel)",
+    "context": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "webglSoftwareDetectedByGame": false,
+    "three": "128",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+  },
+  "initial": {
+    "passes": [
+      {
+        "name": "reflection",
+        "size": [
+          512,
+          288
+        ],
+        "calls": 125,
+        "triangles": 152322,
+        "points": 0,
+        "lines": 0,
+        "submitMs": 284.9
+      },
+      {
+        "name": "shadow",
+        "size": [
+          1536,
+          1536
+        ],
+        "calls": 108,
+        "triangles": 160694,
+        "points": 0,
+        "lines": 0,
+        "submitMs": 15.3
+      },
+      {
+        "name": "main",
+        "size": [
+          1580,
+          889
+        ],
+        "calls": 139,
+        "triangles": 152144,
+        "points": 270,
+        "lines": 0,
+        "submitMs": 167.7
+      }
+    ],
+    "submitMs": 632.9,
+    "position": [
+      0,
+      0,
+      5.5
+    ],
+    "camera": [
+      1,
+      2.6036,
+      9.3072
+    ]
+  },
+  "fixedTicks": 148,
+  "cursor": "oniFight",
+  "timeOrigin": "milliseconds after Arena.enter began",
+  "elapsedMs": 7828.8,
+  "settings": {
+    "sound": true,
+    "volume": 0.66,
+    "motion": false,
+    "cameraWide": false,
+    "difficulty": "standard",
+    "quality": "high",
+    "touch": false,
+    "aimAssist": true,
+    "bowTap": "cancel"
+  },
+  "stage": "bell",
+  "internal": [
+    1580,
+    889
+  ],
+  "canvasCss": [
+    1920,
+    1080
+  ],
+  "output": [
+    1920,
+    1080
+  ],
+  "devicePixelRatio": 1,
+  "fresh": true,
+  "camera": [
+    2.1379739106409827,
+    2.6029310937711108,
+    8.803512019112484
+  ],
+  "target": [
+    -0.034797927339974055,
+    1.54,
+    3.3530011978521315
+  ],
+  "fov": 54,
+  "yaw": 0.31968016398016025,
+  "pitch": 0.24,
+  "hud": {
+    "hero": "Arun",
+    "objective": "Survive Kurogane’s strikes and shoot the three iron clasps.",
+    "hint": "First iron clasp  ·  1.8 s  ·  Aim past Kurogane",
+    "controls": "WASDMove\nJNaginata\nKHeavy\nShiftDodge\nQGuard\nLBow\nRAstra",
+    "visible": true,
+    "boss": "Kurogane"
+  },
+  "outcome": {
+    "kills": 0,
+    "parries": 0,
+    "hp": 100,
+    "wave": 0,
+    "active": true,
+    "death": false,
+    "complete": false
+  },
+  "events": [
+    {
+      "ms": 2937.4,
+      "frame": 56,
+      "arenaTime": 0.95,
+      "type": "cue",
+      "id": "ready"
+    },
+    {
+      "ms": 5347.7,
+      "frame": 114,
+      "arenaTime": 1.9,
+      "type": "pointer",
+      "dx": -53.280027330026705,
+      "dy": 0
+    },
+    {
+      "ms": 5348.4,
+      "frame": 114,
+      "arenaTime": 1.9,
+      "type": "input",
+      "code": "KeyL",
+      "down": true
+    },
+    {
+      "ms": 5606.8,
+      "frame": 119,
+      "arenaTime": 2,
+      "type": "cue",
+      "id": "slam"
+    }
+  ],
+  "lastFrame": {
+    "ms": 6911.2,
+    "passes": [
+      {
+        "name": "shadow",
+        "size": [
+          1536,
+          1536
+        ],
+        "calls": 103,
+        "triangles": 159990,
+        "points": 0,
+        "lines": 0,
+        "submitMs": 1.1
+      },
+      {
+        "name": "main",
+        "size": [
+          1580,
+          889
+        ],
+        "calls": 122,
+        "triangles": 148664,
+        "points": 270,
+        "lines": 0,
+        "submitMs": 3.6
+      }
+    ],
+    "loopMs": 4.8,
+    "arenaTime": 2.467,
+    "position": [
+      0,
+      0,
+      5.5
+    ],
+    "yaw": 0.32,
+    "speed": 0,
+    "hp": 100,
+    "kills": 0
+  },
+  "measured": {
+    "frames": 148,
+    "frameStartIntervalMs": {
+      "50": 40.2,
+      "95": 56.4
+    },
+    "loopMs": {
+      "50": 4.7,
+      "95": 12.3
+    },
+    "passes": {
+      "main": {
+        "count": 148,
+        "size": [
+          1580,
+          889
+        ],
+        "calls": {
+          "50": 116,
+          "95": 138
+        },
+        "triangles": {
+          "50": 150516,
+          "95": 151008
+        },
+        "points": {
+          "50": 270,
+          "95": 270
+        },
+        "lines": {
+          "50": 0,
+          "95": 0
+        },
+        "submitMs": {
+          "50": 2.9,
+          "95": 6.2
+        }
+      },
+      "reflection": {
+        "count": 49,
+        "size": [
+          512,
+          288
+        ],
+        "calls": {
+          "50": 113,
+          "95": 125
+        },
+        "triangles": {
+          "50": 151222,
+          "95": 151362
+        },
+        "points": {
+          "50": 0,
+          "95": 0
+        },
+        "lines": {
+          "50": 0,
+          "95": 0
+        },
+        "submitMs": {
+          "50": 3,
+          "95": 6.3
+        }
+      },
+      "shadow": {
+        "count": 148,
+        "size": [
+          1536,
+          1536
+        ],
+        "calls": {
+          "50": 92,
+          "95": 103
+        },
+        "triangles": {
+          "50": 159206,
+          "95": 159990
+        },
+        "points": {
+          "50": 0,
+          "95": 0
+        },
+        "lines": {
+          "50": 0,
+          "95": 0
+        },
+        "submitMs": {
+          "50": 0.8,
+          "95": 1.9
+        }
+      }
+    }
+  },
+  "log": {
+    "error": [],
+    "pageerror": [],
+    "failed": [],
+    "external": [],
+    "warning": []
+  },
+  "aim": {
+    "text": "READY",
+    "classes": "assisted ready",
+    "visible": true
+  }
+}

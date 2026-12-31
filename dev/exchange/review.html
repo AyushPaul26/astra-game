@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASTRA · Combat at the red gate</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08141b;color:#fff0d1;font:16px/1.52 system-ui,sans-serif}
+main{width:min(1450px,93%);margin:1.6rem auto 4rem}
+header,figcaption,small,th{color:#efbb75;font:600 .77rem/1.5 system-ui;letter-spacing:.14em;text-transform:uppercase}
+header{display:flex;justify-content:space-between;padding-bottom:1rem;border-bottom:1px solid #8a6a49}
+h1,h2{font:400 clamp(2.2rem,4.8vw,4.75rem)/1.02 Georgia,serif;margin:1.3rem 0 .65rem}
+h2{font-size:clamp(1.65rem,3.2vw,2.65rem);margin-top:2.5rem}
+p{color:#c4d3d4;max-width:86ch;margin:.8rem 0 1.2rem}a{color:#ffce8a}
+#player{display:grid;grid-template-columns:minmax(0,1fr) 19rem;gap:1.1rem;align-items:start}
+video,img{width:100%;display:block;aspect-ratio:16/9;background:#020d12}
+button{cursor:pointer;color:inherit;padding:.52rem .8rem;font:inherit;font-size:.91rem;text-align:left;border:1px solid #385059;background:#12252d}
+button:hover,button[aria-pressed=true]{background:#84351e;border-color:#ffbe74}
+b{color:#ffcf8c;display:inline-block;min-width:3.85em}
+nav{display:flex;gap:.3rem;flex-wrap:wrap}
+#cues button{flex:1 0 100%}
+.grid{display:grid;gap:.8rem;grid-template-columns:repeat(3,minmax(0,1fr));margin:1rem 0}
+#pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+figure{margin:0}figcaption{margin-bottom:.5rem}table{width:100%;border-collapse:collapse;max-width:980px}
+td,th{padding:.6rem;text-align:left;border-bottom:1px solid #354951}td{font-variant-numeric:tabular-nums}
+footer{border-top:1px solid #8a6a49;margin-top:2rem;padding-top:1rem}
+@media(max-width:990px){#player,.grid,#pair{grid-template-columns:1fr}#cues button{flex:1 0 14rem}td,th{font-size:.76rem;padding:.32rem}}
+</style>
+<main>
+<header><span>ASTRA · The Bell of Two Shores</span><span>Chapter I &nbsp; / &nbsp; 10</span></header>
+<h1>Combat at the red gate</h1>
+<p>Watch the mixed Standard run from the first landing through Mira’s return. Jump to a moment or slow it down to inspect the contact. The game HUD is visible throughout the fight.</p>
+<section id="player"><video src="Gate.mp4" controls playsinline preload="metadata" poster="mixed-824.png"></video>
+<aside><nav id="cues" aria-label="Video moments"></nav><p><small>Playback speed</small></p><nav id="speed" aria-label="Playback speed"></nav></aside>
+</section>
+<p><small>Shake off &nbsp; · &nbsp; High &nbsp; · &nbsp; 1280 × 720 &nbsp; · &nbsp; 30 fps &nbsp; · &nbsp; Seed 90741</small><br>
+This uncut input replay renders one frame per two simulation ticks. The game’s own effects run on a synchronized offline audio clock. The video does not measure live performance.</p>
+<h2>Read the attack</h2>
+<nav id="moves" aria-label="Select an exchange"></nav>
+<section class="grid" id="triptych"></section>
+<p id="note"></p>
+<p>Open a still for the native frame. The shade and runner use the swapped shoulder with combat advice and warning rings off. The other strips show separate Standard replays.</p>
+<h2>Spacing at the gate</h2>
+<p>Both builds start at the same checkpoint with no player input. The camera and hero match at these four samples. Follow the runner’s approach on the right.</p>
+<nav id="stops" aria-label="Compare the previous version"></nav>
+<section class="grid" id="pair"></section>
+<h2>Six runs through the gate</h2>
+<table><thead><tr><th>Approach</th><th>Profile</th><th>Final HP</th><th>Deflections</th><th>Shots</th><th>Exit</th></tr></thead><tbody></tbody></table>
+<p>Every run ended with five kills, both children safe and one pinned sleeve. Shots include the pin. HP includes healing. Open the linked input tapes to reproduce each run. Both profiles ran in the simulation and the three Standard tapes also ran in the offline browser.</p>
+<p><a href="off457.png">Inspect the T timeline</a> &nbsp; · &nbsp; <a href="verification.json">Test summary</a> &nbsp; · &nbsp; <a href="Gate.mp4">Video</a></p>
+<footer>Temporary character studies. The two-attempt test works. First-time player feedback is still pending.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),v=document.querySelector('video');
+function button(id,label,run,initial=false){
+ const b=document.createElement('button');b.innerHTML=label;
+ b.onclick=()=>{for(const item of $(id).children)item.setAttribute('aria-pressed',item===b);run()};
+ $(id).append(b);if(initial)b.click();
+}
+function view(id,name,items){
+ const root=$(id);root.replaceChildren();
+ for(const [text,url] of items){
+   const f=document.createElement('figure');
+   f.innerHTML='<figcaption>'+text+'</figcaption><a href="'+url+'.png"><img alt="'+name+' · '+text+'" src="'+url+'.png"></a>';
+   root.append(f);
+ }
+}
+const scenes=[[0,'Water approach'],[3.65,'Heavy against the brace'],[4.65,'Rush and open side'],[9.65,'Second wave'],[13.1,'Interrupt the archer'],[15.1,'Second draw and release'],[17.35,'Pin the sleeve'],[18.6,'Two knocks'],[20.35,'Scrape and answer'],[29.5,'Look at the channel']];
+for(const [t,label] of scenes)button('cues','<b>0:'+String(Math.floor(t)).padStart(2,'0')+'</b>'+label,()=>{v.currentTime=t;v.play()});
+v.ontimeupdate=()=>Array.from($('cues').children).forEach((b,i)=>b.setAttribute('aria-pressed',v.currentTime>=scenes[i][0]&&v.currentTime<(scenes[i+1]?.[0]??Infinity)));
+for(const n of [.25,.5,1])button('speed',n+'×',()=>v.playbackRate=n,n===1);
+for(const [name,prefix,times,detail] of [
+ ['Shade','off',[258,278,310],'The forearm braces across the neck. The blade hits Arun from ahead. The shade steps back after the arc. A fresh guard just before contact allows a riposte.'],
+ ['Runner','off',[340,369,390],'The lowered shoulder marks the lane. The rush hits on the right, then the runner turns its side. Move across the lane after it commits.'],
+ ['Riposte','defense-',[270,278,304],'Q at tick 270 deflects the arc at 278. J at 282 lands the riposte at 292. At 304 the return cut is recovering.'],
+ ['Third cut','aggressive-',[320,325,345],'The third light has a longer lead-in. The blade crosses the target at 325. Its follow-through leaves a longer opening than the first two cuts.'],
+ ['Heavy','mixed-',[254,264,278],'K at 237 breaks a frontal brace at 264. The active interval closes at 277. A late heavy can leave Arun exposed.'],
+ ['Archer','mixed-',[824,838,852],'The bow is drawing. Arun releases at 831. The arrow reaches the archer at 838 and cancels this shot. The archer recovers before its next draw.']
+])button('moves',name,()=>{view('triptych',name,times.map((t,i)=>[['Windup','Contact','Recovery'][i]+' · '+t,prefix+t]));$('note').textContent=detail},name==='Runner');
+for(const t of [210,228,244,260])button('stops','Tick '+t,()=>view('pair','Tick '+t,[['09 · Original formation','before-'+t],['10 · Open flank','idle-'+t]]),t===260);
+for(const [approach,difficulty,hp,parries,shots] of __ROWS__){
+ const r=document.createElement('tr');r.innerHTML='<td><a href="'+approach+'-'+difficulty+'.json">'+approach+'</a></td>';
+ for(const s of [difficulty,hp,parries,shots,'debt']){const cell=document.createElement('td');cell.textContent=s;r.append(cell)}
+ document.querySelector('tbody').append(r);
+}
+</script></html>

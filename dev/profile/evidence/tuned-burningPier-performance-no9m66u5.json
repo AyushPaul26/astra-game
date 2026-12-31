@@ -1,0 +1,4816 @@
+{
+ "build": "8c6c72c70819a9355b95731b4edf495cbfc6aca383719bb68d820c452f2b6c82",
+ "runtime": {
+  "boot": 0.5320971012115479,
+  "version": "158.0.8127.18",
+  "os": "Windows-11-10.0.26300-SP0",
+  "args": [
+   "--use-angle=d3d11",
+   "--force_high_performance_gpu",
+   "--force-high-performance-gpu"
+  ],
+  "mode": "full"
+ },
+ "relative": "tmp/profile/tuned-burningPier-performance-no9m66u5",
+ "samples": {
+  "cold": {
+   "full": {
+    "n": 515,
+    "ms": [
+     16.7,
+     18,
+     38.0,
+     356.9
+    ],
+    "over33": 6,
+    "over50": 4,
+    "elapsed": 9.435,
+    "gpu": [
+     3.813,
+     10.339,
+     20.532,
+     371.57
+    ],
+    "validGPU": 515
+   },
+   "first90": {
+    "n": 515,
+    "ms": [
+     16.7,
+     18,
+     38.0,
+     356.9
+    ],
+    "over33": 6,
+    "over50": 4,
+    "elapsed": 9.435,
+    "gpu": [
+     3.813,
+     10.339,
+     20.532,
+     371.57
+    ],
+    "validGPU": 515
+   },
+   "excludingEdges": {
+    "n": 514,
+    "ms": [
+     16.7,
+     18.0,
+     29.5,
+     356.9
+    ],
+    "over33": 5,
+    "over50": 4,
+    "elapsed": 9.386,
+    "gpu": [
+     3.801,
+     10.158,
+     17.044,
+     371.57
+    ],
+    "validGPU": 514
+   },
+   "callbacks": 516,
+   "ticks": 540,
+   "durationToStop": 18679.9,
+   "inputs": 70,
+   "first": 9201.5,
+   "enter": 7908.7,
+   "initialDraw": 7379.8,
+   "retryLoads": [],
+   "passes": {
+    "main": [
+     515,
+     76180,
+     97009446,
+     [
+      5.3,
+      7.9,
+      9.9,
+      299.3
+     ]
+    ],
+    "reflect": [
+     0,
+     0,
+     0,
+     null
+    ],
+    "shadow": [
+     257,
+     27039,
+     49842426,
+     [
+      1.7,
+      2.8,
+      3.7,
+      4.7
+     ]
+    ]
+   },
+   "entryPasses": {
+    "main": [
+     1,
+     172,
+     176448,
+     [
+      7122.2,
+      7122.2,
+      7122.2,
+      7122.2
+     ]
+    ],
+    "reflect": [
+     0,
+     0,
+     0,
+     null
+    ],
+    "shadow": [
+     1,
+     106,
+     178426,
+     [
+      240.5,
+      240.5,
+      240.5,
+      240.5
+     ]
+    ]
+   },
+   "rawRAF": [
+    16.7,
+    16.8,
+    50,
+    7966.3
+   ],
+   "shaderCalls": [
+    38,
+    19
+   ],
+   "glCompileLinkMs": 0.2,
+   "assetEntries": 0,
+   "gpuInvalid": 0,
+   "gpuPending": 0,
+   "finish": {
+    "step": 540,
+    "ms": 18679.899999976158,
+    "w": 1152,
+    "h": 648,
+    "textures": 28,
+    "geos": 59,
+    "programs": 19,
+    "shadow": 512,
+    "hp": 100,
+    "kills": 3,
+    "phase": "burningPier",
+    "skipped": 0.46659999999999846,
+    "quality": "performance",
+    "usedHeap": 35100000
+   },
+   "sub": {
+    "cpu": [
+     8.3,
+     12.7,
+     21.1,
+     310
+    ],
+    "draw": [
+     6.4,
+     10,
+     12.3,
+     299.3
+    ],
+    "sim": [
+     0.9,
+     2.5,
+     7.1,
+     33.7
+    ],
+    "pose": [
+     0.3,
+     0.6,
+     1,
+     2.7
+    ],
+    "input": [
+     0,
+     0,
+     0.2,
+     1.8
+    ],
+    "sound": [
+     0,
+     0.2,
+     0.8,
+     11.4
+    ],
+    "ui": [
+     0.2,
+     0.3,
+     0.6,
+     1.7
+    ],
+    "main": [
+     5.3,
+     7.9,
+     9.9,
+     299.3
+    ],
+    "reflect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "shadow": [
+     0,
+     2.5,
+     3.1,
+     4.7
+    ],
+    "compile": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "upload": [
+     0,
+     0.2,
+     0.3,
+     20.4
+    ],
+    "calls": [
+     204,
+     349,
+     372,
+     384
+    ],
+    "tris": [
+     228504,
+     457586,
+     458008,
+     458054
+    ],
+    "programs": [
+     19,
+     19,
+     19,
+     19
+    ],
+    "textures": [
+     28,
+     28,
+     28,
+     28
+    ],
+    "geos": [
+     59,
+     62,
+     64,
+     65
+    ]
+   },
+   "stalls": [
+    {
+     "at": 49.6,
+     "step": 2,
+     "phase": "burningPier",
+     "edge": "",
+     "ms": 356.9,
+     "cpu": 19.9,
+     "sim": 3,
+     "pose": 0.7,
+     "draw": 15.7,
+     "main": 11.5,
+     "reflect": 0,
+     "shadow": 3.7,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 22.352,
+     "calls": 252
+    },
+    {
+     "at": 651.8,
+     "step": 25,
+     "phase": "burningPier",
+     "edge": "",
+     "ms": 311.3,
+     "cpu": 310,
+     "sim": 7.1,
+     "pose": 0.1,
+     "draw": 299.3,
+     "main": 299.3,
+     "reflect": 0,
+     "shadow": 0,
+     "links": 1,
+     "uploads": 1,
+     "gpu": 371.57,
+     "calls": 112
+    },
+    {
+     "at": 963.1,
+     "step": 26,
+     "phase": "burningPier/1",
+     "edge": "",
+     "ms": 79.1,
+     "cpu": 63.4,
+     "sim": 33.7,
+     "pose": 1,
+     "draw": 26.6,
+     "main": 8.7,
+     "reflect": 0,
+     "shadow": 4.7,
+     "links": 0,
+     "uploads": 4,
+     "gpu": 17.044,
+     "calls": 263
+    },
+    {
+     "at": 4205.4,
+     "step": 226,
+     "phase": "burningPier/1",
+     "edge": "",
+     "ms": 107.6,
+     "cpu": 12.4,
+     "sim": 2.4,
+     "pose": 0.2,
+     "draw": 8.4,
+     "main": 6.2,
+     "reflect": 0,
+     "shadow": 2,
+     "links": 0,
+     "uploads": 2,
+     "gpu": 3.651,
+     "calls": 281
+    }
+   ],
+   "phase": {
+    "burningPier": {
+     "n": 17,
+     "ms": [
+      16.9,
+      356.9,
+      356.9,
+      356.9
+     ],
+     "over33": 3,
+     "over50": 2,
+     "elapsed": 0.963,
+     "gpu": [
+      9.602,
+      371.57,
+      371.57,
+      371.57
+     ],
+     "validGPU": 17
+    },
+    "burningPier/1": {
+     "n": 498,
+     "ms": [
+      16.7,
+      17.9,
+      23.6,
+      107.6
+     ],
+     "over33": 3,
+     "over50": 2,
+     "elapsed": 8.472,
+     "gpu": [
+      3.786,
+      7.746,
+      15.026,
+      121.553
+     ],
+     "validGPU": 498
+    }
+   },
+   "byThird": [
+    [
+     171,
+     [
+      16.7,
+      17.8,
+      29.5,
+      79.1
+     ],
+     [
+      6.4,
+      10.3,
+      11.8,
+      26.6
+     ],
+     [
+      3.69,
+      8.686,
+      15.026,
+      17.044
+     ],
+     [
+      204,
+      349,
+      379,
+      383
+     ]
+    ],
+    [
+     171,
+     [
+      16.6,
+      18.0,
+      38.0,
+      107.6
+     ],
+     [
+      6.3,
+      10,
+      12.3,
+      13.1
+     ],
+     [
+      3.919,
+      9.769,
+      15.399,
+      22.157
+     ],
+     [
+      204,
+      351,
+      372,
+      383
+     ]
+    ],
+    [
+     172,
+     [
+      16.8,
+      18.4,
+      311.3,
+      356.9
+     ],
+     [
+      6.4,
+      9.7,
+      15.7,
+      299.3
+     ],
+     [
+      3.833,
+      11.312,
+      121.553,
+      371.57
+     ],
+     [
+      204,
+      347,
+      374,
+      384
+     ]
+    ]
+   ],
+   "byMirror": [
+    [
+     514,
+     [
+      16.7,
+      18.0,
+      29.5,
+      356.9
+     ],
+     [
+      6.4,
+      10,
+      12.3,
+      299.3
+     ],
+     [
+      3.801,
+      10.158,
+      17.044,
+      371.57
+     ],
+     [
+      204,
+      349,
+      372,
+      384
+     ]
+    ],
+    [
+     0,
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   "byShadow": [
+    [
+     257,
+     [
+      16.6,
+      18.1,
+      29.5,
+      311.3
+     ],
+     [
+      5.5,
+      8.2,
+      10.8,
+      299.3
+     ],
+     [
+      3.684,
+      10.396,
+      22.157,
+      371.57
+     ],
+     [
+      136,
+      223,
+      248,
+      250
+     ]
+    ],
+    [
+     257,
+     [
+      16.7,
+      18.0,
+      79.1,
+      356.9
+     ],
+     [
+      6.9,
+      10.5,
+      13.1,
+      26.6
+     ],
+     [
+      3.908,
+      9.602,
+      17.044,
+      121.553
+     ],
+     [
+      229,
+      357,
+      383,
+      384
+     ]
+    ]
+   ],
+   "waveSamples": [
+    [
+     2757,
+     null
+    ],
+    [
+     3323,
+     null
+    ]
+   ],
+   "resources": [
+    [
+     28,
+     59,
+     19,
+     35100000
+    ]
+   ],
+   "steps": [
+    [
+     1,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     16,
+     "quick orbit",
+     24
+    ],
+    [
+     32,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ]
+   ],
+   "issues": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+   },
+   "sha256": "20889ce21bfda59a0bf74558a7723d0eb64784d24da86bb78f0c5cf47be32daf",
+   "pre": {
+    "time": 1798657238.3738956,
+    "power": [
+     1,
+     1,
+     79
+    ],
+    "plan": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "nvidia": "name, driver_version, memory.total [MiB], memory.used [MiB], pstate, power.draw [W], temperature.gpu, utilization.gpu [%]\nNVIDIA GeForce RTX 3050 A Laptop GPU, 617.71, 4094 MiB, 269 MiB, P0, 8.36 W, 51, 2 %"
+   },
+   "post": {
+    "time": 1798657259.3187141,
+    "power": [
+     1,
+     1,
+     79
+    ],
+    "plan": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "nvidia": "name, driver_version, memory.total [MiB], memory.used [MiB], pstate, power.draw [W], temperature.gpu, utilization.gpu [%]\nNVIDIA GeForce RTX 3050 A Laptop GPU, 617.71, 4094 MiB, 469 MiB, P5, 3.03 W, 49, 0 %"
+   }
+  },
+  "warm1": {
+   "full": {
+    "n": 5372,
+    "ms": [
+     16.7,
+     18.0,
+     18.7,
+     260.3
+    ],
+    "over33": 12,
+    "over50": 12,
+    "elapsed": 91.03,
+    "gpu": [
+     4.08,
+     7.471,
+     10.867,
+     17.178
+    ],
+    "validGPU": 5372
+   },
+   "first90": {
+    "n": 5311,
+    "ms": [
+     16.7,
+     18.0,
+     18.7,
+     260.3
+    ],
+    "over33": 12,
+    "over50": 12,
+    "elapsed": 90.012,
+    "gpu": [
+     4.086,
+     7.476,
+     10.867,
+     17.178
+    ],
+    "validGPU": 5311
+   },
+   "excludingEdges": {
+    "n": 5353,
+    "ms": [
+     16.6,
+     17.9,
+     18.6,
+     24.0
+    ],
+    "over33": 0,
+    "over50": 0,
+    "elapsed": 89.201,
+    "gpu": [
+     4.079,
+     7.455,
+     10.842,
+     17.178
+    ],
+    "validGPU": 5353
+   },
+   "callbacks": 5388,
+   "ticks": 5400,
+   "durationToStop": 91311.4,
+   "inputs": 708,
+   "first": 115,
+   "enter": 65.9,
+   "initialDraw": 61.9,
+   "retryLoads": [
+    99.8,
+    99.8,
+    183.2,
+    100.1,
+    70.4,
+    87,
+    104.8,
+    89.8,
+    190.4
+   ],
+   "passes": {
+    "main": [
+     5372,
+     777155,
+     1009133398,
+     [
+      4.4,
+      6.5,
+      7.5,
+      15.2
+     ]
+    ],
+    "reflect": [
+     0,
+     0,
+     0,
+     null
+    ],
+    "shadow": [
+     2686,
+     281960,
+     520277344,
+     [
+      1.3,
+      2.2,
+      2.7,
+      3.6
+     ]
+    ]
+   },
+   "entryPasses": {
+    "main": [
+     10,
+     1720,
+     1764480,
+     [
+      49.9,
+      133.9,
+      133.9,
+      133.9
+     ]
+    ],
+    "reflect": [
+     0,
+     0,
+     0,
+     null
+    ],
+    "shadow": [
+     5,
+     530,
+     892130,
+     [
+      1.5,
+      2.2,
+      2.2,
+      2.2
+     ]
+    ]
+   },
+   "rawRAF": [
+    16.7,
+    16.8,
+    16.8,
+    133.3
+   ],
+   "shaderCalls": [
+    40,
+    20
+   ],
+   "glCompileLinkMs": 0.3,
+   "assetEntries": 0,
+   "gpuInvalid": 0,
+   "gpuPending": 0,
+   "finish": {
+    "step": 5400,
+    "ms": 91311.39999997616,
+    "w": 1152,
+    "h": 648,
+    "textures": 28,
+    "geos": 62,
+    "programs": 19,
+    "shadow": 512,
+    "hp": 100,
+    "kills": 2,
+    "phase": "burningPier",
+    "skipped": 0,
+    "quality": "performance",
+    "usedHeap": 35100000
+   },
+   "sub": {
+    "cpu": [
+     6.2,
+     10.8,
+     12.3,
+     20.3
+    ],
+    "draw": [
+     5.1,
+     8,
+     9.1,
+     16.6
+    ],
+    "sim": [
+     0.5,
+     2,
+     2.6,
+     6.5
+    ],
+    "pose": [
+     0.2,
+     0.4,
+     0.6,
+     3.5
+    ],
+    "input": [
+     0,
+     0,
+     0.1,
+     0.8
+    ],
+    "sound": [
+     0,
+     0,
+     0.6,
+     1.1
+    ],
+    "ui": [
+     0.1,
+     0.3,
+     0.4,
+     0.9
+    ],
+    "main": [
+     4.4,
+     6.5,
+     7.5,
+     15.2
+    ],
+    "reflect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "shadow": [
+     0,
+     2,
+     2.5,
+     3.6
+    ],
+    "compile": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "upload": [
+     0,
+     0.1,
+     0.2,
+     1.2
+    ],
+    "calls": [
+     200,
+     348,
+     370,
+     384
+    ],
+    "tris": [
+     229864,
+     457566,
+     458006,
+     459414
+    ],
+    "programs": [
+     19,
+     19,
+     19,
+     19
+    ],
+    "textures": [
+     28,
+     28,
+     28,
+     28
+    ],
+    "geos": [
+     59,
+     62,
+     64,
+     65
+    ]
+   },
+   "stalls": [
+    {
+     "at": 9531.7,
+     "step": 577,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 116.5,
+     "cpu": 5.2,
+     "sim": 0.6,
+     "pose": 0.5,
+     "draw": 4,
+     "main": 3.9,
+     "reflect": 0,
+     "shadow": 0,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 4.47,
+     "calls": 80
+    },
+    {
+     "at": 9648.2,
+     "step": 578,
+     "phase": "burningPier",
+     "edge": "entry",
+     "ms": 103.2,
+     "cpu": 6.5,
+     "sim": 0.3,
+     "pose": 0.1,
+     "draw": 5.9,
+     "main": 5.8,
+     "reflect": 0,
+     "shadow": 0,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 3.779,
+     "calls": 159
+    },
+    {
+     "at": 19264.9,
+     "step": 1155,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 117.5,
+     "cpu": 4.7,
+     "sim": 0.5,
+     "pose": 0.2,
+     "draw": 3.9,
+     "main": 3.8,
+     "reflect": 0,
+     "shadow": 0,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 3.754,
+     "calls": 80
+    },
+    {
+     "at": 19382.4,
+     "step": 1156,
+     "phase": "burningPier",
+     "edge": "entry",
+     "ms": 93.7,
+     "cpu": 6.3,
+     "sim": 0.2,
+     "pose": 0,
+     "draw": 5.7,
+     "main": 5.6,
+     "reflect": 0,
+     "shadow": 0,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 3.85,
+     "calls": 159
+    },
+    {
+     "at": 28999.3,
+     "step": 1733,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 198.5,
+     "cpu": 4.8,
+     "sim": 0.6,
+     "pose": 0.5,
+     "draw": 3.8,
+     "main": 3.8,
+     "reflect": 0,
+     "shadow": 0,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 3.414,
+     "calls": 80
+    },
+    {
+     "at": 38814.4,
+     "step": 2311,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 117.2,
+     "cpu": 7.1,
+     "sim": 0.6,
+     "pose": 0.4,
+     "draw": 6.2,
+     "main": 4.5,
+     "reflect": 0,
+     "shadow": 1.6,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 4.555,
+     "calls": 171
+    },
+    {
+     "at": 38931.6,
+     "step": 2312,
+     "phase": "burningPier",
+     "edge": "entry",
+     "ms": 136.4,
+     "cpu": 7.3,
+     "sim": 0.4,
+     "pose": 0.2,
+     "draw": 6.5,
+     "main": 4.9,
+     "reflect": 0,
+     "shadow": 1.4,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 4.663,
+     "calls": 252
+    },
+    {
+     "at": 48580.5,
+     "step": 2889,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 82.6,
+     "cpu": 3.2,
+     "sim": 0.3,
+     "pose": 0.2,
+     "draw": 2.7,
+     "main": 2.0,
+     "reflect": 0,
+     "shadow": 0.6,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 4.351,
+     "calls": 171
+    },
+    {
+     "at": 58280.1,
+     "step": 3467,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 99.0,
+     "cpu": 3,
+     "sim": 0.2,
+     "pose": 0.2,
+     "draw": 2.4,
+     "main": 2.2,
+     "reflect": 0,
+     "shadow": 0,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 4.304,
+     "calls": 80
+    },
+    {
+     "at": 67997.4,
+     "step": 4045,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 260.3,
+     "cpu": 6.3,
+     "sim": 0.5,
+     "pose": 0.3,
+     "draw": 5.4,
+     "main": 3.6,
+     "reflect": 0,
+     "shadow": 1.6,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 4.166,
+     "calls": 171
+    },
+    {
+     "at": 77779.4,
+     "step": 4623,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 173.7,
+     "cpu": 6.5,
+     "sim": 0.4,
+     "pose": 0.2,
+     "draw": 5.7,
+     "main": 4.1,
+     "reflect": 0,
+     "shadow": 1.5,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 7.312,
+     "calls": 171
+    },
+    {
+     "at": 87513.1,
+     "step": 5201,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 216.6,
+     "cpu": 6.6,
+     "sim": 0.8,
+     "pose": 0.5,
+     "draw": 5.4,
+     "main": 3.6,
+     "reflect": 0,
+     "shadow": 1.7,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 4.524,
+     "calls": 171
+    }
+   ],
+   "phase": {
+    "burningPier": {
+     "n": 280,
+     "ms": [
+      16.6,
+      17.9,
+      93.7,
+      136.4
+     ],
+     "over33": 3,
+     "over50": 3,
+     "elapsed": 4.931,
+     "gpu": [
+      4.447,
+      9.527,
+      12.047,
+      12.825
+     ],
+     "validGPU": 280
+    },
+    "burningPier/1": {
+     "n": 5092,
+     "ms": [
+      16.7,
+      18.0,
+      18.7,
+      260.3
+     ],
+     "over33": 9,
+     "over50": 9,
+     "elapsed": 86.099,
+     "gpu": [
+      4.065,
+      7.415,
+      10.575,
+      17.178
+     ],
+     "validGPU": 5092
+    }
+   },
+   "byThird": [
+    [
+     1784,
+     [
+      16.7,
+      18.0,
+      18.6,
+      20.3
+     ],
+     [
+      5,
+      8,
+      9,
+      11
+     ],
+     [
+      4.094,
+      7.563,
+      10.921,
+      14.995
+     ],
+     [
+      200,
+      348,
+      371,
+      384
+     ]
+    ],
+    [
+     1784,
+     [
+      16.6,
+      17.9,
+      18.5,
+      22.7
+     ],
+     [
+      5.1,
+      7.9,
+      9.1,
+      16.6
+     ],
+     [
+      4.08,
+      7.392,
+      10.649,
+      14.475
+     ],
+     [
+      200,
+      349,
+      370,
+      384
+     ]
+    ],
+    [
+     1785,
+     [
+      16.6,
+      18.0,
+      18.6,
+      24.0
+     ],
+     [
+      5,
+      7.9,
+      9.1,
+      10.7
+     ],
+     [
+      4.063,
+      7.476,
+      10.575,
+      17.178
+     ],
+     [
+      200,
+      348,
+      369,
+      384
+     ]
+    ]
+   ],
+   "byMirror": [
+    [
+     5353,
+     [
+      16.6,
+      17.9,
+      18.6,
+      24.0
+     ],
+     [
+      5.1,
+      8,
+      9.1,
+      16.6
+     ],
+     [
+      4.079,
+      7.455,
+      10.842,
+      17.178
+     ],
+     [
+      200,
+      348,
+      370,
+      384
+     ]
+    ],
+    [
+     0,
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   "byShadow": [
+    [
+     2677,
+     [
+      16.7,
+      17.9,
+      18.5,
+      24.0
+     ],
+     [
+      4.5,
+      6.7,
+      7.9,
+      9.7
+     ],
+     [
+      3.942,
+      7.196,
+      9.957,
+      17.175
+     ],
+     [
+      135,
+      223,
+      248,
+      250
+     ]
+    ],
+    [
+     2676,
+     [
+      16.6,
+      17.9,
+      18.6,
+      22.7
+     ],
+     [
+      5.8,
+      8.4,
+      9.5,
+      16.6
+     ],
+     [
+      4.241,
+      7.75,
+      11.381,
+      17.178
+     ],
+     [
+      229,
+      357,
+      382,
+      384
+     ]
+    ]
+   ],
+   "waveSamples": [
+    [
+     2757,
+     [
+      0.4,
+      0.4,
+      0.4,
+      0.4
+     ]
+    ],
+    [
+     3323,
+     [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+     ]
+    ]
+   ],
+   "resources": [
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     62,
+     19,
+     35100000
+    ]
+   ],
+   "steps": [
+    [
+     1,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     16,
+     "quick orbit",
+     24
+    ],
+    [
+     32,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     579,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     594,
+     "quick orbit",
+     24
+    ],
+    [
+     610,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     1157,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     1172,
+     "quick orbit",
+     24
+    ],
+    [
+     1188,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     1735,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     1750,
+     "quick orbit",
+     24
+    ],
+    [
+     1766,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     2313,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     2328,
+     "quick orbit",
+     24
+    ],
+    [
+     2344,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     2891,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     2906,
+     "quick orbit",
+     24
+    ],
+    [
+     2922,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     3469,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     3484,
+     "quick orbit",
+     24
+    ],
+    [
+     3500,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     4047,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     4062,
+     "quick orbit",
+     24
+    ],
+    [
+     4078,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     4625,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     4640,
+     "quick orbit",
+     24
+    ],
+    [
+     4656,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     5203,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     5218,
+     "quick orbit",
+     24
+    ],
+    [
+     5234,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ]
+   ],
+   "issues": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+   },
+   "sha256": "2c4c8423bad59fcf53b69296d62fa15a5e270aed454f4f16e4f8361a0507da8e",
+   "pre": {
+    "time": 1798657259.6669958,
+    "power": [
+     1,
+     1,
+     79
+    ],
+    "plan": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "nvidia": "name, driver_version, memory.total [MiB], memory.used [MiB], pstate, power.draw [W], temperature.gpu, utilization.gpu [%]\nNVIDIA GeForce RTX 3050 A Laptop GPU, 617.71, 4094 MiB, 469 MiB, P5, 3.06 W, 49, 0 %"
+   },
+   "post": {
+    "time": 1798657361.7666988,
+    "power": [
+     1,
+     1,
+     79
+    ],
+    "plan": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "nvidia": "name, driver_version, memory.total [MiB], memory.used [MiB], pstate, power.draw [W], temperature.gpu, utilization.gpu [%]\nNVIDIA GeForce RTX 3050 A Laptop GPU, 617.71, 4094 MiB, 478 MiB, P8, 1.24 W, 50, 7 %"
+   }
+  },
+  "warm2": {
+   "full": {
+    "n": 5371,
+    "ms": [
+     16.7,
+     18.0,
+     18.7,
+     248.9
+    ],
+    "over33": 13,
+    "over50": 13,
+    "elapsed": 91.43,
+    "gpu": [
+     4.051,
+     7.699,
+     11.888,
+     18.696
+    ],
+    "validGPU": 5371
+   },
+   "first90": {
+    "n": 5286,
+    "ms": [
+     16.7,
+     18.0,
+     18.7,
+     248.9
+    ],
+    "over33": 13,
+    "over50": 13,
+    "elapsed": 90.014,
+    "gpu": [
+     4.038,
+     7.7,
+     12.008,
+     18.696
+    ],
+    "validGPU": 5286
+   },
+   "excludingEdges": {
+    "n": 5352,
+    "ms": [
+     16.7,
+     18.0,
+     18.6,
+     33.3
+    ],
+    "over33": 0,
+    "over50": 0,
+    "elapsed": 89.246,
+    "gpu": [
+     4.047,
+     7.694,
+     11.878,
+     18.696
+    ],
+    "validGPU": 5352
+   },
+   "callbacks": 5389,
+   "ticks": 5400,
+   "durationToStop": 91638.6,
+   "inputs": 708,
+   "first": 188.1,
+   "enter": 136.7,
+   "initialDraw": 134.3,
+   "retryLoads": [
+    101.7,
+    220.7,
+    101.1,
+    218.8,
+    103.1,
+    180.6,
+    101.9,
+    105.2,
+    197.3
+   ],
+   "passes": {
+    "main": [
+     5371,
+     776490,
+     1008820818,
+     [
+      4.9,
+      6.7,
+      7.5,
+      9.4
+     ]
+    ],
+    "reflect": [
+     0,
+     0,
+     0,
+     null
+    ],
+    "shadow": [
+     2686,
+     281849,
+     520138680,
+     [
+      1.5,
+      2.3,
+      2.7,
+      3.7
+     ]
+    ]
+   },
+   "entryPasses": {
+    "main": [
+     10,
+     1720,
+     1764480,
+     [
+      54.9,
+      174.2,
+      174.2,
+      174.2
+     ]
+    ],
+    "reflect": [
+     0,
+     0,
+     0,
+     null
+    ],
+    "shadow": [
+     5,
+     530,
+     892130,
+     [
+      2,
+      2.3,
+      2.3,
+      2.3
+     ]
+    ]
+   },
+   "rawRAF": [
+    16.7,
+    16.8,
+    16.8,
+    166.7
+   ],
+   "shaderCalls": [
+    40,
+    20
+   ],
+   "glCompileLinkMs": 0.5,
+   "assetEntries": 0,
+   "gpuInvalid": 0,
+   "gpuPending": 0,
+   "finish": {
+    "step": 5400,
+    "ms": 91638.59999999404,
+    "w": 1152,
+    "h": 648,
+    "textures": 28,
+    "geos": 62,
+    "programs": 19,
+    "shadow": 512,
+    "hp": 100,
+    "kills": 2,
+    "phase": "burningPier",
+    "skipped": 0,
+    "quality": "performance",
+    "usedHeap": 35100000
+   },
+   "sub": {
+    "cpu": [
+     6.9,
+     11.1,
+     12.4,
+     18.7
+    ],
+    "draw": [
+     5.7,
+     8.2,
+     9.2,
+     10.4
+    ],
+    "sim": [
+     0.5,
+     2.1,
+     2.6,
+     8.1
+    ],
+    "pose": [
+     0.2,
+     0.4,
+     0.5,
+     1.6
+    ],
+    "input": [
+     0,
+     0,
+     0.1,
+     0.9
+    ],
+    "sound": [
+     0,
+     0,
+     0.6,
+     1.9
+    ],
+    "ui": [
+     0.1,
+     0.3,
+     0.4,
+     1
+    ],
+    "main": [
+     4.9,
+     6.7,
+     7.5,
+     9.4
+    ],
+    "reflect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "shadow": [
+     0.3,
+     2.1,
+     2.5,
+     3.7
+    ],
+    "compile": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "upload": [
+     0,
+     0.1,
+     0.2,
+     0.5
+    ],
+    "calls": [
+     200,
+     348,
+     371,
+     384
+    ],
+    "tris": [
+     339054,
+     457562,
+     458008,
+     459414
+    ],
+    "programs": [
+     19,
+     19,
+     19,
+     19
+    ],
+    "textures": [
+     28,
+     28,
+     28,
+     28
+    ],
+    "geos": [
+     59,
+     62,
+     64,
+     65
+    ]
+   },
+   "stalls": [
+    {
+     "at": 9617.3,
+     "step": 577,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 117.1,
+     "cpu": 6.2,
+     "sim": 0.4,
+     "pose": 0.3,
+     "draw": 5.3,
+     "main": 3.8,
+     "reflect": 0,
+     "shadow": 1.5,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 4.255,
+     "calls": 171
+    },
+    {
+     "at": 9734.4,
+     "step": 578,
+     "phase": "burningPier",
+     "edge": "entry",
+     "ms": 125.5,
+     "cpu": 8,
+     "sim": 0.2,
+     "pose": 0.1,
+     "draw": 7.4,
+     "main": 5.8,
+     "reflect": 0,
+     "shadow": 1.4,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 8.077,
+     "calls": 252
+    },
+    {
+     "at": 19366.9,
+     "step": 1155,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 248.9,
+     "cpu": 4.6,
+     "sim": 0.3,
+     "pose": 0.2,
+     "draw": 4,
+     "main": 3.9,
+     "reflect": 0,
+     "shadow": 0,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 3.662,
+     "calls": 80
+    },
+    {
+     "at": 29216.6,
+     "step": 1733,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 116.1,
+     "cpu": 4.1,
+     "sim": 0.6,
+     "pose": 0.4,
+     "draw": 3.2,
+     "main": 3,
+     "reflect": 0,
+     "shadow": 0,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 3.059,
+     "calls": 80
+    },
+    {
+     "at": 29332.7,
+     "step": 1734,
+     "phase": "burningPier",
+     "edge": "entry",
+     "ms": 153.6,
+     "cpu": 6.5,
+     "sim": 0.3,
+     "pose": 0.1,
+     "draw": 5.6,
+     "main": 5.4,
+     "reflect": 0,
+     "shadow": 0,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 3.069,
+     "calls": 159
+    },
+    {
+     "at": 38999.2,
+     "step": 2311,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 235.4,
+     "cpu": 7.1,
+     "sim": 0.5,
+     "pose": 0.2,
+     "draw": 6.1,
+     "main": 4.6,
+     "reflect": 0,
+     "shadow": 1.4,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 6.628,
+     "calls": 171
+    },
+    {
+     "at": 48848.8,
+     "step": 2889,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 118.3,
+     "cpu": 4.9,
+     "sim": 0.5,
+     "pose": 0.3,
+     "draw": 4,
+     "main": 4,
+     "reflect": 0,
+     "shadow": 0,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 3.87,
+     "calls": 80
+    },
+    {
+     "at": 48967.1,
+     "step": 2890,
+     "phase": "burningPier",
+     "edge": "entry",
+     "ms": 100.0,
+     "cpu": 7,
+     "sim": 0.3,
+     "pose": 0.1,
+     "draw": 6.3,
+     "main": 6.1,
+     "reflect": 0,
+     "shadow": 0,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 4.951,
+     "calls": 159
+    },
+    {
+     "at": 58582.7,
+     "step": 3467,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 199.2,
+     "cpu": 6.1,
+     "sim": 0.6,
+     "pose": 0.2,
+     "draw": 5.1,
+     "main": 3.8,
+     "reflect": 0,
+     "shadow": 1.3,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 4.515,
+     "calls": 171
+    },
+    {
+     "at": 68398.4,
+     "step": 4045,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 118.2,
+     "cpu": 7,
+     "sim": 0.4,
+     "pose": 0.3,
+     "draw": 5.9,
+     "main": 4.5,
+     "reflect": 0,
+     "shadow": 1.3,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 3.865,
+     "calls": 171
+    },
+    {
+     "at": 68516.6,
+     "step": 4046,
+     "phase": "burningPier",
+     "edge": "entry",
+     "ms": 134.5,
+     "cpu": 7.4,
+     "sim": 0.4,
+     "pose": 0.1,
+     "draw": 6.8,
+     "main": 5.1,
+     "reflect": 0,
+     "shadow": 1.5,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 7.544,
+     "calls": 252
+    },
+    {
+     "at": 78164.3,
+     "step": 4623,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 202.7,
+     "cpu": 7.1,
+     "sim": 0.6,
+     "pose": 0.3,
+     "draw": 6.2,
+     "main": 4.1,
+     "reflect": 0,
+     "shadow": 2,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 4.383,
+     "calls": 171
+    },
+    {
+     "at": 87914.2,
+     "step": 5201,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 215.7,
+     "cpu": 5.6,
+     "sim": 0.9,
+     "pose": 0.2,
+     "draw": 4.3,
+     "main": 4.2,
+     "reflect": 0,
+     "shadow": 0,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 4.09,
+     "calls": 80
+    }
+   ],
+   "phase": {
+    "burningPier": {
+     "n": 284,
+     "ms": [
+      16.7,
+      18.1,
+      125.5,
+      153.6
+     ],
+     "over33": 4,
+     "over50": 4,
+     "elapsed": 5.175,
+     "gpu": [
+      4.35,
+      12.356,
+      14.873,
+      17.587
+     ],
+     "validGPU": 284
+    },
+    "burningPier/1": {
+     "n": 5087,
+     "ms": [
+      16.7,
+      18.0,
+      18.7,
+      248.9
+     ],
+     "over33": 9,
+     "over50": 9,
+     "elapsed": 86.256,
+     "gpu": [
+      4.022,
+      7.6,
+      11.439,
+      18.696
+     ],
+     "validGPU": 5087
+    }
+   },
+   "byThird": [
+    [
+     1784,
+     [
+      16.7,
+      18.0,
+      18.6,
+      32.4
+     ],
+     [
+      5.7,
+      8.2,
+      9.2,
+      10
+     ],
+     [
+      4.053,
+      7.783,
+      12.121,
+      15.812
+     ],
+     [
+      200,
+      348,
+      372,
+      384
+     ]
+    ],
+    [
+     1784,
+     [
+      16.5,
+      17.8,
+      18.4,
+      20.2
+     ],
+     [
+      5.7,
+      8.2,
+      9.4,
+      10.4
+     ],
+     [
+      4.048,
+      7.618,
+      11.145,
+      17.587
+     ],
+     [
+      200,
+      348,
+      372,
+      384
+     ]
+    ],
+    [
+     1784,
+     [
+      16.7,
+      18.1,
+      18.9,
+      33.3
+     ],
+     [
+      5.7,
+      8.2,
+      9.1,
+      10.1
+     ],
+     [
+      4.044,
+      7.652,
+      12.43,
+      18.696
+     ],
+     [
+      200,
+      348,
+      371,
+      384
+     ]
+    ]
+   ],
+   "byMirror": [
+    [
+     5352,
+     [
+      16.7,
+      18.0,
+      18.6,
+      33.3
+     ],
+     [
+      5.7,
+      8.2,
+      9.2,
+      10.4
+     ],
+     [
+      4.047,
+      7.694,
+      11.878,
+      18.696
+     ],
+     [
+      200,
+      348,
+      371,
+      384
+     ]
+    ],
+    [
+     0,
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   "byShadow": [
+    [
+     2676,
+     [
+      16.6,
+      18.0,
+      18.6,
+      33.3
+     ],
+     [
+      5,
+      6.8,
+      7.6,
+      9.5
+     ],
+     [
+      3.911,
+      7.416,
+      11.134,
+      15.121
+     ],
+     [
+      135,
+      223,
+      248,
+      250
+     ]
+    ],
+    [
+     2676,
+     [
+      16.7,
+      18.0,
+      18.6,
+      32.4
+     ],
+     [
+      6.4,
+      8.7,
+      9.7,
+      10.4
+     ],
+     [
+      4.224,
+      7.886,
+      12.504,
+      18.696
+     ],
+     [
+      229,
+      357,
+      383,
+      384
+     ]
+    ]
+   ],
+   "waveSamples": [
+    [
+     2757,
+     [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ]
+    ],
+    [
+     3323,
+     [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+     ]
+    ]
+   ],
+   "resources": [
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     62,
+     19,
+     35100000
+    ]
+   ],
+   "steps": [
+    [
+     1,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     16,
+     "quick orbit",
+     24
+    ],
+    [
+     32,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     579,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     594,
+     "quick orbit",
+     24
+    ],
+    [
+     610,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     1157,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     1172,
+     "quick orbit",
+     24
+    ],
+    [
+     1188,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     1735,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     1750,
+     "quick orbit",
+     24
+    ],
+    [
+     1766,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     2313,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     2328,
+     "quick orbit",
+     24
+    ],
+    [
+     2344,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     2891,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     2906,
+     "quick orbit",
+     24
+    ],
+    [
+     2922,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     3469,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     3484,
+     "quick orbit",
+     24
+    ],
+    [
+     3500,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     4047,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     4062,
+     "quick orbit",
+     24
+    ],
+    [
+     4078,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     4625,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     4640,
+     "quick orbit",
+     24
+    ],
+    [
+     4656,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     5203,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     5218,
+     "quick orbit",
+     24
+    ],
+    [
+     5234,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ]
+   ],
+   "issues": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+   },
+   "sha256": "f24baa184bc0674a7d52e415669c42275206e4864303bba490f23956b9d1c6cb",
+   "pre": {
+    "time": 1798657362.4641936,
+    "power": [
+     1,
+     1,
+     79
+    ],
+    "plan": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "nvidia": "name, driver_version, memory.total [MiB], memory.used [MiB], pstate, power.draw [W], temperature.gpu, utilization.gpu [%]\nNVIDIA GeForce RTX 3050 A Laptop GPU, 617.71, 4094 MiB, 478 MiB, P8, 1.32 W, 50, 21 %"
+   },
+   "post": {
+    "time": 1798657464.7222385,
+    "power": [
+     1,
+     1,
+     79
+    ],
+    "plan": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "nvidia": "name, driver_version, memory.total [MiB], memory.used [MiB], pstate, power.draw [W], temperature.gpu, utilization.gpu [%]\nNVIDIA GeForce RTX 3050 A Laptop GPU, 617.71, 4094 MiB, 481 MiB, P8, 1.22 W, 49, 0 %"
+   }
+  },
+  "warm3": {
+   "full": {
+    "n": 5372,
+    "ms": [
+     16.7,
+     18.2,
+     19.2,
+     271.1
+    ],
+    "over33": 13,
+    "over50": 12,
+    "elapsed": 91.35,
+    "gpu": [
+     4.093,
+     7.607,
+     8.983,
+     15.954
+    ],
+    "validGPU": 5372
+   },
+   "first90": {
+    "n": 5292,
+    "ms": [
+     16.7,
+     18.2,
+     19.3,
+     271.1
+    ],
+    "over33": 13,
+    "over50": 12,
+    "elapsed": 90.016,
+    "gpu": [
+     4.091,
+     7.619,
+     9.053,
+     15.954
+    ],
+    "validGPU": 5292
+   },
+   "excludingEdges": {
+    "n": 5353,
+    "ms": [
+     16.7,
+     18.2,
+     19.1,
+     33.7
+    ],
+    "over33": 1,
+    "over50": 0,
+    "elapsed": 89.209,
+    "gpu": [
+     4.092,
+     7.604,
+     8.947,
+     13.501
+    ],
+    "validGPU": 5353
+   },
+   "callbacks": 5388,
+   "ticks": 5400,
+   "durationToStop": 91562.8,
+   "inputs": 708,
+   "first": 95.2,
+   "enter": 55.8,
+   "initialDraw": 53.4,
+   "retryLoads": [
+    105.4,
+    181,
+    105.9,
+    106,
+    201.4,
+    103.6,
+    192.5,
+    198.2,
+    103.7
+   ],
+   "passes": {
+    "main": [
+     5372,
+     777016,
+     1009047184,
+     [
+      4.8,
+      6.7,
+      7.6,
+      14.4
+     ]
+    ],
+    "reflect": [
+     0,
+     0,
+     0,
+     null
+    ],
+    "shadow": [
+     2688,
+     282146,
+     520632948,
+     [
+      1.4,
+      2.2,
+      2.6,
+      5
+     ]
+    ]
+   },
+   "entryPasses": {
+    "main": [
+     10,
+     1720,
+     1764480,
+     [
+      57.2,
+      148.1,
+      148.1,
+      148.1
+     ]
+    ],
+    "reflect": [
+     0,
+     0,
+     0,
+     null
+    ],
+    "shadow": [
+     3,
+     318,
+     535278,
+     [
+      1.6,
+      1.8,
+      1.8,
+      1.8
+     ]
+    ]
+   },
+   "rawRAF": [
+    16.7,
+    16.8,
+    16.8,
+    150.1
+   ],
+   "shaderCalls": [
+    40,
+    20
+   ],
+   "glCompileLinkMs": 0.3,
+   "assetEntries": 0,
+   "gpuInvalid": 0,
+   "gpuPending": 0,
+   "finish": {
+    "step": 5400,
+    "ms": 91562.79999998212,
+    "w": 1152,
+    "h": 648,
+    "textures": 28,
+    "geos": 62,
+    "programs": 19,
+    "shadow": 512,
+    "hp": 100,
+    "kills": 2,
+    "phase": "burningPier",
+    "skipped": 0.015200000000011635,
+    "quality": "performance",
+    "usedHeap": 35100000
+   },
+   "sub": {
+    "cpu": [
+     6.7,
+     11.2,
+     12.6,
+     17.8
+    ],
+    "draw": [
+     5.6,
+     8.2,
+     9.2,
+     14.8
+    ],
+    "sim": [
+     0.5,
+     2.1,
+     2.8,
+     5.6
+    ],
+    "pose": [
+     0.2,
+     0.4,
+     0.6,
+     1.4
+    ],
+    "input": [
+     0,
+     0,
+     0.1,
+     0.8
+    ],
+    "sound": [
+     0,
+     0,
+     0.6,
+     1.9
+    ],
+    "ui": [
+     0.1,
+     0.3,
+     0.4,
+     1.2
+    ],
+    "main": [
+     4.8,
+     6.7,
+     7.6,
+     14.4
+    ],
+    "reflect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "shadow": [
+     0.3,
+     2,
+     2.4,
+     5
+    ],
+    "compile": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "upload": [
+     0,
+     0.1,
+     0.2,
+     0.7
+    ],
+    "calls": [
+     200,
+     348,
+     371,
+     384
+    ],
+    "tris": [
+     339054,
+     457568,
+     458010,
+     459414
+    ],
+    "programs": [
+     19,
+     19,
+     19,
+     19
+    ],
+    "textures": [
+     28,
+     28,
+     28,
+     28
+    ],
+    "geos": [
+     59,
+     62,
+     64,
+     65
+    ]
+   },
+   "stalls": [
+    {
+     "at": 9520.0,
+     "step": 577,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 118.0,
+     "cpu": 5.1,
+     "sim": 0.4,
+     "pose": 0.1,
+     "draw": 4.5,
+     "main": 3.3,
+     "reflect": 0,
+     "shadow": 1.2,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 4.183,
+     "calls": 171
+    },
+    {
+     "at": 9638.0,
+     "step": 578,
+     "phase": "burningPier",
+     "edge": "entry",
+     "ms": 118.7,
+     "cpu": 8.1,
+     "sim": 0.3,
+     "pose": 0,
+     "draw": 7.6,
+     "main": 5.5,
+     "reflect": 0,
+     "shadow": 2,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 5.877,
+     "calls": 252
+    },
+    {
+     "at": 19287.2,
+     "step": 1155,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 201.0,
+     "cpu": 5.2,
+     "sim": 0.6,
+     "pose": 0.3,
+     "draw": 4.2,
+     "main": 4.1,
+     "reflect": 0,
+     "shadow": 0,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 6.732,
+     "calls": 80
+    },
+    {
+     "at": 29103.2,
+     "step": 1733,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 118.6,
+     "cpu": 4.1,
+     "sim": 0.2,
+     "pose": 0.1,
+     "draw": 3.6,
+     "main": 1.8,
+     "reflect": 0,
+     "shadow": 1.8,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 4.191,
+     "calls": 171
+    },
+    {
+     "at": 29221.8,
+     "step": 1734,
+     "phase": "burningPier",
+     "edge": "entry",
+     "ms": 84.7,
+     "cpu": 8.1,
+     "sim": 0.5,
+     "pose": 0,
+     "draw": 7.4,
+     "main": 5.9,
+     "reflect": 0,
+     "shadow": 1.3,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 4.292,
+     "calls": 252
+    },
+    {
+     "at": 38851.9,
+     "step": 2311,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 271.1,
+     "cpu": 7.5,
+     "sim": 0.6,
+     "pose": 0.3,
+     "draw": 6.6,
+     "main": 5.2,
+     "reflect": 0,
+     "shadow": 1.3,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 4.991,
+     "calls": 171
+    },
+    {
+     "at": 48651.0,
+     "step": 2889,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 219.7,
+     "cpu": 5.6,
+     "sim": 0.4,
+     "pose": 0.1,
+     "draw": 4.8,
+     "main": 3.4,
+     "reflect": 0,
+     "shadow": 1.3,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 4.022,
+     "calls": 171
+    },
+    {
+     "at": 58483.9,
+     "step": 3467,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 117.8,
+     "cpu": 4.9,
+     "sim": 0.5,
+     "pose": 0.3,
+     "draw": 3.9,
+     "main": 3.8,
+     "reflect": 0,
+     "shadow": 0,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 3.89,
+     "calls": 80
+    },
+    {
+     "at": 58601.7,
+     "step": 3468,
+     "phase": "burningPier",
+     "edge": "entry",
+     "ms": 136.5,
+     "cpu": 6,
+     "sim": 0.3,
+     "pose": 0.2,
+     "draw": 5.5,
+     "main": 5.4,
+     "reflect": 0,
+     "shadow": 0,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 7.225,
+     "calls": 159
+    },
+    {
+     "at": 68250.6,
+     "step": 4045,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 204.5,
+     "cpu": 2.6,
+     "sim": 0.3,
+     "pose": 0.1,
+     "draw": 2.1,
+     "main": 2.1,
+     "reflect": 0,
+     "shadow": 0,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 4.003,
+     "calls": 80
+    },
+    {
+     "at": 78067.0,
+     "step": 4622,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 216.2,
+     "cpu": 6.2,
+     "sim": 0.4,
+     "pose": 0.3,
+     "draw": 5.5,
+     "main": 3.7,
+     "reflect": 0,
+     "shadow": 1.7,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 4.136,
+     "calls": 171
+    },
+    {
+     "at": 87900.0,
+     "step": 5201,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 240.1,
+     "cpu": 7.6,
+     "sim": 0.4,
+     "pose": 0.2,
+     "draw": 6.7,
+     "main": 5.2,
+     "reflect": 0,
+     "shadow": 1.5,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 5.193,
+     "calls": 171
+    }
+   ],
+   "phase": {
+    "burningPier": {
+     "n": 281,
+     "ms": [
+      16.7,
+      18.3,
+      84.7,
+      136.5
+     ],
+     "over33": 3,
+     "over50": 3,
+     "elapsed": 4.931,
+     "gpu": [
+      4.237,
+      9.796,
+      11.212,
+      15.954
+     ],
+     "validGPU": 281
+    },
+    "burningPier/1": {
+     "n": 5091,
+     "ms": [
+      16.7,
+      18.2,
+      19.2,
+      271.1
+     ],
+     "over33": 10,
+     "over50": 9,
+     "elapsed": 86.419,
+     "gpu": [
+      4.084,
+      7.483,
+      8.582,
+      13.501
+     ],
+     "validGPU": 5091
+    }
+   },
+   "byThird": [
+    [
+     1784,
+     [
+      16.7,
+      18.2,
+      19.3,
+      20.2
+     ],
+     [
+      5.6,
+      8.1,
+      9.2,
+      14.8
+     ],
+     [
+      4.087,
+      7.559,
+      8.983,
+      13.22
+     ],
+     [
+      200,
+      349,
+      371,
+      384
+     ]
+    ],
+    [
+     1785,
+     [
+      16.7,
+      18.2,
+      19.1,
+      22.9
+     ],
+     [
+      5.6,
+      8.2,
+      9.2,
+      14.5
+     ],
+     [
+      4.097,
+      7.619,
+      8.947,
+      13.093
+     ],
+     [
+      200,
+      347,
+      370,
+      384
+     ]
+    ],
+    [
+     1784,
+     [
+      16.6,
+      18.1,
+      19.0,
+      33.7
+     ],
+     [
+      5.6,
+      8.2,
+      9.2,
+      10.9
+     ],
+     [
+      4.09,
+      7.61,
+      9.074,
+      13.501
+     ],
+     [
+      200,
+      348,
+      372,
+      384
+     ]
+    ]
+   ],
+   "byMirror": [
+    [
+     5353,
+     [
+      16.7,
+      18.2,
+      19.1,
+      33.7
+     ],
+     [
+      5.6,
+      8.2,
+      9.2,
+      14.8
+     ],
+     [
+      4.092,
+      7.604,
+      8.947,
+      13.501
+     ],
+     [
+      200,
+      348,
+      371,
+      384
+     ]
+    ],
+    [
+     0,
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   "byShadow": [
+    [
+     2678,
+     [
+      16.7,
+      18.2,
+      19.1,
+      20.2
+     ],
+     [
+      5,
+      6.9,
+      7.8,
+      14.5
+     ],
+     [
+      3.93,
+      7.202,
+      8.149,
+      12.671
+     ],
+     [
+      136,
+      223,
+      248,
+      250
+     ]
+    ],
+    [
+     2675,
+     [
+      16.7,
+      18.2,
+      19.2,
+      33.7
+     ],
+     [
+      6.3,
+      8.6,
+      9.5,
+      14.8
+     ],
+     [
+      4.26,
+      7.98,
+      9.619,
+      13.501
+     ],
+     [
+      229,
+      357,
+      382,
+      384
+     ]
+    ]
+   ],
+   "waveSamples": [
+    [
+     2757,
+     [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+     ]
+    ],
+    [
+     3323,
+     [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ]
+    ]
+   ],
+   "resources": [
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     62,
+     19,
+     35100000
+    ]
+   ],
+   "steps": [
+    [
+     1,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     16,
+     "quick orbit",
+     24
+    ],
+    [
+     32,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     579,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     594,
+     "quick orbit",
+     24
+    ],
+    [
+     610,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     1157,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     1172,
+     "quick orbit",
+     24
+    ],
+    [
+     1188,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     1735,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     1750,
+     "quick orbit",
+     24
+    ],
+    [
+     1766,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     2313,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     2328,
+     "quick orbit",
+     24
+    ],
+    [
+     2344,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     2891,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     2906,
+     "quick orbit",
+     24
+    ],
+    [
+     2922,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     3469,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     3484,
+     "quick orbit",
+     24
+    ],
+    [
+     3500,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     4047,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     4062,
+     "quick orbit",
+     24
+    ],
+    [
+     4078,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     4625,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     4640,
+     "quick orbit",
+     24
+    ],
+    [
+     4656,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     5203,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     5218,
+     "quick orbit",
+     24
+    ],
+    [
+     5234,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ]
+   ],
+   "issues": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+   },
+   "sha256": "e443476355be9b054e5d16d8634d324738661f174e9d62751ca866c698e1b707",
+   "pre": {
+    "time": 1798657465.4069338,
+    "power": [
+     1,
+     1,
+     79
+    ],
+    "plan": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "nvidia": "name, driver_version, memory.total [MiB], memory.used [MiB], pstate, power.draw [W], temperature.gpu, utilization.gpu [%]\nNVIDIA GeForce RTX 3050 A Laptop GPU, 617.71, 4094 MiB, 481 MiB, P8, 1.23 W, 49, 0 %"
+   },
+   "post": {
+    "time": 1798657568.44201,
+    "power": [
+     1,
+     1,
+     79
+    ],
+    "plan": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "nvidia": "name, driver_version, memory.total [MiB], memory.used [MiB], pstate, power.draw [W], temperature.gpu, utilization.gpu [%]\nNVIDIA GeForce RTX 3050 A Laptop GPU, 617.71, 4094 MiB, 486 MiB, P8, 1.22 W, 48, 0 %"
+   }
+  },
+  "retries": {
+   "full": {
+    "n": 442,
+    "ms": [
+     16.7,
+     18.3,
+     218.3,
+     266.4
+    ],
+    "over33": 11,
+    "over50": 11,
+    "elapsed": 9.372,
+    "gpu": [
+     4.466,
+     9.666,
+     10.923,
+     15.104
+    ],
+    "validGPU": 442
+   },
+   "first90": {
+    "n": 442,
+    "ms": [
+     16.7,
+     18.3,
+     218.3,
+     266.4
+    ],
+    "over33": 11,
+    "over50": 11,
+    "elapsed": 9.372,
+    "gpu": [
+     4.466,
+     9.666,
+     10.923,
+     15.104
+    ],
+    "validGPU": 442
+   },
+   "excludingEdges": {
+    "n": 421,
+    "ms": [
+     16.7,
+     18.1,
+     19.1,
+     21.3
+    ],
+    "over33": 0,
+    "over50": 0,
+    "elapsed": 7.006,
+    "gpu": [
+     4.466,
+     9.666,
+     10.513,
+     15.104
+    ],
+    "validGPU": 421
+   },
+   "callbacks": 461,
+   "ticks": 462,
+   "durationToStop": 9622.5,
+   "inputs": 0,
+   "first": 111.5,
+   "enter": 62.9,
+   "initialDraw": 59.8,
+   "retryLoads": [
+    236.7,
+    92,
+    194.2,
+    203.5,
+    192.7,
+    99.2,
+    224.9,
+    198.4,
+    116.3,
+    183.1
+   ],
+   "passes": {
+    "main": [
+     442,
+     78143,
+     84055576,
+     [
+      4.9,
+      6.8,
+      7.8,
+      11.3
+     ]
+    ],
+    "reflect": [
+     0,
+     0,
+     0,
+     null
+    ],
+    "shadow": [
+     221,
+     23013,
+     42399122,
+     [
+      1.4,
+      2.2,
+      2.6,
+      3.2
+     ]
+    ]
+   },
+   "entryPasses": {
+    "main": [
+     11,
+     1892,
+     1940928,
+     [
+      142.6,
+      185.4,
+      185.4,
+      185.4
+     ]
+    ],
+    "reflect": [
+     0,
+     0,
+     0,
+     null
+    ],
+    "shadow": [
+     5,
+     530,
+     892130,
+     [
+      1.8,
+      3.2,
+      3.2,
+      3.2
+     ]
+    ]
+   },
+   "rawRAF": [
+    16.7,
+    33.4,
+    133.3,
+    183.3
+   ],
+   "shaderCalls": [
+    44,
+    22
+   ],
+   "glCompileLinkMs": 0.5,
+   "assetEntries": 0,
+   "gpuInvalid": 0,
+   "gpuPending": 0,
+   "finish": {
+    "step": 462,
+    "ms": 9622.5,
+    "w": 1152,
+    "h": 648,
+    "textures": 28,
+    "geos": 59,
+    "programs": 19,
+    "shadow": 512,
+    "hp": 100,
+    "kills": 0,
+    "phase": "burningPier",
+    "skipped": 0,
+    "quality": "performance",
+    "usedHeap": 35100000
+   },
+   "sub": {
+    "cpu": [
+     6.4,
+     9.4,
+     12.3,
+     14.3
+    ],
+    "draw": [
+     5.7,
+     8.3,
+     9.7,
+     11.4
+    ],
+    "sim": [
+     0.3,
+     0.8,
+     2.9,
+     4.4
+    ],
+    "pose": [
+     0.1,
+     0.3,
+     0.5,
+     0.8
+    ],
+    "input": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "sound": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "ui": [
+     0.1,
+     0.2,
+     0.3,
+     0.4
+    ],
+    "main": [
+     4.9,
+     6.8,
+     7.8,
+     11.3
+    ],
+    "reflect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "shadow": [
+     0,
+     2.1,
+     2.6,
+     3.2
+    ],
+    "compile": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "upload": [
+     0,
+     0.1,
+     0.2,
+     0.3
+    ],
+    "calls": [
+     224,
+     358,
+     358,
+     358
+    ],
+    "tris": [
+     228232,
+     457782,
+     457782,
+     457782
+    ],
+    "programs": [
+     19,
+     19,
+     19,
+     19
+    ],
+    "textures": [
+     25,
+     28,
+     28,
+     28
+    ],
+    "geos": [
+     53,
+     59,
+     59,
+     59
+    ]
+   },
+   "stalls": [
+    {
+     "at": 570.3,
+     "step": 41,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 266.4,
+     "cpu": 7.8,
+     "sim": 0.5,
+     "pose": 0.3,
+     "draw": 6.9,
+     "main": 6.8,
+     "reflect": 0,
+     "shadow": 0,
+     "links": 0,
+     "uploads": 4,
+     "gpu": 0.894,
+     "calls": 224
+    },
+    {
+     "at": 1519.5,
+     "step": 83,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 185.9,
+     "cpu": 4.4,
+     "sim": 0.3,
+     "pose": 0.2,
+     "draw": 3.8,
+     "main": 3,
+     "reflect": 0,
+     "shadow": 0.8,
+     "links": 0,
+     "uploads": 4,
+     "gpu": 0.967,
+     "calls": 358
+    },
+    {
+     "at": 2319.7,
+     "step": 125,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 216.9,
+     "cpu": 6,
+     "sim": 0.4,
+     "pose": 0.3,
+     "draw": 5.1,
+     "main": 5.1,
+     "reflect": 0,
+     "shadow": 0,
+     "links": 0,
+     "uploads": 4,
+     "gpu": 3.185,
+     "calls": 224
+    },
+    {
+     "at": 3219.0,
+     "step": 167,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 218.0,
+     "cpu": 6.9,
+     "sim": 0.3,
+     "pose": 0.2,
+     "draw": 6,
+     "main": 4.9,
+     "reflect": 0,
+     "shadow": 1.1,
+     "links": 0,
+     "uploads": 4,
+     "gpu": 4.045,
+     "calls": 358
+    },
+    {
+     "at": 4119.3,
+     "step": 209,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 218.3,
+     "cpu": 4.1,
+     "sim": 0.4,
+     "pose": 0.1,
+     "draw": 3.5,
+     "main": 3.4,
+     "reflect": 0,
+     "shadow": 0,
+     "links": 0,
+     "uploads": 4,
+     "gpu": 4.924,
+     "calls": 224
+    },
+    {
+     "at": 5020.1,
+     "step": 251,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 119.8,
+     "cpu": 8.3,
+     "sim": 0.5,
+     "pose": 0.1,
+     "draw": 7.4,
+     "main": 5.5,
+     "reflect": 0,
+     "shadow": 1.9,
+     "links": 0,
+     "uploads": 4,
+     "gpu": 4.957,
+     "calls": 358
+    },
+    {
+     "at": 5139.9,
+     "step": 252,
+     "phase": "burningPier",
+     "edge": "entry",
+     "ms": 79.0,
+     "cpu": 7.8,
+     "sim": 0.3,
+     "pose": 0,
+     "draw": 7.2,
+     "main": 5.6,
+     "reflect": 0,
+     "shadow": 1.5,
+     "links": 0,
+     "uploads": 1,
+     "gpu": 4.5,
+     "calls": 252
+    },
+    {
+     "at": 5818.8,
+     "step": 293,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 250.5,
+     "cpu": 8.3,
+     "sim": 0.7,
+     "pose": 0.3,
+     "draw": 6.9,
+     "main": 6.9,
+     "reflect": 0,
+     "shadow": 0,
+     "links": 0,
+     "uploads": 4,
+     "gpu": 4.637,
+     "calls": 224
+    },
+    {
+     "at": 6752.3,
+     "step": 335,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 219.6,
+     "cpu": 9.4,
+     "sim": 0.5,
+     "pose": 0.2,
+     "draw": 8.6,
+     "main": 5.9,
+     "reflect": 0,
+     "shadow": 2.6,
+     "links": 0,
+     "uploads": 4,
+     "gpu": 4.958,
+     "calls": 358
+    },
+    {
+     "at": 7652.0,
+     "step": 377,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 234.2,
+     "cpu": 7.3,
+     "sim": 0.6,
+     "pose": 0.4,
+     "draw": 6.1,
+     "main": 6.1,
+     "reflect": 0,
+     "shadow": 0,
+     "links": 0,
+     "uploads": 4,
+     "gpu": 4.595,
+     "calls": 224
+    },
+    {
+     "at": 8469.6,
+     "step": 419,
+     "phase": "burningPier/1",
+     "edge": "retry",
+     "ms": 203.2,
+     "cpu": 8.9,
+     "sim": 0.7,
+     "pose": 0.6,
+     "draw": 7.9,
+     "main": 5.8,
+     "reflect": 0,
+     "shadow": 2.1,
+     "links": 0,
+     "uploads": 4,
+     "gpu": 4.997,
+     "calls": 358
+    }
+   ],
+   "phase": {
+    "burningPier": {
+     "n": 321,
+     "ms": [
+      16.6,
+      18.1,
+      18.9,
+      79.0
+     ],
+     "over33": 1,
+     "over50": 1,
+     "elapsed": 5.383,
+     "gpu": [
+      4.27,
+      9.685,
+      10.513,
+      12.247
+     ],
+     "validGPU": 321
+    },
+    "burningPier/1": {
+     "n": 121,
+     "ms": [
+      16.8,
+      216.9,
+      250.5,
+      266.4
+     ],
+     "over33": 10,
+     "over50": 10,
+     "elapsed": 3.988,
+     "gpu": [
+      4.626,
+      8.847,
+      11.644,
+      15.104
+     ],
+     "validGPU": 121
+    }
+   },
+   "byThird": [
+    [
+     140,
+     [
+      16.5,
+      18.2,
+      19.5,
+      21.3
+     ],
+     [
+      5.7,
+      8.2,
+      9.7,
+      11
+     ],
+     [
+      4.354,
+      9.046,
+      10.513,
+      15.104
+     ],
+     [
+      224,
+      358,
+      358,
+      358
+     ]
+    ],
+    [
+     141,
+     [
+      16.7,
+      18.0,
+      18.6,
+      19.4
+     ],
+     [
+      5.7,
+      8.3,
+      9.2,
+      9.6
+     ],
+     [
+      4.468,
+      9.47,
+      10.247,
+      10.479
+     ],
+     [
+      252,
+      358,
+      358,
+      358
+     ]
+    ],
+    [
+     140,
+     [
+      16.7,
+      18.1,
+      18.9,
+      19.1
+     ],
+     [
+      5.6,
+      8.3,
+      9.5,
+      10
+     ],
+     [
+      4.469,
+      9.752,
+      11.644,
+      12.247
+     ],
+     [
+      252,
+      358,
+      358,
+      358
+     ]
+    ]
+   ],
+   "byMirror": [
+    [
+     421,
+     [
+      16.7,
+      18.1,
+      19.1,
+      21.3
+     ],
+     [
+      5.7,
+      8.3,
+      9.6,
+      11
+     ],
+     [
+      4.466,
+      9.666,
+      10.513,
+      15.104
+     ],
+     [
+      224,
+      358,
+      358,
+      358
+     ]
+    ],
+    [
+     0,
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   "byShadow": [
+    [
+     211,
+     [
+      16.7,
+      18.2,
+      18.9,
+      19.4
+     ],
+     [
+      5.1,
+      6.9,
+      8.3,
+      9.6
+     ],
+     [
+      4.208,
+      9.05,
+      9.808,
+      10.479
+     ],
+     [
+      159,
+      224,
+      224,
+      224
+     ]
+    ],
+    [
+     210,
+     [
+      16.6,
+      18.1,
+      19.1,
+      21.3
+     ],
+     [
+      6.2,
+      8.9,
+      9.7,
+      11
+     ],
+     [
+      4.483,
+      9.916,
+      11.644,
+      15.104
+     ],
+     [
+      252,
+      358,
+      358,
+      358
+     ]
+    ]
+   ],
+   "waveSamples": [
+    [
+     2757,
+     null
+    ],
+    [
+     3323,
+     null
+    ]
+   ],
+   "resources": [
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ],
+    [
+     28,
+     59,
+     19,
+     35100000
+    ]
+   ],
+   "steps": [
+    [
+     1,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     32,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     43,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     74,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     85,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     116,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     127,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     158,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     169,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     200,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     211,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     242,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     253,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     284,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     295,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     326,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     337,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     368,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     379,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     410,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     421,
+     "phase",
+     {
+      "phase": "burningPier",
+      "hp": 100,
+      "kills": 0
+     }
+    ],
+    [
+     452,
+     "phase",
+     {
+      "phase": "burningPier/1",
+      "hp": 100,
+      "kills": 0
+     }
+    ]
+   ],
+   "issues": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+   },
+   "sha256": "2a5b2ea2e7f3f91e8cdd2f1a81421a0f87691e32b05c842afde4eda6f112cccf",
+   "pre": {
+    "time": 1798657569.265697,
+    "power": [
+     1,
+     1,
+     79
+    ],
+    "plan": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "nvidia": "name, driver_version, memory.total [MiB], memory.used [MiB], pstate, power.draw [W], temperature.gpu, utilization.gpu [%]\nNVIDIA GeForce RTX 3050 A Laptop GPU, 617.71, 4094 MiB, 486 MiB, P8, 1.23 W, 48, 0 %"
+   },
+   "post": {
+    "time": 1798657580.543088,
+    "power": [
+     1,
+     1,
+     79
+    ],
+    "plan": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "nvidia": "name, driver_version, memory.total [MiB], memory.used [MiB], pstate, power.draw [W], temperature.gpu, utilization.gpu [%]\nNVIDIA GeForce RTX 3050 A Laptop GPU, 617.71, 4094 MiB, 486 MiB, P5, 3.08 W, 48, 0 %"
+   }
+  }
+ },
+ "webgl": {
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "context": {
+   "alpha": false,
+   "antialias": true,
+   "depth": true,
+   "desynchronized": false,
+   "failIfMajorPerformanceCaveat": false,
+   "powerPreference": "high-performance",
+   "premultipliedAlpha": true,
+   "preserveDrawingBuffer": false,
+   "stencil": true,
+   "xrCompatible": false
+  },
+  "output": [
+   1920,
+   1080
+  ],
+  "screen": [
+   1920,
+   1080
+  ],
+  "dpr": 1,
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36",
+  "clock": 1798657237046.4,
+  "quality": "performance",
+  "timer": "EXT_disjoint_timer_query_webgl2"
+ }
+}

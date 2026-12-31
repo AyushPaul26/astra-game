@@ -1,0 +1,114 @@
+{
+  "states": [
+    [
+      1,
+      "idle"
+    ],
+    [
+      33,
+      "ready"
+    ],
+    [
+      48,
+      "start"
+    ],
+    [
+      58,
+      "strafeL"
+    ],
+    [
+      94,
+      "stopL"
+    ],
+    [
+      109,
+      "ready"
+    ]
+  ],
+  "surfaces": [],
+  "hits": [],
+  "shots": [],
+  "hpLoss": [],
+  "cues": [],
+  "sweeps": 0,
+  "outsideTick": 0,
+  "flatSim": {
+    "intervals": 0,
+    "samples": 0,
+    "drift": 0
+  },
+  "flatDisplay": {
+    "intervals": 0,
+    "samples": 0,
+    "drift": 0
+  },
+  "grip": 2.980232319661223e-08,
+  "nock": 0,
+  "blade": 0,
+  "drawChecks": 56,
+  "stringChecks": 0,
+  "airLocks": 0,
+  "minPelvis": 0,
+  "wall": [],
+  "steps": [],
+  "frames": 56,
+  "aimGaits": [],
+  "ticks": 112,
+  "pos": [
+    -2.65514904,
+    0,
+    6.11240557
+  ],
+  "hp": 100,
+  "parries": 0,
+  "kills": 0,
+  "active": true,
+  "dead": false,
+  "distance": 4.15933187,
+  "time": 1.86666667,
+  "motion": true,
+  "rig": true,
+  "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "internal": [
+    1280,
+    720
+  ],
+  "detail": "medium",
+  "fps": 30,
+  "stage": "gateFight",
+  "options": {
+    "sound": false,
+    "volume": 0.66,
+    "motion": false,
+    "cameraWide": false,
+    "difficulty": "standard",
+    "quality": "high",
+    "lookX": 1,
+    "lookY": 1,
+    "aimScale": 1,
+    "lookDeadZone": 1,
+    "characterStudy": "medium",
+    "authoredMotion": true,
+    "touch": false,
+    "aimAssist": true,
+    "bowTap": "cancel",
+    "greybox": false
+  },
+  "mission": "Drive the drowned armor away from the gate.",
+  "unloaded": {
+    "entries": 0,
+    "actors": 0,
+    "refs": 0,
+    "loads": 2,
+    "unloads": 2
+  },
+  "name": "left",
+  "authored": true,
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  }
+}

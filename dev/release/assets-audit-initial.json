@@ -1,0 +1,1454 @@
+{
+  "files": {
+    "assets/animations/arun-study.js": "bcf76fd9a3d7810b871b3965b98a9b6d426ee57f997f57fa56e3d78848231e1c",
+    "assets/audio/strait.js": "e964f8a1374b7a022bf4aab902c970f3ab368c9a9e1133105887b4fcedd8028e",
+    "assets/panels/a1.webp": "dcbe2af0a9f95a7a7e5f40e4c563229ae78e64bfc683a2083ccb7f69d281310d",
+    "assets/panels/a2.webp": "6494be6b0b2da2dec3397ac656a61468fec38069e235fd2da64b1af2cb0b6a66",
+    "assets/panels/a3.webp": "b519f9235c58446a9e44b83c88cf65a168f4244f9090f1b93ccb3b47f642e9b4",
+    "assets/panels/a4.webp": "e92ef1b41ea95a0baa056c78516a10d44e7c67d4321bda7e3a7a42b5a2cfa068",
+    "assets/panels/a5.webp": "7677616530f3c654bddffece113dbaa94cccae075d08f5babd4168b9a1b9c115",
+    "assets/panels/a6.webp": "ba268f2a4ebcf3ef0d71064b08ae78d9afac2d85c2e1c2c44b2acc7d81f596d8",
+    "assets/panels/a7.webp": "c384bc92ec49893f65f67863b9450119e8a51c7c86a8481ebec636d16a05c956",
+    "assets/panels/a8.webp": "7ada14e75c1cabdbcaf96170a2610d6056f2328908d3f0eb981e4b9a1be9d6c0",
+    "assets/panels/Arun.webp": "b7d1c871be3d0d96937f6ddecf08fe9657a4dd8f649ddcac8fd28deb61a14b34",
+    "assets/panels/b1.webp": "b98cf06598e9d92f312f35c99ecd260e6faa6376a7253636558118b23d2c3145",
+    "assets/panels/b2.webp": "d72b21fb0077784ea411b86d7941e942beb8bbf11d25ec53b3e0b69fbd2a4089",
+    "assets/panels/b3.webp": "18a49274acffb7ba4573e0ce0ecc9c90b25d0f17fbb4ff36b243f69453365d41",
+    "assets/panels/b4.webp": "06065f2bcc8f74ff5b75f62ad2200628f2e4fef5aec2aaa79a457fe4dca181c8",
+    "assets/panels/b5.webp": "6ab0c7d6d3cb2c675622edc6b176c443ddcce05dc042ed765c3e2582fb5d4bdb",
+    "assets/panels/b6.webp": "19497d09dd3ae1bb7c544d36e3f8d2736c04e0a09d6332f34a57f9be634899be",
+    "assets/panels/b7.webp": "a2fe98d9d3f5e11ea502544fcb15bcf172e9c8febdd14bee06cd9e38f8693c57",
+    "assets/panels/b8.webp": "cb7396bfd1c98f7ef379d8feb503233fd038a3b8562898d215934d2a936f5eb6",
+    "assets/panels/bell.webp": "9319a227a6471b36234f997d5dd12b3cc2fa1e182314bf6df03eaa169e827500",
+    "assets/panels/c1.webp": "ff2917a0f78f3e9cdb31a3e1eb40238962853885e048cce23589f0d6e1e68e27",
+    "assets/panels/c2.webp": "7788142600362b11af4a79717b428077062a80dec41255c3128b35a3659a43fa",
+    "assets/panels/c3.webp": "1be109dd44f5418d6972d8f773b8822a2e73353b65b4573bc56c406ea23faf6a",
+    "assets/panels/c4.webp": "af20b8bb4bd88726e5212d6452c8e388b53877117bcf31b26448647b9a45a191",
+    "assets/panels/c5.webp": "033c4ca4a8e023c5bfcf180490181fb00b9985b500a068ad75cdc6eb85beb89b",
+    "assets/panels/c6.webp": "091c1f4c70fcf31d1c4c0518e82a1c5691e457efc17a15a5bcc54be99cd87a57",
+    "assets/panels/c7.webp": "3d8cd687e115b2857c53ee968af733152ed91e134a90c40e78e5ac5228d49baa",
+    "assets/panels/c8.webp": "ce7d297e8e624a941f6f0caae2d701fd00bb5512cc64dc98d1cdea7639060901",
+    "assets/panels/cover.webp": "11e150766feede20cd85a5ca4c3827a39e59f8d12c0ae03469389b64ef3a6779",
+    "assets/panels/d1.webp": "34307dffe4ae8e7f821087b6085c3acf315c0b1046624498363119567864ffe1",
+    "assets/panels/d2.webp": "47ae0c767e7537c686bf2d51a9fc752b8ecd7b67927fab68d18905405fbcba52",
+    "assets/panels/d3.webp": "8df0e118c6ac8de0fcc691dc0b07cd3ff4ee7b3a1e732332cc46f686574c15b8",
+    "assets/panels/d4.webp": "d76c50877406834986be4e54068c32271ff34e83759d9c111b52d6a5ff3dfdb1",
+    "assets/panels/d5.webp": "89b5c1ea8677ac09ad239a05095e555084db70c85aae342f8f579796c9e693da",
+    "assets/panels/d6.webp": "8f0f201a23ae13ad08df2502fedf75ae0fa4709650f2db6ada86222fe0f87e58",
+    "assets/panels/d7.webp": "6f591b74ef8e16131e4f90ffadcc20a3012269bbf2859e29a8c3e63a431296d7",
+    "assets/panels/d8.webp": "8742c6809e5307a1a1b54329e0b04b4ea9c666a7f5eabe1ca74958f32d80b2ad",
+    "assets/panels/e1.webp": "2aaf9b93341ad9c638a3f44f3c5d3bc00354fdf3424c0bcf6bc9e68d10babfda",
+    "assets/panels/e2.webp": "36cdb42d1527bd9546675fb451fcfd10e5320cff80bec93c8614eb8f02d45274",
+    "assets/panels/e3.webp": "27dda95cd3ee131ca9c220767ea95f74d197d1d8090bd553e9c52457a7a73de7",
+    "assets/panels/e4.webp": "592ed7df13bece8975608a374e8a1ba1a4b302f1bc84efcdc489dba1776c0ea4",
+    "assets/panels/e5.webp": "45e64e60fa4f9650cec85a5195f77e8a59dd478e8c1b94f500c01b9af01e6291",
+    "assets/panels/e6.webp": "f8534e95ee5e093c374bbd524f284d13e6323ea96b08ce9ee648853a958ca6ea",
+    "assets/panels/e7.webp": "276ceeb42006cc9975903714e0193b16ea3a024ef6fdd18fa3a286796b277611",
+    "assets/panels/e8.webp": "306c10f18fd377b079d8bf09bc9d2941a2312e442bbc66e85f798ed2cd8bf131",
+    "assets/panels/f1.webp": "aa6ea165610906dca6ad1914f9308eba601ebd43d6503ea4f187aa67cb2e9ff5",
+    "assets/panels/f2.webp": "fa2242fb5d36210cbc89b8876ad149838f92636b9cabc7e29cc2f773fcd67d82",
+    "assets/panels/f3.webp": "58a6035c5f4f3d0c286607326d73dcc16501e55db78be5c852d34f28a605a22d",
+    "assets/panels/f4.webp": "963880ee185e93d28064bebe70939b9b52be41f5bfd91490cf86bda2e5dd587b",
+    "assets/panels/f5.webp": "09642b38192408a235e6e47d32432e7948baedfa7279bcb928231cb1372a50fe",
+    "assets/panels/f6.webp": "b682fae6ace264bd2f88315aef83be3ee598d0c7bbb4c0788e5947f0c83120e1",
+    "assets/panels/f7.webp": "d1ec2a9abaea519a9e4d65f0b3a431b22cff1d47792b397fb5369d3902be773a",
+    "assets/panels/f8.webp": "e773713863908f7a4ec40712834ac581aa9070b577d2e201ead070738eb9bafc",
+    "assets/panels/g1.webp": "56cd9006f4508135fecd013a5ffa93682f79508ad575b1d9348e320ff893538c",
+    "assets/panels/g2.webp": "72229d1481adb126a1a41c0fcf4baa4d4a50862488fe693c5fc5adce556bec19",
+    "assets/panels/g3.webp": "5e5a56542ef9da068b67b6909f9ef4d90d8d17cc22d9b6888f4838afa7741306",
+    "assets/panels/g4.webp": "cb00d94530a6c020ffda14c9a07b02112a2ac6f650f0fe1c406f8a396aa9fcb3",
+    "assets/panels/g5.webp": "db9b93fb58920d5482ea04776643c0d087b5c4cfdbec9aa9fe864589301fc611",
+    "assets/panels/g6.webp": "96f9ba67d3cd97bb60b321005accf77c3daaaa068c10cfc54978d78e9c98569c",
+    "assets/panels/g7.webp": "5d3fc430ee17046565de60a71be29d0875bbd8498a040a6166f2e4ab6bb2360c",
+    "assets/panels/g8.webp": "08717bc3a92b78edf15af83a686a59b7f58fef0c9d0bcd9d3b22d5fa1914827f",
+    "assets/panels/gate.webp": "9b95079c7627150840b81a557a63e852a80f3cdeed2f314c868d6fe179742277",
+    "assets/panels/h1.webp": "506496cd66381791c4a9f5db0e7ec47893439bc607b309147809af9fff0cdb4a",
+    "assets/panels/h2.webp": "d89d9eb8610033d55700eed844d54d2ee642575215f9e59752768d2366b8bcac",
+    "assets/panels/h3.webp": "05562be0183c16d4cb4ff77816b7c2d66ed10740326a96fdcc14c9215243ad33",
+    "assets/panels/h4.webp": "469cbb04be2167f08b8a4d781b6054959aa6f2ed5f72ba41dd78a37dbe94f5ae",
+    "assets/panels/h5.webp": "8ca796760150c110866261a147addb66b6acfe9628f6d063d0bb4f34b4e743a7",
+    "assets/panels/h6.webp": "2588819f189f07a7da2c8c140e0aa7508a93ecdc607ffa36edf089a7c10a585a",
+    "assets/panels/h7.webp": "2479e936f234823b75e9929a70ae5dc5ed1732e5c0b5227a1a2763164534123f",
+    "assets/panels/h8.webp": "15fc28a764e116348de8c1b98b9db19a3a52d1633e0cfa232a3c8dda12548a3f",
+    "assets/panels/Kurogane.webp": "d1e8fe4e763df98c753ce27f363cd007093bd0a6fba02078c91d56c73a7566d2",
+    "assets/panels/Mira.webp": "44c27a4b5b9bd634e7feff86b8d8d35201dc83a5b61a1cb71dd23d23133befb5",
+    "assets/panels/river.webp": "f6e64ffb45d3b757de616b49470ac9c870b920df0435d7b9937d714511f698e4",
+    "assets/panels/Tomoe.webp": "a6d64b19cfab493ca50e30d52332d540cfd2f487735e8b26b8202cbc4c7af745",
+    "assets/scenes/bell.webp": "9f1f5b9c9a5a1595e9a925c217c784c6e827240a41f55b48ef85ebfbff23066a",
+    "assets/scenes/fire.webp": "fb2eeef3b97923dc9ca07d6f064e1c821e7354d2304f4eee252b3614cd97b0cd",
+    "assets/scenes/gate.webp": "ae5deed2e7171bc036e8928a68825fdf6a3e558c96f6b909b67dbcfb3a0312bd",
+    "assets/scenes/hall.webp": "058273250fc2d25603d6c960722fcf88b14b1cb6f94996bb6471d619ffb844db",
+    "assets/scenes/market.webp": "c819319ccdf919eb374cab9c4036acf39afdf608ddd734cf91e229035b7c8512",
+    "assets/scenes/moon.webp": "13065ab46e1f1b1fcca30cb5969dbaedb9b0e3958fbc6556c79b6fd7458381d8",
+    "assets/scenes/river.webp": "b38260cf680d5c87cf6b10d1c8a75569e13b5a5b43c59b72f7ca8ed14e43517d",
+    "assets/scenes/storm.webp": "a9b968e1dc533542951e598c0ab1e85f56ad45c2c419aaf77566588e6ea45407",
+    "engine/actors.js": "043259ea15f18b7d7c04806cd8d2e674b5db9601087db0b4341b61a568b49af1",
+    "engine/app.js": "4ed533bc19f529af5ee0bd547f69118941833fb2472863e4b9a2f92505f2802d",
+    "engine/arena.js": "bb74914d90177e16ad0fee25f68f5a09ec6f00bc71b8e62a04cd9ff09ad6d432",
+    "engine/audio.js": "cf8e575a944332eb38316e1692f23a8fff6fc69a413eaba3bd0e4580502deb38",
+    "engine/controls.js": "2acb92f35c5d711c953d56a825a80ae85bcfd6f999681c69d5cd8dbd3ffbc612",
+    "engine/hall.js": "8ecf14d01fdd4bf59a738acb1cb003972edf961468072a547e56d273d2769db1",
+    "engine/kitchen.js": "cd41a306f2d14c37f16575142a5ca8b78339ae2e0d7a6ec1f08aa9ee5dad4d48",
+    "engine/market.js": "d9acdcc9bd2f73046db080e14128e61f2b3df94190a8f759f8bbb4c496aa37b6",
+    "engine/motion.js": "a305254d65e64da4d2a8fd487f48a1395f9f8ef82b49286ed71a22289eeff662",
+    "engine/oath.js": "4e4f4ce791a992e4b5db121dfc7f6fbc93c23e2b3f58aee44364f60424b7903f",
+    "engine/places.js": "3e7f2f5a1e57adef6e5f313cf9e58cf5c130f412038be405dd6809c1dcc4390b",
+    "engine/port.js": "307cdf01f67889497d40339369866735d8b278077a9013d5e0a178a6cd4bccda",
+    "engine/presentation.js": "e913293b69df684be69cdc5f3da80d8d02051af56a639f1540ec2cc2281f2987",
+    "engine/rig-check.js": "6a1064ffeeff3ea290274e4421ebb61e816e3412f316547c9d1efeaed8e7659f",
+    "engine/rig.js": "1a8760319dbf64cb7e5e9e3cecb14e481f807779b3b9b9536193bbcb2c78d614",
+    "engine/save.js": "2131d67c3b4102a4b38290dc06777261c1a5fdd4e2c2e91d969b22e1ee2a21a2",
+    "engine/shore.js": "2e8e8aef83f3c065c9c191f661ae2c936f225c97760144573207f470929e1c7f",
+    "engine/story.js": "5f05ade603e93f090627a85d905571188c8a29b55c536a3dbb43a515a05bf5a1",
+    "engine/summit.js": "3ee8ea8a1ac72d5c7e7a2c63bd6af3618767dffaa226152353107086ca951572",
+    "engine/surface-data.js": "e116d1b62d570dda44d226f12ff8636a4a32b9a080baaf02a60ef91f5bd674c7",
+    "engine/surfaces.js": "659442ba0cd9e86805e67a347f3c5728a7a2a623dea8b25a52894818a17c78b0",
+    "engine/tide.js": "b69faa0d96ebaad55ddd6dc74560cfbca67177690bc0656d1a64e179461c6309",
+    "engine/vendor/GLTFLoader-r128.js": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
+    "engine/vendor/SkeletonUtils-r128.js": "cc2e2e1a3183ab55169d185565f86f43f80c6dfafe73610d991e741ea990ac1a",
+    "engine/vendor/THREE-LICENSE.txt": "7dddf7c5b8fd10ee654db8857d75d104b5557889aa5a91fc4ca545ea7c07062f",
+    "engine/vendor/three.min.js": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+    "engine/vistas.js": "ef2ed50473d81e7b12896906c4acfb1f5a112a53a98f60fb79595fe305530cf1",
+    "engine/world.js": "23cd8fd9483a96e3c3fc566d729b8890c6cdfad0c03735177d7b642e4aa085c8",
+    "index.html": "0c6e41a843cdc1790aa574230c9053cf0f2d04b5a15734eae502b430cfb34315",
+    "output/pdf/Astra-The-Bell-of-Two-Shores-Comic.pdf": "403e554bdc15dea8b8a7274070d0a2e1309649bf2c8107309d74a5542546cfed",
+    "Start here.txt": "1d7cf6582b412a91ae99c8c26f6b570ce47f2fb4d49bb6cade89452d565a955a",
+    "style.css": "011d13202336c92e56024121dcaf2aaed50cc6f17084a7d548a2b4c7709db5f0"
+  },
+  "checks": {
+    "raster": {
+      "decoded": 108,
+      "byUse": {
+        "Story art": 55,
+        "Portrait": 4,
+        "Packaged spare": 13,
+        "Scene background": 7,
+        "Title": 1,
+        "vista": 4,
+        "base": 8,
+        "normal": 8,
+        "rough": 8
+      },
+      "embedded": 28
+    },
+    "audio": {
+      "clips": {
+        "stepWood": {
+          "seconds": 0.31,
+          "peak": 30000,
+          "sha256": "86af16f27a34fbdf967c6025cc7456b3789a02921210d0c17b5fdb911348aa09"
+        },
+        "stepStone": {
+          "seconds": 0.31,
+          "peak": 30000,
+          "sha256": "d15db89ede8722071d7f12b64df9eaf5385796c8159591b09fbf5455e528e589"
+        },
+        "stepWater": {
+          "seconds": 0.42,
+          "peak": 30000,
+          "sha256": "ab86c882a35d9102844d05d4d81fd807957a4c825a84f893f7130c718fbf314d"
+        },
+        "bow": {
+          "seconds": 0.37,
+          "peak": 30000,
+          "sha256": "b5384c1addbdcc627024ecfcc4b52f058def22555f6d252a13ce606dd69f450a"
+        },
+        "knock": {
+          "seconds": 0.32,
+          "peak": 30000,
+          "sha256": "e24febc5b4b9bff1ad26d89119b5f7eac60a06dc5da13a1ee030a29e8da6872b"
+        },
+        "scrape": {
+          "seconds": 0.64,
+          "peak": 30000,
+          "sha256": "7af43c29eabfd2f7bc70064f646ce3944da50146e43f1ff91e225831c2732876"
+        },
+        "guard": {
+          "seconds": 0.3,
+          "peak": 30000,
+          "sha256": "f825ed8c4482e8f24d6dbd35c324c915ba543adecd14f45a063779196bc08e5d"
+        },
+        "hit": {
+          "seconds": 0.48,
+          "peak": 30000,
+          "sha256": "086f0136c3922840b6c3cb5c17ee130bbdfed349773c1b780174a0495a1b50fe"
+        },
+        "parry": {
+          "seconds": 0.96,
+          "peak": 30000,
+          "sha256": "de5607f8acaf4ccc30373ed9892cde22bcc041641f9e2881681483540212fe2d"
+        },
+        "bell": {
+          "seconds": 3.84,
+          "peak": 30000,
+          "sha256": "2b632f143079934008e9d5c3d5b7f776cc71c285612977046714b63eca5614a7"
+        },
+        "surf": {
+          "seconds": 3.4,
+          "peak": 30000,
+          "sha256": "d52856e769b34714cfec6eb34933a1b27375c09e02f4f24d254863275e94fc85"
+        },
+        "boat": {
+          "seconds": 1.14,
+          "peak": 30000,
+          "sha256": "d71745f24d0891ef4c8bdf2d68f2ac3fe1f92f300273cf3f710dd7005142728c"
+        },
+        "cloth": {
+          "seconds": 0.42,
+          "peak": 30000,
+          "sha256": "7e947af3b6a3f4d2021d6f256cd7eb7a768dc080a1321b00613300a0d4d27e27"
+        },
+        "ui": {
+          "seconds": 0.086,
+          "peak": 30000,
+          "sha256": "edf27e341146bfe0c382d8bc64cc29c0e113887c66ef57195828dd1ebccd509f"
+        }
+      },
+      "aliased": [
+        "counterHit",
+        "glance",
+        "heavy",
+        "loose"
+      ],
+      "synthOnly": [
+        "bend",
+        "brace",
+        "collect",
+        "counter",
+        "crack",
+        "dodge",
+        "drawCreak",
+        "finishSwing",
+        "grip",
+        "hurt",
+        "jump",
+        "land",
+        "murmur",
+        "ready",
+        "rush",
+        "rushHit",
+        "scuff",
+        "shaftHit",
+        "slam",
+        "snap",
+        "swing",
+        "voiceEmi",
+        "voiceFumi",
+        "voiceKavi",
+        "wash",
+        "wood"
+      ],
+      "literalCues": [
+        "bell",
+        "boat",
+        "bow",
+        "cloth",
+        "collect",
+        "crack",
+        "dodge",
+        "guard",
+        "hit",
+        "hurt",
+        "jump",
+        "knock",
+        "land",
+        "loose",
+        "parry",
+        "ready",
+        "scrape",
+        "slam",
+        "snap",
+        "stepWater",
+        "stepWood",
+        "surf",
+        "swing",
+        "ui",
+        "wash",
+        "wood"
+      ]
+    },
+    "release": {
+      "disabledConstant": true
+    },
+    "rig": {
+      "three": "128",
+      "models": {
+        "reed-test": {
+          "origin": "art/source/build-reed.cjs",
+          "creator": "ASTRA project · original procedural fixture by Codex",
+          "permission": "Created for this project. May be used, modified and distributed with ASTRA. No third-party art.",
+          "intendedUse": "Development rig only · two Drowned Armor actors in Chapter I gateFight and the local rig viewer",
+          "proxy": true,
+          "units": "metres",
+          "axisConversion": {
+            "up": "+Y",
+            "forward": "-Z",
+            "handedness": "right",
+            "toGame": "identity",
+            "scale": 1
+          },
+          "collision": {
+            "shape": "capsule",
+            "radius": 0.34,
+            "height": 1.9,
+            "origin": "feet"
+          },
+          "vertices": 1856,
+          "triangles": 1136,
+          "materials": 1,
+          "drawCalls": 1,
+          "estimatedTextureBytes": 684,
+          "joints": 13,
+          "actions": [
+            "idle",
+            "stride",
+            "wind",
+            "strike",
+            "hit"
+          ],
+          "bounds": {
+            "min": [
+              -0.4013715088367462,
+              2.38418573772492e-09,
+              -0.25600001215934753
+            ],
+            "max": [
+              0.4013715088367462,
+              1.909999966621399,
+              0.25600001215934753
+            ]
+          },
+          "sha256": "1d9205544ca3a2443d90d7c66214526a296d6c73f1192b214d07ba445481c5d5"
+        },
+        "arun-0": {
+          "origin": "art/source/strait/Strait.blend",
+          "creator": "ASTRA project / original proxy geometry and materials by Codex",
+          "permission": "Original ASTRA study based on supplied panels. May be used, modified and distributed with this project.",
+          "intendedUse": "Chapter I optional development proxy and local review only",
+          "proxy": true,
+          "units": "metres",
+          "axisConversion": {
+            "up": "+Y",
+            "forward": "-Z",
+            "handedness": "right",
+            "toGame": "identity",
+            "scale": 1,
+            "fromBlender": "x,z,-y"
+          },
+          "collision": {
+            "shape": "capsule",
+            "radius": 0.34,
+            "height": 1.9,
+            "origin": "feet"
+          },
+          "vertices": 17888,
+          "triangles": 32662,
+          "materials": 6,
+          "drawCalls": 10,
+          "estimatedTextureBytes": 699052,
+          "joints": 19,
+          "actions": [
+            "fold",
+            "hit",
+            "idle",
+            "overhead",
+            "stride",
+            "strike",
+            "wind"
+          ],
+          "bounds": {
+            "min": [
+              -0.4182549715042114,
+              0,
+              -0.2831924259662628
+            ],
+            "max": [
+              0.4182935059070587,
+              2.200854778289795,
+              0.4253155589103699
+            ]
+          },
+          "sha256": "7ed98f2bf88bd3542388c7be9ebf54b9a36c177255026faf3aebdb018dca92ba"
+        },
+        "arun-1": {
+          "origin": "art/source/strait/Strait.blend",
+          "creator": "ASTRA project / original proxy geometry and materials by Codex",
+          "permission": "Original ASTRA study based on supplied panels. May be used, modified and distributed with this project.",
+          "intendedUse": "Chapter I optional development proxy and local review only",
+          "proxy": true,
+          "units": "metres",
+          "axisConversion": {
+            "up": "+Y",
+            "forward": "-Z",
+            "handedness": "right",
+            "toGame": "identity",
+            "scale": 1,
+            "fromBlender": "x,z,-y"
+          },
+          "collision": {
+            "shape": "capsule",
+            "radius": 0.34,
+            "height": 1.9,
+            "origin": "feet"
+          },
+          "vertices": 5789,
+          "triangles": 10110,
+          "materials": 6,
+          "drawCalls": 10,
+          "estimatedTextureBytes": 174764,
+          "joints": 19,
+          "actions": [
+            "fold",
+            "hit",
+            "idle",
+            "overhead",
+            "stride",
+            "strike",
+            "wind"
+          ],
+          "bounds": {
+            "min": [
+              -0.4166397154331207,
+              0,
+              -0.27307265996932983
+            ],
+            "max": [
+              0.41661494970321655,
+              2.200432062149048,
+              0.4188636541366577
+            ]
+          },
+          "sha256": "eec3464bb70ae35fbe0736399f62f79537234aa40ae2a36ecf2bfe483216331b"
+        },
+        "drowned-0": {
+          "origin": "art/source/strait/Strait.blend",
+          "creator": "ASTRA project / original proxy geometry and materials by Codex",
+          "permission": "Original ASTRA study based on supplied panels. May be used, modified and distributed with this project.",
+          "intendedUse": "Chapter I optional development proxy and local review only",
+          "proxy": true,
+          "units": "metres",
+          "axisConversion": {
+            "up": "+Y",
+            "forward": "-Z",
+            "handedness": "right",
+            "toGame": "identity",
+            "scale": 1,
+            "fromBlender": "x,z,-y"
+          },
+          "collision": {
+            "shape": "capsule",
+            "radius": 0.34,
+            "height": 1.9,
+            "origin": "feet"
+          },
+          "vertices": 11369,
+          "triangles": 20096,
+          "materials": 5,
+          "drawCalls": 8,
+          "estimatedTextureBytes": 174764,
+          "joints": 19,
+          "actions": [
+            "fold",
+            "hit",
+            "idle",
+            "overhead",
+            "stride",
+            "strike",
+            "wind"
+          ],
+          "bounds": {
+            "min": [
+              -0.5363366603851318,
+              0,
+              -0.2770000100135803
+            ],
+            "max": [
+              0.5363354682922363,
+              2.2334883213043213,
+              0.2532450556755066
+            ]
+          },
+          "sha256": "a1f42398266b2efb3550fbc81322f1006c49bddce5ddc1d1b17d2da46b4b8d71"
+        },
+        "drowned-1": {
+          "origin": "art/source/strait/Strait.blend",
+          "creator": "ASTRA project / original proxy geometry and materials by Codex",
+          "permission": "Original ASTRA study based on supplied panels. May be used, modified and distributed with this project.",
+          "intendedUse": "Chapter I optional development proxy and local review only",
+          "proxy": true,
+          "units": "metres",
+          "axisConversion": {
+            "up": "+Y",
+            "forward": "-Z",
+            "handedness": "right",
+            "toGame": "identity",
+            "scale": 1,
+            "fromBlender": "x,z,-y"
+          },
+          "collision": {
+            "shape": "capsule",
+            "radius": 0.34,
+            "height": 1.9,
+            "origin": "feet"
+          },
+          "vertices": 4196,
+          "triangles": 7058,
+          "materials": 5,
+          "drawCalls": 8,
+          "estimatedTextureBytes": 43692,
+          "joints": 19,
+          "actions": [
+            "fold",
+            "hit",
+            "idle",
+            "overhead",
+            "stride",
+            "strike",
+            "wind"
+          ],
+          "bounds": {
+            "min": [
+              -0.5344542860984802,
+              0,
+              -0.2770000100135803
+            ],
+            "max": [
+              0.5344811677932739,
+              2.2334883213043213,
+              0.2532450556755066
+            ]
+          },
+          "sha256": "23648dbba76970d75f71087d682640e361fa93bd7c1567b06893cc77fec911e7"
+        }
+      },
+      "body": {
+        "gateNight": {
+          "Arun": {
+            "scale": 1,
+            "feet": 0.02,
+            "headPivot": 1.8,
+            "top": 2.156
+          },
+          "Mira": {
+            "scale": 0.95,
+            "feet": 0.019,
+            "headPivot": 1.71,
+            "top": 2.0482
+          },
+          "shade": {
+            "scale": 1,
+            "feet": 0.02,
+            "headPivot": 1.8,
+            "top": 2.086
+          },
+          "archer": {
+            "scale": 1,
+            "feet": 0.02,
+            "headPivot": 1.8,
+            "top": 2.086
+          },
+          "runner": {
+            "scale": 1,
+            "feet": 0.02,
+            "headPivot": 1.8,
+            "top": 2.086
+          }
+        },
+        "market": {
+          "Arun": {
+            "scale": 1,
+            "feet": 0.02,
+            "headPivot": 1.8,
+            "top": 2.156
+          },
+          "Mira": {
+            "scale": 0.95,
+            "feet": 0.019,
+            "headPivot": 1.71,
+            "top": 1.9788
+          },
+          "archer": {
+            "scale": 1,
+            "feet": 0.02,
+            "headPivot": 1.8,
+            "top": 2.086
+          },
+          "paper": {
+            "scale": 0.91,
+            "feet": 0.0182,
+            "headPivot": 1.638,
+            "top": 1.8983
+          }
+        },
+        "hall": {
+          "Arun": {
+            "scale": 1,
+            "feet": 0.02,
+            "headPivot": 1.8,
+            "top": 2.156
+          },
+          "Mira": {
+            "scale": 0.95,
+            "feet": 0.019,
+            "headPivot": 1.71,
+            "top": 2.0482
+          },
+          "tomoe": {
+            "scale": 1,
+            "feet": 0.02,
+            "headPivot": 1.8,
+            "top": 2.12
+          }
+        },
+        "river": {
+          "Arun": {
+            "scale": 1,
+            "feet": 0.02,
+            "headPivot": 1.8,
+            "top": 2.156
+          },
+          "Mira": {
+            "scale": 0.95,
+            "feet": 0.019,
+            "headPivot": 1.71,
+            "top": 1.9788
+          },
+          "Nao": {
+            "scale": 0.84,
+            "feet": 0.0168,
+            "headPivot": 1.512,
+            "top": 1.811
+          },
+          "oni": {
+            "scale": 1.7,
+            "feet": 0.034,
+            "headPivot": 3.1246,
+            "top": 3.9693
+          },
+          "tomoe": {
+            "scale": 1,
+            "feet": 0.02,
+            "headPivot": 1.8,
+            "top": 2.12
+          },
+          "aunt": {
+            "scale": 0.91,
+            "feet": 0.0182,
+            "headPivot": 1.638,
+            "top": 1.8937
+          },
+          "child": {
+            "scale": 0.625,
+            "feet": 0.0125,
+            "headPivot": 1.125,
+            "top": 1.3006
+          },
+          "deckhand": {
+            "scale": 1,
+            "feet": 0.02,
+            "headPivot": 1.8,
+            "top": 2.081
+          },
+          "shade": {
+            "scale": 1,
+            "feet": 0.02,
+            "headPivot": 1.8,
+            "top": 2.086
+          },
+          "archer": {
+            "scale": 1,
+            "feet": 0.02,
+            "headPivot": 1.8,
+            "top": 2.086
+          },
+          "runner": {
+            "scale": 1,
+            "feet": 0.02,
+            "headPivot": 1.8,
+            "top": 2.086
+          },
+          "ward": {
+            "scale": 1,
+            "feet": 0.02,
+            "headPivot": 1.8,
+            "top": 2.086
+          },
+          "paper": {
+            "scale": 0.91,
+            "feet": 0.0182,
+            "headPivot": 1.638,
+            "top": 1.8983
+          }
+        },
+        "bell": {
+          "Arun": {
+            "scale": 1,
+            "feet": 0.02,
+            "headPivot": 1.8,
+            "top": 2.156
+          },
+          "Mira": {
+            "scale": 0.95,
+            "feet": 0.019,
+            "headPivot": 1.71,
+            "top": 1.9788
+          },
+          "Nao": {
+            "scale": 0.84,
+            "feet": 0.0168,
+            "headPivot": 1.512,
+            "top": 1.811
+          },
+          "oni": {
+            "scale": 1.7,
+            "feet": 0.034,
+            "headPivot": 3.1246,
+            "top": 3.9693
+          },
+          "tomoe": {
+            "scale": 1,
+            "feet": 0.02,
+            "headPivot": 1.8,
+            "top": 2.12
+          },
+          "aunt": {
+            "scale": 0.91,
+            "feet": 0.0182,
+            "headPivot": 1.638,
+            "top": 1.8937
+          },
+          "child": {
+            "scale": 0.625,
+            "feet": 0.0125,
+            "headPivot": 1.125,
+            "top": 1.3006
+          },
+          "deckhand": {
+            "scale": 1,
+            "feet": 0.02,
+            "headPivot": 1.8,
+            "top": 2.081
+          },
+          "shade": {
+            "scale": 1,
+            "feet": 0.02,
+            "headPivot": 1.8,
+            "top": 2.086
+          },
+          "archer": {
+            "scale": 1,
+            "feet": 0.02,
+            "headPivot": 1.8,
+            "top": 2.086
+          },
+          "runner": {
+            "scale": 1,
+            "feet": 0.02,
+            "headPivot": 1.8,
+            "top": 2.086
+          },
+          "ward": {
+            "scale": 1,
+            "feet": 0.02,
+            "headPivot": 1.8,
+            "top": 2.086
+          },
+          "paper": {
+            "scale": 0.91,
+            "feet": 0.0182,
+            "headPivot": 1.638,
+            "top": 1.8983
+          }
+        }
+      },
+      "clips": {
+        "idle": {
+          "keys": 5,
+          "duration": 3
+        },
+        "ready": {
+          "keys": 3,
+          "duration": 1.8
+        },
+        "start": {
+          "keys": 3,
+          "duration": 0.16
+        },
+        "walk": {
+          "keys": 9,
+          "duration": 0.78
+        },
+        "run": {
+          "keys": 11,
+          "duration": 0.52
+        },
+        "strafeL": {
+          "keys": 5,
+          "duration": 0.54
+        },
+        "strafeR": {
+          "keys": 5,
+          "duration": 0.54
+        },
+        "backpedal": {
+          "keys": 9,
+          "duration": 0.61
+        },
+        "stopL": {
+          "keys": 4,
+          "duration": 0.235
+        },
+        "stopR": {
+          "keys": 4,
+          "duration": 0.235
+        },
+        "pivot90L": {
+          "keys": 4,
+          "duration": 0.196
+        },
+        "pivot90R": {
+          "keys": 4,
+          "duration": 0.196
+        },
+        "pivot180L": {
+          "keys": 4,
+          "duration": 0.253
+        },
+        "pivot180R": {
+          "keys": 4,
+          "duration": 0.253
+        },
+        "jump": {
+          "keys": 5,
+          "duration": 0.61
+        },
+        "land": {
+          "keys": 4,
+          "duration": 0.19,
+          "events": {
+            "impact": 0,
+            "recovery": 0.19
+          }
+        },
+        "dodge": {
+          "keys": 5,
+          "duration": 0.32,
+          "events": {
+            "cancel": 0.32,
+            "recovery": 0.32
+          }
+        },
+        "light1": {
+          "keys": 6,
+          "duration": 0.42,
+          "events": {
+            "buffer": 0.055,
+            "contact": 0.14,
+            "impact": 0.223,
+            "close": 0.31,
+            "cancel": 0.42,
+            "recovery": 0.42
+          }
+        },
+        "light2": {
+          "keys": 6,
+          "duration": 0.42,
+          "events": {
+            "buffer": 0.055,
+            "contact": 0.14,
+            "impact": 0.222,
+            "close": 0.31,
+            "cancel": 0.42,
+            "recovery": 0.42
+          }
+        },
+        "light3": {
+          "keys": 6,
+          "duration": 0.463,
+          "events": {
+            "buffer": 0.055,
+            "contact": 0.14,
+            "impact": 0.23,
+            "close": 0.353,
+            "cancel": 0.463,
+            "recovery": 0.463
+          }
+        },
+        "heavy": {
+          "keys": 6,
+          "duration": 0.73,
+          "events": {
+            "buffer": 0.055,
+            "contact": 0.265,
+            "impact": 0.389,
+            "close": 0.5,
+            "cancel": 0.73,
+            "recovery": 0.73
+          }
+        },
+        "guard": {
+          "keys": 3,
+          "duration": 0.9,
+          "events": {
+            "deflect": 0.29
+          }
+        },
+        "deflect": {
+          "keys": 4,
+          "duration": 0.247,
+          "events": {
+            "impact": 0,
+            "recovery": 0.247
+          }
+        },
+        "draw": {
+          "keys": 3,
+          "duration": 0.22,
+          "events": {
+            "nock": 0.087,
+            "ready": 0.22,
+            "cancel": 0
+          }
+        },
+        "hold": {
+          "keys": 3,
+          "duration": 1.32
+        },
+        "release": {
+          "keys": 5,
+          "duration": 0.38,
+          "events": {
+            "release": 0,
+            "close": 0.07,
+            "recovery": 0.38
+          }
+        },
+        "hitFront": {
+          "keys": 4,
+          "duration": 0.25,
+          "events": {
+            "impact": 0,
+            "recovery": 0.25
+          }
+        },
+        "hitBack": {
+          "keys": 4,
+          "duration": 0.25,
+          "events": {
+            "impact": 0,
+            "recovery": 0.25
+          }
+        },
+        "hitL": {
+          "keys": 4,
+          "duration": 0.25,
+          "events": {
+            "impact": 0,
+            "recovery": 0.25
+          }
+        },
+        "hitR": {
+          "keys": 4,
+          "duration": 0.25,
+          "events": {
+            "impact": 0,
+            "recovery": 0.25
+          }
+        },
+        "stagger": {
+          "keys": 4,
+          "duration": 0.375
+        },
+        "defeat": {
+          "keys": 5,
+          "duration": 0.78,
+          "events": {
+            "impact": 0.635,
+            "recovery": 0.78
+          }
+        }
+      },
+      "castActions": {
+        "lowTide": {
+          "Arun": [
+            "idle",
+            "talk"
+          ],
+          "Mira": [
+            "idle"
+          ],
+          "oni": [
+            "guardClub",
+            "idle"
+          ]
+        },
+        "exchange": {
+          "Arun": [
+            "idle",
+            "offer",
+            "talk",
+            "write"
+          ],
+          "Mira": [
+            "idle",
+            "nod",
+            "offer",
+            "talk",
+            "wipe"
+          ],
+          "oni": [
+            "idle"
+          ]
+        },
+        "oneMinute": {
+          "Arun": [
+            "hold"
+          ],
+          "Mira": [
+            "idle",
+            "talk"
+          ],
+          "Nao": [
+            "idle",
+            "open",
+            "talk"
+          ],
+          "oni": [
+            "guardClub",
+            "idle"
+          ]
+        },
+        "dawn": {
+          "oni": [
+            "guardClub",
+            "idle",
+            "slam"
+          ],
+          "Nao": [
+            "hold",
+            "idle"
+          ],
+          "Arun": [
+            "idle",
+            "talk"
+          ]
+        },
+        "ironTalk": {
+          "oni": [
+            "guardClub",
+            "idle"
+          ],
+          "Nao": [
+            "hold",
+            "idle"
+          ],
+          "Arun": [
+            "idle",
+            "talk"
+          ],
+          "Mira": [
+            "idle",
+            "talk"
+          ]
+        },
+        "names": {
+          "oni": [
+            "guardClub",
+            "idle"
+          ],
+          "Nao": [
+            "hold",
+            "idle"
+          ],
+          "Arun": [
+            "idle"
+          ],
+          "Mira": [
+            "idle",
+            "talk"
+          ],
+          "child": [
+            "idle"
+          ]
+        },
+        "lowerBow": {
+          "oni": [
+            "drop",
+            "guardClub",
+            "idle"
+          ],
+          "Nao": [
+            "hold",
+            "idle"
+          ],
+          "Arun": [
+            "draw",
+            "idle",
+            "lowerBow",
+            "talk"
+          ],
+          "Mira": [
+            "idle",
+            "knock",
+            "talk"
+          ],
+          "child": [
+            "idle",
+            "talk"
+          ],
+          "aunt": [
+            "idle",
+            "talk"
+          ]
+        },
+        "shared": {
+          "tomoe": [
+            "nod",
+            "talk"
+          ],
+          "deckhand": [
+            "hold",
+            "talk"
+          ],
+          "Nao": [
+            "hold",
+            "talk"
+          ],
+          "Arun": [
+            "draw",
+            "idle",
+            "knock",
+            "release",
+            "talk"
+          ],
+          "Mira": [
+            "hold",
+            "nod",
+            "talk",
+            "walk"
+          ],
+          "child": [
+            "hold"
+          ]
+        },
+        "keeper": {
+          "Arun": [
+            "answer",
+            "draw",
+            "hold",
+            "idle",
+            "release",
+            "talk",
+            "walk"
+          ],
+          "Nao": [
+            "hold",
+            "write"
+          ],
+          "Mira": [
+            "hold",
+            "idle",
+            "open",
+            "talk",
+            "walk"
+          ],
+          "child": [
+            "hold"
+          ]
+        },
+        "silence": {
+          "Mira": [
+            "hold",
+            "nod",
+            "talk",
+            "walk"
+          ],
+          "Arun": [
+            "hold",
+            "idle",
+            "knock",
+            "nod",
+            "offer",
+            "smash",
+            "talk"
+          ],
+          "oni": [
+            "sit",
+            "smash",
+            "talk"
+          ],
+          "child": [
+            "hold",
+            "talk"
+          ],
+          "Nao": [
+            "answer"
+          ]
+        }
+      },
+      "panels": [
+        "Arun",
+        "Kurogane",
+        "Mira",
+        "Tomoe",
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5",
+        "a6",
+        "a7",
+        "a8",
+        "b1",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "c1",
+        "c2",
+        "c3",
+        "c6",
+        "c7",
+        "c8",
+        "d1",
+        "d2",
+        "d5",
+        "d6",
+        "d7",
+        "d8",
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "h1",
+        "h4",
+        "h5",
+        "h7",
+        "h8"
+      ],
+      "errors": []
+    },
+    "browser": {
+      "browser": "158.0.8127.18",
+      "cases": {
+        "default": {
+          "settings": {},
+          "errors": [],
+          "warnings": [],
+          "failed": [],
+          "external": [],
+          "issues": [],
+          "state": {
+            "cursor": "gateFight",
+            "motion": true,
+            "port": true,
+            "coastal": true,
+            "rig": false,
+            "overlay": false,
+            "timeline": false,
+            "study": "off",
+            "bufferMs": null,
+            "seed": null,
+            "bank": [
+              "bell",
+              "boat",
+              "bow",
+              "cloth",
+              "guard",
+              "hit",
+              "knock",
+              "parry",
+              "scrape",
+              "stepStone",
+              "stepWater",
+              "stepWood",
+              "surf",
+              "ui"
+            ],
+            "stored": "off",
+            "labels": "Protect the children at the gate.",
+            "toast": ""
+          }
+        },
+        "inherited-study": {
+          "settings": {
+            "characterStudy": "medium",
+            "authoredMotion": false,
+            "greybox": true,
+            "rigTest": true,
+            "showGeometry": true,
+            "combatSeed": 31,
+            "combatBufferMs": 0
+          },
+          "errors": [],
+          "warnings": [
+            "Optional GLB unavailable Cannot load ../assets/models/strait/arun-0.js"
+          ],
+          "failed": [
+            "assets/models/strait/arun-0.js",
+            "assets/models/strait/drowned-0.js"
+          ],
+          "external": [],
+          "issues": [
+            "development option active",
+            "motion off",
+            "hidden override seed",
+            "hidden override bufferMs",
+            "check resource/console log"
+          ],
+          "state": {
+            "cursor": "gateFight",
+            "motion": false,
+            "port": true,
+            "coastal": true,
+            "rig": false,
+            "overlay": false,
+            "timeline": false,
+            "study": "medium",
+            "bufferMs": 0,
+            "seed": 31,
+            "bank": [
+              "bell",
+              "boat",
+              "bow",
+              "cloth",
+              "guard",
+              "hit",
+              "knock",
+              "parry",
+              "scrape",
+              "stepStone",
+              "stepWater",
+              "stepWood",
+              "surf",
+              "ui"
+            ],
+            "stored": "medium",
+            "labels": "Protect the children at the gate.",
+            "toast": "Cast unavailable · Local fighters active"
+          }
+        },
+        "inherited-lod": {
+          "settings": {
+            "characterStudy": "reduced"
+          },
+          "errors": [],
+          "warnings": [
+            "Optional GLB unavailable Cannot load ../assets/models/strait/arun-1.js"
+          ],
+          "failed": [
+            "assets/models/strait/arun-1.js",
+            "assets/models/strait/drowned-1.js"
+          ],
+          "external": [],
+          "issues": [
+            "development option active",
+            "check resource/console log"
+          ],
+          "state": {
+            "cursor": "gateFight",
+            "motion": true,
+            "port": true,
+            "coastal": true,
+            "rig": false,
+            "overlay": false,
+            "timeline": false,
+            "study": "reduced",
+            "bufferMs": null,
+            "seed": null,
+            "bank": [
+              "bell",
+              "boat",
+              "bow",
+              "cloth",
+              "guard",
+              "hit",
+              "knock",
+              "parry",
+              "scrape",
+              "stepStone",
+              "stepWater",
+              "stepWood",
+              "surf",
+              "ui"
+            ],
+            "stored": "reduced",
+            "labels": "Protect the children at the gate.",
+            "toast": "Cast unavailable · Local fighters active"
+          }
+        }
+      }
+    }
+  },
+  "issues": [
+    {
+      "code": "provisional",
+      "detail": "engine/actors.js · Provisional procedural cast"
+    },
+    {
+      "code": "provisional",
+      "detail": "assets/animations/arun-study.js · Development motion bank"
+    },
+    {
+      "code": "provisional",
+      "detail": "engine/audio.js · Synthesized voice substitutes"
+    },
+    {
+      "code": "development-label",
+      "detail": "Start here.txt identifies review content"
+    },
+    {
+      "code": "runtime-fallback",
+      "detail": "inherited-study · development option active, motion off, hidden override seed, hidden override bufferMs, check resource/console log"
+    },
+    {
+      "code": "runtime-fallback",
+      "detail": "inherited-lod · development option active, check resource/console log"
+    }
+  ],
+  "fingerprint": "0376f9331ee87334c4b423366a2325ac200fed61decc327d00bbfe6ad1d1a1ef",
+  "archive": {
+    "name": "Astra-PC-Stage-18.zip",
+    "sha256": "1816e97606da8245120f88abae4b0ab4c0fa0c14f102bd2bab2a928829b67bfe"
+  },
+  "missingHandoff": [
+    "art/source/strait/Arun-final.blend",
+    "art/source/strait/Drowned-final.blend",
+    "art/source/motion/Arun-performance.blend",
+    "art/source/motion/Arun-performance.glb",
+    "art/source/motion/Arun-performance.events.json"
+  ],
+  "sourceDigests": {
+    "art/source/build-reed.cjs": "fc1da3f79a942e8fa302b13875e05bdcd0220565675c4eaa101c682e4427d1fa",
+    "art/source/motion/Arun-keys.blend": "737732c5465d037f39c3531c6414c280e3bbbd631a835555a13804088ff71272",
+    "art/source/motion/studies.py": "d270a05d20c11c2180449e92a6b86aa3ff54ff5070124b4f3920cb2cdff5347d",
+    "art/source/strait/ARTIST-HANDOFF.md": "2f170af183c674e7feab05756a90edfb5bf85c6c3958758008d728489bcfca9a",
+    "art/source/strait/build.py": "7dc82295cc60d3e803e3ecade37971de736615a63293b24edbc8c051260c9620",
+    "art/source/strait/export.py": "df8e1edda2554ad6d4de4092b8c6535a313a07e564cf6e84f24bd171f4a02174",
+    "art/source/strait/Strait.blend": "e80b5d951e18e248b0f8cb6926bc62a167e64c372572bca18213cace2f890933",
+    "art/source/strait-audio.py": "5de9da07726612115a189b4081a522cda9d84ca973198650a1749b88ca2426e5"
+  },
+  "production": "FAIL"
+}

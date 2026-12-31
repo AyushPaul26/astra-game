@@ -1,0 +1,228 @@
+{
+  "python": "3.12.10",
+  "node": "v24.11.1",
+  "runtime": {
+    "index.html": "81570d0f6560fbb830addeda345a5dea90c33a819fba7fcc2db1c4545856f3dc",
+    "style.css": "e278000fc37f98ed9f681211701fb492583e71ff08c673df6b35247440b806f5",
+    "engine/story.js": "1fb12513d3d94d68bb1b9008a482885ba1c42101ab829d84c83b9ae51eface5a",
+    "engine/save.js": "dae812870ea694e6a6d19779bfa3779cfe4f571cbe9b18656b2a337715c6d5e2",
+    "engine/app.js": "28411e8e24b1492e15210bb3cdeccfa72b4d6b6dbd7998e7f64caf9fa7bb2c31",
+    "engine/port.js": "307cdf01f67889497d40339369866735d8b278077a9013d5e0a178a6cd4bccda",
+    "engine/arena.js": "852e239ce68c104c9716ba6260a7669d18651b0869e4c2770769c259d8b56c91",
+    "engine/controls.js": "510f7ecc6676956d7581bb4ed8b3e5db976babf03bb5603104e20dd328c8e752",
+    "engine/vendor/three.min.js": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
+  },
+  "checks": [
+    {
+      "name": "control",
+      "command": "python -B dev/saves/control.py",
+      "exit": 0
+    },
+    {
+      "name": "node",
+      "command": "node --test --test-reporter=tap dev/saves/storage.cjs dev/saves/routes.cjs dev/saves/port.cjs",
+      "exit": 0,
+      "tests": [
+        "1 - Hurry to debt publishes resumable checkpoints with one lamp, bell, two knocks and one scrape",
+        "2 - Skip on either side of the first stroke saves a completed stroke exactly once",
+        "3 - Standing still in wave two causes a death and Retry restores the wave, lamp and prior kills",
+        "4 - Only decided, boolean flags enter the next chapter",
+        "5 - All 15 playable nodes still equip the correct hero and weapon in Arena.enter",
+        "6 - The 50-node graph retains nine legal paths and three blocked Shared combinations after reload",
+        "7 - Earlier legacy checkpoints remove future decisions and late inventory, preserving lifetime endings",
+        "8 - A clean profile has no Continue or unlocks and defaults to Story",
+        "9 - Legacy migration keeps exact originals, real choices, unlocks, bindings and accessibility",
+        "10 - Legacy low maps to Performance, malformed settings fall back per field",
+        "11 - Bad legacy records cannot introduce choices, invalid numbers or bogus unlocks",
+        "12 - Legacy inherited names and unknown nodes cannot manufacture a Continue",
+        "13 - Truncated story still allows valid settings and raw recovery",
+        "14 - Wave-two and post-scrape checkpoints round trip through migration, disk and import",
+        "15 - A malformed port cannot persist impossible facing, duplicate signals or late flags",
+        "16 - Denied browser storage getter and denied reads stay playable without a false save",
+        "17 - A first failed write leaves an empty title checkpoint and allows a portable export",
+        "18 - The first confirmed save remains recoverable if its primary becomes unreadable",
+        "19 - Quota failure or silent dropped writes never move the durable checkpoint",
+        "20 - In-memory edits and caller-owned copies cannot contaminate saved state",
+        "21 - Failure to rotate the previous record blocks a destructive replacement",
+        "22 - A failed publish preserves both Continue and the prior recovery slot",
+        "23 - An old tab cannot replace a newer Continue and can export its own run",
+        "24 - Truncated, wrong-version and invalid-node primaries recover the previous valid record",
+        "25 - Migration stops before replacing progress when the backup or main write fails",
+        "26 - Re-run the original migration after a broken migration without a player profile",
+        "27 - Invalid imports leave the existing campaign and every stored string untouched"
+      ],
+      "observations": [
+        "15 original boundaries committed, exported, imported and re-entered through Arena",
+        "Standard wave two, fatal blow at tick 1080, defeat finished at 1129",
+        "Subtest: The 50-node graph retains nine legal paths and three blocked Shared combinations after reload",
+        "{\"crews\":false,\"testimony\":false,\"legal\":[\"Keeper\",\"Silence\"],\"sharedBlocked\":true}",
+        "{\"crews\":false,\"testimony\":true,\"legal\":[\"Keeper\",\"Silence\"],\"sharedBlocked\":true}",
+        "{\"crews\":true,\"testimony\":false,\"legal\":[\"Keeper\",\"Silence\"],\"sharedBlocked\":true}",
+        "{\"crews\":true,\"testimony\":true,\"legal\":[\"Keeper\",\"Shared\",\"Silence\"],\"sharedBlocked\":false}",
+        "117 node boundaries committed, reloaded and imported. Graph walk only."
+      ]
+    },
+    {
+      "name": "browser",
+      "command": "python -Bu dev/saves/browser.py",
+      "exit": 0,
+      "runtime": "Chromium 158.0.8127.18 offline 1280x720",
+      "cases": [
+        {
+          "name": "Denied storage stays session-only, warns through navigation and still exports"
+        },
+        {
+          "name": "Failed publish keeps Continue at Chapter II until a verified retry saves Chapter III",
+          "caption": "Saved at Chapter II · Fire on the Water"
+        },
+        {
+          "name": "Download, reject, cancel, failed replace, successful merge, restore and explicit preferences import"
+        },
+        {
+          "name": "Broken migration rolls back from the raw legacy backup in a disposable browser profile"
+        },
+        {
+          "name": "Final choice, ending and confirmed New Story",
+          "flags": {
+            "crews": false,
+            "testimony": false
+          },
+          "shared": false
+        },
+        {
+          "name": "Final choice, ending and confirmed New Story",
+          "flags": {
+            "crews": false,
+            "testimony": true
+          },
+          "shared": false
+        },
+        {
+          "name": "Final choice, ending and confirmed New Story",
+          "flags": {
+            "crews": true,
+            "testimony": false
+          },
+          "shared": false
+        },
+        {
+          "name": "Final choice, ending and confirmed New Story",
+          "flags": {
+            "crews": true,
+            "testimony": true
+          },
+          "shared": true
+        },
+        {
+          "name": "Replay restart, simulated completion, chapter end, in-world skip and early return leave Continue intact"
+        },
+        {
+          "name": "Delayed death and duplicate completion during real loading, lamp skip then full page reload"
+        },
+        {
+          "name": "Replay-only Shared unlock survives reload while Continue retains the tower choice and tally"
+        },
+        {
+          "name": "Defeat, Retry and reload preserve wave two and count exactly one campaign retry"
+        },
+        {
+          "name": "E at the rail transfers the gate tally once and drops the resident snapshot despite late callbacks"
+        }
+      ]
+    },
+    {
+      "name": "regression",
+      "command": "python -Bu dev/slice/check.py",
+      "exit": 0,
+      "suites": [
+        {
+          "node": [
+            "--check",
+            "engine/arena.js"
+          ],
+          "exit": 0
+        },
+        {
+          "node": [
+            "--check",
+            "engine/port.js"
+          ],
+          "exit": 0
+        },
+        {
+          "node": [
+            "--check",
+            "engine/app.js"
+          ],
+          "exit": 0
+        },
+        {
+          "node": [
+            "--check",
+            "dev/slice/live.js"
+          ],
+          "exit": 0
+        },
+        {
+          "node": [
+            "dev/slice/checkpoint-review/check.cjs"
+          ],
+          "exit": 0
+        },
+        {
+          "node": [
+            "dev/slice/checkpoint-review/cases.cjs"
+          ],
+          "exit": 0
+        },
+        {
+          "node": [
+            "dev/presentation/actions.cjs"
+          ],
+          "exit": 0
+        },
+        {
+          "node": [
+            "dev/resident/route.cjs"
+          ],
+          "exit": 0
+        },
+        {
+          "node": [
+            "dev/exchange/check.cjs"
+          ],
+          "exit": 0
+        },
+        {
+          "node": [
+            "dev/combat/run.cjs"
+          ],
+          "exit": 0,
+          "combat": "78 passed, 0 failed"
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "before": {
+      "shown": "Saved at Chapter III · What the Dead Ate",
+      "onReload": "Saved at Chapter II · Fire on the Water"
+    },
+    "after": {
+      "shown": "Saved at Chapter II · Fire on the Water",
+      "onReload": "Saved at Chapter II · Fire on the Water"
+    }
+  },
+  "captures": {
+    "tmp/saves/comparison-cn0mskqr/before.webm": "08a80ca5ada1f6b8b16df818a04cf76e8aba02351a093e5dedba2416d38f8f1f",
+    "tmp/saves/comparison-cn0mskqr/after.webm": "d872e1ac77b8b37104b729fb5b547630e3ea916bc3da65c6acddf31a82994bd9",
+    "tmp/saves/comparison-cn0mskqr/before.png": "e4fec42ba7db5d85e2c953257f365cff64304527e20fa42e235cc60f093d2c0e",
+    "tmp/saves/comparison-cn0mskqr/after.png": "f03e72d07ae2f17188c05ac8affeed62a1e7d05b55c3a8264a9dc8787e33e630"
+  },
+  "logs": [
+    "tmp/saves/checks-en031izt",
+    "tmp/saves/browser-4x68qhsn",
+    "tmp/slice/checks-33re5f_n"
+  ],
+  "method": "Offline temporary contexts, generated old profiles, Node CPU replay and graph walk. Browser lifecycle notifications injected only in named handoff and replay fixtures. No human playthrough or GPU timing."
+}

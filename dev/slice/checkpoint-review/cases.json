@@ -1,0 +1,172 @@
+{
+  "build": {
+    "engine/arena.js": "375c7297bba9d78d87b87830570e709a39ccea88c486b65072671cd1a131b708",
+    "engine/app.js": "080a7af51bee55cc1abbf87a0a508f0d7036fd2cfed108d6741fb79a1363b4e4",
+    "engine/port.js": "8c2c23b1117001dd081db8aef125fa27f8fb100d2bd0147d65db6bce55cf5326",
+    "dev/profile/inputs.json": "7fe2d76ea61ab883af8996b4ea51a835b2011d7ea1363a40635cbb9d17c86f2a"
+  },
+  "method": "Node CPU only at 60 Hz, seed 90741, no WebGL or player observations.",
+  "inputs": "Gate wave one Standard, Q at tick 360. Gate wave two from before.json, hints off and Q held from tick 0. Separate profile arrival inputs to 3280, defer E from 2990 to 3400, sample at 3680.",
+  "parry": {
+    "before": {
+      "tick": 360,
+      "hp": 87,
+      "cause": "Shade’s swing from ahead",
+      "response": "Face the blade and tap Q just before impact",
+      "hit": {
+        "step": 278,
+        "time": 4.6333,
+        "kind": "arc",
+        "who": "shade",
+        "uid": 1,
+        "attack": "arc",
+        "direction": "ahead",
+        "action": "idle",
+        "age": 4.6333
+      },
+      "parries": 0
+    },
+    "after": {
+      "tick": 385,
+      "hp": 87,
+      "cause": "Shade’s swing from ahead",
+      "response": "Face the blade and tap Q just before impact",
+      "hit": {
+        "step": 369,
+        "time": 6.12,
+        "kind": "deflect",
+        "who": "runner",
+        "uid": 3,
+        "attack": "rush",
+        "direction": "right",
+        "action": "guard",
+        "age": 0.15
+      },
+      "parries": 1
+    }
+  },
+  "guarded": [
+    {
+      "difficulty": "standard",
+      "hits": [
+        {
+          "tick": 239,
+          "hp": 97.58,
+          "cause": "Runner’s rush from ahead · Guard only reduced the damage",
+          "response": "Step aside as the shoulder drops",
+          "hit": {
+            "step": 239,
+            "time": 3.9833,
+            "kind": "block",
+            "who": "runner",
+            "uid": 1,
+            "attack": "rush",
+            "direction": "ahead",
+            "action": "guard",
+            "age": 3.9833
+          },
+          "parries": 0
+        },
+        {
+          "tick": 353,
+          "hp": 94.94,
+          "cause": "Archer’s arrow from the left · Guard only reduced the damage",
+          "response": "Take cover",
+          "hit": {
+            "step": 353,
+            "time": 5.8633,
+            "kind": "block",
+            "who": "archer",
+            "uid": 0,
+            "attack": "arrow",
+            "direction": "left",
+            "action": "guard",
+            "age": 5.8633
+          },
+          "parries": 0
+        }
+      ]
+    },
+    {
+      "difficulty": "story",
+      "hits": [
+        {
+          "tick": 251,
+          "hp": 98.6448,
+          "cause": "Runner’s rush from ahead · Guard only reduced the damage",
+          "response": "Step aside as the shoulder drops",
+          "hit": {
+            "step": 251,
+            "time": 4.1833,
+            "kind": "block",
+            "who": "runner",
+            "uid": 1,
+            "attack": "rush",
+            "direction": "ahead",
+            "action": "guard",
+            "age": 4.1833
+          },
+          "parries": 0
+        },
+        {
+          "tick": 391,
+          "hp": 97.16640000000001,
+          "cause": "Archer’s arrow from the left · Guard only reduced the damage",
+          "response": "Take cover",
+          "hit": {
+            "step": 391,
+            "time": 6.4967,
+            "kind": "block",
+            "who": "archer",
+            "uid": 0,
+            "attack": "arrow",
+            "direction": "left",
+            "action": "guard",
+            "age": 6.4967
+          },
+          "parries": 0
+        }
+      ]
+    }
+  ],
+  "lateSignal": [
+    {
+      "difficulty": "standard",
+      "before": {
+        "tick": 3400,
+        "wave": 1,
+        "hp": 75,
+        "safe": false,
+        "kills": 3,
+        "signalAt": null
+      },
+      "after": {
+        "tick": 3680,
+        "wave": 2,
+        "hp": 97,
+        "safe": true,
+        "kills": 3,
+        "signalAt": 56.38666666666479
+      }
+    },
+    {
+      "difficulty": "story",
+      "before": {
+        "tick": 3400,
+        "wave": 1,
+        "hp": 100,
+        "safe": false,
+        "kills": 3,
+        "signalAt": null
+      },
+      "after": {
+        "tick": 3680,
+        "wave": 2,
+        "hp": 100,
+        "safe": true,
+        "kills": 3,
+        "signalAt": 56.47666666666477
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "state": {
+    "line": "Seven years later. The Lantern Strait opens its festival to the public for the first time since the salt war.",
+    "save": {
+      "cursor": "arrival",
+      "choices": {},
+      "seen": {
+        "1": {}
+      },
+      "endings": [],
+      "record": {
+        "kills": 0,
+        "parries": 0,
+        "retries": 0
+      }
+    },
+    "lamp": {
+      "tick": 6,
+      "id": "lamp",
+      "area": null,
+      "phase": null,
+      "wave": null,
+      "hp": 100,
+      "alive": 0,
+      "knocks": null,
+      "scraped": null,
+      "lost": null,
+      "lit": false,
+      "opening": null,
+      "safe": null,
+      "shots": null,
+      "active": true,
+      "dead": false,
+      "pos": [
+        -6.6,
+        0.45,
+        17.55
+      ],
+      "caption": "\n          \n        ",
+      "hidden": true,
+      "panels": false,
+      "rigs": null
+    }
+  },
+  "log": {
+    "error": [
+      "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    ],
+    "warning": [],
+    "pageerror": [],
+    "failed": [
+      [
+        "file:///C:/Users/Ayush%20Paul/Desktop/Astra%20Game/tmp/resident-runs/tmpx3dkt1i0/script/engine/port.js",
+        "net::ERR_FILE_NOT_FOUND"
+      ]
+    ],
+    "external": []
+  }
+}

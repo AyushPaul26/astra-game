@@ -1,0 +1,698 @@
+{
+  "settings": {
+    "difficulty": "standard",
+    "motion": false,
+    "quality": "high",
+    "cameraWide": false
+  },
+  "tickHz": 60,
+  "initial": {
+    "tick": 0,
+    "time": 0,
+    "arenaTime": 0,
+    "hp": 100,
+    "focus": 35,
+    "kills": 0,
+    "parries": 0,
+    "shots": 0,
+    "wave": 0,
+    "position": [
+      0,
+      0,
+      5.5
+    ],
+    "smokeOpen": false,
+    "objectivesDone": 0,
+    "remainingOpening": 0
+  },
+  "summary": {
+    "node": "oniFight",
+    "result": "death",
+    "tick": 1146,
+    "time": 19.1,
+    "arenaTime": 19.1,
+    "hp": 0,
+    "focus": 35,
+    "kills": 0,
+    "parries": 0,
+    "shots": 0,
+    "wave": 0,
+    "position": [
+      0,
+      0,
+      7.61893
+    ],
+    "smokeOpen": false,
+    "objectivesDone": 0,
+    "remainingOpening": 1.55,
+    "openingTicks": [
+      120,
+      366,
+      612,
+      858,
+      1104
+    ],
+    "openingCount": 5,
+    "releaseAttempts": 39
+  },
+  "inputConvention": "[elapsed ticks before input, key code, down/up]. Events are recorded after each tick.",
+  "inputs": [
+    [
+      0,
+      "KeyL",
+      "down"
+    ],
+    [
+      5,
+      "KeyL",
+      "up"
+    ],
+    [
+      30,
+      "KeyL",
+      "down"
+    ],
+    [
+      35,
+      "KeyL",
+      "up"
+    ],
+    [
+      60,
+      "KeyL",
+      "down"
+    ],
+    [
+      65,
+      "KeyL",
+      "up"
+    ],
+    [
+      90,
+      "KeyL",
+      "down"
+    ],
+    [
+      95,
+      "KeyL",
+      "up"
+    ],
+    [
+      120,
+      "KeyL",
+      "down"
+    ],
+    [
+      125,
+      "KeyL",
+      "up"
+    ],
+    [
+      150,
+      "KeyL",
+      "down"
+    ],
+    [
+      155,
+      "KeyL",
+      "up"
+    ],
+    [
+      180,
+      "KeyL",
+      "down"
+    ],
+    [
+      185,
+      "KeyL",
+      "up"
+    ],
+    [
+      210,
+      "KeyL",
+      "down"
+    ],
+    [
+      215,
+      "KeyL",
+      "up"
+    ],
+    [
+      240,
+      "KeyL",
+      "down"
+    ],
+    [
+      245,
+      "KeyL",
+      "up"
+    ],
+    [
+      270,
+      "KeyL",
+      "down"
+    ],
+    [
+      275,
+      "KeyL",
+      "up"
+    ],
+    [
+      300,
+      "KeyL",
+      "down"
+    ],
+    [
+      305,
+      "KeyL",
+      "up"
+    ],
+    [
+      330,
+      "KeyL",
+      "down"
+    ],
+    [
+      335,
+      "KeyL",
+      "up"
+    ],
+    [
+      360,
+      "KeyL",
+      "down"
+    ],
+    [
+      365,
+      "KeyL",
+      "up"
+    ],
+    [
+      390,
+      "KeyL",
+      "down"
+    ],
+    [
+      395,
+      "KeyL",
+      "up"
+    ],
+    [
+      420,
+      "KeyL",
+      "down"
+    ],
+    [
+      425,
+      "KeyL",
+      "up"
+    ],
+    [
+      450,
+      "KeyL",
+      "down"
+    ],
+    [
+      455,
+      "KeyL",
+      "up"
+    ],
+    [
+      480,
+      "KeyL",
+      "down"
+    ],
+    [
+      485,
+      "KeyL",
+      "up"
+    ],
+    [
+      510,
+      "KeyL",
+      "down"
+    ],
+    [
+      515,
+      "KeyL",
+      "up"
+    ],
+    [
+      540,
+      "KeyL",
+      "down"
+    ],
+    [
+      545,
+      "KeyL",
+      "up"
+    ],
+    [
+      570,
+      "KeyL",
+      "down"
+    ],
+    [
+      575,
+      "KeyL",
+      "up"
+    ],
+    [
+      600,
+      "KeyL",
+      "down"
+    ],
+    [
+      605,
+      "KeyL",
+      "up"
+    ],
+    [
+      630,
+      "KeyL",
+      "down"
+    ],
+    [
+      635,
+      "KeyL",
+      "up"
+    ],
+    [
+      660,
+      "KeyL",
+      "down"
+    ],
+    [
+      665,
+      "KeyL",
+      "up"
+    ],
+    [
+      690,
+      "KeyL",
+      "down"
+    ],
+    [
+      695,
+      "KeyL",
+      "up"
+    ],
+    [
+      720,
+      "KeyL",
+      "down"
+    ],
+    [
+      725,
+      "KeyL",
+      "up"
+    ],
+    [
+      750,
+      "KeyL",
+      "down"
+    ],
+    [
+      755,
+      "KeyL",
+      "up"
+    ],
+    [
+      780,
+      "KeyL",
+      "down"
+    ],
+    [
+      785,
+      "KeyL",
+      "up"
+    ],
+    [
+      810,
+      "KeyL",
+      "down"
+    ],
+    [
+      815,
+      "KeyL",
+      "up"
+    ],
+    [
+      840,
+      "KeyL",
+      "down"
+    ],
+    [
+      845,
+      "KeyL",
+      "up"
+    ],
+    [
+      870,
+      "KeyL",
+      "down"
+    ],
+    [
+      875,
+      "KeyL",
+      "up"
+    ],
+    [
+      900,
+      "KeyL",
+      "down"
+    ],
+    [
+      905,
+      "KeyL",
+      "up"
+    ],
+    [
+      930,
+      "KeyL",
+      "down"
+    ],
+    [
+      935,
+      "KeyL",
+      "up"
+    ],
+    [
+      960,
+      "KeyL",
+      "down"
+    ],
+    [
+      965,
+      "KeyL",
+      "up"
+    ],
+    [
+      990,
+      "KeyL",
+      "down"
+    ],
+    [
+      995,
+      "KeyL",
+      "up"
+    ],
+    [
+      1020,
+      "KeyL",
+      "down"
+    ],
+    [
+      1025,
+      "KeyL",
+      "up"
+    ],
+    [
+      1050,
+      "KeyL",
+      "down"
+    ],
+    [
+      1055,
+      "KeyL",
+      "up"
+    ],
+    [
+      1080,
+      "KeyL",
+      "down"
+    ],
+    [
+      1085,
+      "KeyL",
+      "up"
+    ],
+    [
+      1110,
+      "KeyL",
+      "down"
+    ],
+    [
+      1115,
+      "KeyL",
+      "up"
+    ],
+    [
+      1140,
+      "KeyL",
+      "down"
+    ],
+    [
+      1145,
+      "KeyL",
+      "up"
+    ]
+  ],
+  "events": [
+    {
+      "tick": 120,
+      "time": 2,
+      "arenaTime": 2,
+      "hp": 100,
+      "focus": 35,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 0,
+      "position": [
+        0,
+        0,
+        5.5
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 2.25,
+      "cues": [
+        "slam"
+      ]
+    },
+    {
+      "tick": 162,
+      "time": 2.7,
+      "arenaTime": 2.7,
+      "hp": 78,
+      "focus": 35,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 0,
+      "position": [
+        0,
+        0,
+        5.5
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 1.55,
+      "cues": [
+        "hurt"
+      ]
+    },
+    {
+      "tick": 366,
+      "time": 6.1,
+      "arenaTime": 6.1,
+      "hp": 78,
+      "focus": 35,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 0,
+      "position": [
+        0,
+        0,
+        6.02973
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 2.25,
+      "cues": [
+        "slam"
+      ]
+    },
+    {
+      "tick": 408,
+      "time": 6.8,
+      "arenaTime": 6.8,
+      "hp": 56,
+      "focus": 35,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 0,
+      "position": [
+        0,
+        0,
+        6.02973
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 1.55,
+      "cues": [
+        "hurt"
+      ]
+    },
+    {
+      "tick": 612,
+      "time": 10.2,
+      "arenaTime": 10.2,
+      "hp": 56,
+      "focus": 35,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 0,
+      "position": [
+        0,
+        0,
+        6.55947
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 2.25,
+      "cues": [
+        "slam"
+      ]
+    },
+    {
+      "tick": 654,
+      "time": 10.9,
+      "arenaTime": 10.9,
+      "hp": 34,
+      "focus": 35,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 0,
+      "position": [
+        0,
+        0,
+        6.55947
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 1.55,
+      "cues": [
+        "hurt"
+      ]
+    },
+    {
+      "tick": 858,
+      "time": 14.3,
+      "arenaTime": 14.3,
+      "hp": 34,
+      "focus": 35,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 0,
+      "position": [
+        0,
+        0,
+        7.0892
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 2.25,
+      "cues": [
+        "slam"
+      ]
+    },
+    {
+      "tick": 900,
+      "time": 15,
+      "arenaTime": 15,
+      "hp": 12,
+      "focus": 35,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 0,
+      "position": [
+        0,
+        0,
+        7.0892
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 1.55,
+      "cues": [
+        "hurt"
+      ]
+    },
+    {
+      "tick": 1104,
+      "time": 18.4,
+      "arenaTime": 18.4,
+      "hp": 12,
+      "focus": 35,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 0,
+      "position": [
+        0,
+        0,
+        7.61893
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 2.25,
+      "cues": [
+        "slam"
+      ]
+    },
+    {
+      "tick": 1146,
+      "time": 19.1,
+      "arenaTime": 19.1,
+      "hp": 0,
+      "focus": 35,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 0,
+      "position": [
+        0,
+        0,
+        7.61893
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 1.55,
+      "cues": [
+        "hurt"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "name": "First iron clasp",
+      "done": false
+    },
+    {
+      "name": "Second iron clasp",
+      "done": false
+    },
+    {
+      "name": "Third iron clasp",
+      "done": false
+    }
+  ],
+  "enemies": [
+    {
+      "type": "oni",
+      "hp": 170,
+      "position": [
+        0,
+        0,
+        -3.3216
+      ]
+    }
+  ]
+}

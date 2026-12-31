@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASTRA · Frame intervals</title>
+<style>
+:root{color-scheme:dark;--line:#344752;--ink:#f4ead9;--ember:#ffb78b;--jade:#7edac7}
+body{background:#101c24;color:var(--ink);font:15px/1.5 system-ui;margin:auto;padding:4vw;max-width:1150px;font-variant-numeric:tabular-nums}
+header,nav,.line{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:20px}
+h1,h2{font-family:Georgia,serif;font-weight:normal;margin:.2em 0}
+h1{font-size:clamp(25px,4vw,42px)}h2{font-size:24px}
+small{font-size:12px;letter-spacing:.15em;color:var(--ember);text-transform:uppercase}
+p{color:#bdcbd0;margin:.6em 0 1.25em}label{display:flex;gap:10px;align-items:center}
+select{font:inherit;background:#20323b;border:1px solid #67808a;padding:7px 12px;border-radius:4px}
+nav{justify-content:start;margin:18px 0}
+#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;padding:18px 0;border-block:1px solid var(--line);margin-bottom:28px}
+b{font-weight:500;font-size:24px;display:block}.hot{color:var(--ember)}
+svg{display:block;width:100%;font-family:system-ui;font-size:13px;margin:10px 0 6px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.scroll{overflow:auto;max-height:525px}
+table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap}
+td,th{border-bottom:1px solid var(--line);padding:9px 10px}th{background:#192932;position:sticky;top:0;font-weight:500}
+td:nth-child(2),th:nth-child(2){text-align:left}
+#details{border-top:1px solid var(--line);padding-top:20px;margin-top:30px}
+</style>
+<header><div><small>ASTRA &nbsp; / &nbsp; The Bell of Two Shores</small><h1>Renderer traces</h1></div>
+<div>RTX 3050 A Laptop · 4,094 MiB<br>Chromium 158 · D3D11 · 1920 × 1080</div></header>
+<nav><label>Replay <select id="series"></select></label><label>Run <select id="run"><option value="warm1">Warm 1</option><option value="warm2">Warm 2</option><option value="warm3">Warm 3</option><option value="cold">Cold warm-up</option></select></label></nav>
+<p id="summary"></p><div id="stats"></div>
+<div class="line"><h2>Frame pacing</h2><div class="legend">
+<span style="color:#ffcf94">━ Frame p95</span><span style="color:#7edac7">━ GPU p95</span><span style="color:#adbbff">━ Draw CPU p95</span><span style="color:#ffa296">▲ Hitch &gt; 50 ms</span></div></div>
+<svg id="plot" viewBox="0 0 1050 260" role="img" aria-label="Per second p95 timing in milliseconds and hitch locations"></svg>
+<p>Each point covers one second. The dashed line marks the 18 ms p95 limit. Values above 50 ms reach the top edge. The table gives exact hitch durations.</p>
+<div class="line"><h2>Hitches</h2><label><input type="checkbox" id="live"> Hide entry and retry intervals</label></div>
+<p id="hint"></p><div class="scroll"><table><thead><tr><th>Second</th><th>Beat</th><th>Tick</th><th>Frame ms</th><th>GPU ms</th><th>Sim ms</th><th>Draw ms</th><th>Links</th></tr></thead><tbody id="hitches"></tbody></table></div>
+<div id="details"></div>
+<p>The browser measured main draw intervals in an offline headless session. These timings cannot establish physical display cadence. GPU times cover the complete WebGL draw and use valid disjoint timer queries. A coincident shader link or long CPU call alone does not establish the cause of a stall.</p>
+<script>
+const data=/*data*/[],el=k=>document.getElementById(k),choice=el('series'),run=el('run');
+const key=r=>(r.scene==='arrival'?'Chapter I':'Burning Pier')+' · '+(r.name==='control'?'Stage 11 High':r.name==='primed'?'Native · primed':r.preset==='native'?'Native':'Performance');
+for(const name of new Set(data.map(key)))choice.add(new Option(name,name));
+const latest=data.find(r=>r.name==='primed');
+if(latest)choice.value=key(latest);
+const show=(n,places=1)=>n==null?'—':n.toFixed(places);
+function render(){
+ const r=data.find(d=>key(d)===choice.value&&d.label===run.value),s=r.stats;
+ const [p50,p95,p99,peak]=s.ms;
+ el('summary').textContent=r.size.join(' × ')+' internal pixels · '+s.n.toLocaleString('en-US')+' frames · '+show(s.elapsed,2)+' seconds · '+show(r.load)+' ms to first submission';
+ el('stats').innerHTML=[['p50 ms',p50,16.7],['p95 ms',p95,18],['p99 ms',p99,25],['Over 33.3',s.over33],['Over 50',s.over50,0],['Peak ms',peak],['GPU p95',s.gpu?.[1]??'—']].map(([name,val,limit])=>'<div>'+name+'<b class="'+(val>limit?'hot':'')+'">'+val+'</b></div>').join('');
+ const x=t=>46+980*t/Math.ceil(s.elapsed),y=v=>226-4*Math.min(50,v);
+ let svg='';
+ for(let ms of [0,10,18,30,40,50]){
+  const sy=y(ms);
+  svg+='<path d="M46 '+sy+'h980" stroke="'+(ms===18?'#c37b65':'#344752')+'" stroke-dasharray="'+(ms===18?'5 4':'none')+'"/><text x="6" y="'+(sy+4)+'" fill="#beccd2">'+ms+'</text>';
+ }
+ for(let t=0;t<s.elapsed;t+=s.elapsed<20?2:10)svg+='<text x="'+x(t)+'" y="250" fill="#beccd2">'+t+'s</text>';
+ for(let [i,c] of [[3,'#adbbff'],[2,'#7edac7'],[1,'#ffcf94']]){
+  const points=r.bins.filter(p=>p[i]!=null).map(p=>x(p[0]+.5)+','+y(p[i])).join(' ');
+  svg+='<polyline points="'+points+'" stroke="'+c+'" stroke-width="2.4" fill="none"/>';
+ }
+ for(const h of r.stalls)svg+='<path transform="translate('+x(h.at/1000)+' 16)" d="M-4 3 L0 -5 L4 3Z" fill="#ffa296"><title>'+show(h.at/1000,2)+' s · '+h.ms+' ms</title></path>';
+ el('plot').innerHTML=svg;
+ el('hint').textContent=r.head+' over 50 ms outside entry and retry. The timing summaries above include all intervals.';
+ el('hitches').innerHTML=r.stalls.filter(h=>!el('live').checked||!h.edge).map(h=>'<tr>'+[show(h.at/1000,3),(h.phase||'start')+(h.edge?' · '+h.edge:''),h.step,show(h.ms),show(h.gpu),show(h.sim),show(h.draw),h.links].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="8">No matching hitches</td></tr>';
+ el('details').textContent=r.passes.main[0]+' main passes · '+r.passes.shadow[0]+' shadows · '+r.passes.reflect[0]+' reflections · '+r.link+' link calls including loads · '+s.validGPU+' GPU samples';
+}
+for(const n of [choice,run,el('live')])n.onchange=render;
+render();
+</script></html>

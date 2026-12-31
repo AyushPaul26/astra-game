@@ -1,0 +1,631 @@
+{
+  "device": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (Intel)",
+    "context": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "webglSoftwareDetectedByGame": false,
+    "three": "128",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+  },
+  "initial": {
+    "passes": [
+      {
+        "name": "reflection",
+        "size": [
+          512,
+          288
+        ],
+        "calls": 125,
+        "triangles": 152322,
+        "points": 0,
+        "lines": 0,
+        "submitMs": 3187.1
+      },
+      {
+        "name": "shadow",
+        "size": [
+          1536,
+          1536
+        ],
+        "calls": 108,
+        "triangles": 160694,
+        "points": 0,
+        "lines": 0,
+        "submitMs": 116.2
+      },
+      {
+        "name": "main",
+        "size": [
+          1580,
+          889
+        ],
+        "calls": 139,
+        "triangles": 152144,
+        "points": 270,
+        "lines": 0,
+        "submitMs": 3040.3
+      }
+    ],
+    "submitMs": 6374,
+    "position": [
+      0,
+      0,
+      5.5
+    ],
+    "camera": [
+      1,
+      2.6036,
+      9.3072
+    ]
+  },
+  "fixedTicks": 0,
+  "cursor": "oniFight",
+  "timeOrigin": "milliseconds after Arena.enter began",
+  "elapsedMs": 19453.4,
+  "settings": {
+    "sound": true,
+    "volume": 0.66,
+    "motion": false,
+    "cameraWide": false,
+    "difficulty": "standard",
+    "quality": "high",
+    "touch": false,
+    "aimAssist": true,
+    "bowTap": "cancel"
+  },
+  "stage": "bell",
+  "internal": [
+    1580,
+    889
+  ],
+  "canvasCss": [
+    1920,
+    1080
+  ],
+  "output": [
+    1920,
+    1080
+  ],
+  "devicePixelRatio": 1,
+  "fresh": true,
+  "camera": [
+    -6.2362681906326864,
+    2.6036010249179475,
+    9.18242233682767
+  ],
+  "target": [
+    -3.1359839496891717,
+    1.5400000703638723,
+    4.199990253461424
+  ],
+  "fov": 54,
+  "yaw": -0.6180000000000001,
+  "pitch": 0.24,
+  "hud": {
+    "hero": "Arun",
+    "objective": "Survive Kurogane’s strikes and shoot the three iron clasps.",
+    "hint": "",
+    "controls": "WASDMoveJNaginataKHeavyShiftDodgeQGuardLBowRAstra",
+    "visible": false,
+    "boss": null
+  },
+  "outcome": {
+    "kills": 0,
+    "parries": 0,
+    "hp": 100,
+    "wave": 0,
+    "active": false,
+    "death": false,
+    "complete": true
+  },
+  "events": [
+    {
+      "ms": 6586.5,
+      "frame": 2,
+      "arenaTime": 0.177,
+      "type": "input",
+      "code": "KeyA",
+      "down": true
+    },
+    {
+      "ms": 6791.3,
+      "frame": 6,
+      "arenaTime": 0.495,
+      "type": "cue",
+      "id": "stepStone"
+    },
+    {
+      "ms": 7030.7,
+      "frame": 11,
+      "arenaTime": 0.737,
+      "type": "cue",
+      "id": "stepStone"
+    },
+    {
+      "ms": 7256.3,
+      "frame": 16,
+      "arenaTime": 0.962,
+      "type": "cue",
+      "id": "ready"
+    },
+    {
+      "ms": 7257.3,
+      "frame": 16,
+      "arenaTime": 0.987,
+      "type": "cue",
+      "id": "stepStone"
+    },
+    {
+      "ms": 7263.6,
+      "frame": 17,
+      "arenaTime": 0.987,
+      "type": "input",
+      "code": "KeyA",
+      "down": false
+    },
+    {
+      "ms": 7527,
+      "frame": 22,
+      "arenaTime": 1.22,
+      "type": "pointer",
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "ms": 7568,
+      "frame": 23,
+      "arenaTime": 1.253,
+      "type": "pointer",
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "ms": 7610.3,
+      "frame": 24,
+      "arenaTime": 1.303,
+      "type": "pointer",
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "ms": 7654.1,
+      "frame": 25,
+      "arenaTime": 1.337,
+      "type": "pointer",
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "ms": 7695.5,
+      "frame": 26,
+      "arenaTime": 1.386,
+      "type": "pointer",
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "ms": 8291.8,
+      "frame": 40,
+      "arenaTime": 2.02,
+      "type": "cue",
+      "id": "slam"
+    },
+    {
+      "ms": 8788.7,
+      "frame": 51,
+      "arenaTime": 2.503,
+      "type": "input",
+      "code": "Space",
+      "down": true
+    },
+    {
+      "ms": 8788.7,
+      "frame": 51,
+      "arenaTime": 2.503,
+      "type": "cue",
+      "id": "jump"
+    },
+    {
+      "ms": 8790.1,
+      "frame": 51,
+      "arenaTime": 2.503,
+      "type": "input",
+      "code": "Space",
+      "down": false
+    },
+    {
+      "ms": 9162.5,
+      "frame": 58,
+      "arenaTime": 2.886,
+      "type": "input",
+      "code": "KeyL",
+      "down": true
+    },
+    {
+      "ms": 9426.5,
+      "frame": 62,
+      "arenaTime": 3.137,
+      "type": "cue",
+      "id": "land"
+    },
+    {
+      "ms": 9481.6,
+      "frame": 64,
+      "arenaTime": 3.203,
+      "type": "input",
+      "code": "KeyL",
+      "down": false
+    },
+    {
+      "ms": 9482.2,
+      "frame": 64,
+      "arenaTime": 3.203,
+      "type": "cue",
+      "id": "bow"
+    },
+    {
+      "ms": 10330.1,
+      "frame": 69,
+      "arenaTime": 3.665,
+      "type": "cue",
+      "id": "heavy"
+    },
+    {
+      "ms": 10490.4,
+      "frame": 71,
+      "arenaTime": 3.823,
+      "type": "pointer",
+      "dx": 8.5999755859375,
+      "dy": 0
+    },
+    {
+      "ms": 10573.6,
+      "frame": 72,
+      "arenaTime": 3.906,
+      "type": "pointer",
+      "dx": 8.60003662109375,
+      "dy": 0
+    },
+    {
+      "ms": 10648.9,
+      "frame": 73,
+      "arenaTime": 3.99,
+      "type": "pointer",
+      "dx": 8.5999755859375,
+      "dy": 0
+    },
+    {
+      "ms": 10711.6,
+      "frame": 74,
+      "arenaTime": 4.056,
+      "type": "pointer",
+      "dx": 8.60003662109375,
+      "dy": 0
+    },
+    {
+      "ms": 10782.1,
+      "frame": 75,
+      "arenaTime": 4.123,
+      "type": "pointer",
+      "dx": 8.5999755859375,
+      "dy": 0
+    },
+    {
+      "ms": 11701.9,
+      "frame": 94,
+      "arenaTime": 5.098,
+      "type": "cue",
+      "id": "ready"
+    },
+    {
+      "ms": 12762.8,
+      "frame": 117,
+      "arenaTime": 6.148,
+      "type": "cue",
+      "id": "slam"
+    },
+    {
+      "ms": 13243.5,
+      "frame": 129,
+      "arenaTime": 6.656,
+      "type": "input",
+      "code": "Space",
+      "down": true
+    },
+    {
+      "ms": 13243.5,
+      "frame": 129,
+      "arenaTime": 6.656,
+      "type": "cue",
+      "id": "jump"
+    },
+    {
+      "ms": 13244.2,
+      "frame": 129,
+      "arenaTime": 6.656,
+      "type": "input",
+      "code": "Space",
+      "down": false
+    },
+    {
+      "ms": 13596.8,
+      "frame": 136,
+      "arenaTime": 7.006,
+      "type": "input",
+      "code": "KeyL",
+      "down": true
+    },
+    {
+      "ms": 13911.6,
+      "frame": 140,
+      "arenaTime": 7.298,
+      "type": "cue",
+      "id": "land"
+    },
+    {
+      "ms": 13924,
+      "frame": 141,
+      "arenaTime": 7.323,
+      "type": "input",
+      "code": "KeyL",
+      "down": false
+    },
+    {
+      "ms": 13924.4,
+      "frame": 141,
+      "arenaTime": 7.323,
+      "type": "cue",
+      "id": "bow"
+    },
+    {
+      "ms": 14597.9,
+      "frame": 155,
+      "arenaTime": 7.99,
+      "type": "cue",
+      "id": "heavy"
+    },
+    {
+      "ms": 14685.7,
+      "frame": 157,
+      "arenaTime": 8.056,
+      "type": "pointer",
+      "dx": 12,
+      "dy": 0
+    },
+    {
+      "ms": 14728.3,
+      "frame": 158,
+      "arenaTime": 8.106,
+      "type": "pointer",
+      "dx": 12,
+      "dy": 0
+    },
+    {
+      "ms": 14774.5,
+      "frame": 159,
+      "arenaTime": 8.14,
+      "type": "pointer",
+      "dx": 12,
+      "dy": 0
+    },
+    {
+      "ms": 14819,
+      "frame": 160,
+      "arenaTime": 8.19,
+      "type": "pointer",
+      "dx": 12,
+      "dy": 0
+    },
+    {
+      "ms": 14864.1,
+      "frame": 161,
+      "arenaTime": 8.24,
+      "type": "pointer",
+      "dx": 12,
+      "dy": 0
+    },
+    {
+      "ms": 15812.9,
+      "frame": 178,
+      "arenaTime": 9.223,
+      "type": "cue",
+      "id": "ready"
+    },
+    {
+      "ms": 16878.3,
+      "frame": 201,
+      "arenaTime": 10.264,
+      "type": "cue",
+      "id": "slam"
+    },
+    {
+      "ms": 17347.5,
+      "frame": 213,
+      "arenaTime": 10.756,
+      "type": "input",
+      "code": "Space",
+      "down": true
+    },
+    {
+      "ms": 17347.6,
+      "frame": 213,
+      "arenaTime": 10.756,
+      "type": "cue",
+      "id": "jump"
+    },
+    {
+      "ms": 17348.2,
+      "frame": 213,
+      "arenaTime": 10.756,
+      "type": "input",
+      "code": "Space",
+      "down": false
+    },
+    {
+      "ms": 17725.2,
+      "frame": 222,
+      "arenaTime": 11.14,
+      "type": "input",
+      "code": "KeyL",
+      "down": true
+    },
+    {
+      "ms": 18002.8,
+      "frame": 228,
+      "arenaTime": 11.398,
+      "type": "cue",
+      "id": "land"
+    },
+    {
+      "ms": 18052.2,
+      "frame": 230,
+      "arenaTime": 11.456,
+      "type": "input",
+      "code": "KeyL",
+      "down": false
+    },
+    {
+      "ms": 18052.5,
+      "frame": 230,
+      "arenaTime": 11.456,
+      "type": "cue",
+      "id": "bow"
+    },
+    {
+      "ms": 18619.3,
+      "frame": 242,
+      "arenaTime": 12.014,
+      "type": "cue",
+      "id": "heavy"
+    }
+  ],
+  "log": {
+    "error": [],
+    "pageerror": [],
+    "failed": [],
+    "external": [],
+    "warning": []
+  },
+  "impacts": [
+    {
+      "time": 3.7396999999999943,
+      "remaining": 0,
+      "hp": 100,
+      "done": 1
+    },
+    {
+      "time": 8.00620000000001,
+      "remaining": 0,
+      "hp": 100,
+      "done": 2
+    },
+    {
+      "time": 12.039400000000049,
+      "remaining": 0,
+      "hp": 100,
+      "done": 3
+    }
+  ],
+  "measured": {
+    "frames": 262,
+    "frameStartIntervalMs": {
+      "50": 44.9,
+      "95": 70.8
+    },
+    "loopMs": {
+      "50": 3.6,
+      "95": 7.7
+    },
+    "passes": {
+      "main": {
+        "count": 261,
+        "size": [
+          1580,
+          889
+        ],
+        "calls": {
+          "50": 114,
+          "95": 133
+        },
+        "triangles": {
+          "50": 150192,
+          "95": 151800
+        },
+        "points": {
+          "50": 270,
+          "95": 270
+        },
+        "lines": {
+          "50": 0,
+          "95": 0
+        },
+        "submitMs": {
+          "50": 2.3,
+          "95": 3.4
+        }
+      },
+      "reflection": {
+        "count": 87,
+        "size": [
+          512,
+          288
+        ],
+        "calls": {
+          "50": 110,
+          "95": 126
+        },
+        "triangles": {
+          "50": 150050,
+          "95": 151390
+        },
+        "points": {
+          "50": 0,
+          "95": 0
+        },
+        "lines": {
+          "50": 0,
+          "95": 0
+        },
+        "submitMs": {
+          "50": 2.3,
+          "95": 3.9
+        }
+      },
+      "shadow": {
+        "count": 261,
+        "size": [
+          1536,
+          1536
+        ],
+        "calls": {
+          "50": 89,
+          "95": 100
+        },
+        "triangles": {
+          "50": 158894,
+          "95": 159678
+        },
+        "points": {
+          "50": 0,
+          "95": 0
+        },
+        "lines": {
+          "50": 0,
+          "95": 0
+        },
+        "submitMs": {
+          "50": 0.6,
+          "95": 0.9
+        }
+      }
+    }
+  },
+  "video": {
+    "codec_name": "h264",
+    "width": 1920,
+    "height": 1080,
+    "avg_frame_rate": "25/1",
+    "duration": "21.000000",
+    "nb_frames": "525"
+  }
+}

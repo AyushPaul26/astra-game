@@ -1,0 +1,218 @@
+{
+  "states": [
+    [
+      1,
+      "start"
+    ],
+    [
+      11,
+      "walk"
+    ],
+    [
+      92,
+      "run"
+    ],
+    [
+      214,
+      "stopR"
+    ],
+    [
+      229,
+      "idle"
+    ],
+    [
+      239,
+      "start"
+    ],
+    [
+      249,
+      "run"
+    ],
+    [
+      314,
+      "stopL"
+    ],
+    [
+      329,
+      "idle"
+    ],
+    [
+      336,
+      "start"
+    ],
+    [
+      346,
+      "walk"
+    ],
+    [
+      476,
+      "pivot90R"
+    ],
+    [
+      488,
+      "walk"
+    ],
+    [
+      501,
+      "stopR"
+    ],
+    [
+      516,
+      "idle"
+    ]
+  ],
+  "surfaces": [
+    [
+      1,
+      "Hurry",
+      0.45
+    ],
+    [
+      51,
+      "jetty",
+      0.45
+    ],
+    [
+      139,
+      "gangway",
+      0.47025623
+    ],
+    [
+      187,
+      "turn",
+      1.5
+    ],
+    [
+      402,
+      "step1",
+      1.7
+    ],
+    [
+      432,
+      "step2",
+      1.9
+    ],
+    [
+      462,
+      "step3",
+      2.1
+    ]
+  ],
+  "hits": [],
+  "shots": [],
+  "hpLoss": [],
+  "cues": [],
+  "sweeps": 0,
+  "outsideTick": 0,
+  "flatSim": {
+    "intervals": 7,
+    "samples": 89,
+    "drift": 2.831068712794149e-15
+  },
+  "flatDisplay": {
+    "intervals": 7,
+    "samples": 40,
+    "drift": 1.942890293094024e-15
+  },
+  "grip": 2.980232398976529e-08,
+  "nock": 0,
+  "blade": 0,
+  "drawChecks": 265,
+  "stringChecks": 0,
+  "airLocks": 0,
+  "minPelvis": -0.21595716476772786,
+  "wall": [],
+  "steps": [
+    [
+      392,
+      "step1",
+      "R",
+      1.7,
+      1.7
+    ],
+    [
+      438,
+      "step2",
+      "R",
+      1.9,
+      1.9
+    ],
+    [
+      462,
+      "step3",
+      "L",
+      2.1,
+      2.1
+    ]
+  ],
+  "frames": 265,
+  "aimGaits": [],
+  "ticks": 530,
+  "pos": [
+    1.77372125,
+    2.1,
+    -2.55884358
+  ],
+  "hp": 100,
+  "parries": 0,
+  "kills": 0,
+  "active": true,
+  "dead": false,
+  "distance": 28.38593634,
+  "time": 8.83333333,
+  "motion": true,
+  "rig": true,
+  "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "internal": [
+    1280,
+    720
+  ],
+  "detail": "medium",
+  "fps": 30,
+  "stage": "lamp",
+  "options": {
+    "sound": false,
+    "volume": 0.66,
+    "motion": false,
+    "cameraWide": false,
+    "difficulty": "standard",
+    "quality": "high",
+    "lookX": 1,
+    "lookY": 1,
+    "aimScale": 1,
+    "lookDeadZone": 1,
+    "characterStudy": "medium",
+    "authoredMotion": true,
+    "touch": false,
+    "aimAssist": true,
+    "bowTap": "cancel",
+    "greybox": true
+  },
+  "mission": "Carry Mira’s lamp to the shrine.",
+  "unloaded": {
+    "entries": 0,
+    "actors": 0,
+    "refs": 0,
+    "loads": 1,
+    "unloads": 1
+  },
+  "name": "steps",
+  "authored": true,
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  },
+  "stream": {
+    "width": 1280,
+    "height": 720,
+    "avg_frame_rate": "30/1",
+    "duration": "8.833333",
+    "nb_frames": "265",
+    "side_data_list": [
+      {}
+    ]
+  }
+}

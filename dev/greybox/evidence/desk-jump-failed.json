@@ -1,0 +1,11 @@
+{
+  "failed": 1,
+  "total": 21,
+  "failures": [
+    {
+      "name": "desk lip rejects a jump below desk height",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: desk penetration at 273 -0.049,0.9139,-12.387\n    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\greybox\\check.cjs:220:12\n    at test (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\greybox\\check.cjs:13:20)\n    at Object.<anonymous> (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\greybox\\check.cjs:214:1)\n    at Module._compile (node:internal/modules/cjs/loader:1761:14)\n    at Object..js (node:internal/modules/cjs/loader:1893:10)\n    at Module.load (node:internal/modules/cjs/loader:1481:32)\n    at Module._load (node:internal/modules/cjs/loader:1300:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:328:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)"
+    }
+  ]
+}

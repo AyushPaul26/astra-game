@@ -1,0 +1,126 @@
+{
+  "id": "lamp",
+  "difficulty": "standard",
+  "result": "running",
+  "ticks": 486,
+  "seconds": 8.1,
+  "arenaSeconds": 8.1,
+  "hp": 100,
+  "kills": 0,
+  "shots": 1,
+  "slams": 0,
+  "exposures": 0,
+  "markers": 0,
+  "parries": 0,
+  "inputFormat": "Elapsed ticks before input, key code, down boolean OR pointer, dx, dy",
+  "inputs": [
+    [
+      0,
+      "KeyW",
+      true
+    ],
+    [
+      153,
+      "KeyW",
+      false
+    ],
+    [
+      171,
+      "KeyD",
+      true
+    ],
+    [
+      246,
+      "KeyD",
+      false
+    ],
+    [
+      264,
+      "KeyW",
+      true
+    ],
+    [
+      341,
+      "KeyW",
+      false
+    ],
+    [
+      359,
+      "KeyA",
+      true
+    ],
+    [
+      389,
+      "KeyA",
+      false
+    ],
+    [
+      407,
+      "KeyW",
+      true
+    ],
+    [
+      440,
+      "KeyW",
+      false
+    ],
+    [
+      458,
+      "pointer",
+      -261.79938779914943,
+      100
+    ],
+    [
+      458,
+      "KeyL",
+      true
+    ],
+    [
+      482,
+      "KeyL",
+      false
+    ]
+  ],
+  "events": [
+    [
+      482,
+      8.0333,
+      "bow"
+    ],
+    [
+      485,
+      8.1,
+      "wood"
+    ]
+  ],
+  "flight": [
+    [
+      483,
+      -2.5201,
+      3.0179,
+      -8.9725,
+      null
+    ],
+    [
+      484,
+      -3.0376,
+      2.7837,
+      -8.9725,
+      null
+    ],
+    [
+      485,
+      -3.5551,
+      2.5472,
+      -8.9725,
+      null
+    ],
+    [
+      486,
+      -4.0726,
+      2.3086,
+      -8.9725,
+      "lowCover"
+    ]
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "failed": 2,
+  "total": 23,
+  "failures": [
+    {
+      "name": "pursuit to the rail KeyD",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: no enemy reached the rail at -5.3651,0.45,17.5148\n    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\greybox\\check.cjs:271:10\n    at test (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\greybox\\check.cjs:13:20)\n    at Object.<anonymous> (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\greybox\\check.cjs:267:35)\n    at Module._compile (node:internal/modules/cjs/loader:1761:14)\n    at Object..js (node:internal/modules/cjs/loader:1893:10)\n    at Module.load (node:internal/modules/cjs/loader:1481:32)\n    at Module._load (node:internal/modules/cjs/loader:1300:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:328:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)"
+    },
+    {
+      "name": "pursuit to the rail KeyS",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: no enemy reached the rail at -6.5468,0.45,19.3849\n    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\greybox\\check.cjs:271:10\n    at test (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\greybox\\check.cjs:13:20)\n    at Object.<anonymous> (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\greybox\\check.cjs:267:35)\n    at Module._compile (node:internal/modules/cjs/loader:1761:14)\n    at Object..js (node:internal/modules/cjs/loader:1893:10)\n    at Module.load (node:internal/modules/cjs/loader:1481:32)\n    at Module._load (node:internal/modules/cjs/loader:1300:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:328:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "current": "43e549cd95ecdcbe17f694f7879b4bec61e8d7a6afe9faae72ad8313bdde34ae",
+  "previous": "d5a8d5968cc80e59b6bf6b06d500e4db6ee1a06c91ec1e9b8c629b9e2b028a4f",
+  "backup": "1d9caa1552559e1a4cd6d1a74533db795a016e80eb4a8e1e6f39438ff1971883",
+  "scene": "737732c5465d037f39c3531c6414c280e3bbbd631a835555a13804088ff71272",
+  "changed": [
+    "assets/animations/README.md",
+    "engine/actors.js",
+    "engine/app.js",
+    "engine/arena.js",
+    "engine/rig.js",
+    "README.md"
+  ],
+  "added": [
+    "assets/animations/arun-study.js",
+    "engine/motion.js"
+  ],
+  "captures": {
+    "combo": {
+      "stream": {
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "30/1",
+        "duration": "3.866016",
+        "nb_frames": "116",
+        "side_data_list": [
+          {}
+        ]
+      },
+      "sha256": "01d6e5e94e1d2d9c9582a5e57cf5c3f82760c00400c0bbbc159bafe9579ebe1f"
+    },
+    "steps": {
+      "stream": {
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "30/1",
+        "duration": "8.833333",
+        "nb_frames": "265",
+        "side_data_list": [
+          {}
+        ]
+      },
+      "sha256": "4b09cb478cd4a726b08108dd34a279a8fba47108829bfdd22e1092fef816b206"
+    },
+    "flat": {
+      "stream": {
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "30/1",
+        "duration": "3.900000",
+        "nb_frames": "117",
+        "side_data_list": [
+          {}
+        ]
+      },
+      "sha256": "2c1eca258aa55919d24448b3ff971205562ec87457f22c7645cdaa726a4e90e7"
+    },
+    "bow": {
+      "stream": {
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "30/1",
+        "duration": "1.766667",
+        "nb_frames": "53",
+        "side_data_list": [
+          {}
+        ]
+      },
+      "sha256": "b72efc7f0b5e8fd9051bea5a99472cfe25ccce9f6618e62efd96fdae2392cf9d"
+    }
+  },
+  "coverage": {
+    "traces": 16,
+    "reached": 32,
+    "webglActions": [
+      "backpedal",
+      "defeat",
+      "deflect",
+      "dodge",
+      "draw",
+      "guard",
+      "heavy",
+      "hitBack",
+      "hitFront",
+      "hitL",
+      "hitR",
+      "hold",
+      "idle",
+      "jump",
+      "land",
+      "light1",
+      "light2",
+      "light3",
+      "pivot180L",
+      "pivot180R",
+      "pivot90L",
+      "pivot90R",
+      "ready",
+      "release",
+      "run",
+      "stagger",
+      "start",
+      "stopL",
+      "stopR",
+      "strafeL",
+      "strafeR",
+      "walk"
+    ]
+  }
+}

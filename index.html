@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09151e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2309151e'/%3E%3Cpath d='M16 2 L20 12 L30 16 L20 20 L16 30 L12 20 L2 16 L12 12Z' fill='%23e8c18a'/%3E%3C/svg%3E">
+  <title>ASTRA · The Bell of Two Shores</title>
+  <meta name="description" content="An illustrated action adventure across two shores. Play the complete Astra story in your browser.">
+  <link rel="preload" href="assets/scenes/moon.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine/vendor/three.min.js"></script>
+  <script defer src="engine/vistas.js"></script>
+  <script defer src="engine/surface-data.js"></script>
+  <script defer src="engine/surfaces.js"></script>
+  <script defer src="engine/display.js"></script>
+  <script defer src="engine/world.js"></script>
+  <script defer src="engine/actors.js"></script>
+  <script defer src="engine/places.js"></script>
+  <script defer src="engine/kitchen.js"></script>
+  <script defer src="engine/market.js"></script>
+  <script defer src="engine/tide.js"></script>
+  <script defer src="engine/summit.js"></script>
+  <script defer src="engine/oath.js"></script>
+  <script defer src="engine/story.js"></script>
+  <script defer src="engine/hall.js"></script>
+  <script defer src="engine/arena.js"></script>
+  <script defer src="engine/controls.js"></script>
+  <script defer src="engine/save.js"></script>
+  <script defer src="engine/presentation.js"></script>
+  <script defer src="assets/audio/strait.js"></script>
+  <script defer src="engine/audio.js"></script>
+  <script defer src="engine/app.js"></script>
+</head>
+<body>
+  <script>
+    // A missing engine file should never leave an inert menu or endless spinner.
+    window.addEventListener('load',()=>{
+      const boot=document.getElementById('boot');
+      if(!boot)return;
+      boot.classList.add('failed');
+      boot.textContent='Astra could not start. Reload the page or check that the entire game folder was extracted.';
+      const again=document.createElement('button');
+      again.textContent='Reload';again.onclick=()=>location.reload();boot.append(again);
+    });
+  </script>
+  <div id="boot" role="status">Loading Astra…</div>
+  <main id="app">
+    <div id="save-warning" class="save-warning" role="alert" hidden></div>
+    <div id="replay-label" hidden>Chronicle replay</div>
+    <section id="title-screen" class="title-screen" aria-label="Main menu">
+      <div class="title-art"></div>
+      <div class="title-shading"></div>
+      <canvas id="embers" aria-hidden="true"></canvas>
+      <header class="title-header">
+        <a href="#" class="wordmark" aria-label="Astra main menu"><i class="seal" aria-hidden="true">✦</i> ASTRA</a>
+        <nav aria-label="Game options">
+          <button type="button" class="text-button sound-toggle">Sound on</button>
+          <button type="button" class="text-button" data-open="settings">Settings</button>
+          <button type="button" class="frame-button fullscreen" aria-label="Toggle full screen" title="Full screen">⛶</button>
+        </nav>
+      </header>
+      <div class="title-copy">
+        <p class="title-kicker"><span></span> A MYTHIC ACTION ADVENTURE</p>
+        <h1>Astra</h1>
+        <p class="subtitle">The Bell of Two Shores</p>
+        <p class="premise">One night to bring forty-three names home.</p>
+        <div class="menu-actions">
+          <button id="play" class="primary" type="button"><i aria-hidden="true">▶</i><span>Play</span></button>
+          <button id="new-story" class="text-button" type="button" hidden>New story</button>
+          <button class="text-button" type="button" data-open="controls">Controls</button>
+        </div>
+        <p id="save-caption" class="save-caption"></p>
+      </div>
+      <footer class="title-footer">
+        <span>THE LANTERN STRAIT</span>
+        <div>
+          <button type="button" class="text-button" data-open="chronicle">Chronicle</button>
+          <button type="button" class="text-button" data-open="saves">Saves</button>
+          <a class="text-button" href="output/pdf/Astra-The-Bell-of-Two-Shores-Comic.pdf" target="_blank" rel="noopener">Story comic ↗</a>
+        </div>
+      </footer>
+    </section>
+
+    <section id="game-screen" class="game-screen" aria-label="Story mode" hidden>
+      <div id="viewport" class="viewport" data-mode="scene">
+        <canvas id="arena" aria-label="Astra action view"></canvas>
+        <div id="bow-aim" hidden aria-hidden="true">
+          <div class="bow-sight"><i></i><span id="bow-state"></span></div>
+        </div>
+        <div id="cinematic" class="cinematic" hidden>
+          <div id="cinematic-back" class="cinematic-back"></div>
+          <div id="cinematic-art" class="cinematic-art"></div>
+          <div class="letterbox top"></div><div class="letterbox bottom"></div>
+          <header class="cinematic-heading"><div id="scene-kicker" class="small-label"></div><h2 id="scene-title"></h2></header>
+          <div class="dialogue-wrap">
+            <div id="dialogue" class="dialogue" aria-live="polite">
+              <img id="speaker-portrait" alt="" hidden>
+              <div class="speech-copy"><p id="speaker" class="small-label"></p><p id="line"></p></div>
+              <button id="dialogue-next" type="button" class="frame-button" aria-label="Continue" title="Enter">↵</button>
+            </div>
+            <div class="scene-actions"><button id="skip" type="button" class="text-button">Skip scene</button><button id="scene-art" type="button" class="text-button" hidden>Show illustration</button><span id="scene-progress"></span></div>
+          </div>
+        </div>
+
+        <div class="game-top" id="game-top">
+          <div id="hud" class="hud" hidden>
+            <div class="hero-gauges">
+              <div id="health-row"><span>Health</span><div class="gauge health" role="meter" aria-label="Health" aria-valuemin="0" aria-valuemax="100"><i id="hp"></i></div><b id="hp-number"></b></div>
+              <div id="focus-row"><span>Focus</span><div class="gauge focus" role="meter" aria-label="Focus" aria-valuemin="0" aria-valuemax="100"><i id="focus"></i></div><b id="focus-number"></b></div>
+            </div>
+          </div>
+          <div id="mission" class="mission" hidden>
+            <p id="mission-text"></p>
+            <p id="mission-hint"></p>
+          </div>
+          <button id="pause" type="button" class="frame-button" aria-label="Pause" title="Pause (Esc)"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true" fill="currentColor"><path d="M2 1h4v16H2zm8 0h4v16h-4z"/></svg></button>
+        </div>
+        <div id="object-cue" hidden><kbd></kbd><span></span></div>
+        <div id="lock-mark" hidden aria-label="Locked target"></div>
+        <div id="lower-deck">
+        <div id="boss-bar" class="boss-bar" hidden>
+          <span id="boss-name" class="small-label"></span>
+          <div class="gauge health"><i id="boss-hp"></i></div>
+        </div>
+        <div id="toast" class="toast" role="status" hidden></div>
+        <div id="port-line" role="status" aria-live="polite" aria-atomic="true" hidden>
+          <strong id="port-name"></strong><span id="port-words"></span>
+        </div>
+        <div id="weapon-strip" class="weapon-strip" hidden></div>
+        </div>
+        <button type="button" id="port-skip" hidden>Skip dialogue</button>
+        <div id="touch" class="touch" hidden aria-label="Touch controls">
+          <div class="touch-move">
+            <button type="button" data-action="left" aria-label="Move left">◀</button>
+            <div><button type="button" data-action="forward" aria-label="Move forward">▲</button><button type="button" data-action="back" aria-label="Move back">▼</button></div>
+            <button type="button" data-action="right" aria-label="Move right">▶</button>
+          </div>
+          <div class="touch-actions">
+            <button type="button" data-action="guard">Guard</button>
+            <button type="button" data-action="bow">Bow</button>
+            <button type="button" data-action="jump">Jump</button>
+            <button type="button" data-action="lock">Lock</button>
+            <button type="button" data-action="dodge">Dodge</button>
+            <button type="button" data-action="strike" class="touch-strike">Strike</button>
+            <button type="button" data-action="heavy">Heavy</button>
+            <button type="button" data-action="use">Use</button>
+            <button type="button" data-action="cycle">Cycle</button>
+            <button type="button" data-action="shoulder">Swap</button>
+            <button type="button" data-action="walk">Walk</button>
+            <button type="button" data-action="astra" hidden>Resonate</button>
+          </div>
+        </div>
+        <div id="veil" class="veil" role="status"></div>
+      </div>
+    </section>
+
+    <dialog id="modal" aria-labelledby="modal-title">
+      <div class="modal-body">
+        <button id="close-modal" class="close-modal frame-button" type="button" aria-label="Close">×</button>
+        <p id="modal-kicker" class="small-label"></p>
+        <h2 id="modal-title"></h2>
+        <div id="dialog-warning" class="save-warning" role="alert" hidden></div>
+        <div id="modal-content"></div>
+      </div>
+    </dialog>
+    <noscript><style>#boot{display:none}</style>Astra requires JavaScript to play.</noscript>
+  </main>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "mode": "play",
+  "device": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "internal": [
+    1580,
+    889
+  ],
+  "output": [
+    1920,
+    1080
+  ],
+  "settings": {
+    "sound": true,
+    "volume": 0.66,
+    "motion": false,
+    "cameraWide": false,
+    "difficulty": "standard",
+    "quality": "high",
+    "touch": false,
+    "aimAssist": true,
+    "bowTap": "cancel"
+  },
+  "ticks": 0,
+  "trace": [],
+  "inputs": [],
+  "overlay": false,
+  "hero": "Arun",
+  "stepHeight": 0.24,
+  "slopeLimit": 30,
+  "level": null,
+  "lit": false,
+  "drawCalls": 128,
+  "foes": [],
+  "triangles": 332940,
+  "hud": true,
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  },
+  "clock": "60 Hz simulation, fixed ticks"
+}

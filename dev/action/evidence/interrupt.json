@@ -1,0 +1,131 @@
+{
+  "states": [
+    [
+      1,
+      "idle"
+    ],
+    [
+      33,
+      "ready"
+    ],
+    [
+      207,
+      "draw"
+    ],
+    [
+      216,
+      "hitFront"
+    ],
+    [
+      231,
+      "ready"
+    ]
+  ],
+  "surfaces": [],
+  "hits": [],
+  "shots": [],
+  "hpLoss": [
+    [
+      215,
+      87
+    ]
+  ],
+  "cues": [
+    [
+      207,
+      "draw",
+      "cancel"
+    ],
+    [
+      212,
+      "draw",
+      "nock"
+    ],
+    [
+      216,
+      "hitFront",
+      "impact"
+    ]
+  ],
+  "sweeps": 0,
+  "outsideTick": 0,
+  "flatSim": {
+    "intervals": 0,
+    "samples": 0,
+    "drift": 0
+  },
+  "flatDisplay": {
+    "intervals": 0,
+    "samples": 0,
+    "drift": 0
+  },
+  "grip": 2.980232322171379e-08,
+  "nock": 2.237726045655905e-16,
+  "blade": 0,
+  "drawChecks": 129,
+  "stringChecks": 2,
+  "airLocks": 0,
+  "minPelvis": 0,
+  "wall": [],
+  "steps": [],
+  "frames": 129,
+  "aimGaits": [],
+  "ticks": 258,
+  "pos": [
+    0.00270995,
+    0,
+    9.82621637
+  ],
+  "hp": 87,
+  "parries": 0,
+  "kills": 0,
+  "active": true,
+  "dead": false,
+  "distance": 0,
+  "time": 4.3,
+  "motion": true,
+  "rig": true,
+  "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "internal": [
+    1280,
+    720
+  ],
+  "detail": "medium",
+  "fps": 30,
+  "stage": "gateFight",
+  "options": {
+    "sound": false,
+    "volume": 0.66,
+    "motion": false,
+    "cameraWide": false,
+    "difficulty": "standard",
+    "quality": "high",
+    "lookX": 1,
+    "lookY": 1,
+    "aimScale": 1,
+    "lookDeadZone": 1,
+    "characterStudy": "medium",
+    "authoredMotion": true,
+    "touch": false,
+    "aimAssist": true,
+    "bowTap": "cancel",
+    "greybox": false
+  },
+  "mission": "Drive the drowned armor away from the gate.",
+  "unloaded": {
+    "entries": 0,
+    "actors": 0,
+    "refs": 0,
+    "loads": 2,
+    "unloads": 2
+  },
+  "name": "interrupt",
+  "authored": true,
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  }
+}

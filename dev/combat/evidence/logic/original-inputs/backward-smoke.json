@@ -1,0 +1,137 @@
+{
+  "settings": {
+    "difficulty": "standard",
+    "motion": false,
+    "quality": "high",
+    "cameraWide": false
+  },
+  "tickHz": 60,
+  "initial": {
+    "tick": 0,
+    "time": 0,
+    "arenaTime": 0,
+    "hp": 100,
+    "focus": 0,
+    "kills": 0,
+    "parries": 0,
+    "shots": 0,
+    "wave": 0,
+    "position": [
+      0,
+      0,
+      9.3
+    ],
+    "smokeOpen": false,
+    "objectivesDone": 0,
+    "remainingOpening": 0
+  },
+  "summary": {
+    "node": "paperGuard",
+    "result": "observed",
+    "tick": 110,
+    "time": 1.83333,
+    "arenaTime": 1.83333,
+    "hp": 100,
+    "focus": 0,
+    "kills": 0,
+    "parries": 0,
+    "shots": 0,
+    "wave": 0,
+    "position": [
+      0,
+      0,
+      6.27407
+    ],
+    "smokeOpen": false,
+    "objectivesDone": 0,
+    "remainingOpening": 0,
+    "openingTicks": [],
+    "start": {
+      "tick": 86,
+      "time": 1.43333,
+      "arenaTime": 1.43333,
+      "hp": 100,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 0,
+      "position": [
+        0,
+        0,
+        1.75
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0
+    },
+    "planeZ": 1.5,
+    "openedOnPress": false,
+    "minZ": 1.75,
+    "crossedPlane": false
+  },
+  "inputConvention": "[elapsed ticks before input, key code, down/up]. Events are recorded after each tick.",
+  "inputs": [
+    [
+      0,
+      "KeyW",
+      "down"
+    ],
+    [
+      74,
+      "KeyW",
+      "up"
+    ],
+    [
+      86,
+      "KeyS",
+      "down"
+    ],
+    [
+      86,
+      "ShiftLeft",
+      "down"
+    ],
+    [
+      86,
+      "ShiftLeft",
+      "up"
+    ],
+    [
+      110,
+      "KeyS",
+      "up"
+    ]
+  ],
+  "events": [
+    {
+      "tick": 87,
+      "time": 1.45,
+      "arenaTime": 1.45,
+      "hp": 100,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 0,
+      "position": [
+        0,
+        0,
+        1.81597
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0,
+      "cues": [
+        "dodge"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "name": "Pass the shutter",
+      "done": false
+    }
+  ],
+  "enemies": []
+}

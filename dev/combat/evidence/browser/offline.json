@@ -1,0 +1,141 @@
+{
+  "case": "offline",
+  "entry": "file:///…/index.html",
+  "offline": true,
+  "browser": "158.0.8127.18",
+  "playwright": "1.65.1",
+  "log": {
+    "pageerror": [],
+    "error": [],
+    "failed": [],
+    "external": [],
+    "warning": []
+  },
+  "steps": [
+    {
+      "action": "Play from empty storage",
+      "save": {
+        "cursor": "opening",
+        "choices": {},
+        "seen": {
+          "0": {}
+        },
+        "endings": [],
+        "record": {
+          "kills": 0,
+          "parries": 0,
+          "retries": 0
+        }
+      }
+    },
+    {
+      "action": "Skip scene to real 3D",
+      "save": {
+        "cursor": "moor",
+        "choices": {},
+        "seen": {
+          "0": {}
+        },
+        "endings": [],
+        "record": {
+          "kills": 0,
+          "parries": 0,
+          "retries": 0
+        }
+      }
+    },
+    {
+      "action": "Reload and Continue",
+      "save": {
+        "cursor": "moor",
+        "choices": {},
+        "seen": {
+          "0": {}
+        },
+        "endings": [],
+        "record": {
+          "kills": 0,
+          "parries": 0,
+          "retries": 0
+        }
+      }
+    },
+    {
+      "action": "Restart encounter",
+      "save": {
+        "cursor": "moor",
+        "choices": {},
+        "seen": {
+          "0": {}
+        },
+        "endings": [],
+        "record": {
+          "kills": 0,
+          "parries": 0,
+          "retries": 1
+        }
+      }
+    },
+    {
+      "action": "Chronicle replays unlocked chapter",
+      "save": {
+        "cursor": "opening",
+        "choices": {},
+        "seen": {
+          "0": {}
+        },
+        "endings": [],
+        "record": {
+          "kills": 0,
+          "parries": 0,
+          "retries": 1
+        }
+      }
+    },
+    {
+      "action": "New story",
+      "save": {
+        "cursor": "opening",
+        "choices": {},
+        "seen": {
+          "0": {}
+        },
+        "endings": [],
+        "record": {
+          "kills": 0,
+          "parries": 0,
+          "retries": 0
+        }
+      }
+    }
+  ],
+  "initialSettings": {
+    "sound": true,
+    "volume": 0.66,
+    "motion": false,
+    "cameraWide": false,
+    "difficulty": "story",
+    "quality": "auto",
+    "touch": false,
+    "aimAssist": true,
+    "bowTap": "cancel"
+  },
+  "scripts": [
+    "engine/vendor/three.min.js",
+    "engine/vistas.js",
+    "engine/surface-data.js",
+    "engine/surfaces.js",
+    "engine/world.js",
+    "engine/actors.js",
+    "engine/places.js",
+    "engine/story.js",
+    "engine/arena.js",
+    "engine/app.js"
+  ],
+  "three": "128",
+  "keys": [
+    "astra-settings-01",
+    "astra-story-01"
+  ],
+  "status": "PASS"
+}

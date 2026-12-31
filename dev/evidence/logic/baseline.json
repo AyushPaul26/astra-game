@@ -1,0 +1,724 @@
+{
+  "three": "128",
+  "scripts": [
+    "engine/vendor/three.min.js",
+    "engine/vistas.js",
+    "engine/surface-data.js",
+    "engine/surfaces.js",
+    "engine/world.js",
+    "engine/actors.js",
+    "engine/places.js",
+    "engine/story.js",
+    "engine/arena.js",
+    "engine/app.js"
+  ],
+  "graph": {
+    "counts": {
+      "scene": 26,
+      "run": 15,
+      "choice": 3,
+      "quiz": 3,
+      "end": 3
+    },
+    "reachable": 50,
+    "unreachable": [],
+    "problems": [],
+    "outcomes": [
+      [
+        true,
+        true,
+        "endShared"
+      ],
+      [
+        true,
+        true,
+        "endKeeper"
+      ],
+      [
+        true,
+        true,
+        "endSilence"
+      ],
+      [
+        true,
+        false,
+        "endKeeper"
+      ],
+      [
+        true,
+        false,
+        "endSilence"
+      ],
+      [
+        false,
+        true,
+        "endKeeper"
+      ],
+      [
+        false,
+        true,
+        "endSilence"
+      ],
+      [
+        false,
+        false,
+        "endKeeper"
+      ],
+      [
+        false,
+        false,
+        "endSilence"
+      ]
+    ]
+  },
+  "checks": {
+    "gateFight": {
+      "node": "gateFight",
+      "result": "complete",
+      "tick": 608,
+      "time": 10.13333,
+      "arenaTime": 9.81333,
+      "hp": 92,
+      "focus": 100,
+      "kills": 6,
+      "parries": 0,
+      "shots": 20,
+      "wave": 2,
+      "position": [
+        0,
+        0,
+        9.3
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0,
+      "openingTicks": [],
+      "openingCount": 0,
+      "releaseAttempts": 21
+    },
+    "duel": {
+      "node": "duel",
+      "result": "complete",
+      "tick": 360,
+      "time": 6,
+      "arenaTime": 5.8,
+      "hp": 100,
+      "focus": 90,
+      "kills": 1,
+      "parries": 0,
+      "shots": 12,
+      "wave": 1,
+      "position": [
+        0,
+        0,
+        9.3
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0,
+      "openingTicks": [],
+      "openingCount": 0,
+      "releaseAttempts": 12
+    },
+    "escort": {
+      "node": "escort",
+      "result": "complete",
+      "tick": 459,
+      "time": 7.65,
+      "arenaTime": 7.43,
+      "hp": 72,
+      "focus": 99,
+      "kills": 3,
+      "parries": 0,
+      "shots": 13,
+      "wave": 1,
+      "position": [
+        0,
+        0,
+        9.3
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0,
+      "openingTicks": [],
+      "openingCount": 0,
+      "releaseAttempts": 16
+    },
+    "stairs": {
+      "node": "stairs",
+      "result": "complete",
+      "tick": 639,
+      "time": 10.65,
+      "arenaTime": 10.29,
+      "hp": 96,
+      "focus": 100,
+      "kills": 6,
+      "parries": 0,
+      "shots": 22,
+      "wave": 2,
+      "position": [
+        0,
+        0,
+        9.3
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0,
+      "openingTicks": [],
+      "openingCount": 0,
+      "releaseAttempts": 22
+    },
+    "oniFight": {
+      "node": "oniFight",
+      "result": "complete",
+      "tick": 295,
+      "time": 4.91667,
+      "arenaTime": 4.81667,
+      "hp": 78,
+      "focus": 80,
+      "kills": 0,
+      "parries": 0,
+      "shots": 9,
+      "wave": 0,
+      "position": [
+        0,
+        0,
+        6.02973
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 3,
+      "remainingOpening": 0,
+      "openingTicks": [
+        125
+      ],
+      "openingCount": 1,
+      "releaseAttempts": 10
+    },
+    "rescueTower": {
+      "node": "rescueTower",
+      "result": "complete",
+      "tick": 116,
+      "time": 1.93333,
+      "arenaTime": 1.93333,
+      "hp": 100,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 4,
+      "wave": 0,
+      "position": [
+        0,
+        0,
+        9.3
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 2,
+      "remainingOpening": 0,
+      "openingTicks": [],
+      "openingCount": 0,
+      "releaseAttempts": 4
+    },
+    "towerTaps": {
+      "node": "rescueTower",
+      "result": "complete",
+      "tick": 112,
+      "time": 1.86667,
+      "arenaTime": 1.86667,
+      "hp": 100,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 2,
+      "wave": 0,
+      "position": [
+        0,
+        0,
+        9.3
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 2,
+      "remainingOpening": 0,
+      "openingTicks": []
+    },
+    "backwardSmoke": {
+      "node": "paperGuard",
+      "result": "observed",
+      "tick": 110,
+      "time": 1.83333,
+      "arenaTime": 1.83333,
+      "hp": 100,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 1,
+      "position": [
+        0,
+        0,
+        6.27407
+      ],
+      "smokeOpen": true,
+      "objectivesDone": 1,
+      "remainingOpening": 0,
+      "openingTicks": [],
+      "start": {
+        "tick": 86,
+        "time": 1.43333,
+        "arenaTime": 1.43333,
+        "hp": 100,
+        "focus": 0,
+        "kills": 0,
+        "parries": 0,
+        "shots": 0,
+        "wave": 0,
+        "position": [
+          0,
+          0,
+          1.75
+        ],
+        "smokeOpen": false,
+        "objectivesDone": 0,
+        "remainingOpening": 0
+      },
+      "planeZ": 1.5,
+      "openedOnPress": true,
+      "minZ": 1.75,
+      "crossedPlane": false
+    },
+    "forwardSmoke": {
+      "node": "paperGuard",
+      "result": "observed",
+      "tick": 110,
+      "time": 1.83333,
+      "arenaTime": 1.83333,
+      "hp": 100,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 1,
+      "position": [
+        0,
+        0,
+        -2.77611
+      ],
+      "smokeOpen": true,
+      "objectivesDone": 1,
+      "remainingOpening": 0,
+      "openingTicks": [],
+      "start": {
+        "tick": 86,
+        "time": 1.43333,
+        "arenaTime": 1.43333,
+        "hp": 100,
+        "focus": 0,
+        "kills": 0,
+        "parries": 0,
+        "shots": 0,
+        "wave": 0,
+        "position": [
+          0,
+          0,
+          1.75
+        ],
+        "smokeOpen": false,
+        "objectivesDone": 0,
+        "remainingOpening": 0
+      },
+      "planeZ": 1.5,
+      "openedOnPress": true,
+      "minZ": -2.77611,
+      "crossedPlane": true
+    },
+    "fire-none": {
+      "node": "burningPier",
+      "result": "observed",
+      "tick": 45,
+      "time": 0.75,
+      "arenaTime": 0.75,
+      "hp": 93,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 1,
+      "position": [
+        -2.89191,
+        0,
+        6.40809
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0,
+      "openingTicks": [],
+      "approach": {
+        "tick": 38,
+        "time": 0.63333,
+        "arenaTime": 0.63333,
+        "hp": 100,
+        "focus": 0,
+        "kills": 0,
+        "parries": 0,
+        "shots": 0,
+        "wave": 1,
+        "position": [
+          -2.49089,
+          0,
+          6.80911
+        ],
+        "smokeOpen": false,
+        "objectivesDone": 0,
+        "remainingOpening": 0
+      },
+      "contact": {
+        "tick": 42,
+        "time": 0.7,
+        "arenaTime": 0.7,
+        "hp": 93,
+        "focus": 0,
+        "kills": 0,
+        "parries": 0,
+        "shots": 0,
+        "wave": 1,
+        "position": [
+          -2.77985,
+          0,
+          6.52015
+        ],
+        "smokeOpen": false,
+        "objectivesDone": 0,
+        "remainingOpening": 0
+      },
+      "enemyDistances": [
+        10.00525,
+        8.05488,
+        10.38342
+      ],
+      "insideFire": true,
+      "fireCenter": [
+        -3.8,
+        0,
+        6
+      ],
+      "radius": 1.24,
+      "damage": 7
+    },
+    "fire-held": {
+      "node": "burningPier",
+      "result": "observed",
+      "tick": 95,
+      "time": 1.58333,
+      "arenaTime": 1.58333,
+      "hp": 98.46,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 1,
+      "position": [
+        -2.75865,
+        0,
+        6.54135
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0,
+      "openingTicks": [],
+      "approach": {
+        "tick": 85,
+        "time": 1.41667,
+        "arenaTime": 1.41667,
+        "hp": 100,
+        "focus": 0,
+        "kills": 0,
+        "parries": 0,
+        "shots": 0,
+        "wave": 1,
+        "position": [
+          -2.49663,
+          0,
+          6.80337
+        ],
+        "smokeOpen": false,
+        "objectivesDone": 0,
+        "remainingOpening": 0
+      },
+      "contact": {
+        "tick": 92,
+        "time": 1.53333,
+        "arenaTime": 1.53333,
+        "hp": 98.46,
+        "focus": 0,
+        "kills": 0,
+        "parries": 0,
+        "shots": 0,
+        "wave": 1,
+        "position": [
+          -2.71112,
+          0,
+          6.58888
+        ],
+        "smokeOpen": false,
+        "objectivesDone": 0,
+        "remainingOpening": 0
+      },
+      "enemyDistances": [
+        7.67611,
+        5.30514,
+        7.43674
+      ],
+      "insideFire": true,
+      "fireCenter": [
+        -3.8,
+        0,
+        6
+      ],
+      "radius": 1.24,
+      "damage": 1.54
+    },
+    "fire-timed": {
+      "node": "burningPier",
+      "result": "observed",
+      "tick": 46,
+      "time": 0.76667,
+      "arenaTime": 0.73667,
+      "hp": 100,
+      "focus": 25,
+      "kills": 0,
+      "parries": 1,
+      "shots": 0,
+      "wave": 1,
+      "position": [
+        -2.78744,
+        0,
+        6.51256
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0,
+      "openingTicks": [],
+      "approach": {
+        "tick": 38,
+        "time": 0.63333,
+        "arenaTime": 0.63333,
+        "hp": 100,
+        "focus": 0,
+        "kills": 0,
+        "parries": 0,
+        "shots": 0,
+        "wave": 1,
+        "position": [
+          -2.49089,
+          0,
+          6.80911
+        ],
+        "smokeOpen": false,
+        "objectivesDone": 0,
+        "remainingOpening": 0
+      },
+      "contact": {
+        "tick": 43,
+        "time": 0.71667,
+        "arenaTime": 0.71667,
+        "hp": 100,
+        "focus": 25,
+        "kills": 0,
+        "parries": 1,
+        "shots": 0,
+        "wave": 1,
+        "position": [
+          -2.74859,
+          0,
+          6.55141
+        ],
+        "smokeOpen": false,
+        "objectivesDone": 0,
+        "remainingOpening": 0
+      },
+      "enemyDistances": [
+        9.99877,
+        8.04403,
+        10.35589
+      ],
+      "insideFire": true,
+      "fireCenter": [
+        -3.8,
+        0,
+        6
+      ],
+      "radius": 1.24,
+      "damage": 0
+    },
+    "hallDesk": {
+      "node": "duel",
+      "result": "observed",
+      "tick": 259,
+      "time": 4.31667,
+      "arenaTime": 4.31667,
+      "hp": 82,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 1,
+      "position": [
+        -0.04902,
+        0,
+        -14.21648
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0,
+      "openingTicks": [],
+      "box": {
+        "x": 0,
+        "z": -13.35,
+        "w": 4.5,
+        "d": 1.55,
+        "top": 0.975
+      },
+      "surfaces": [
+        0.975,
+        0.013,
+        0
+      ],
+      "furniturePresent": true,
+      "entered": {
+        "tick": 243,
+        "time": 4.05,
+        "arenaTime": 4.05,
+        "hp": 82,
+        "focus": 0,
+        "kills": 0,
+        "parries": 0,
+        "shots": 0,
+        "wave": 1,
+        "position": [
+          -0.04902,
+          0,
+          -12.58181
+        ],
+        "smokeOpen": false,
+        "objectivesDone": 0,
+        "remainingOpening": 0
+      },
+      "closest": {
+        "tick": 251,
+        "time": 4.18333,
+        "arenaTime": 4.18333,
+        "hp": 82,
+        "focus": 0,
+        "kills": 0,
+        "parries": 0,
+        "shots": 0,
+        "wave": 1,
+        "position": [
+          -0.04902,
+          0,
+          -13.39914
+        ],
+        "smokeOpen": false,
+        "objectivesDone": 0,
+        "remainingOpening": 0
+      },
+      "left": {
+        "tick": 259,
+        "time": 4.31667,
+        "arenaTime": 4.31667,
+        "hp": 82,
+        "focus": 0,
+        "kills": 0,
+        "parries": 0,
+        "shots": 0,
+        "wave": 1,
+        "position": [
+          -0.04902,
+          0,
+          -14.21648
+        ],
+        "smokeOpen": false,
+        "objectivesDone": 0,
+        "remainingOpening": 0
+      },
+      "groundOverlap": true
+    },
+    "marketCounter": {
+      "node": "tokens",
+      "result": "observed",
+      "tick": 155,
+      "time": 2.58333,
+      "arenaTime": 2.58333,
+      "hp": 100,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 0,
+      "wave": 0,
+      "position": [
+        10.25,
+        0,
+        6.06
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0,
+      "openingTicks": [],
+      "box": {
+        "x": 9.52,
+        "z": 6.1,
+        "w": 1.63,
+        "d": 2.55,
+        "top": 0.845
+      },
+      "surfaces": [
+        0.845,
+        0.05,
+        0.013,
+        0,
+        -1.54,
+        -204.00911
+      ],
+      "furniturePresent": true,
+      "entered": {
+        "tick": 115,
+        "time": 1.91667,
+        "arenaTime": 1.91667,
+        "hp": 100,
+        "focus": 0,
+        "kills": 0,
+        "parries": 0,
+        "shots": 0,
+        "wave": 0,
+        "position": [
+          8.79975,
+          0,
+          6.06
+        ],
+        "smokeOpen": false,
+        "objectivesDone": 0,
+        "remainingOpening": 0
+      },
+      "closest": {
+        "tick": 122,
+        "time": 2.03333,
+        "arenaTime": 2.03333,
+        "hp": 100,
+        "focus": 0,
+        "kills": 0,
+        "parries": 0,
+        "shots": 0,
+        "wave": 0,
+        "position": [
+          9.55575,
+          0,
+          6.06
+        ],
+        "smokeOpen": false,
+        "objectivesDone": 0,
+        "remainingOpening": 0
+      },
+      "left": null,
+      "groundOverlap": true
+    }
+  }
+}

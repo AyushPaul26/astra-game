@@ -1,0 +1,52 @@
+{
+  "state": {
+    "line": "Seven years later. The Lantern Strait opens its festival to the public for the first time since the salt war.",
+    "save": {
+      "cursor": "arrival",
+      "choices": {},
+      "seen": {
+        "1": {}
+      },
+      "endings": [],
+      "record": {
+        "kills": 0,
+        "parries": 0,
+        "retries": 0
+      }
+    },
+    "lamp": {
+      "tick": 6,
+      "id": "lamp",
+      "area": null,
+      "phase": null,
+      "wave": null,
+      "hp": 100,
+      "alive": 0,
+      "knocks": null,
+      "scraped": null,
+      "lost": null,
+      "lit": false,
+      "opening": null,
+      "safe": null,
+      "shots": null,
+      "active": true,
+      "dead": false,
+      "pos": [
+        -6.6,
+        0.45,
+        17.55
+      ],
+      "caption": "\n          \n        ",
+      "hidden": true,
+      "panels": false,
+      "rigs": null
+    }
+  },
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  }
+}

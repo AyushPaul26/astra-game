@@ -1,0 +1,13 @@
+{
+  "clips": 32,
+  "trails": 452,
+  "plants": 22,
+  "rig": true,
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  }
+}

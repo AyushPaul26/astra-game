@@ -1,0 +1,165 @@
+{
+  "blender": "5.3.0",
+  "actions": {
+    "idle": {
+      "end": 181.0,
+      "markers": 0,
+      "maxHipError": 7.599592205531636e-10
+    },
+    "ready": {
+      "end": 109.0,
+      "markers": 0,
+      "maxHipError": 3.6954879711892374e-09
+    },
+    "start": {
+      "end": 10.600000381469727,
+      "markers": 0,
+      "maxHipError": 2.384185793236071e-09
+    },
+    "walk": {
+      "end": 47.79999923706055,
+      "markers": 4,
+      "maxHipError": 2.384185793236071e-09
+    },
+    "run": {
+      "end": 32.20000076293945,
+      "markers": 4,
+      "maxHipError": 3.3378600994282692e-09
+    },
+    "backpedal": {
+      "end": 37.599998474121094,
+      "markers": 4,
+      "maxHipError": 1.13248825595047e-09
+    },
+    "strafeL": {
+      "end": 33.400001525878906,
+      "markers": 4,
+      "maxHipError": 3.5762786898541066e-09
+    },
+    "stopL": {
+      "end": 15.100000381469727,
+      "markers": 0,
+      "maxHipError": 2.026557921475103e-09
+    },
+    "pivot90L": {
+      "end": 12.760000228881836,
+      "markers": 0,
+      "maxHipError": 3.6954879711892374e-09
+    },
+    "pivot180L": {
+      "end": 16.18000030517578,
+      "markers": 0,
+      "maxHipError": 3.6954879711892374e-09
+    },
+    "strafeR": {
+      "end": 33.400001525878906,
+      "markers": 4,
+      "maxHipError": 3.5762786898541066e-09
+    },
+    "stopR": {
+      "end": 15.100000381469727,
+      "markers": 0,
+      "maxHipError": 2.026557921475103e-09
+    },
+    "pivot90R": {
+      "end": 12.760000228881836,
+      "markers": 0,
+      "maxHipError": 3.6954879711892374e-09
+    },
+    "pivot180R": {
+      "end": 16.18000030517578,
+      "markers": 0,
+      "maxHipError": 3.6954879711892374e-09
+    },
+    "jump": {
+      "end": 37.599998474121094,
+      "markers": 0,
+      "maxHipError": 3.6954879711892374e-09
+    },
+    "land": {
+      "end": 12.399999618530273,
+      "markers": 2,
+      "maxHipError": 3.6954879711892374e-09
+    },
+    "dodge": {
+      "end": 20.200000762939453,
+      "markers": 2,
+      "maxHipError": 3.6954879711892374e-09
+    },
+    "light1": {
+      "end": 26.200000762939453,
+      "markers": 6,
+      "maxHipError": 3.6954879711892374e-09
+    },
+    "light2": {
+      "end": 26.200000762939453,
+      "markers": 6,
+      "maxHipError": 3.6954879711892374e-09
+    },
+    "light3": {
+      "end": 28.780000686645508,
+      "markers": 6,
+      "maxHipError": 3.6954879711892374e-09
+    },
+    "heavy": {
+      "end": 44.79999923706055,
+      "markers": 6,
+      "maxHipError": 3.6954879711892374e-09
+    },
+    "guard": {
+      "end": 55.0,
+      "markers": 1,
+      "maxHipError": 8.344650248570673e-10
+    },
+    "deflect": {
+      "end": 15.819999694824219,
+      "markers": 2,
+      "maxHipError": 3.2782554587607038e-09
+    },
+    "draw": {
+      "end": 14.199999809265137,
+      "markers": 3,
+      "maxHipError": 1.2814998645582776e-09
+    },
+    "hold": {
+      "end": 80.19999694824219,
+      "markers": 0,
+      "maxHipError": 1.2814998645582776e-09
+    },
+    "release": {
+      "end": 23.799999237060547,
+      "markers": 3,
+      "maxHipError": 1.2814998645582776e-09
+    },
+    "hitFront": {
+      "end": 16.0,
+      "markers": 2,
+      "maxHipError": 4.768371586472142e-09
+    },
+    "hitBack": {
+      "end": 16.0,
+      "markers": 2,
+      "maxHipError": 4.768371586472142e-09
+    },
+    "hitL": {
+      "end": 16.0,
+      "markers": 2,
+      "maxHipError": 4.768371586472142e-09
+    },
+    "hitR": {
+      "end": 16.0,
+      "markers": 2,
+      "maxHipError": 4.768371586472142e-09
+    },
+    "stagger": {
+      "end": 23.5,
+      "markers": 0,
+      "maxHipError": 4.768371586472142e-09
+    },
+    "defeat": {
+      "end": 47.79999923706055,
+      "markers": 2,
+      "maxHipError": 2.1457672083613488e-08
+    }
+  }
+}

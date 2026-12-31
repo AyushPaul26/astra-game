@@ -1,0 +1,254 @@
+{
+  "states": [
+    [
+      1,
+      "idle"
+    ],
+    [
+      33,
+      "ready"
+    ],
+    [
+      216,
+      "hitFront"
+    ],
+    [
+      231,
+      "ready"
+    ],
+    [
+      290,
+      "hitL"
+    ],
+    [
+      305,
+      "ready"
+    ],
+    [
+      368,
+      "hitR"
+    ],
+    [
+      383,
+      "ready"
+    ],
+    [
+      439,
+      "hitL"
+    ],
+    [
+      454,
+      "ready"
+    ],
+    [
+      531,
+      "hitFront"
+    ],
+    [
+      545,
+      "ready"
+    ],
+    [
+      615,
+      "hitFront"
+    ],
+    [
+      629,
+      "ready"
+    ],
+    [
+      688,
+      "hitFront"
+    ],
+    [
+      702,
+      "ready"
+    ],
+    [
+      782,
+      "hitFront"
+    ],
+    [
+      796,
+      "ready"
+    ],
+    [
+      867,
+      "defeat"
+    ]
+  ],
+  "surfaces": [],
+  "hits": [],
+  "shots": [],
+  "hpLoss": [
+    [
+      215,
+      87
+    ],
+    [
+      289,
+      76
+    ],
+    [
+      367,
+      63
+    ],
+    [
+      438,
+      52
+    ],
+    [
+      530,
+      39
+    ],
+    [
+      614,
+      26
+    ],
+    [
+      687,
+      15
+    ],
+    [
+      781,
+      2
+    ],
+    [
+      866,
+      0
+    ]
+  ],
+  "cues": [
+    [
+      216,
+      "hitFront",
+      "impact"
+    ],
+    [
+      290,
+      "hitL",
+      "impact"
+    ],
+    [
+      368,
+      "hitR",
+      "impact"
+    ],
+    [
+      439,
+      "hitL",
+      "impact"
+    ],
+    [
+      531,
+      "hitFront",
+      "impact"
+    ],
+    [
+      615,
+      "hitFront",
+      "impact"
+    ],
+    [
+      688,
+      "hitFront",
+      "impact"
+    ],
+    [
+      782,
+      "hitFront",
+      "impact"
+    ],
+    [
+      905,
+      "defeat",
+      "impact"
+    ],
+    [
+      913,
+      "defeat",
+      "recovery"
+    ]
+  ],
+  "sweeps": 0,
+  "outsideTick": 0,
+  "flatSim": {
+    "intervals": 0,
+    "samples": 0,
+    "drift": 0
+  },
+  "flatDisplay": {
+    "intervals": 0,
+    "samples": 0,
+    "drift": 0
+  },
+  "grip": 2.980232322171379e-08,
+  "nock": 0,
+  "blade": 0,
+  "drawChecks": 457,
+  "stringChecks": 0,
+  "airLocks": 0,
+  "minPelvis": 0,
+  "wall": [],
+  "steps": [],
+  "frames": 457,
+  "aimGaits": [],
+  "ticks": 913,
+  "pos": [
+    0.44910937,
+    0,
+    12.65
+  ],
+  "hp": 0,
+  "parries": 0,
+  "kills": 0,
+  "active": false,
+  "dead": true,
+  "distance": 0,
+  "time": 15.21666667,
+  "motion": true,
+  "rig": true,
+  "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "internal": [
+    1280,
+    720
+  ],
+  "detail": "medium",
+  "fps": 30,
+  "stage": "gateFight",
+  "options": {
+    "sound": false,
+    "volume": 0.66,
+    "motion": false,
+    "cameraWide": false,
+    "difficulty": "standard",
+    "quality": "high",
+    "lookX": 1,
+    "lookY": 1,
+    "aimScale": 1,
+    "lookDeadZone": 1,
+    "characterStudy": "medium",
+    "authoredMotion": true,
+    "touch": false,
+    "aimAssist": true,
+    "bowTap": "cancel",
+    "greybox": false
+  },
+  "mission": "Drive the drowned armor away from the gate.",
+  "unloaded": {
+    "entries": 0,
+    "actors": 0,
+    "refs": 0,
+    "loads": 2,
+    "unloads": 2
+  },
+  "name": "defeat",
+  "authored": true,
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  }
+}

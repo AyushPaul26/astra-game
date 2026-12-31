@@ -1,0 +1,68 @@
+{
+  "automationOnly": true,
+  "humanTester": false,
+  "rounds": {
+    "first": {
+      "response": "Automated form validation only",
+      "events": [
+        {
+          "tick": 231,
+          "kind": "wind",
+          "who": "shade"
+        },
+        {
+          "tick": 253,
+          "kind": "commit",
+          "who": "shade"
+        },
+        {
+          "tick": 278,
+          "kind": "arc",
+          "who": "shade",
+          "action": "idle",
+          "direction": "ahead"
+        },
+        {
+          "tick": 292,
+          "kind": "recover",
+          "who": "shade"
+        }
+      ]
+    },
+    "second": {
+      "response": "Automated form validation only",
+      "events": [
+        {
+          "tick": 231,
+          "kind": "wind",
+          "who": "shade"
+        },
+        {
+          "tick": 253,
+          "kind": "commit",
+          "who": "shade"
+        },
+        {
+          "tick": 278,
+          "kind": "block",
+          "who": "shade",
+          "action": "guard",
+          "direction": "ahead"
+        },
+        {
+          "tick": 291,
+          "kind": "recover",
+          "who": "shade"
+        }
+      ]
+    }
+  },
+  "workflow": "hit, response, retry, guard, second response, review, export",
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  }
+}

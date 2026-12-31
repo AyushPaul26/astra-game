@@ -1,0 +1,206 @@
+{
+  "id": "arun-0",
+  "version": "0.6.0",
+  "profile": "strait-v1",
+  "file": "arun-0.glb",
+  "format": "glTF 2.0",
+  "proxy": true,
+  "source": "art/source/strait/Strait.blend",
+  "creator": "ASTRA project / original proxy geometry and materials by Codex",
+  "permission": "Original ASTRA study based on supplied panels. May be used, modified and distributed with this project.",
+  "intendedUse": "Chapter I optional development proxy and local review only",
+  "targets": [
+    "Arun"
+  ],
+  "units": "metres",
+  "axisConversion": {
+    "up": "+Y",
+    "forward": "-Z",
+    "handedness": "right",
+    "toGame": "identity",
+    "scale": 1,
+    "fromBlender": "x,z,-y"
+  },
+  "root": "RigRoot",
+  "skeleton": {
+    "root": "Hips",
+    "joints": [
+      "Hips",
+      "Chest",
+      "Head",
+      "Pony",
+      "Arm_L",
+      "Elbow_L",
+      "Hand_L",
+      "Arm_R",
+      "Elbow_R",
+      "Hand_R",
+      "Scarf1",
+      "Scarf2",
+      "Cord",
+      "Thigh_L",
+      "Shin_L",
+      "Foot_L",
+      "Thigh_R",
+      "Shin_R",
+      "Foot_R"
+    ]
+  },
+  "sockets": {
+    "weapon": "Weapon_R",
+    "offhand": "Offhand_L"
+  },
+  "actions": [
+    {
+      "id": "fold",
+      "clip": "fold",
+      "loop": false
+    },
+    {
+      "id": "hit",
+      "clip": "hit",
+      "loop": false
+    },
+    {
+      "id": "idle",
+      "clip": "idle",
+      "loop": true
+    },
+    {
+      "id": "overhead",
+      "clip": "overhead",
+      "loop": false
+    },
+    {
+      "id": "stride",
+      "clip": "stride",
+      "loop": true
+    },
+    {
+      "id": "strike",
+      "clip": "strike",
+      "loop": false
+    },
+    {
+      "id": "wind",
+      "clip": "wind",
+      "loop": false
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.4182549715042114,
+      0.0,
+      -0.2831924259662628
+    ],
+    "max": [
+      0.4182935059070587,
+      2.200854778289795,
+      0.4253155589103699
+    ]
+  },
+  "collision": {
+    "shape": "capsule",
+    "radius": 0.34,
+    "height": 1.9,
+    "origin": "feet"
+  },
+  "materialSlots": [
+    "Arun_L0_Weave",
+    "Arun_L0_Urushi",
+    "Arun_L0_Bronze",
+    "Arun_L0_Hide",
+    "Arun_L0_Skin",
+    "Arun_L0_Hair"
+  ],
+  "textures": [
+    {
+      "name": "Arun_L0_Salt",
+      "slot": "baseColor",
+      "space": "sRGB",
+      "size": [
+        256,
+        256
+      ],
+      "source": "embedded"
+    },
+    {
+      "name": "Arun_L0_Patina",
+      "slot": "metallicRoughness",
+      "space": "linear",
+      "size": [
+        256,
+        256
+      ],
+      "source": "embedded"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "mesh": "SM_Arun_L0_Body",
+      "triangles": 32662
+    }
+  ],
+  "budget": {
+    "triangles": 38000,
+    "materials": 6,
+    "textureBytes": 740000
+  },
+  "parts": [
+    {
+      "part": "Cloak",
+      "triangles": 3516,
+      "removable": true
+    },
+    {
+      "part": "Cuirass",
+      "triangles": 4332,
+      "removable": false
+    },
+    {
+      "part": "Ferry",
+      "triangles": 1632,
+      "removable": true
+    },
+    {
+      "part": "Grips",
+      "triangles": 1344,
+      "removable": false
+    },
+    {
+      "part": "Legs",
+      "triangles": 3144,
+      "removable": false
+    },
+    {
+      "part": "Pauldrons",
+      "triangles": 7776,
+      "removable": false
+    },
+    {
+      "part": "Portrait",
+      "triangles": 3092,
+      "removable": false
+    },
+    {
+      "part": "Sash",
+      "triangles": 2088,
+      "removable": false
+    },
+    {
+      "part": "Sleeves",
+      "triangles": 1528,
+      "removable": false
+    },
+    {
+      "part": "Topknot",
+      "triangles": 4210,
+      "removable": false
+    }
+  ],
+  "props": {
+    "Cloak": "SM_Arun_L0_Cloak",
+    "Ferry": "SM_Arun_L0_Ferry"
+  }
+}

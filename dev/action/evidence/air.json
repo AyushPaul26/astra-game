@@ -1,0 +1,163 @@
+{
+  "states": [
+    [
+      1,
+      "start"
+    ],
+    [
+      11,
+      "run"
+    ],
+    [
+      23,
+      "jump"
+    ],
+    [
+      60,
+      "land"
+    ],
+    [
+      72,
+      "run"
+    ],
+    [
+      94,
+      "dodge"
+    ],
+    [
+      114,
+      "run"
+    ],
+    [
+      129,
+      "stopL"
+    ],
+    [
+      144,
+      "idle"
+    ]
+  ],
+  "surfaces": [
+    [
+      1,
+      "Hurry",
+      0.45
+    ],
+    [
+      19,
+      "jetty",
+      0.45
+    ],
+    [
+      78,
+      "gangway",
+      0.46193781
+    ],
+    [
+      108,
+      "turn",
+      1.5
+    ]
+  ],
+  "hits": [],
+  "shots": [],
+  "hpLoss": [],
+  "cues": [
+    [
+      60,
+      "land",
+      "impact"
+    ],
+    [
+      113,
+      "dodge",
+      "cancel"
+    ],
+    [
+      113,
+      "dodge",
+      "recovery"
+    ]
+  ],
+  "sweeps": 0,
+  "outsideTick": 0,
+  "flatSim": {
+    "intervals": 2,
+    "samples": 9,
+    "drift": 9.43689570931383e-16
+  },
+  "flatDisplay": {
+    "intervals": 2,
+    "samples": 4,
+    "drift": 8.881784197001252e-16
+  },
+  "grip": 2.9802323143855276e-08,
+  "nock": 0,
+  "blade": 0,
+  "drawChecks": 72,
+  "stringChecks": 0,
+  "airLocks": 0,
+  "minPelvis": -0.03337043960963926,
+  "wall": [],
+  "steps": [],
+  "frames": 72,
+  "aimGaits": [],
+  "ticks": 144,
+  "pos": [
+    -6.6,
+    1.5,
+    2.48121574
+  ],
+  "hp": 100,
+  "parries": 0,
+  "kills": 0,
+  "active": true,
+  "dead": false,
+  "distance": 7.0714701,
+  "time": 2.4,
+  "motion": true,
+  "rig": true,
+  "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "internal": [
+    1280,
+    720
+  ],
+  "detail": "medium",
+  "fps": 30,
+  "stage": "lamp",
+  "options": {
+    "sound": false,
+    "volume": 0.66,
+    "motion": false,
+    "cameraWide": false,
+    "difficulty": "standard",
+    "quality": "high",
+    "lookX": 1,
+    "lookY": 1,
+    "aimScale": 1,
+    "lookDeadZone": 1,
+    "characterStudy": "medium",
+    "authoredMotion": true,
+    "touch": false,
+    "aimAssist": true,
+    "bowTap": "cancel",
+    "greybox": true
+  },
+  "mission": "Carry Mira’s lamp to the shrine.",
+  "unloaded": {
+    "entries": 0,
+    "actors": 0,
+    "refs": 0,
+    "loads": 1,
+    "unloads": 1
+  },
+  "name": "air",
+  "authored": true,
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  }
+}

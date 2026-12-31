@@ -1,0 +1,198 @@
+[
+  {
+    "name": "30 Hz input, simulation and presentation",
+    "pass": true,
+    "measurements": {
+      "lockedSamples": 81,
+      "paused": 18,
+      "integrations": 540
+    }
+  },
+  {
+    "name": "60 Hz input, simulation and presentation",
+    "pass": true,
+    "measurements": {
+      "lockedSamples": 162,
+      "paused": 36,
+      "integrations": 540
+    }
+  },
+  {
+    "name": "120 Hz input, simulation and presentation",
+    "pass": true,
+    "measurements": {
+      "lockedSamples": 324,
+      "paused": 72,
+      "integrations": 540
+    }
+  },
+  {
+    "name": "interpolated half tick, no double step or stale pose",
+    "pass": true,
+    "measurements": [
+      [
+        -6.6,
+        0.45,
+        17.5387
+      ],
+      [
+        -6.6,
+        0.45,
+        17.527401
+      ]
+    ]
+  },
+  {
+    "name": "free draw and aimed release at all three display rates",
+    "pass": true,
+    "measurements": [
+      {
+        "view": [
+          -5.778365,
+          3.009326,
+          20.854943
+        ],
+        "arrow": [
+          -6.562208,
+          1.681688,
+          16.50068
+        ]
+      },
+      {
+        "view": [
+          -5.778365,
+          3.009326,
+          20.854943
+        ],
+        "arrow": [
+          -6.562208,
+          1.681688,
+          16.50068
+        ]
+      },
+      {
+        "view": [
+          -5.778365,
+          3.009326,
+          20.854943
+        ],
+        "arrow": [
+          -6.562208,
+          1.681688,
+          16.50068
+        ]
+      }
+    ]
+  },
+  {
+    "name": "delayed events and six-step hitch cap",
+    "pass": true,
+    "measurements": {
+      "steps": 6,
+      "presses": 1,
+      "discardedSeconds": 0.3
+    }
+  },
+  {
+    "name": "timestamps inside render frames",
+    "pass": true,
+    "measurements": [
+      [
+        -1,
+        -5.694842,
+        0.45,
+        16.456655
+      ],
+      [
+        -1,
+        -5.694842,
+        0.45,
+        16.456655
+      ],
+      [
+        -1,
+        -5.694842,
+        0.45,
+        16.456655
+      ]
+    ]
+  },
+  {
+    "name": "subframe keydown reaches the first visible movement within two displays",
+    "pass": false,
+    "error": "AssertionError [ERR_ASSERTION]: 120 Hz at 0.1 ms took 3 frames\n    at C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\motion\\checks.cjs:96:16\n    at test (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\motion\\checks.cjs:6:50)\n    at module.exports (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\motion\\checks.cjs:83:3)\n    at Object.<anonymous> (C:\\Users\\Ayush Paul\\Desktop\\Astra Game\\dev\\motion\\measure.cjs:104:33)\n    at Module._compile (node:internal/modules/cjs/loader:1761:14)\n    at Object..js (node:internal/modules/cjs/loader:1893:10)\n    at Module.load (node:internal/modules/cjs/loader:1481:32)\n    at Module._load (node:internal/modules/cjs/loader:1300:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:328:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)"
+  },
+  {
+    "name": "pause flushes a queued release and held commands",
+    "pass": true,
+    "measurements": {
+      "arrows": 0,
+      "held": 0
+    }
+  },
+  {
+    "name": "independent axes, fine aim, jitter filter and cancelled drag",
+    "pass": true,
+    "measurements": {
+      "yaw": -0.045,
+      "pitch": 0.34575
+    }
+  },
+  {
+    "name": "braking, pivot and combat strafe",
+    "pass": true,
+    "measurements": {
+      "run": -6.120784,
+      "reverse": 1.547445,
+      "braked": 0.017549,
+      "side": 4.405909
+    }
+  },
+  {
+    "name": "resting against post, input noise and arm recovery",
+    "pass": true,
+    "measurements": {
+      "spread": 0,
+      "firstClear": 3.121431,
+      "after15": 3.855873,
+      "settled": 4.130917
+    }
+  },
+  {
+    "name": "height-aware camera sweep at cover and a legacy cylinder",
+    "pass": true,
+    "measurements": {
+      "height": 1.46
+    }
+  },
+  {
+    "name": "reduced motion leaves attacks, hit stop and quality intact",
+    "pass": true,
+    "measurements": {
+      "normal": {
+        "pos": [
+          -0.258987,
+          1.5,
+          1.623237
+        ],
+        "hp": 89,
+        "clock": 8.92,
+        "quality": "high",
+        "trail": 83,
+        "kick": 0.099153
+      },
+      "reduced": {
+        "pos": [
+          -0.258987,
+          1.5,
+          1.623237
+        ],
+        "hp": 89,
+        "clock": 8.92,
+        "quality": "high",
+        "trail": 83,
+        "kick": 0
+      }
+    }
+  }
+]

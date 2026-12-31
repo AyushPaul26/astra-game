@@ -1,0 +1,35 @@
+{
+  "state": {
+    "frames": 44,
+    "time": 0.733333333333334,
+    "dz": -3.432638145587111,
+    "paused": true,
+    "mode": "story",
+    "profile": "medium",
+    "ids": [
+      "arun-0",
+      "drowned-0"
+    ],
+    "pool": {
+      "entries": 2,
+      "actors": 3,
+      "refs": 5,
+      "loads": 2,
+      "unloads": 0
+    }
+  },
+  "after": {
+    "entries": 0,
+    "actors": 0,
+    "refs": 0,
+    "loads": 2,
+    "unloads": 2
+  },
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  }
+}

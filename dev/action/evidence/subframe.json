@@ -1,0 +1,147 @@
+{
+  "states": [
+    [
+      1,
+      "start"
+    ],
+    [
+      11,
+      "walk"
+    ],
+    [
+      117,
+      "pivot90R"
+    ],
+    [
+      129,
+      "walk"
+    ],
+    [
+      134,
+      "pivot180L"
+    ],
+    [
+      150,
+      "walk"
+    ],
+    [
+      170,
+      "pivot90L"
+    ],
+    [
+      182,
+      "walk"
+    ],
+    [
+      199,
+      "stopR"
+    ],
+    [
+      214,
+      "idle"
+    ]
+  ],
+  "surfaces": [
+    [
+      1,
+      "Hurry",
+      0.45
+    ],
+    [
+      51,
+      "jetty",
+      0.45
+    ]
+  ],
+  "hits": [],
+  "shots": [],
+  "hpLoss": [],
+  "cues": [],
+  "sweeps": 0,
+  "outsideTick": 0,
+  "flatSim": {
+    "intervals": 10,
+    "samples": 185,
+    "drift": 2.831068712794149e-15
+  },
+  "flatDisplay": {
+    "intervals": 10,
+    "samples": 370,
+    "drift": 0.0012392148814269028
+  },
+  "grip": 2.980232398976529e-08,
+  "nock": 0,
+  "blade": 0,
+  "drawChecks": 468,
+  "stringChecks": 0,
+  "airLocks": 0,
+  "minPelvis": -0.03241269000159064,
+  "wall": [],
+  "steps": [],
+  "frames": 468,
+  "aimGaits": [],
+  "boot": {
+    "vertices": 4,
+    "samples": 740,
+    "drift": 0.0012405407311505785,
+    "floorError": 0.001204618608179997
+  },
+  "ticks": 234,
+  "pos": [
+    -7.28393977,
+    0.45,
+    14.65258228
+  ],
+  "hp": 100,
+  "parries": 0,
+  "kills": 0,
+  "active": true,
+  "dead": false,
+  "distance": 6.28495701,
+  "time": 3.9,
+  "motion": true,
+  "rig": true,
+  "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "internal": [
+    1280,
+    720
+  ],
+  "detail": "medium",
+  "fps": 120,
+  "stage": "lamp",
+  "options": {
+    "sound": false,
+    "volume": 0.66,
+    "motion": false,
+    "cameraWide": false,
+    "difficulty": "standard",
+    "quality": "high",
+    "lookX": 1,
+    "lookY": 1,
+    "aimScale": 1,
+    "lookDeadZone": 1,
+    "characterStudy": "medium",
+    "authoredMotion": true,
+    "touch": false,
+    "aimAssist": true,
+    "bowTap": "cancel",
+    "greybox": true
+  },
+  "mission": "Carry Mira’s lamp to the shrine.",
+  "unloaded": {
+    "entries": 0,
+    "actors": 0,
+    "refs": 0,
+    "loads": 1,
+    "unloads": 1
+  },
+  "name": "flat",
+  "authored": true,
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  }
+}

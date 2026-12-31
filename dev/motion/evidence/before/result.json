@@ -1,0 +1,132 @@
+{
+  "fixed": false,
+  "hashes": {
+    "engine/app.js": "f38dcc88e25e3108a8e071ee855aaa3488123d0be608fd3eda5d782ccf10e335",
+    "engine/actors.js": "41347ed2e47eec3364bc093728725bdbf29c4d4db1735286607e34ed2afef705",
+    "engine/arena.js": "a2ee157b0f7ff30e2ecf0da7351a431c0c30a7add114457d710049f0ea6866b6",
+    "engine/world.js": "403b97bcb56fd38b68fbfb8163cfbf4702ba057fec060bae8d774857f2e2a24c",
+    "engine/places.js": "5a9aed849e46f2b3d102a2b64066a3a1bbb5392fdeb2271610b01630a89b38e1"
+  },
+  "results": [
+    {
+      "fps": 30,
+      "renderFrames": 288,
+      "draws": 270,
+      "simulationSteps": 540,
+      "integrations": 270,
+      "elapsed": 8.92,
+      "position": [
+        -4.125583,
+        1.5,
+        2.622055
+      ],
+      "displacement": 9.749795,
+      "distanceTravelled": 24.887129,
+      "actions": 36,
+      "slowTicks": 8,
+      "hp": 87,
+      "responses": {
+        "start": 1,
+        "turn": 1,
+        "shoulder": null,
+        "dodge": 1,
+        "jump": 1
+      },
+      "blocked": 0,
+      "compressed": 0,
+      "minBoom": 3.028669,
+      "maxBoom": 3.769366,
+      "roll": 0,
+      "fighting": 81,
+      "feetOutside": 29,
+      "weaponOutside": 1,
+      "targetBefore": 2,
+      "targetAfter": 2,
+      "pausedFrames": 18,
+      "dodgeYaw": 0.796413,
+      "maxCommonDelta": 0,
+      "maxViewDelta": 0,
+      "maxCameraDelta": 0.99981
+    },
+    {
+      "fps": 60,
+      "renderFrames": 576,
+      "draws": 540,
+      "simulationSteps": 540,
+      "integrations": 540,
+      "elapsed": 8.92,
+      "position": [
+        -4.125583,
+        1.5,
+        2.622055
+      ],
+      "displacement": 9.749795,
+      "distanceTravelled": 25.025327,
+      "actions": 36,
+      "slowTicks": 8,
+      "hp": 87,
+      "responses": {
+        "start": 1,
+        "turn": 1,
+        "shoulder": null,
+        "dodge": 1,
+        "jump": 1
+      },
+      "blocked": 0,
+      "compressed": 0,
+      "minBoom": 3.029992,
+      "maxBoom": 3.804508,
+      "roll": 0,
+      "fighting": 162,
+      "feetOutside": 58,
+      "weaponOutside": 2,
+      "targetBefore": 2,
+      "targetAfter": 2,
+      "pausedFrames": 36,
+      "dodgeYaw": 0.853025,
+      "maxCommonDelta": 0,
+      "maxViewDelta": 0,
+      "maxCameraDelta": 0
+    },
+    {
+      "fps": 120,
+      "renderFrames": 1152,
+      "draws": 1080,
+      "simulationSteps": 1080,
+      "integrations": 1080,
+      "elapsed": 8.94,
+      "position": [
+        -6.458568,
+        1.5,
+        2.621935
+      ],
+      "displacement": 11.154154,
+      "distanceTravelled": 23.42465,
+      "actions": 36,
+      "slowTicks": 12,
+      "hp": 54,
+      "responses": {
+        "start": 1,
+        "turn": 1,
+        "shoulder": null,
+        "dodge": null,
+        "jump": 1
+      },
+      "blocked": 0,
+      "compressed": 0,
+      "minBoom": 3.030634,
+      "maxBoom": 3.820947,
+      "roll": 0,
+      "fighting": 324,
+      "feetOutside": 147,
+      "weaponOutside": 0,
+      "targetBefore": 2,
+      "targetAfter": 2,
+      "pausedFrames": 72,
+      "dodgeYaw": null,
+      "maxCommonDelta": 3.95508,
+      "maxViewDelta": 3.95508,
+      "maxCameraDelta": 7.408996
+    }
+  ]
+}

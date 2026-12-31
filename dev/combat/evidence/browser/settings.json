@@ -1,0 +1,32 @@
+{
+  "initial": {
+    "sound": false,
+    "volume": 0.4,
+    "motion": false,
+    "cameraWide": false,
+    "difficulty": "story",
+    "quality": "auto",
+    "touch": false,
+    "aimAssist": true,
+    "bowTap": "cancel"
+  },
+  "updated": {
+    "sound": false,
+    "volume": 0.4,
+    "motion": false,
+    "cameraWide": false,
+    "difficulty": "story",
+    "quality": "auto",
+    "touch": false,
+    "aimAssist": false,
+    "bowTap": "assist"
+  },
+  "saveUnchanged": true,
+  "log": {
+    "error": [],
+    "pageerror": [],
+    "failed": [],
+    "external": [],
+    "warning": []
+  }
+}

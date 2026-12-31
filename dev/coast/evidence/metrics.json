@@ -1,0 +1,2909 @@
+{
+  "source": "d37925c9379616c21c568cb1be2700beef9fddcc80b802bc29b9f2274a22d3f4",
+  "previous": "43e549cd95ecdcbe17f694f7879b4bec61e8d7a6afe9faae72ad8313bdde34ae",
+  "changes": [
+    "engine/app.js",
+    "engine/arena.js",
+    "engine/places.js",
+    "engine/shore.js",
+    "engine/world.js"
+  ],
+  "backup": "786496c26dfa4091f509d8cd98cc24229c41ddfb32292af8d8dcbbab32d6471a",
+  "browser": "158.0.8127.18",
+  "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "input": [
+    1580,
+    889
+  ],
+  "output": [
+    1920,
+    1080
+  ],
+  "walk": {
+    "sight": {
+      "meshes": 164,
+      "rays": 1200,
+      "hits": []
+    },
+    "stream": {
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1",
+      "duration": "20.000000",
+      "nb_frames": "600",
+      "side_data_list": [
+        {}
+      ]
+    },
+    "maxGap": 0,
+    "passes": 83,
+    "lamp": true,
+    "hud": true,
+    "log": {
+      "error": [],
+      "warning": [],
+      "pageerror": [],
+      "failed": [],
+      "external": []
+    },
+    "tick": 1200,
+    "settings": {
+      "sound": false,
+      "volume": 0.66,
+      "motion": false,
+      "cameraWide": false,
+      "difficulty": "standard",
+      "quality": "high",
+      "lookX": 1,
+      "lookY": 1,
+      "aimScale": 1,
+      "lookDeadZone": 1,
+      "characterStudy": "medium",
+      "authoredMotion": true,
+      "coastalRoute": true,
+      "waterReflection": true,
+      "touch": false,
+      "aimAssist": true,
+      "bowTap": "cancel",
+      "greybox": false
+    },
+    "currentPrints": 9
+  },
+  "contacts": 41,
+  "supports": [
+    "Hurry",
+    "jetty",
+    "gangway",
+    "turn",
+    "step1",
+    "step2",
+    "step3",
+    "apron",
+    "court"
+  ],
+  "neutral": {
+    "wood": {
+      "left": 91.114,
+      "right": 100.791
+    },
+    "stone": {
+      "left": 108.977,
+      "right": 133.443
+    },
+    "finish": {
+      "left": 113.333,
+      "right": 141.407
+    }
+  },
+  "stamps": [
+    16,
+    0
+  ],
+  "contrast": {
+    "sunset": [
+      {
+        "x": 713,
+        "y": 386,
+        "chest": 51.06,
+        "background": 155.57,
+        "meanAbsoluteDifference": 104.89
+      },
+      {
+        "x": 889,
+        "y": 383,
+        "chest": 47.14,
+        "background": 95.98,
+        "meanAbsoluteDifference": 53.32
+      },
+      {
+        "x": 1213,
+        "y": 390,
+        "chest": 35.02,
+        "background": 150.64,
+        "meanAbsoluteDifference": 115.61
+      }
+    ],
+    "foes": [
+      {
+        "x": 713,
+        "y": 386,
+        "chest": 30.1,
+        "background": 107.25,
+        "meanAbsoluteDifference": 77.56
+      },
+      {
+        "x": 889,
+        "y": 383,
+        "chest": 29.53,
+        "background": 54.1,
+        "meanAbsoluteDifference": 30.89
+      },
+      {
+        "x": 1213,
+        "y": 390,
+        "chest": 17.28,
+        "background": 102.7,
+        "meanAbsoluteDifference": 85.42
+      }
+    ]
+  },
+  "views": {
+    "01-original-lamp": {
+      "tick": 90,
+      "camera": [
+        1,
+        2.6036,
+        13.1072
+      ],
+      "rotation": [
+        -0.089488,
+        0.030565,
+        0.002747,
+        0.995515
+      ],
+      "target": [
+        0.64,
+        1.54,
+        7.25
+      ],
+      "zoom": 1,
+      "fov": 54,
+      "player": [
+        0,
+        0,
+        9.3
+      ],
+      "foes": []
+    },
+    "01-original-gateFight": {
+      "tick": 90,
+      "camera": [
+        1,
+        2.6036,
+        13.1072
+      ],
+      "rotation": [
+        -0.089488,
+        0.030565,
+        0.002747,
+        0.995515
+      ],
+      "target": [
+        0.64,
+        1.54,
+        7.25
+      ],
+      "zoom": 1,
+      "fov": 54,
+      "player": [
+        0,
+        0,
+        9.3
+      ],
+      "foes": [
+        [
+          "shade",
+          -1.728374,
+          0,
+          0.906972,
+          48
+        ],
+        [
+          "shade",
+          0,
+          0,
+          3.03639,
+          48
+        ],
+        [
+          "runner",
+          1.201051,
+          0,
+          1.760665,
+          35
+        ]
+      ]
+    },
+    "01-coast-lamp": {
+      "tick": 90,
+      "camera": [
+        1,
+        2.6036,
+        13.1072
+      ],
+      "rotation": [
+        -0.089488,
+        0.030565,
+        0.002747,
+        0.995515
+      ],
+      "target": [
+        0.64,
+        1.54,
+        7.25
+      ],
+      "zoom": 1,
+      "fov": 54,
+      "player": [
+        -6.6,
+        0.45,
+        17.55
+      ],
+      "feet": "Hurry",
+      "foes": []
+    },
+    "01-coast-gateFight": {
+      "tick": 90,
+      "camera": [
+        1,
+        2.6036,
+        13.1072
+      ],
+      "rotation": [
+        -0.089488,
+        0.030565,
+        0.002747,
+        0.995515
+      ],
+      "target": [
+        0.64,
+        1.54,
+        7.25
+      ],
+      "zoom": 1,
+      "fov": 54,
+      "player": [
+        1,
+        2.1,
+        -5.65
+      ],
+      "feet": "court",
+      "foes": [
+        [
+          "shade",
+          -1.187635,
+          2.1,
+          -8.828213,
+          48
+        ],
+        [
+          "shade",
+          0.579362,
+          2.1,
+          -9.329042,
+          48
+        ],
+        [
+          "runner",
+          2.06246,
+          2.1,
+          -9.32728,
+          35
+        ]
+      ]
+    },
+    "before": {
+      "before-0": {
+        "tick": 0,
+        "camera": [
+          -5.6,
+          3.0536,
+          21.4172
+        ],
+        "rotation": [
+          -0.10133,
+          0.036631,
+          0.003734,
+          0.994171
+        ],
+        "target": [
+          -6.03,
+          1.85,
+          15.59
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          -6.6,
+          0.45,
+          17.55
+        ],
+        "feet": "Hurry",
+        "foes": [],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 53,
+        "triangles": 40672,
+        "soleGaps": [
+          0,
+          0
+        ],
+        "marker": [
+          {
+            "core": true,
+            "ring": true,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0155
+      },
+      "before-55": {
+        "tick": 55,
+        "camera": [
+          -5.6,
+          3.0536,
+          16.157743
+        ],
+        "rotation": [
+          -0.10133,
+          0.036631,
+          0.003734,
+          0.994171
+        ],
+        "target": [
+          -6.03,
+          1.85,
+          10.330543
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          -6.6,
+          0.45,
+          12.290543
+        ],
+        "feet": "jetty",
+        "foes": [],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 52,
+        "triangles": 40632,
+        "soleGaps": [
+          0.208596,
+          0
+        ],
+        "marker": [
+          {
+            "core": true,
+            "ring": true,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0155
+      },
+      "before-112": {
+        "tick": 112,
+        "camera": [
+          -5.6,
+          3.725323,
+          10.334243
+        ],
+        "rotation": [
+          -0.10133,
+          0.036631,
+          0.003734,
+          0.994171
+        ],
+        "target": [
+          -6.03,
+          2.521723,
+          4.507043
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          -6.6,
+          1.191921,
+          6.467043
+        ],
+        "feet": "gangway",
+        "foes": [],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 47,
+        "triangles": 40622,
+        "soleGaps": [
+          0.590823,
+          -0.001832
+        ],
+        "marker": [
+          {
+            "core": true,
+            "ring": true,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0155
+      },
+      "before-side-112": {
+        "tick": 112,
+        "camera": [
+          -5.6,
+          3.725323,
+          10.334243
+        ],
+        "rotation": [
+          -0.10133,
+          0.036631,
+          0.003734,
+          0.994171
+        ],
+        "target": [
+          -6.03,
+          2.521723,
+          4.507043
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          -6.6,
+          1.191921,
+          6.467043
+        ],
+        "feet": "gangway",
+        "foes": [],
+        "side": true,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 50,
+        "triangles": 40298,
+        "soleGaps": [
+          0.590823,
+          -0.001832
+        ],
+        "marker": [
+          {
+            "core": true,
+            "ring": true,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0155
+      },
+      "before-202": {
+        "tick": 202,
+        "camera": [
+          -2.792388,
+          4.103598,
+          5.893235
+        ],
+        "rotation": [
+          -0.10133,
+          0.036631,
+          0.003734,
+          0.994171
+        ],
+        "target": [
+          -3.222388,
+          2.9,
+          0.066046
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          -3.792387,
+          1.5,
+          2.026042
+        ],
+        "feet": "turn",
+        "foes": [],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 46,
+        "triangles": 40620,
+        "soleGaps": [
+          0.189501,
+          0.538828
+        ],
+        "marker": [
+          {
+            "core": true,
+            "ring": true,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0155
+      },
+      "before-275": {
+        "tick": 275,
+        "camera": [
+          1.954894,
+          4.1036,
+          5.106121
+        ],
+        "rotation": [
+          -0.10133,
+          0.036631,
+          0.003734,
+          0.994171
+        ],
+        "target": [
+          1.524894,
+          2.9,
+          -0.721079
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          0.954894,
+          1.5,
+          1.238921
+        ],
+        "feet": "turn",
+        "foes": [],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 45,
+        "triangles": 37994,
+        "soleGaps": [
+          0.018017,
+          0.144782
+        ],
+        "marker": [
+          {
+            "core": true,
+            "ring": true,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0155
+      },
+      "before-304": {
+        "tick": 304,
+        "camera": [
+          1.950201,
+          4.465667,
+          2.147862
+        ],
+        "rotation": [
+          -0.101402,
+          0.036631,
+          0.003736,
+          0.994164
+        ],
+        "target": [
+          1.522247,
+          3.266923,
+          -3.651605
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          0.95496,
+          1.9,
+          -1.700933
+        ],
+        "feet": "step2",
+        "foes": [],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 45,
+        "triangles": 37994,
+        "soleGaps": [
+          0.209282,
+          0
+        ],
+        "marker": [
+          {
+            "core": true,
+            "ring": true,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0155
+      },
+      "before-side-304": {
+        "tick": 304,
+        "camera": [
+          1.950201,
+          4.465667,
+          2.147862
+        ],
+        "rotation": [
+          -0.101402,
+          0.036631,
+          0.003736,
+          0.994164
+        ],
+        "target": [
+          1.522247,
+          3.266923,
+          -3.651605
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          0.95496,
+          1.9,
+          -1.700933
+        ],
+        "feet": "step2",
+        "foes": [],
+        "side": true,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 50,
+        "triangles": 40628,
+        "soleGaps": [
+          0.209282,
+          0
+        ],
+        "marker": [
+          {
+            "core": true,
+            "ring": true,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0155
+      },
+      "before-358": {
+        "tick": 358,
+        "camera": [
+          1.954897,
+          4.703534,
+          -1.864971
+        ],
+        "rotation": [
+          -0.101331,
+          0.036631,
+          0.003734,
+          0.994171
+        ],
+        "target": [
+          1.524924,
+          3.5,
+          -7.691807
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          0.95496,
+          2.1,
+          -5.731929
+        ],
+        "feet": "court",
+        "foes": [],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 42,
+        "triangles": 37988,
+        "soleGaps": [
+          0,
+          0
+        ],
+        "marker": [
+          {
+            "core": true,
+            "ring": true,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0155
+      },
+      "before-398": {
+        "tick": 398,
+        "camera": [
+          1.954959,
+          4.703599,
+          -1.865806
+        ],
+        "rotation": [
+          -0.10133,
+          0.036631,
+          0.003734,
+          0.994171
+        ],
+        "target": [
+          1.524959,
+          3.5,
+          -7.693001
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          0.95496,
+          2.1,
+          -5.733003
+        ],
+        "feet": "court",
+        "foes": [],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 42,
+        "triangles": 37720,
+        "soleGaps": [
+          0,
+          0
+        ],
+        "marker": [
+          {
+            "core": false,
+            "ring": false,
+            "done": true
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0155
+      }
+    },
+    "off": {
+      "off-0": {
+        "tick": 0,
+        "camera": [
+          -5.6,
+          3.0536,
+          21.4172
+        ],
+        "rotation": [
+          -0.10133,
+          0.036631,
+          0.003734,
+          0.994171
+        ],
+        "target": [
+          -6.03,
+          1.85,
+          15.59
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          -6.6,
+          0.45,
+          17.55
+        ],
+        "feet": "Hurry",
+        "foes": [],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 167,
+        "triangles": 290943,
+        "skiffPasses": 0,
+        "reflected": 0,
+        "stamps": 0,
+        "shadowInstances": 3,
+        "soleGaps": [
+          0,
+          0
+        ],
+        "marker": [
+          {
+            "core": false,
+            "ring": false,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0265
+      },
+      "off-55": {
+        "tick": 55,
+        "camera": [
+          -5.6,
+          3.0536,
+          16.157743
+        ],
+        "rotation": [
+          -0.10133,
+          0.036631,
+          0.003734,
+          0.994171
+        ],
+        "target": [
+          -6.03,
+          1.85,
+          10.330543
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          -6.6,
+          0.45,
+          12.290543
+        ],
+        "feet": "jetty",
+        "foes": [],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 145,
+        "triangles": 287770,
+        "skiffPasses": 0,
+        "reflected": 0,
+        "stamps": 3,
+        "shadowInstances": 2,
+        "soleGaps": [
+          0.208596,
+          0
+        ],
+        "marker": [
+          {
+            "core": false,
+            "ring": false,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0265
+      },
+      "off-112": {
+        "tick": 112,
+        "camera": [
+          -5.6,
+          3.725323,
+          10.334243
+        ],
+        "rotation": [
+          -0.10133,
+          0.036631,
+          0.003734,
+          0.994171
+        ],
+        "target": [
+          -6.03,
+          2.521723,
+          4.507043
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          -6.6,
+          1.191921,
+          6.467043
+        ],
+        "feet": "gangway",
+        "foes": [],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 127,
+        "triangles": 277942,
+        "skiffPasses": 0,
+        "reflected": 0,
+        "stamps": 7,
+        "shadowInstances": 2,
+        "soleGaps": [
+          0.590823,
+          -0.001832
+        ],
+        "marker": [
+          {
+            "core": false,
+            "ring": false,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0265
+      },
+      "off-side-112": {
+        "tick": 112,
+        "camera": [
+          -5.6,
+          3.725323,
+          10.334243
+        ],
+        "rotation": [
+          -0.10133,
+          0.036631,
+          0.003734,
+          0.994171
+        ],
+        "target": [
+          -6.03,
+          2.521723,
+          4.507043
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          -6.6,
+          1.191921,
+          6.467043
+        ],
+        "feet": "gangway",
+        "foes": [],
+        "side": true,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 131,
+        "triangles": 247454,
+        "skiffPasses": 0,
+        "reflected": 0,
+        "stamps": 7,
+        "shadowInstances": 2,
+        "soleGaps": [
+          0.590823,
+          -0.001832
+        ],
+        "marker": [
+          {
+            "core": false,
+            "ring": false,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0265
+      },
+      "off-202": {
+        "tick": 202,
+        "camera": [
+          -2.792388,
+          4.103598,
+          5.893235
+        ],
+        "rotation": [
+          -0.10133,
+          0.036631,
+          0.003734,
+          0.994171
+        ],
+        "target": [
+          -3.222388,
+          2.9,
+          0.066046
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          -3.792387,
+          1.5,
+          2.026042
+        ],
+        "feet": "turn",
+        "foes": [],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 126,
+        "triangles": 270629,
+        "skiffPasses": 0,
+        "reflected": 0,
+        "stamps": 10,
+        "shadowInstances": 1,
+        "soleGaps": [
+          0.189501,
+          0.538828
+        ],
+        "marker": [
+          {
+            "core": false,
+            "ring": false,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0265
+      },
+      "off-275": {
+        "tick": 275,
+        "camera": [
+          1.954894,
+          4.1036,
+          5.106121
+        ],
+        "rotation": [
+          -0.10133,
+          0.036631,
+          0.003734,
+          0.994171
+        ],
+        "target": [
+          1.524894,
+          2.9,
+          -0.721079
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          0.954894,
+          1.5,
+          1.238921
+        ],
+        "feet": "turn",
+        "foes": [],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 115,
+        "triangles": 272520,
+        "skiffPasses": 0,
+        "reflected": 0,
+        "stamps": 13,
+        "shadowInstances": 2,
+        "soleGaps": [
+          0.018017,
+          0.144782
+        ],
+        "marker": [
+          {
+            "core": false,
+            "ring": false,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0265
+      },
+      "off-304": {
+        "tick": 304,
+        "camera": [
+          1.950201,
+          4.465667,
+          2.147862
+        ],
+        "rotation": [
+          -0.101402,
+          0.036631,
+          0.003736,
+          0.994164
+        ],
+        "target": [
+          1.522247,
+          3.266923,
+          -3.651605
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          0.95496,
+          1.9,
+          -1.700933
+        ],
+        "feet": "step2",
+        "foes": [],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 114,
+        "triangles": 265198,
+        "skiffPasses": 0,
+        "reflected": 0,
+        "stamps": 15,
+        "shadowInstances": 2,
+        "soleGaps": [
+          0.209282,
+          0
+        ],
+        "marker": [
+          {
+            "core": false,
+            "ring": false,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0265
+      },
+      "off-side-304": {
+        "tick": 304,
+        "camera": [
+          1.950201,
+          4.465667,
+          2.147862
+        ],
+        "rotation": [
+          -0.101402,
+          0.036631,
+          0.003736,
+          0.994164
+        ],
+        "target": [
+          1.522247,
+          3.266923,
+          -3.651605
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          0.95496,
+          1.9,
+          -1.700933
+        ],
+        "feet": "step2",
+        "foes": [],
+        "side": true,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 108,
+        "triangles": 279750,
+        "skiffPasses": 0,
+        "reflected": 0,
+        "stamps": 15,
+        "shadowInstances": 2,
+        "soleGaps": [
+          0.209282,
+          0
+        ],
+        "marker": [
+          {
+            "core": false,
+            "ring": false,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0265
+      },
+      "off-358": {
+        "tick": 358,
+        "camera": [
+          1.954897,
+          4.703534,
+          -1.864971
+        ],
+        "rotation": [
+          -0.101331,
+          0.036631,
+          0.003734,
+          0.994171
+        ],
+        "target": [
+          1.524924,
+          3.5,
+          -7.691807
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          0.95496,
+          2.1,
+          -5.731929
+        ],
+        "feet": "court",
+        "foes": [],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 113,
+        "triangles": 265163,
+        "skiffPasses": 0,
+        "reflected": 0,
+        "stamps": 16,
+        "shadowInstances": 3,
+        "soleGaps": [
+          0,
+          0
+        ],
+        "marker": [
+          {
+            "core": false,
+            "ring": false,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0265
+      },
+      "off-398": {
+        "tick": 398,
+        "camera": [
+          1.954959,
+          4.703599,
+          -1.865806
+        ],
+        "rotation": [
+          -0.10133,
+          0.036631,
+          0.003734,
+          0.994171
+        ],
+        "target": [
+          1.524959,
+          3.5,
+          -7.693001
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          0.95496,
+          2.1,
+          -5.733003
+        ],
+        "feet": "court",
+        "foes": [],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 114,
+        "triangles": 264795,
+        "skiffPasses": 0,
+        "reflected": 0,
+        "stamps": 16,
+        "shadowInstances": 3,
+        "soleGaps": [
+          0,
+          0
+        ],
+        "marker": [
+          {
+            "core": false,
+            "ring": false,
+            "done": true
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0265
+      }
+    },
+    "atmosphere": {
+      "atmosphere-0": {
+        "tick": 0,
+        "camera": [
+          -5.6,
+          3.0536,
+          21.4172
+        ],
+        "rotation": [
+          -0.10133,
+          0.036631,
+          0.003734,
+          0.994171
+        ],
+        "target": [
+          -6.03,
+          1.85,
+          15.59
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          -6.6,
+          0.45,
+          17.55
+        ],
+        "feet": "Hurry",
+        "foes": [],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 167,
+        "triangles": 290943,
+        "skiffPasses": 1,
+        "reflected": 1,
+        "stamps": 0,
+        "shadowInstances": 3,
+        "soleGaps": [
+          0,
+          0
+        ],
+        "marker": [
+          {
+            "core": false,
+            "ring": false,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0265
+      },
+      "atmosphere-55": {
+        "tick": 55,
+        "camera": [
+          -5.6,
+          3.0536,
+          16.157743
+        ],
+        "rotation": [
+          -0.10133,
+          0.036631,
+          0.003734,
+          0.994171
+        ],
+        "target": [
+          -6.03,
+          1.85,
+          10.330543
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          -6.6,
+          0.45,
+          12.290543
+        ],
+        "feet": "jetty",
+        "foes": [],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 145,
+        "triangles": 287770,
+        "skiffPasses": 2,
+        "reflected": 1,
+        "stamps": 3,
+        "shadowInstances": 2,
+        "soleGaps": [
+          0.208596,
+          0
+        ],
+        "marker": [
+          {
+            "core": false,
+            "ring": false,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0265
+      },
+      "atmosphere-112": {
+        "tick": 112,
+        "camera": [
+          -5.6,
+          3.725323,
+          10.334243
+        ],
+        "rotation": [
+          -0.10133,
+          0.036631,
+          0.003734,
+          0.994171
+        ],
+        "target": [
+          -6.03,
+          2.521723,
+          4.507043
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          -6.6,
+          1.191921,
+          6.467043
+        ],
+        "feet": "gangway",
+        "foes": [],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 127,
+        "triangles": 277942,
+        "skiffPasses": 2,
+        "reflected": 0,
+        "stamps": 7,
+        "shadowInstances": 2,
+        "soleGaps": [
+          0.590823,
+          -0.001832
+        ],
+        "marker": [
+          {
+            "core": false,
+            "ring": false,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0265
+      },
+      "atmosphere-side-112": {
+        "tick": 112,
+        "camera": [
+          -5.6,
+          3.725323,
+          10.334243
+        ],
+        "rotation": [
+          -0.10133,
+          0.036631,
+          0.003734,
+          0.994171
+        ],
+        "target": [
+          -6.03,
+          2.521723,
+          4.507043
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          -6.6,
+          1.191921,
+          6.467043
+        ],
+        "feet": "gangway",
+        "foes": [],
+        "side": true,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 131,
+        "triangles": 247454,
+        "skiffPasses": 2,
+        "reflected": 0,
+        "stamps": 7,
+        "shadowInstances": 2,
+        "soleGaps": [
+          0.590823,
+          -0.001832
+        ],
+        "marker": [
+          {
+            "core": false,
+            "ring": false,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0265
+      },
+      "atmosphere-202": {
+        "tick": 202,
+        "camera": [
+          -2.792388,
+          4.103598,
+          5.893235
+        ],
+        "rotation": [
+          -0.10133,
+          0.036631,
+          0.003734,
+          0.994171
+        ],
+        "target": [
+          -3.222388,
+          2.9,
+          0.066046
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          -3.792387,
+          1.5,
+          2.026042
+        ],
+        "feet": "turn",
+        "foes": [],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 126,
+        "triangles": 270629,
+        "skiffPasses": 2,
+        "reflected": 0,
+        "stamps": 10,
+        "shadowInstances": 1,
+        "soleGaps": [
+          0.189501,
+          0.538828
+        ],
+        "marker": [
+          {
+            "core": false,
+            "ring": false,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0265
+      },
+      "atmosphere-275": {
+        "tick": 275,
+        "camera": [
+          1.954894,
+          4.1036,
+          5.106121
+        ],
+        "rotation": [
+          -0.10133,
+          0.036631,
+          0.003734,
+          0.994171
+        ],
+        "target": [
+          1.524894,
+          2.9,
+          -0.721079
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          0.954894,
+          1.5,
+          1.238921
+        ],
+        "feet": "turn",
+        "foes": [],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 115,
+        "triangles": 272520,
+        "skiffPasses": 2,
+        "reflected": 0,
+        "stamps": 13,
+        "shadowInstances": 2,
+        "soleGaps": [
+          0.018017,
+          0.144782
+        ],
+        "marker": [
+          {
+            "core": false,
+            "ring": false,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0265
+      },
+      "atmosphere-304": {
+        "tick": 304,
+        "camera": [
+          1.950201,
+          4.465667,
+          2.147862
+        ],
+        "rotation": [
+          -0.101402,
+          0.036631,
+          0.003736,
+          0.994164
+        ],
+        "target": [
+          1.522247,
+          3.266923,
+          -3.651605
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          0.95496,
+          1.9,
+          -1.700933
+        ],
+        "feet": "step2",
+        "foes": [],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 114,
+        "triangles": 265198,
+        "skiffPasses": 2,
+        "reflected": 0,
+        "stamps": 15,
+        "shadowInstances": 2,
+        "soleGaps": [
+          0.209282,
+          0
+        ],
+        "marker": [
+          {
+            "core": false,
+            "ring": false,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0265
+      },
+      "atmosphere-side-304": {
+        "tick": 304,
+        "camera": [
+          1.950201,
+          4.465667,
+          2.147862
+        ],
+        "rotation": [
+          -0.101402,
+          0.036631,
+          0.003736,
+          0.994164
+        ],
+        "target": [
+          1.522247,
+          3.266923,
+          -3.651605
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          0.95496,
+          1.9,
+          -1.700933
+        ],
+        "feet": "step2",
+        "foes": [],
+        "side": true,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 108,
+        "triangles": 279750,
+        "skiffPasses": 2,
+        "reflected": 0,
+        "stamps": 15,
+        "shadowInstances": 2,
+        "soleGaps": [
+          0.209282,
+          0
+        ],
+        "marker": [
+          {
+            "core": false,
+            "ring": false,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0265
+      },
+      "atmosphere-358": {
+        "tick": 358,
+        "camera": [
+          1.954897,
+          4.703534,
+          -1.864971
+        ],
+        "rotation": [
+          -0.101331,
+          0.036631,
+          0.003734,
+          0.994171
+        ],
+        "target": [
+          1.524924,
+          3.5,
+          -7.691807
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          0.95496,
+          2.1,
+          -5.731929
+        ],
+        "feet": "court",
+        "foes": [],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 113,
+        "triangles": 265163,
+        "skiffPasses": 2,
+        "reflected": 0,
+        "stamps": 16,
+        "shadowInstances": 3,
+        "soleGaps": [
+          0,
+          0
+        ],
+        "marker": [
+          {
+            "core": false,
+            "ring": false,
+            "done": false
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0265
+      },
+      "atmosphere-398": {
+        "tick": 398,
+        "camera": [
+          1.954959,
+          4.703599,
+          -1.865806
+        ],
+        "rotation": [
+          -0.10133,
+          0.036631,
+          0.003734,
+          0.994171
+        ],
+        "target": [
+          1.524959,
+          3.5,
+          -7.693001
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          0.95496,
+          2.1,
+          -5.733003
+        ],
+        "feet": "court",
+        "foes": [],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 114,
+        "triangles": 264795,
+        "skiffPasses": 2,
+        "reflected": 0,
+        "stamps": 16,
+        "shadowInstances": 3,
+        "soleGaps": [
+          0,
+          0
+        ],
+        "marker": [
+          {
+            "core": false,
+            "ring": false,
+            "done": true
+          }
+        ],
+        "gap": 0,
+        "sky": 0.0265
+      }
+    },
+    "foes": {
+      "foes-0": {
+        "tick": 0,
+        "camera": [
+          2,
+          4.7036,
+          -1.7828
+        ],
+        "rotation": [
+          -0.10133,
+          0.036631,
+          0.003734,
+          0.994171
+        ],
+        "target": [
+          1.57,
+          3.5,
+          -7.61
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          1,
+          2.1,
+          -5.65
+        ],
+        "feet": "court",
+        "foes": [],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 110,
+        "triangles": 264051,
+        "skiffPasses": 0,
+        "reflected": 0,
+        "stamps": 0,
+        "shadowInstances": 3,
+        "soleGaps": [
+          0,
+          0
+        ],
+        "marker": [],
+        "gap": 0,
+        "sky": 0.026
+      },
+      "foes-65": {
+        "tick": 65,
+        "camera": [
+          2,
+          4.137528,
+          4.498324
+        ],
+        "rotation": [
+          -0.10133,
+          0.036631,
+          0.003734,
+          0.994171
+        ],
+        "target": [
+          1.57,
+          2.933928,
+          -1.328876
+        ],
+        "zoom": 1,
+        "fov": 54,
+        "player": [
+          1,
+          1.5,
+          0.631124
+        ],
+        "feet": "turn",
+        "foes": [
+          [
+            "shade",
+            -2.348263,
+            2.1,
+            -9.520728,
+            48
+          ],
+          [
+            "shade",
+            -0.10135,
+            2.1,
+            -10.463897,
+            48
+          ],
+          [
+            "runner",
+            4.196682,
+            2.1,
+            -9.242994,
+            35
+          ]
+        ],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 159,
+        "triangles": 329207,
+        "skiffPasses": 0,
+        "reflected": 0,
+        "stamps": 4,
+        "shadowInstances": 5,
+        "soleGaps": [
+          0,
+          0.249343
+        ],
+        "marker": [],
+        "gap": 0,
+        "sky": 0.026
+      },
+      "foes-202": {
+        "tick": 202,
+        "camera": [
+          1.737193,
+          4.099588,
+          6.715413
+        ],
+        "rotation": [
+          -0.102508,
+          0.023649,
+          0.002438,
+          0.994448
+        ],
+        "target": [
+          1.4202,
+          2.710017,
+          0.05434
+        ],
+        "zoom": 0.820284,
+        "fov": 54,
+        "player": [
+          1,
+          1.5,
+          2.006877
+        ],
+        "feet": "turn",
+        "foes": [
+          [
+            "shade",
+            0.804553,
+            2.1,
+            -3.212063,
+            48
+          ],
+          [
+            "shade",
+            0.982592,
+            2.1,
+            -4.42921,
+            48
+          ],
+          [
+            "runner",
+            1.525282,
+            1.7,
+            -0.3688,
+            35
+          ]
+        ],
+        "side": false,
+        "shadow": [
+          1536,
+          1536
+        ],
+        "calls": 162,
+        "triangles": 330937,
+        "skiffPasses": 0,
+        "reflected": 0,
+        "stamps": 4,
+        "shadowInstances": 6,
+        "soleGaps": [
+          0,
+          0
+        ],
+        "marker": [],
+        "gap": 0,
+        "sky": 0.026
+      }
+    }
+  },
+  "profiles": [
+    {
+      "view": "dock",
+      "variant": "proxy",
+      "frames": 72,
+      "submit": [
+        1.8,
+        3.4
+      ],
+      "readback": [
+        4.1,
+        26.8
+      ],
+      "passes": {
+        "main": {
+          "count": 72,
+          "size": "1580 × 889",
+          "calls": 167,
+          "triangles": 290943,
+          "cpu": [
+            1.3,
+            2.3
+          ]
+        },
+        "shadow": {
+          "count": 72,
+          "size": "1536 × 1536",
+          "calls": 113,
+          "triangles": 234822,
+          "cpu": [
+            0.3,
+            0.6
+          ]
+        },
+        "water": {
+          "count": 24,
+          "size": "320 × 180",
+          "calls": 8,
+          "triangles": 1968,
+          "cpu": [
+            0.1,
+            0.2
+          ]
+        }
+      }
+    },
+    {
+      "view": "dock",
+      "variant": "full",
+      "frames": 72,
+      "submit": [
+        2,
+        3.8
+      ],
+      "readback": [
+        4.7,
+        6.9
+      ],
+      "passes": {
+        "main": {
+          "count": 72,
+          "size": "1580 × 889",
+          "calls": 167,
+          "triangles": 290943,
+          "cpu": [
+            1.4,
+            3.3
+          ]
+        },
+        "shadow": {
+          "count": 72,
+          "size": "1536 × 1536",
+          "calls": 113,
+          "triangles": 234822,
+          "cpu": [
+            0.3,
+            0.7
+          ]
+        },
+        "water": {
+          "count": 24,
+          "size": "320 × 180",
+          "calls": 32,
+          "triangles": 6784,
+          "cpu": [
+            0.4,
+            0.8
+          ]
+        }
+      }
+    },
+    {
+      "view": "dock",
+      "variant": "off",
+      "frames": 72,
+      "submit": [
+        1.7,
+        2.4
+      ],
+      "readback": [
+        4,
+        5.6
+      ],
+      "passes": {
+        "main": {
+          "count": 72,
+          "size": "1580 × 889",
+          "calls": 167,
+          "triangles": 290943,
+          "cpu": [
+            1.3,
+            1.9
+          ]
+        },
+        "shadow": {
+          "count": 72,
+          "size": "1536 × 1536",
+          "calls": 113,
+          "triangles": 234822,
+          "cpu": [
+            0.3,
+            0.6
+          ]
+        },
+        "water": {
+          "count": 0
+        }
+      }
+    },
+    {
+      "view": "court",
+      "variant": "proxy",
+      "frames": 24,
+      "submit": [
+        2.2,
+        2.5
+      ],
+      "readback": [
+        5,
+        6.3
+      ],
+      "passes": {
+        "main": {
+          "count": 24,
+          "size": "1580 × 889",
+          "calls": 159,
+          "triangles": 329207,
+          "cpu": [
+            1.6,
+            2
+          ]
+        },
+        "shadow": {
+          "count": 24,
+          "size": "1536 × 1536",
+          "calls": 147,
+          "triangles": 288070,
+          "cpu": [
+            0.5,
+            0.7
+          ]
+        },
+        "water": {
+          "count": 0
+        }
+      }
+    },
+    {
+      "view": "low",
+      "variant": "proxy",
+      "frames": 24,
+      "submit": [
+        2.2,
+        3.4
+      ],
+      "readback": [
+        8.4,
+        15
+      ],
+      "passes": {
+        "main": {
+          "count": 24,
+          "size": "640 × 360",
+          "calls": 167,
+          "triangles": 290943,
+          "cpu": [
+            1.8,
+            3.2
+          ]
+        },
+        "shadow": {
+          "count": 8,
+          "size": "512 × 512",
+          "calls": 113,
+          "triangles": 234822,
+          "cpu": [
+            0.4,
+            0.9
+          ]
+        },
+        "water": {
+          "count": 0
+        }
+      }
+    }
+  ],
+  "logs": {
+    "01-original-lamp": {
+      "error": [],
+      "warning": [],
+      "pageerror": [],
+      "failed": [],
+      "external": []
+    },
+    "01-original-gateFight": {
+      "error": [],
+      "warning": [],
+      "pageerror": [],
+      "failed": [],
+      "external": []
+    },
+    "01-coast-lamp": {
+      "error": [],
+      "warning": [],
+      "pageerror": [],
+      "failed": [],
+      "external": []
+    },
+    "01-coast-gateFight": {
+      "error": [],
+      "warning": [],
+      "pageerror": [],
+      "failed": [],
+      "external": []
+    },
+    "before": {
+      "error": [],
+      "warning": [],
+      "pageerror": [],
+      "failed": [],
+      "external": []
+    },
+    "geometry": {
+      "error": [],
+      "warning": [],
+      "pageerror": [],
+      "failed": [],
+      "external": []
+    },
+    "materials": {
+      "error": [],
+      "warning": [],
+      "pageerror": [],
+      "failed": [],
+      "external": []
+    },
+    "lights": {
+      "error": [],
+      "warning": [],
+      "pageerror": [],
+      "failed": [],
+      "external": []
+    },
+    "atmosphere": {
+      "error": [],
+      "warning": [],
+      "pageerror": [],
+      "failed": [],
+      "external": []
+    },
+    "off": {
+      "error": [],
+      "warning": [],
+      "pageerror": [],
+      "failed": [],
+      "external": []
+    },
+    "sunset": {
+      "error": [],
+      "warning": [],
+      "pageerror": [],
+      "failed": [],
+      "external": []
+    },
+    "foes": {
+      "error": [],
+      "warning": [],
+      "pageerror": [],
+      "failed": [],
+      "external": []
+    },
+    "battle07": {
+      "error": [],
+      "warning": [],
+      "pageerror": [],
+      "failed": [],
+      "external": []
+    },
+    "default": {
+      "error": [],
+      "warning": [],
+      "pageerror": [],
+      "failed": [],
+      "external": []
+    },
+    "neutral": {
+      "error": [],
+      "warning": [],
+      "pageerror": [],
+      "failed": [],
+      "external": []
+    },
+    "profile-dock": {
+      "error": [],
+      "warning": [],
+      "pageerror": [],
+      "failed": [],
+      "external": []
+    },
+    "profile-court": {
+      "error": [],
+      "warning": [],
+      "pageerror": [],
+      "failed": [],
+      "external": []
+    },
+    "profile-low": {
+      "error": [],
+      "warning": [],
+      "pageerror": [],
+      "failed": [],
+      "external": []
+    }
+  },
+  "oil": [
+    {
+      "core": false,
+      "ring": false,
+      "done": true
+    }
+  ],
+  "missing": {
+    "before": {
+      "route": "original",
+      "shore": false,
+      "active": true,
+      "elapsed": 2.9999999999999942,
+      "z": 9.3,
+      "settings": {
+        "sound": false,
+        "volume": 0.66,
+        "motion": false,
+        "cameraWide": false,
+        "difficulty": "story",
+        "quality": "auto",
+        "lookX": 1,
+        "lookY": 1,
+        "aimScale": 1,
+        "lookDeadZone": 1,
+        "characterStudy": "off",
+        "authoredMotion": true,
+        "coastalRoute": true,
+        "waterReflection": true,
+        "touch": false,
+        "aimAssist": true,
+        "bowTap": "cancel"
+      },
+      "hud": true,
+      "objective": "Carry Mira’s lamp to the shrine. · Original shore active."
+    },
+    "after": {
+      "route": "original",
+      "shore": false,
+      "active": true,
+      "elapsed": 3.7999999999999914,
+      "z": 8.276665904511958,
+      "settings": {
+        "sound": false,
+        "volume": 0.66,
+        "motion": false,
+        "cameraWide": false,
+        "difficulty": "story",
+        "quality": "auto",
+        "lookX": 1,
+        "lookY": 1,
+        "aimScale": 1,
+        "lookDeadZone": 1,
+        "characterStudy": "off",
+        "authoredMotion": true,
+        "coastalRoute": true,
+        "waterReflection": true,
+        "touch": false,
+        "aimAssist": true,
+        "bowTap": "cancel"
+      },
+      "hud": true,
+      "objective": "Carry Mira’s lamp to the shrine. · Original shore active."
+    },
+    "log": {
+      "error": [
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+      ],
+      "warning": [],
+      "pageerror": [],
+      "failed": [
+        [
+          "file:///…/engine/shore.js",
+          "net::ERR_FILE_NOT_FOUND"
+        ]
+      ],
+      "external": []
+    }
+  },
+  "default": {
+    "before": {
+      "route": "hurry-court",
+      "shore": true,
+      "active": true,
+      "elapsed": 2.7833333333333283,
+      "z": 17.55,
+      "settings": {
+        "sound": false,
+        "volume": 0.66,
+        "motion": false,
+        "cameraWide": false,
+        "difficulty": "story",
+        "quality": "auto",
+        "lookX": 1,
+        "lookY": 1,
+        "aimScale": 1,
+        "lookDeadZone": 1,
+        "characterStudy": "off",
+        "authoredMotion": true,
+        "coastalRoute": true,
+        "waterReflection": true,
+        "touch": false,
+        "aimAssist": true,
+        "bowTap": "cancel"
+      },
+      "hud": true,
+      "objective": "Carry Mira’s lamp to the shrine."
+    },
+    "after": {
+      "route": "hurry-court",
+      "shore": true,
+      "active": true,
+      "elapsed": 3.733333333333325,
+      "z": 16.52666749575835,
+      "settings": {
+        "sound": false,
+        "volume": 0.66,
+        "motion": false,
+        "cameraWide": false,
+        "difficulty": "story",
+        "quality": "auto",
+        "lookX": 1,
+        "lookY": 1,
+        "aimScale": 1,
+        "lookDeadZone": 1,
+        "characterStudy": "off",
+        "authoredMotion": true,
+        "coastalRoute": true,
+        "waterReflection": true,
+        "touch": false,
+        "aimAssist": true,
+        "bowTap": "cancel"
+      },
+      "hud": true,
+      "objective": "Carry Mira’s lamp to the shrine."
+    },
+    "log": {
+      "error": [],
+      "warning": [],
+      "pageerror": [],
+      "failed": [],
+      "external": []
+    }
+  },
+  "cadence": {
+    "steps": 1200,
+    "done": true,
+    "settings": {
+      "sound": false,
+      "volume": 0.66,
+      "motion": false,
+      "cameraWide": false,
+      "difficulty": "standard",
+      "quality": "high",
+      "lookX": 1,
+      "lookY": 1,
+      "aimScale": 1,
+      "lookDeadZone": 1,
+      "characterStudy": "medium",
+      "authoredMotion": true,
+      "coastalRoute": true,
+      "waterReflection": true,
+      "touch": false,
+      "aimAssist": true,
+      "bowTap": "cancel"
+    },
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "internal": [
+      1580,
+      889
+    ],
+    "dropped": 0,
+    "here": [
+      0.9690402461172817,
+      2.1,
+      -5.721413825569302
+    ],
+    "lamp": true,
+    "passes": 154,
+    "log": {
+      "error": [],
+      "warning": [],
+      "pageerror": [],
+      "failed": [],
+      "external": []
+    },
+    "browser": "158.0.8127.18",
+    "intervals": 1199,
+    "elapsedMs": 19981.3,
+    "averageHz": 60.01,
+    "p50": 16.6,
+    "p95": 17.9,
+    "p99": 18.3,
+    "over20ms": 0,
+    "over33ms": 0
+  },
+  "gates": {
+    "original-standard-lamp": {
+      "result": "complete",
+      "ticks": 165,
+      "hp": 100,
+      "kills": 0,
+      "shots": 0,
+      "markers": 1
+    },
+    "original-standard-gateFight": {
+      "result": "complete",
+      "ticks": 828,
+      "hp": 100,
+      "kills": 6,
+      "shots": 0,
+      "markers": 0
+    },
+    "original-story-lamp": {
+      "result": "complete",
+      "ticks": 165,
+      "hp": 100,
+      "kills": 0,
+      "shots": 0,
+      "markers": 1
+    },
+    "original-story-gateFight": {
+      "result": "complete",
+      "ticks": 683,
+      "hp": 100,
+      "kills": 6,
+      "shots": 0,
+      "markers": 0
+    },
+    "raised-standard-gateFight": {
+      "result": "complete",
+      "ticks": 703,
+      "hp": 100,
+      "kills": 6,
+      "shots": 0,
+      "markers": 0
+    },
+    "raised-story-gateFight": {
+      "result": "complete",
+      "ticks": 656,
+      "hp": 100,
+      "kills": 6,
+      "shots": 0,
+      "markers": 0
+    },
+    "raised-standard-lamp": {
+      "result": "complete",
+      "ticks": 410,
+      "hp": 100,
+      "kills": 0,
+      "shots": 0,
+      "markers": 1
+    },
+    "raised-story-lamp": {
+      "result": "complete",
+      "ticks": 410,
+      "hp": 100,
+      "kills": 0,
+      "shots": 0,
+      "markers": 1
+    }
+  },
+  "mirror": {
+    "mirror-off": {
+      "tick": 112,
+      "camera": [
+        -10.380919,
+        3.31843,
+        12.594282
+      ],
+      "rotation": [
+        -0.094272,
+        -0.620202,
+        -0.075433,
+        0.775095
+      ],
+      "target": [
+        -4.578404,
+        1.85,
+        11.289924
+      ],
+      "zoom": 1,
+      "fov": 54,
+      "player": [
+        -6.6,
+        0.45,
+        11.016957
+      ],
+      "feet": "jetty",
+      "foes": [],
+      "side": false,
+      "shadow": [
+        1536,
+        1536
+      ],
+      "calls": 120,
+      "triangles": 250007,
+      "skiffPasses": 61,
+      "reflected": 0,
+      "stamps": 4,
+      "shadowInstances": 3,
+      "soleGaps": [
+        0,
+        0
+      ],
+      "marker": [
+        {
+          "core": false,
+          "ring": false,
+          "done": false
+        }
+      ],
+      "gap": 0,
+      "sky": 0.0265
+    },
+    "mirror-proxy": {
+      "tick": 112,
+      "camera": [
+        -10.380919,
+        3.31843,
+        12.594282
+      ],
+      "rotation": [
+        -0.094272,
+        -0.620202,
+        -0.075433,
+        0.775095
+      ],
+      "target": [
+        -4.578404,
+        1.85,
+        11.289924
+      ],
+      "zoom": 1,
+      "fov": 54,
+      "player": [
+        -6.6,
+        0.45,
+        11.016957
+      ],
+      "feet": "jetty",
+      "foes": [],
+      "side": false,
+      "shadow": [
+        1536,
+        1536
+      ],
+      "calls": 120,
+      "triangles": 250007,
+      "skiffPasses": 62,
+      "reflected": 1,
+      "stamps": 4,
+      "shadowInstances": 3,
+      "soleGaps": [
+        0,
+        0
+      ],
+      "marker": [
+        {
+          "core": false,
+          "ring": false,
+          "done": false
+        }
+      ],
+      "gap": 0,
+      "sky": 0.0265
+    },
+    "mirror-full": {
+      "tick": 112,
+      "camera": [
+        -10.380919,
+        3.31843,
+        12.594282
+      ],
+      "rotation": [
+        -0.094272,
+        -0.620202,
+        -0.075433,
+        0.775095
+      ],
+      "target": [
+        -4.578404,
+        1.85,
+        11.289924
+      ],
+      "zoom": 1,
+      "fov": 54,
+      "player": [
+        -6.6,
+        0.45,
+        11.016957
+      ],
+      "feet": "jetty",
+      "foes": [],
+      "side": false,
+      "shadow": [
+        1536,
+        1536
+      ],
+      "calls": 120,
+      "triangles": 250007,
+      "skiffPasses": 63,
+      "reflected": 1,
+      "stamps": 4,
+      "shadowInstances": 3,
+      "soleGaps": [
+        0,
+        0
+      ],
+      "marker": [
+        {
+          "core": false,
+          "ring": false,
+          "done": false
+        }
+      ],
+      "gap": 0,
+      "sky": 0.0265
+    },
+    "later": {
+      "tick": 352,
+      "camera": [
+        -10.383312,
+        3.319244,
+        12.595265
+      ],
+      "rotation": [
+        -0.094266,
+        -0.620203,
+        -0.075428,
+        0.775096
+      ],
+      "target": [
+        -4.577156,
+        1.85,
+        11.290093
+      ],
+      "zoom": 1,
+      "fov": 54,
+      "player": [
+        -6.6,
+        0.45,
+        11.016957
+      ],
+      "feet": "jetty",
+      "foes": [],
+      "side": false,
+      "shadow": [
+        1536,
+        1536
+      ],
+      "calls": 119,
+      "triangles": 249995,
+      "skiffPasses": 64,
+      "reflected": 1,
+      "stamps": 4,
+      "shadowInstances": 3,
+      "soleGaps": [
+        0,
+        0
+      ],
+      "marker": [
+        {
+          "core": false,
+          "ring": false,
+          "done": false
+        }
+      ],
+      "gap": 0,
+      "sky": 0.0265
+    }
+  },
+  "hashes": {
+    "01-coast-gateFight.png": "af616f12f406e294be90402b8649bcb8b8a1f3b47bc3c772c775fa080246dd5a",
+    "01-coast-lamp.png": "bf2cba54b308d0c0dbb99045e37f2149149be7f13f295daa6febc6e5109ef001",
+    "01-original-gateFight.png": "38690250b48d0053492ac8929e9ac89940b10799c1778efdcbb4c4d99b79fce6",
+    "01-original-lamp.png": "a54b8e3f9ecadde5154b3018bef16ba72e6df50c76a960787b6dc5b1433da8fb",
+    "atmosphere-0.png": "b64d4c4f0bc1b7601254cb2a19522ec3fe40ea5549ee4ef7b398fdcef5f8dcea",
+    "atmosphere-112.png": "6f84bdba135752a78c6789935d3fab8db88e822d699edcaa7dc77517e86b8fc2",
+    "atmosphere-202.png": "155160cc6c299130498b6629a35f2bba96a83fa8b56ce9c4ba4b35e7da741e08",
+    "atmosphere-275.png": "632ad933a0ad9bf178e33aea82c39bd38a0790c457dba9a8a1f8e50564f85459",
+    "atmosphere-304.png": "997adc0d39a6bf8558106e1b843d119fcd66b4882d494bfb63d41e8873b0eb49",
+    "atmosphere-358.png": "560b8b7b7e7e9be362573b13377b2c8fc7f3606d25fa806a4ed4e1b74af0315e",
+    "atmosphere-398.png": "104cc9c90d0c0906a5c400a1ba64e0c0b15ab0bb82eefd809383fbfc4af26964",
+    "atmosphere-55.png": "f633889ab565e8f05389dc32ebf9ad9c18f293dcdb5d3bc9336789dcb201cf85",
+    "atmosphere-side-112.png": "472de747e55a33f36798f8efe0788ed82441df243bb9e167a9836f1794f9b44d",
+    "atmosphere-side-304.png": "d2b754d6b0d1989e111a6cb8aa481d0e261a425eeb9da14434ac6e61c3ead3e0",
+    "battle07-0.png": "ab877d1a0267e5995d8ac361e9ab45bfc0e923a1e587c2c64ec82953f07517d1",
+    "battle07-202.png": "185f2f99ee4f64b5e1a9209d5626b17c41621f712fe6eb6826ecc9e3f69b3110",
+    "battle07-65.png": "427526fac81912ea5012da97f96d016222b7433a8ae3d7081c349a3253b5bed6",
+    "before-0.png": "793bfd0c0c581a41268e108805af55a17b9449f4501cfdc9915f0998769bb5b3",
+    "before-112.png": "e78082e77e6a058b5301eaf95740cd595888d47eeda4f6a76110fa92c6c3b934",
+    "before-202.png": "291598227ca2dd00ae103e0997ffe24408306778e763bca15452fe8fb0c46c33",
+    "before-275.png": "278b98d3b6862c68f63005b8e36868dc4a4156288cebee1c09bb692215f4d8df",
+    "before-304.png": "bb2190cd66ab0dd1ab059191580646194d3b949bac2ebce77b051b1d2e33c7b1",
+    "before-358.png": "946412365e18c5747f263b9b607caea3929cbb592e990faa8da84e20a64b64d6",
+    "before-398.png": "e531ccc417e28ea404f0b5592cf7138699f85339f255d2123dbf2fcf8e12d6b6",
+    "before-55.png": "73ec0dc26fc3f1ec54be4fb38201e0561796a5d2f196b79e6fb1472c9da472ca",
+    "before-side-112.png": "4e344456d217855151c9c8004697912106980b1baa446def84bf9b9680b622ed",
+    "before-side-304.png": "7e06831a145bfb308cdebf18377a482dacd3e4de2c7f7b08faf933d736339510",
+    "default.png": "c42d68937998600a1ad232f52afc49139d4886182781650cf894752d3100af89",
+    "finish.png": "3d520e85724bddf6cbed6cd58195cba4209bf4e1f5b7c149c8c546336c5188ee",
+    "foes-0.png": "99b0198e8caa55eb5db8a2d4f0b49d3ae93d23647a9551c441ba9b6d80f1ca6f",
+    "foes-202.png": "d2ed3921aaada72e31c7bb860e3eb3ab6b764b08dfa83cae9c5414ee78af44cb",
+    "foes-65.png": "0bf91b95bddba64f05bde8f8395a31371ed799c96b986b2112dd1d6d6cca73f1",
+    "foes-background.png": "382f813205dcde77e25a9ddd89031cfa9b17ef01ecbd9e3cc6ec68a0cb06a9b5",
+    "geometry-0.png": "575d2362d8f723408d5dc43758c475729e5eaab3df5367e5d9143e64a3ffcdc6",
+    "geometry-112.png": "aeb8ab007d8f48dcbe06534f93d2dc47a1530262ceec74be48f4906bf6d53e55",
+    "geometry-202.png": "d454cffdbd98bd32c37879b0b22c8de2f890874fe520bd2e8382176a3561673f",
+    "geometry-275.png": "8a41c3dd0c146400ad7841ab14694b7b20973121d082ee58f9900180c37c3d7b",
+    "geometry-304.png": "977d147509e056d38e1d734dcfb4029e6599ce983e51bef2c53b2e5de71db42e",
+    "geometry-358.png": "0272a2447d123626057b0b1d9ca0eaf83695b7c1831cd3374e67871395d22aba",
+    "geometry-398.png": "f954fad6e84c4cb982c5c04691846b8f5b2ce1825938d472b7bf06cff1081d68",
+    "geometry-55.png": "eb0e4e6dc72cd07e641fd6d8471e700295b648b220c62bdd1909e5df38e4386d",
+    "geometry-side-112.png": "6fbc2f1f3e4c83cbc4e1a2af7b99281dc4db933b096872a196bafad36721ea63",
+    "geometry-side-304.png": "c87791e61b164c282500115ed74aca830ebcc2918652637922a20bd0041a9a15",
+    "Hurry.mp4": "a844fd76386f2e05393bccc83ac07c48c08ca00f00747729acde04e0d18b2e30",
+    "lights-0.png": "4b47c9248688e3b4270bf72bc7d8f5b1a864d8a3580d241030c627ab9557e330",
+    "lights-112.png": "95831858de8a7f9a14b3c09f888981c5e2975378313158d8df680e9f7151148c",
+    "lights-202.png": "d5a14c90ee717f8e9c996040e88aa5b85a3e1a787f230e415fdb70d4b24f0b46",
+    "lights-275.png": "9609f40eeca9c4c3879cdb2a40f2fbba12950e6b7257f8eaff27fec6aba680a5",
+    "lights-304.png": "10928ed65f7a62c5e22fd68f25327ddd23de6e9eff54b7c77cb11bbe35610bff",
+    "lights-358.png": "7f6cb58d99debd4eaa344897abdb15d16f5b1166904388e95ff8f84f33841e87",
+    "lights-398.png": "0e0525aa8892f2abcb2166e69b66e86e426824e3e720b0722a5fb1eaa96a51f5",
+    "lights-55.png": "dddd9459eda1af50d6ff89e84c9524c2d7960624e24bfba0a7f962d127278757",
+    "lights-side-112.png": "ed25eb13f447c5e4d949c00860ac78b73e98dcfa3b810465c3bea475cb945b59",
+    "lights-side-304.png": "8ac1efbed9223c95c28f1ef6f7fa56ad9d23f807d80e17b98cde02c5fd7e6562",
+    "materials-0.png": "f3b8c6e8bce82088158e0e98b30d1b96c9376958c170a4a5245b7bd0231d9bda",
+    "materials-112.png": "2ac5c61f2296dc23d01aadd1c9b8ba4cc4c2a9068fe5c02df663129315739c36",
+    "materials-202.png": "16bf41e4c2908a6f802ef7fd9d401937b892997c0d17d244d2d3bfe27c0d1a40",
+    "materials-275.png": "3cb6021ab38262d6ddfe115a7a30401d99c13f6510688c5cc6ca7677eed88a83",
+    "materials-304.png": "482ccbb70448d214215088e7b1bba633d74dfc48210015f4f12edb2b658eb9b8",
+    "materials-358.png": "dd23ce2ab207193dc5b6950f174ace047ecd47be86fea42c53a04ae4cf4b026c",
+    "materials-398.png": "32da0548aed8a067c8013105fc2268de95000cc5b2f9d2a65e241789262afcd6",
+    "materials-55.png": "a122b16d1ed690e93bcb131fc30010edb42638b1fac7e0af9e7e5d5b921092d8",
+    "materials-side-112.png": "99f0c1325579e96e6ae46967e395de108c213e7f7d8a72609ea866ff1243f814",
+    "materials-side-304.png": "9618b5c3ba9a2ceaaa71598a2d470423a36b391b3ac60fe758334af045087d35",
+    "mirror-full.png": "e41f7d7a9cecede417e44c7408c92a36f017222a0c6ebc687f1cfca1e7d94139",
+    "mirror-later.png": "4ae768df3e8a2860868cc19036a808e1aa34a7e0925b45d361b3b2a8b30c3140",
+    "mirror-off.png": "8fdedadc6e43951c9f4a8637805510bde762c198f9e6b5bc9843557993e98139",
+    "mirror-proxy.png": "f0e7690624ed86c6d501b7700025f6bfe3fe0144d916b169c44a7485048beb5e",
+    "missing.png": "26e71374ee5cd026865de8b6a19cf69dd7ee7c36665c5653c45a93d241bb0fe1",
+    "off-0.png": "52c36570f578bb78877bd53ac4603ec7504cdd1e8ce971d551887bd9e3806f8a",
+    "off-112.png": "1e15c20eb5cf10201bd4da0fd7df9907fb043e3e39304eee95a859ab129e6e3a",
+    "off-202.png": "155160cc6c299130498b6629a35f2bba96a83fa8b56ce9c4ba4b35e7da741e08",
+    "off-275.png": "632ad933a0ad9bf178e33aea82c39bd38a0790c457dba9a8a1f8e50564f85459",
+    "off-304.png": "997adc0d39a6bf8558106e1b843d119fcd66b4882d494bfb63d41e8873b0eb49",
+    "off-358.png": "33f6d776adf22d4c512091918416fa4f677774b70f75bb4fb1bdb1b91190c3f6",
+    "off-398.png": "67721a307d6877d17d0daf773d8a81c249c12fed696c52352dad9dcc9475f6d7",
+    "off-55.png": "270358e5f8b06b7de055ea82963594786ff6fdc75da0f616739e3bedd85b155e",
+    "off-side-112.png": "472de747e55a33f36798f8efe0788ed82441df243bb9e167a9836f1794f9b44d",
+    "off-side-304.png": "d2b754d6b0d1989e111a6cb8aa481d0e261a425eeb9da14434ac6e61c3ead3e0",
+    "stone.png": "f843a30bf12926d3044e78819ace3411edacc25504d6b12f2b689e24af0e340e",
+    "sunset-0.png": "e0eb3ac234f8b03f89b1fc6c7f7f9ce6a49b58ca799e6b456e6619fd77192a9a",
+    "sunset-202.png": "dfcce8e0048edb90ec5142ccc83770bc0f6fb621016d28efe1848fc2ca40477f",
+    "sunset-65.png": "a75c7b27423a7e977d98f96f75b37b66b2740c3b1733dcb8a8bf42302dcbfdd6",
+    "sunset-background.png": "847e9486df9f4461bb482dc2e0bbcf7ddb8d484786197c9b2f6a35537ff1180d",
+    "wood.png": "c278f620e54789fa13cee4e0acd40a76c376ff0414042ec590f097a91f41920e"
+  }
+}

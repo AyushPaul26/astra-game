@@ -1,0 +1,599 @@
+{
+  "source": "db5909616880f68d8a7d40be925ce84e4829fe84516e5e750375e66fe9d4490f",
+  "review": "review-cck67x00",
+  "package": {
+    "archive": "Astra-PC-Stage-11.zip",
+    "sha256": "1e7c4c2b83df2433f950c0cf011a7aa8ce6ac51acf8a04d8484c2d88d4048835",
+    "size": 30952403,
+    "files": 123,
+    "source": "db5909616880f68d8a7d40be925ce84e4829fe84516e5e750375e66fe9d4490f",
+    "fresh": {
+      "state": {
+        "z": 7.784414068732613,
+        "time": 0.6166666666666669,
+        "cursor": "moor",
+        "yaw": -0.15680700000000125,
+        "keys": [],
+        "overlay": false,
+        "paused": false
+      },
+      "log": {
+        "error": [],
+        "warning": [],
+        "pageerror": [],
+        "failed": [],
+        "external": []
+      }
+    },
+    "chapter": {
+      "state": {
+        "z": 15.002356911552376,
+        "time": 1.183333333333334,
+        "cursor": "arrival",
+        "yaw": -0.17100000000000004,
+        "keys": [],
+        "overlay": false,
+        "paused": false
+      },
+      "log": {
+        "error": [],
+        "warning": [],
+        "pageerror": [],
+        "failed": [],
+        "external": []
+      }
+    },
+    "developer": {
+      "state": {
+        "z": 17.55,
+        "time": 0.7000000000000005,
+        "cursor": "arrival",
+        "yaw": 0,
+        "keys": [],
+        "overlay": true,
+        "paused": false
+      },
+      "log": {
+        "error": [],
+        "warning": [],
+        "pageerror": [],
+        "failed": [],
+        "external": []
+      }
+    }
+  },
+  "tests": {
+    "gateFight": {
+      "keyboard opens controls and bindings": true,
+      "duplicate rejected": true,
+      "H replaces Q": true,
+      "escape leaves controls": true,
+      "debug settings absent": true,
+      "sample bank or synthesis": true,
+      "debug tools off": true,
+      "rebound guard holds": true,
+      "held across device change": true,
+      "one press, one release": true,
+      "bow ready": true,
+      "focus loss cancels and suspends": true,
+      "resume has no stray arrow": true,
+      "one release per shot": true,
+      "enemy lock": true,
+      "voices": {
+        "max": 10,
+        "repeat": 1,
+        "buses": [
+          "dialogue",
+          "ambience",
+          "ui",
+          "action"
+        ]
+      },
+      "voice limits and four buses": true,
+      "bell duck": true,
+      "ambience recovered": true,
+      "offline clean log": true
+    },
+    "moor": {
+      "sample bank or synthesis": true,
+      "synthesized fallback": true,
+      "one near object cue": true,
+      "offline clean log": true
+    },
+    "stairs": {
+      "sample bank or synthesis": true,
+      "touch R visible": true,
+      "single Astra request below threshold": true,
+      "focus feedback": true,
+      "earned full Focus on touch": true,
+      "one charged pulse consumes Focus": true,
+      "offline clean log": true
+    }
+  },
+  "display": [
+    {
+      "name": "arrival255",
+      "tick": 255,
+      "output": [
+        1280,
+        720
+      ],
+      "buffer": [
+        1280,
+        720
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "arrival863",
+      "tick": 863,
+      "output": [
+        1280,
+        720
+      ],
+      "buffer": [
+        1280,
+        720
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "arrival1740",
+      "tick": 1740,
+      "output": [
+        1280,
+        720
+      ],
+      "buffer": [
+        1280,
+        720
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "arrival1830",
+      "tick": 1830,
+      "output": [
+        1280,
+        720
+      ],
+      "buffer": [
+        1280,
+        720
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "arrival255-large-1280",
+      "tick": 255,
+      "output": [
+        1280,
+        720
+      ],
+      "buffer": [
+        1280,
+        720
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "arrival255-large-1920",
+      "tick": 255,
+      "output": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1580,
+        889
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "arrival255-large-2560",
+      "tick": 255,
+      "output": [
+        2560,
+        1080
+      ],
+      "buffer": [
+        1580,
+        667
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "arrival863-large-1280",
+      "tick": 863,
+      "output": [
+        1280,
+        720
+      ],
+      "buffer": [
+        1280,
+        720
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "arrival863-large-1920",
+      "tick": 863,
+      "output": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1580,
+        889
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "arrival863-large-2560",
+      "tick": 863,
+      "output": [
+        2560,
+        1080
+      ],
+      "buffer": [
+        1580,
+        667
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "arrival1740-large-1280",
+      "tick": 1740,
+      "output": [
+        1280,
+        720
+      ],
+      "buffer": [
+        1280,
+        720
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "arrival1740-large-1920",
+      "tick": 1740,
+      "output": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1580,
+        889
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "arrival1740-large-2560",
+      "tick": 1740,
+      "output": [
+        2560,
+        1080
+      ],
+      "buffer": [
+        1580,
+        667
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "arrival1830-large-1280",
+      "tick": 1830,
+      "output": [
+        1280,
+        720
+      ],
+      "buffer": [
+        1280,
+        720
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "arrival1830-large-1920",
+      "tick": 1830,
+      "output": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1580,
+        889
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "arrival1830-large-2560",
+      "tick": 1830,
+      "output": [
+        2560,
+        1080
+      ],
+      "buffer": [
+        1580,
+        667
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "gateFight240",
+      "tick": 240,
+      "output": [
+        1280,
+        720
+      ],
+      "buffer": [
+        1280,
+        720
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "gateFight271",
+      "tick": 271,
+      "output": [
+        1280,
+        720
+      ],
+      "buffer": [
+        1280,
+        720
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "gateFight240-large-1280",
+      "tick": 240,
+      "output": [
+        1280,
+        720
+      ],
+      "buffer": [
+        1280,
+        720
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "gateFight240-large-1920",
+      "tick": 240,
+      "output": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1580,
+        889
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "gateFight240-large-2560",
+      "tick": 240,
+      "output": [
+        2560,
+        1080
+      ],
+      "buffer": [
+        1580,
+        667
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "gateFight271-large-1280",
+      "tick": 271,
+      "output": [
+        1280,
+        720
+      ],
+      "buffer": [
+        1280,
+        720
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "gateFight271-large-1920",
+      "tick": 271,
+      "output": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1580,
+        889
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "gateFight271-large-2560",
+      "tick": 271,
+      "output": [
+        2560,
+        1080
+      ],
+      "buffer": [
+        1580,
+        667
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "twoKnocks59",
+      "tick": 59,
+      "output": [
+        1280,
+        720
+      ],
+      "buffer": [
+        1280,
+        720
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "twoKnocks149",
+      "tick": 149,
+      "output": [
+        1280,
+        720
+      ],
+      "buffer": [
+        1280,
+        720
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "twoKnocks59-large-1280",
+      "tick": 59,
+      "output": [
+        1280,
+        720
+      ],
+      "buffer": [
+        1280,
+        720
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "twoKnocks59-large-1920",
+      "tick": 59,
+      "output": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1580,
+        889
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "twoKnocks59-large-2560",
+      "tick": 59,
+      "output": [
+        2560,
+        1080
+      ],
+      "buffer": [
+        1580,
+        667
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "twoKnocks149-large-1280",
+      "tick": 149,
+      "output": [
+        1280,
+        720
+      ],
+      "buffer": [
+        1280,
+        720
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "twoKnocks149-large-1920",
+      "tick": 149,
+      "output": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1580,
+        889
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "twoKnocks149-large-2560",
+      "tick": 149,
+      "output": [
+        2560,
+        1080
+      ],
+      "buffer": [
+        1580,
+        667
+      ],
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 A Laptop GPU (0x000028E3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  ],
+  "recordings": [
+    {
+      "frames": 210,
+      "peak": 0.07920891791582108,
+      "sha256": "bbd881fd68ed8962ae983c67685412860e7cec6677b8ab849452aa96868455a8",
+      "signals": []
+    },
+    {
+      "frames": 975,
+      "peak": 0.13126987218856812,
+      "sha256": "efb931625c7fa77390e27939dbb987eb0c3985b3e39d7422fa20fa7e47300021",
+      "signals": [
+        [
+          1122,
+          "knock",
+          -7.586390456311894e-05,
+          3.7635080038294726
+        ],
+        [
+          1151,
+          "knock",
+          -7.586390456311894e-05,
+          3.7635080038294726
+        ],
+        [
+          1236,
+          "scrape",
+          0.299901727663994,
+          1.8825467061713417
+        ]
+      ]
+    }
+  ],
+  "signals": [
+    [
+      4042,
+      "Inside the armour · ahead[Knock.]"
+    ],
+    [
+      4083,
+      "Inside the armour · ahead[Knock. Knock.]"
+    ],
+    [
+      4252,
+      "Arun · right[The blade scrapes along the post.]"
+    ]
+  ],
+  "pad": {
+    "kind": "Virtual standard Gamepad API",
+    "ticks": 1809,
+    "result": "debt",
+    "stats": {
+      "kills": 5,
+      "parries": 0,
+      "retries": 0
+    }
+  },
+  "folders": [
+    "control-_73ca8p0",
+    "views-49rydbbd",
+    "walk-pv5i_5k9",
+    "combat-52tvtds_",
+    "muted-c3eieasl",
+    "pad-l1vb5kah",
+    "devices-to9m_o_1",
+    "foley-jGZRE7",
+    "package-zvoj1ytc"
+  ]
+}

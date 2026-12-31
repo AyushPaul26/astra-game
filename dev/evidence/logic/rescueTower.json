@@ -1,0 +1,236 @@
+{
+  "settings": {
+    "difficulty": "standard",
+    "motion": false,
+    "quality": "high",
+    "cameraWide": false
+  },
+  "tickHz": 60,
+  "initial": {
+    "tick": 0,
+    "time": 0,
+    "arenaTime": 0,
+    "hp": 100,
+    "focus": 0,
+    "kills": 0,
+    "parries": 0,
+    "shots": 0,
+    "wave": 0,
+    "position": [
+      0,
+      0,
+      9.3
+    ],
+    "smokeOpen": false,
+    "objectivesDone": 0,
+    "remainingOpening": 0
+  },
+  "summary": {
+    "node": "rescueTower",
+    "result": "complete",
+    "tick": 116,
+    "time": 1.93333,
+    "arenaTime": 1.93333,
+    "hp": 100,
+    "focus": 0,
+    "kills": 0,
+    "parries": 0,
+    "shots": 4,
+    "wave": 0,
+    "position": [
+      0,
+      0,
+      9.3
+    ],
+    "smokeOpen": false,
+    "objectivesDone": 2,
+    "remainingOpening": 0,
+    "openingTicks": [],
+    "openingCount": 0,
+    "releaseAttempts": 4
+  },
+  "inputConvention": "[elapsed ticks before input, key code, down/up]. Events are recorded after each tick.",
+  "inputs": [
+    [
+      0,
+      "KeyL",
+      "down"
+    ],
+    [
+      5,
+      "KeyL",
+      "up"
+    ],
+    [
+      30,
+      "KeyL",
+      "down"
+    ],
+    [
+      35,
+      "KeyL",
+      "up"
+    ],
+    [
+      60,
+      "KeyL",
+      "down"
+    ],
+    [
+      65,
+      "KeyL",
+      "up"
+    ],
+    [
+      90,
+      "KeyL",
+      "down"
+    ],
+    [
+      95,
+      "KeyL",
+      "up"
+    ]
+  ],
+  "events": [
+    {
+      "tick": 6,
+      "time": 0.1,
+      "arenaTime": 0.1,
+      "hp": 100,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 1,
+      "wave": 0,
+      "position": [
+        0,
+        0,
+        9.3
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 0,
+      "remainingOpening": 0,
+      "cues": [
+        "bow"
+      ]
+    },
+    {
+      "tick": 29,
+      "time": 0.48333,
+      "arenaTime": 0.48333,
+      "hp": 100,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 1,
+      "wave": 0,
+      "position": [
+        0,
+        0,
+        9.3
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 1,
+      "remainingOpening": 0,
+      "cues": []
+    },
+    {
+      "tick": 36,
+      "time": 0.6,
+      "arenaTime": 0.6,
+      "hp": 100,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 2,
+      "wave": 0,
+      "position": [
+        0,
+        0,
+        9.3
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 1,
+      "remainingOpening": 0,
+      "cues": [
+        "bow"
+      ]
+    },
+    {
+      "tick": 66,
+      "time": 1.1,
+      "arenaTime": 1.1,
+      "hp": 100,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 3,
+      "wave": 0,
+      "position": [
+        0,
+        0,
+        9.3
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 1,
+      "remainingOpening": 0,
+      "cues": [
+        "bow"
+      ]
+    },
+    {
+      "tick": 67,
+      "time": 1.11667,
+      "arenaTime": 1.11667,
+      "hp": 100,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 3,
+      "wave": 0,
+      "position": [
+        0,
+        0,
+        9.3
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 2,
+      "remainingOpening": 0,
+      "cues": []
+    },
+    {
+      "tick": 96,
+      "time": 1.6,
+      "arenaTime": 1.6,
+      "hp": 100,
+      "focus": 0,
+      "kills": 0,
+      "parries": 0,
+      "shots": 4,
+      "wave": 0,
+      "position": [
+        0,
+        0,
+        9.3
+      ],
+      "smokeOpen": false,
+      "objectivesDone": 2,
+      "remainingOpening": 0,
+      "cues": [
+        "bow"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "name": "Water tank",
+      "done": true
+    },
+    {
+      "name": "Water tank",
+      "done": true
+    }
+  ],
+  "enemies": []
+}

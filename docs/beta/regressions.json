@@ -1,0 +1,248 @@
+{
+ "package": "d9162a4dca5f76036a69be119e118ccf53a011e5d1d0632f19147177c145dfdd",
+ "tests": {
+  "devices": 6,
+  "saves": 13,
+  "display": 3,
+  "node": 59
+ },
+ "upgrades": [
+  {
+   "name": "standard-11-shared",
+   "difficulty": "standard",
+   "quality": "balanced",
+   "harbor": "crews",
+   "testimony": "public",
+   "ending": "shared",
+   "allowed": [
+    true,
+    true,
+    true
+   ],
+   "seconds": 31.609,
+   "ticks": 11943,
+   "retries": 0,
+   "skips": 0,
+   "reloaded": true,
+   "warnings": 0,
+   "trace": "standard-11-shared.json",
+   "status": "PASS"
+  },
+  {
+   "name": "story-00-silence",
+   "difficulty": "story",
+   "quality": "performance",
+   "harbor": "tower",
+   "testimony": "signed",
+   "ending": "silence",
+   "allowed": [
+    false,
+    true,
+    true
+   ],
+   "seconds": 17.969,
+   "ticks": 11123,
+   "retries": 0,
+   "skips": 0,
+   "reloaded": true,
+   "warnings": 0,
+   "trace": "story-00-silence.json",
+   "status": "PASS"
+  },
+  {
+   "name": "standard-01-keeper",
+   "difficulty": "standard",
+   "quality": "native",
+   "harbor": "tower",
+   "testimony": "public",
+   "ending": "keeper",
+   "allowed": [
+    false,
+    true,
+    true
+   ],
+   "seconds": 22.718,
+   "ticks": 11607,
+   "retries": 0,
+   "skips": 0,
+   "reloaded": true,
+   "warnings": 0,
+   "trace": "standard-01-keeper.json",
+   "status": "PASS"
+  },
+  {
+   "name": "story-10-silence",
+   "difficulty": "story",
+   "quality": "auto",
+   "harbor": "crews",
+   "testimony": "signed",
+   "ending": "silence",
+   "allowed": [
+    false,
+    true,
+    true
+   ],
+   "seconds": 18.094,
+   "ticks": 11479,
+   "retries": 0,
+   "skips": 0,
+   "reloaded": true,
+   "warnings": 0,
+   "trace": "story-10-silence.json",
+   "status": "PASS"
+  },
+  {
+   "name": "standard-11-keeper",
+   "difficulty": "standard",
+   "quality": "balanced",
+   "harbor": "crews",
+   "testimony": "public",
+   "ending": "keeper",
+   "allowed": [
+    true,
+    true,
+    true
+   ],
+   "seconds": 18.656,
+   "ticks": 11943,
+   "retries": 0,
+   "skips": 0,
+   "reloaded": true,
+   "warnings": 0,
+   "trace": "standard-11-keeper.json",
+   "status": "PASS"
+  },
+  {
+   "name": "story-00-keeper",
+   "difficulty": "story",
+   "quality": "performance",
+   "harbor": "tower",
+   "testimony": "signed",
+   "ending": "keeper",
+   "allowed": [
+    false,
+    true,
+    true
+   ],
+   "seconds": 18.125,
+   "ticks": 11123,
+   "retries": 0,
+   "skips": 0,
+   "reloaded": true,
+   "warnings": 0,
+   "trace": "story-00-keeper.json",
+   "status": "PASS"
+  },
+  {
+   "name": "standard-01-silence",
+   "difficulty": "standard",
+   "quality": "native",
+   "harbor": "tower",
+   "testimony": "public",
+   "ending": "silence",
+   "allowed": [
+    false,
+    true,
+    true
+   ],
+   "seconds": 18.844,
+   "ticks": 11607,
+   "retries": 0,
+   "skips": 0,
+   "reloaded": true,
+   "warnings": 0,
+   "trace": "standard-01-silence.json",
+   "status": "PASS"
+  },
+  {
+   "name": "story-10-keeper",
+   "difficulty": "story",
+   "quality": "auto",
+   "harbor": "crews",
+   "testimony": "signed",
+   "ending": "keeper",
+   "allowed": [
+    false,
+    true,
+    true
+   ],
+   "seconds": 17.766,
+   "ticks": 11479,
+   "retries": 0,
+   "skips": 0,
+   "reloaded": true,
+   "warnings": 0,
+   "trace": "story-10-keeper.json",
+   "status": "PASS"
+  },
+  {
+   "name": "standard-11-silence",
+   "difficulty": "standard",
+   "quality": "balanced",
+   "harbor": "crews",
+   "testimony": "public",
+   "ending": "silence",
+   "allowed": [
+    true,
+    true,
+    true
+   ],
+   "seconds": 18.859,
+   "ticks": 11943,
+   "retries": 0,
+   "skips": 0,
+   "reloaded": true,
+   "warnings": 0,
+   "trace": "standard-11-silence.json",
+   "status": "PASS"
+  }
+ ],
+ "campaign": {
+  "build": "d9162a4dca5f76036a69be119e118ccf53a011e5d1d0632f19147177c145dfdd",
+  "archive": "Astra-Web-Beta.zip",
+  "browser": "158.0.8127.18",
+  "runs": 18,
+  "cases": {
+   "shared": 2,
+   "standard": 9,
+   "balanced": 5,
+   "muted": 12,
+   "eligible": 6,
+   "silence": 8,
+   "story": 9,
+   "performance": 5,
+   "sound enabled": 6,
+   "blocked": 12,
+   "keeper": 8,
+   "native": 4,
+   "auto": 4
+  },
+  "chapters": 126,
+  "nodes": 50,
+  "errors": [],
+  "missing": [],
+  "totals": {
+   "ticks": 208561,
+   "advanceClicks": 1010,
+   "skips": 162,
+   "retries": 0,
+   "warnings": 0,
+   "renders": 808,
+   "keyboard_down": 3049,
+   "pointer_moves": 5166
+  },
+  "times": {
+   "seconds_60Hz": [
+    185.383,
+    199.433
+   ],
+   "automation_s": [
+    12.828,
+    33.75
+   ]
+  },
+  "pass": true
+ },
+ "requests": 1667,
+ "human_runs": 0
+}

@@ -1,0 +1,367 @@
+{
+  "views": [
+    {
+      "t": 239,
+      "hp": 100,
+      "cast": false,
+      "active": [
+        [
+          "shade",
+          false,
+          "wind",
+          0
+        ],
+        [
+          "shade",
+          false,
+          "seek",
+          0
+        ],
+        [
+          "runner",
+          false,
+          "seek",
+          0
+        ]
+      ],
+      "clip": "ready"
+    },
+    {
+      "t": 258,
+      "hp": 100,
+      "cast": false,
+      "active": [
+        [
+          "shade",
+          false,
+          "wind",
+          0
+        ],
+        [
+          "shade",
+          false,
+          "seek",
+          0
+        ],
+        [
+          "runner",
+          false,
+          "seek",
+          0
+        ]
+      ],
+      "clip": "ready"
+    },
+    {
+      "t": 278,
+      "hp": 87,
+      "cast": false,
+      "active": [
+        [
+          "shade",
+          false,
+          "strike",
+          0
+        ],
+        [
+          "shade",
+          false,
+          "seek",
+          0
+        ],
+        [
+          "runner",
+          false,
+          "seek",
+          0
+        ]
+      ],
+      "clip": "ready"
+    },
+    {
+      "t": 294,
+      "hp": 87,
+      "cast": false,
+      "active": [
+        [
+          "shade",
+          false,
+          "rest",
+          0
+        ],
+        [
+          "shade",
+          false,
+          "seek",
+          0
+        ],
+        [
+          "runner",
+          false,
+          "seek",
+          0
+        ]
+      ],
+      "clip": "hitFront"
+    },
+    {
+      "t": 310,
+      "hp": 87,
+      "cast": false,
+      "active": [
+        [
+          "shade",
+          false,
+          "rest",
+          0
+        ],
+        [
+          "shade",
+          false,
+          "seek",
+          0
+        ],
+        [
+          "runner",
+          false,
+          "seek",
+          0
+        ]
+      ],
+      "clip": "ready"
+    },
+    {
+      "t": 340,
+      "hp": 87,
+      "cast": false,
+      "active": [
+        [
+          "shade",
+          false,
+          "rest",
+          0
+        ],
+        [
+          "shade",
+          false,
+          "seek",
+          0
+        ],
+        [
+          "runner",
+          false,
+          "wind",
+          0
+        ]
+      ],
+      "clip": "ready"
+    },
+    {
+      "t": 369,
+      "hp": 76,
+      "cast": false,
+      "active": [
+        [
+          "shade",
+          false,
+          "seek",
+          0
+        ],
+        [
+          "shade",
+          false,
+          "seek",
+          0
+        ],
+        [
+          "runner",
+          false,
+          "strike",
+          0
+        ]
+      ],
+      "clip": "ready"
+    },
+    {
+      "t": 390,
+      "hp": 76,
+      "cast": false,
+      "active": [
+        [
+          "shade",
+          false,
+          "seek",
+          0
+        ],
+        [
+          "shade",
+          false,
+          "seek",
+          0
+        ],
+        [
+          "runner",
+          false,
+          "rest",
+          0
+        ]
+      ],
+      "clip": "ready"
+    },
+    {
+      "t": 457,
+      "hp": 76,
+      "cast": false,
+      "active": [
+        [
+          "shade",
+          false,
+          "seek",
+          0
+        ],
+        [
+          "shade",
+          false,
+          "seek",
+          0
+        ],
+        [
+          "runner",
+          false,
+          "seek",
+          0
+        ]
+      ],
+      "clip": "ready"
+    }
+  ],
+  "records": [
+    {
+      "step": 231,
+      "time": 3.85,
+      "kind": "wind",
+      "who": "shade",
+      "uid": 1,
+      "move": "shade",
+      "wind": 0.69,
+      "track": 0.36
+    },
+    {
+      "step": 231,
+      "time": 3.85,
+      "kind": "cue",
+      "who": "shade",
+      "uid": 1,
+      "sound": "brace"
+    },
+    {
+      "step": 253,
+      "time": 4.2167,
+      "kind": "commit",
+      "who": "shade",
+      "uid": 1,
+      "yaw": -2.513889750766862
+    },
+    {
+      "step": 269,
+      "time": 4.4833,
+      "kind": "cue",
+      "who": "shade",
+      "uid": 1,
+      "sound": "finishSwing"
+    },
+    {
+      "step": 273,
+      "time": 4.55,
+      "kind": "active",
+      "who": "shade",
+      "uid": 1
+    },
+    {
+      "step": 278,
+      "time": 4.6333,
+      "kind": "arc",
+      "who": "shade",
+      "uid": 1,
+      "attack": "arc",
+      "direction": "ahead",
+      "action": "idle",
+      "age": 4.6333
+    },
+    {
+      "step": 292,
+      "time": 4.8367,
+      "kind": "recover",
+      "who": "shade",
+      "uid": 1,
+      "rest": 0.856
+    },
+    {
+      "step": 315,
+      "time": 5.22,
+      "kind": "wind",
+      "who": "runner",
+      "uid": 3,
+      "move": "runner",
+      "wind": 0.65,
+      "track": 0.25
+    },
+    {
+      "step": 315,
+      "time": 5.22,
+      "kind": "cue",
+      "who": "runner",
+      "uid": 3,
+      "sound": "scuff"
+    },
+    {
+      "step": 331,
+      "time": 5.4867,
+      "kind": "commit",
+      "who": "runner",
+      "uid": 3,
+      "yaw": 2.234853075055638
+    },
+    {
+      "step": 343,
+      "time": 5.6867,
+      "kind": "cue",
+      "who": "runner",
+      "uid": 3,
+      "sound": "rush"
+    },
+    {
+      "step": 354,
+      "time": 5.87,
+      "kind": "active",
+      "who": "runner",
+      "uid": 3
+    },
+    {
+      "step": 369,
+      "time": 6.12,
+      "kind": "rush",
+      "who": "runner",
+      "uid": 3,
+      "attack": "rush",
+      "direction": "right",
+      "action": "idle",
+      "age": 1.2333
+    },
+    {
+      "step": 381,
+      "time": 6.29,
+      "kind": "recover",
+      "who": "runner",
+      "uid": 3,
+      "rest": 1.02
+    }
+  ],
+  "log": {
+    "error": [],
+    "warning": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  }
+}

@@ -1,0 +1,1432 @@
+[
+  {
+    "name": "An early follow-up expires instead of causing a second swing",
+    "pass": true
+  },
+  {
+    "name": "A late evade fires at the legal cancel without waiting out the animation",
+    "pass": true
+  },
+  {
+    "name": "Releasing a queued guard and pausing discard the pending input",
+    "pass": true
+  },
+  {
+    "name": "Three lights commit to a longer finishing cut",
+    "pass": true
+  },
+  {
+    "name": "No unseen windup if the player turns away at the rail",
+    "pass": true
+  },
+  {
+    "name": "The recorded buffer accepts six ticks early and drops eight",
+    "pass": true,
+    "result": [
+      {
+        "bufferMs": 67,
+        "early": 4,
+        "edges": [
+          [
+            0,
+            "KeyJ",
+            true
+          ],
+          [
+            0,
+            "KeyJ",
+            false
+          ],
+          [
+            17,
+            "KeyJ",
+            true
+          ],
+          [
+            17,
+            "KeyJ",
+            false
+          ]
+        ],
+        "startSteps": [
+          0,
+          22
+        ]
+      },
+      {
+        "bufferMs": 67,
+        "early": 6,
+        "edges": [
+          [
+            0,
+            "KeyJ",
+            true
+          ],
+          [
+            0,
+            "KeyJ",
+            false
+          ],
+          [
+            15,
+            "KeyJ",
+            true
+          ],
+          [
+            15,
+            "KeyJ",
+            false
+          ]
+        ],
+        "startSteps": [
+          0
+        ]
+      },
+      {
+        "bufferMs": 67,
+        "early": 8,
+        "edges": [
+          [
+            0,
+            "KeyJ",
+            true
+          ],
+          [
+            0,
+            "KeyJ",
+            false
+          ],
+          [
+            13,
+            "KeyJ",
+            true
+          ],
+          [
+            13,
+            "KeyJ",
+            false
+          ]
+        ],
+        "startSteps": [
+          0
+        ]
+      },
+      {
+        "bufferMs": 100,
+        "early": 4,
+        "edges": [
+          [
+            0,
+            "KeyJ",
+            true
+          ],
+          [
+            0,
+            "KeyJ",
+            false
+          ],
+          [
+            17,
+            "KeyJ",
+            true
+          ],
+          [
+            17,
+            "KeyJ",
+            false
+          ]
+        ],
+        "startSteps": [
+          0,
+          22
+        ]
+      },
+      {
+        "bufferMs": 100,
+        "early": 6,
+        "edges": [
+          [
+            0,
+            "KeyJ",
+            true
+          ],
+          [
+            0,
+            "KeyJ",
+            false
+          ],
+          [
+            15,
+            "KeyJ",
+            true
+          ],
+          [
+            15,
+            "KeyJ",
+            false
+          ]
+        ],
+        "startSteps": [
+          0,
+          22
+        ]
+      },
+      {
+        "bufferMs": 100,
+        "early": 8,
+        "edges": [
+          [
+            0,
+            "KeyJ",
+            true
+          ],
+          [
+            0,
+            "KeyJ",
+            false
+          ],
+          [
+            13,
+            "KeyJ",
+            true
+          ],
+          [
+            13,
+            "KeyJ",
+            false
+          ]
+        ],
+        "startSteps": [
+          0
+        ]
+      },
+      {
+        "bufferMs": 133,
+        "early": 4,
+        "edges": [
+          [
+            0,
+            "KeyJ",
+            true
+          ],
+          [
+            0,
+            "KeyJ",
+            false
+          ],
+          [
+            17,
+            "KeyJ",
+            true
+          ],
+          [
+            17,
+            "KeyJ",
+            false
+          ]
+        ],
+        "startSteps": [
+          0,
+          22
+        ]
+      },
+      {
+        "bufferMs": 133,
+        "early": 6,
+        "edges": [
+          [
+            0,
+            "KeyJ",
+            true
+          ],
+          [
+            0,
+            "KeyJ",
+            false
+          ],
+          [
+            15,
+            "KeyJ",
+            true
+          ],
+          [
+            15,
+            "KeyJ",
+            false
+          ]
+        ],
+        "startSteps": [
+          0,
+          22
+        ]
+      },
+      {
+        "bufferMs": 133,
+        "early": 8,
+        "edges": [
+          [
+            0,
+            "KeyJ",
+            true
+          ],
+          [
+            0,
+            "KeyJ",
+            false
+          ],
+          [
+            13,
+            "KeyJ",
+            true
+          ],
+          [
+            13,
+            "KeyJ",
+            false
+          ]
+        ],
+        "startSteps": [
+          0,
+          22
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Miss, grazes either side of the blade radius, two bodies, no repeated damage",
+    "pass": true,
+    "result": {
+      "hp": [
+        13,
+        48,
+        26
+      ],
+      "struck": 2
+    }
+  },
+  {
+    "name": "Plaster stops a swung blade and an aimed arrow",
+    "pass": true,
+    "result": [
+      [
+        0,
+        0.0167,
+        "murmur"
+      ],
+      [
+        19,
+        0.3333,
+        "bow"
+      ],
+      [
+        19,
+        0.3333,
+        "wood"
+      ]
+    ]
+  },
+  {
+    "name": "Archer finds a firing lane around the register and fires once visible",
+    "pass": true,
+    "result": {
+      "from": [
+        -4.68,
+        2.1,
+        -6.2
+      ],
+      "to": [
+        -4.1199830905176045,
+        2.1,
+        -11.269242469256858
+      ],
+      "events": [
+        {
+          "step": 156,
+          "time": 2.6,
+          "kind": "wind",
+          "who": "archer",
+          "uid": 1,
+          "move": "archer",
+          "wind": 1.04,
+          "track": 0.71
+        },
+        {
+          "step": 156,
+          "time": 2.6,
+          "kind": "cue",
+          "who": "archer",
+          "uid": 1,
+          "sound": "bend"
+        },
+        {
+          "step": 199,
+          "time": 3.3167,
+          "kind": "commit",
+          "who": "archer",
+          "uid": 1,
+          "yaw": -2.4415618979848532
+        },
+        {
+          "step": 199,
+          "time": 3.3167,
+          "kind": "cue",
+          "who": "archer",
+          "uid": 1,
+          "sound": "drawCreak"
+        },
+        {
+          "step": 219,
+          "time": 3.65,
+          "kind": "active",
+          "who": "archer",
+          "uid": 1
+        },
+        {
+          "step": 219,
+          "time": 3.65,
+          "kind": "release",
+          "who": "archer",
+          "uid": 1,
+          "from": [
+            -4.2276995627365315,
+            3.6999852703181118,
+            -11.20464549628118
+          ],
+          "aim": [
+            0.15,
+            3.16,
+            -6.2
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "Committed aim cannot follow a late sidestep",
+    "pass": true,
+    "result": {
+      "original": [
+        1,
+        3.16,
+        -10.8
+      ],
+      "player": [
+        1,
+        2.1,
+        -13.346691737053625
+      ],
+      "events": [
+        {
+          "step": 39,
+          "time": 0.65,
+          "kind": "wind",
+          "who": "archer",
+          "uid": 1,
+          "move": "archer",
+          "wind": 1.04,
+          "track": 0.71
+        },
+        {
+          "step": 39,
+          "time": 0.65,
+          "kind": "cue",
+          "who": "archer",
+          "uid": 1,
+          "sound": "bend"
+        },
+        {
+          "step": 82,
+          "time": 1.3667,
+          "kind": "commit",
+          "who": "archer",
+          "uid": 1,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "step": 82,
+          "time": 1.3667,
+          "kind": "cue",
+          "who": "archer",
+          "uid": 1,
+          "sound": "drawCreak"
+        },
+        {
+          "step": 102,
+          "time": 1.7,
+          "kind": "active",
+          "who": "archer",
+          "uid": 1
+        },
+        {
+          "step": 102,
+          "time": 1.7,
+          "kind": "release",
+          "who": "archer",
+          "uid": 1,
+          "from": [
+            -3.3199901802120726,
+            3.6999852703181118,
+            -10.676
+          ],
+          "aim": [
+            1,
+            3.16,
+            -10.8
+          ]
+        },
+        {
+          "step": 111,
+          "time": 1.85,
+          "kind": "recover",
+          "who": "archer",
+          "uid": 1,
+          "rest": 0.96
+        }
+      ]
+    }
+  },
+  {
+    "name": "Lock swap leaves a committed cut on its original bearing",
+    "pass": true,
+    "result": {
+      "first": 1,
+      "second": 2,
+      "facing": 0.6203528699867303
+    }
+  },
+  {
+    "name": "Late shoulder sidestep evades the runner and leaves its side exposed",
+    "pass": true,
+    "result": {
+      "yaw": -3.141592653589793,
+      "runner": [
+        4,
+        2.1,
+        -5.4151
+      ],
+      "player": [
+        5.5289565102694755,
+        2.1,
+        -5.7
+      ],
+      "remaining": 1.02
+    }
+  },
+  {
+    "name": "Heavy caught in anticipation staggers and cannot leak a buffer",
+    "pass": true,
+    "result": [
+      {
+        "step": 231,
+        "time": 3.85,
+        "kind": "wind",
+        "who": "shade",
+        "uid": 1,
+        "move": "shade",
+        "wind": 0.69,
+        "track": 0.36
+      },
+      {
+        "step": 231,
+        "time": 3.85,
+        "kind": "cue",
+        "who": "shade",
+        "uid": 1,
+        "sound": "brace"
+      },
+      {
+        "step": 253,
+        "time": 4.2167,
+        "kind": "commit",
+        "who": "shade",
+        "uid": 1,
+        "yaw": -2.513889750766862
+      },
+      {
+        "step": 264,
+        "time": 4.4,
+        "kind": "start",
+        "who": "Arun",
+        "uid": 0,
+        "move": "heavy",
+        "target": 1,
+        "number": 1
+      },
+      {
+        "step": 269,
+        "time": 4.4833,
+        "kind": "cue",
+        "who": "Arun",
+        "uid": 0,
+        "sound": "grip"
+      },
+      {
+        "step": 269,
+        "time": 4.4833,
+        "kind": "cue",
+        "who": "shade",
+        "uid": 1,
+        "sound": "finishSwing"
+      },
+      {
+        "step": 273,
+        "time": 4.55,
+        "kind": "active",
+        "who": "shade",
+        "uid": 1
+      },
+      {
+        "step": 278,
+        "time": 4.6333,
+        "kind": "arc",
+        "who": "shade",
+        "uid": 1,
+        "attack": "arc",
+        "direction": "ahead",
+        "action": "melee",
+        "age": 0.2333
+      },
+      {
+        "step": 292,
+        "time": 4.8367,
+        "kind": "recover",
+        "who": "shade",
+        "uid": 1,
+        "rest": 0.856
+      }
+    ]
+  },
+  {
+    "name": "Story gives longer anticipation, recovery and draw support",
+    "pass": true,
+    "result": {
+      "standard": {
+        "wind": 0.69,
+        "rest": 0.8560000000000001,
+        "assist": false
+      },
+      "story": {
+        "wind": 0.8799999999999999,
+        "rest": 1.0160000000000002,
+        "assist": true
+      }
+    }
+  },
+  {
+    "name": "Only one attacker commits, no offscreen chain, death clears actions",
+    "pass": true,
+    "result": {
+      "max": 1,
+      "ticks": 1207,
+      "hp": 0
+    }
+  },
+  {
+    "name": "Stationary L at the resident gate cannot fire",
+    "pass": true,
+    "result": {
+      "id": "gateFight",
+      "difficulty": "standard",
+      "result": "death",
+      "ticks": 1207,
+      "seconds": 20.1167,
+      "arenaSeconds": 19.8467,
+      "hp": 0,
+      "kills": 0,
+      "shots": 0,
+      "slams": 0,
+      "exposures": 0,
+      "markers": 1,
+      "parries": 0,
+      "inputFormat": "Elapsed ticks before input, key code, down boolean OR pointer, dx, dy",
+      "inputs": [
+        [
+          0,
+          "KeyL",
+          true
+        ],
+        [
+          5,
+          "KeyL",
+          false
+        ],
+        [
+          30,
+          "KeyL",
+          true
+        ],
+        [
+          35,
+          "KeyL",
+          false
+        ],
+        [
+          60,
+          "KeyL",
+          true
+        ],
+        [
+          65,
+          "KeyL",
+          false
+        ],
+        [
+          90,
+          "KeyL",
+          true
+        ],
+        [
+          95,
+          "KeyL",
+          false
+        ],
+        [
+          120,
+          "KeyL",
+          true
+        ],
+        [
+          125,
+          "KeyL",
+          false
+        ],
+        [
+          150,
+          "KeyL",
+          true
+        ],
+        [
+          155,
+          "KeyL",
+          false
+        ],
+        [
+          180,
+          "KeyL",
+          true
+        ],
+        [
+          185,
+          "KeyL",
+          false
+        ],
+        [
+          210,
+          "KeyL",
+          true
+        ],
+        [
+          215,
+          "KeyL",
+          false
+        ],
+        [
+          240,
+          "KeyL",
+          true
+        ],
+        [
+          245,
+          "KeyL",
+          false
+        ],
+        [
+          270,
+          "KeyL",
+          true
+        ],
+        [
+          275,
+          "KeyL",
+          false
+        ],
+        [
+          300,
+          "KeyL",
+          true
+        ],
+        [
+          305,
+          "KeyL",
+          false
+        ],
+        [
+          330,
+          "KeyL",
+          true
+        ],
+        [
+          335,
+          "KeyL",
+          false
+        ],
+        [
+          360,
+          "KeyL",
+          true
+        ],
+        [
+          365,
+          "KeyL",
+          false
+        ],
+        [
+          390,
+          "KeyL",
+          true
+        ],
+        [
+          395,
+          "KeyL",
+          false
+        ],
+        [
+          420,
+          "KeyL",
+          true
+        ],
+        [
+          425,
+          "KeyL",
+          false
+        ],
+        [
+          450,
+          "KeyL",
+          true
+        ],
+        [
+          455,
+          "KeyL",
+          false
+        ],
+        [
+          480,
+          "KeyL",
+          true
+        ],
+        [
+          485,
+          "KeyL",
+          false
+        ],
+        [
+          510,
+          "KeyL",
+          true
+        ],
+        [
+          515,
+          "KeyL",
+          false
+        ],
+        [
+          540,
+          "KeyL",
+          true
+        ],
+        [
+          545,
+          "KeyL",
+          false
+        ],
+        [
+          570,
+          "KeyL",
+          true
+        ],
+        [
+          575,
+          "KeyL",
+          false
+        ],
+        [
+          600,
+          "KeyL",
+          true
+        ],
+        [
+          605,
+          "KeyL",
+          false
+        ],
+        [
+          630,
+          "KeyL",
+          true
+        ],
+        [
+          635,
+          "KeyL",
+          false
+        ],
+        [
+          660,
+          "KeyL",
+          true
+        ],
+        [
+          665,
+          "KeyL",
+          false
+        ],
+        [
+          690,
+          "KeyL",
+          true
+        ],
+        [
+          695,
+          "KeyL",
+          false
+        ],
+        [
+          720,
+          "KeyL",
+          true
+        ],
+        [
+          725,
+          "KeyL",
+          false
+        ],
+        [
+          750,
+          "KeyL",
+          true
+        ],
+        [
+          755,
+          "KeyL",
+          false
+        ],
+        [
+          780,
+          "KeyL",
+          true
+        ],
+        [
+          785,
+          "KeyL",
+          false
+        ],
+        [
+          810,
+          "KeyL",
+          true
+        ],
+        [
+          815,
+          "KeyL",
+          false
+        ],
+        [
+          840,
+          "KeyL",
+          true
+        ],
+        [
+          845,
+          "KeyL",
+          false
+        ],
+        [
+          870,
+          "KeyL",
+          true
+        ],
+        [
+          875,
+          "KeyL",
+          false
+        ],
+        [
+          900,
+          "KeyL",
+          true
+        ],
+        [
+          905,
+          "KeyL",
+          false
+        ],
+        [
+          930,
+          "KeyL",
+          true
+        ],
+        [
+          935,
+          "KeyL",
+          false
+        ],
+        [
+          960,
+          "KeyL",
+          true
+        ],
+        [
+          965,
+          "KeyL",
+          false
+        ],
+        [
+          990,
+          "KeyL",
+          true
+        ],
+        [
+          995,
+          "KeyL",
+          false
+        ],
+        [
+          1020,
+          "KeyL",
+          true
+        ],
+        [
+          1025,
+          "KeyL",
+          false
+        ],
+        [
+          1050,
+          "KeyL",
+          true
+        ],
+        [
+          1055,
+          "KeyL",
+          false
+        ],
+        [
+          1080,
+          "KeyL",
+          true
+        ],
+        [
+          1085,
+          "KeyL",
+          false
+        ],
+        [
+          1110,
+          "KeyL",
+          true
+        ],
+        [
+          1115,
+          "KeyL",
+          false
+        ],
+        [
+          1140,
+          "KeyL",
+          true
+        ],
+        [
+          1145,
+          "KeyL",
+          false
+        ],
+        [
+          1170,
+          "KeyL",
+          true
+        ],
+        [
+          1175,
+          "KeyL",
+          false
+        ],
+        [
+          1200,
+          "KeyL",
+          true
+        ],
+        [
+          1205,
+          "KeyL",
+          false
+        ]
+      ],
+      "events": [
+        [
+          0,
+          0.0167,
+          "wash"
+        ],
+        [
+          24,
+          0.4167,
+          "wash"
+        ],
+        [
+          120,
+          2.0167,
+          "land"
+        ],
+        [
+          149,
+          2.5,
+          "land"
+        ],
+        [
+          161,
+          2.7,
+          "wash"
+        ],
+        [
+          179,
+          3,
+          "land"
+        ],
+        [
+          230,
+          3.85,
+          "brace"
+        ],
+        [
+          268,
+          4.4833,
+          "finishSwing"
+        ],
+        [
+          277,
+          4.6333,
+          "hurt"
+        ],
+        [
+          314,
+          5.22,
+          "scuff"
+        ],
+        [
+          324,
+          5.3867,
+          "wash"
+        ],
+        [
+          342,
+          5.6867,
+          "rush"
+        ],
+        [
+          368,
+          6.12,
+          "rushHit"
+        ],
+        [
+          474,
+          7.8567,
+          "brace"
+        ],
+        [
+          487,
+          8.0733,
+          "wash"
+        ],
+        [
+          512,
+          8.49,
+          "finishSwing"
+        ],
+        [
+          521,
+          8.64,
+          "hurt"
+        ],
+        [
+          582,
+          9.6267,
+          "brace"
+        ],
+        [
+          620,
+          10.26,
+          "finishSwing"
+        ],
+        [
+          629,
+          10.41,
+          "hurt"
+        ],
+        [
+          651,
+          10.7467,
+          "wash"
+        ],
+        [
+          665,
+          10.98,
+          "scuff"
+        ],
+        [
+          693,
+          11.4467,
+          "rush"
+        ],
+        [
+          720,
+          11.8967,
+          "rushHit"
+        ],
+        [
+          775,
+          12.7833,
+          "brace"
+        ],
+        [
+          813,
+          13.4167,
+          "finishSwing"
+        ],
+        [
+          814,
+          13.4333,
+          "wash"
+        ],
+        [
+          822,
+          13.5667,
+          "hurt"
+        ],
+        [
+          910,
+          15.0033,
+          "brace"
+        ],
+        [
+          948,
+          15.6367,
+          "finishSwing"
+        ],
+        [
+          957,
+          15.7867,
+          "hurt"
+        ],
+        [
+          978,
+          16.1067,
+          "wash"
+        ],
+        [
+          994,
+          16.3733,
+          "scuff"
+        ],
+        [
+          1022,
+          16.84,
+          "rush"
+        ],
+        [
+          1049,
+          17.29,
+          "rushHit"
+        ],
+        [
+          1110,
+          18.2767,
+          "brace"
+        ],
+        [
+          1141,
+          18.7933,
+          "wash"
+        ],
+        [
+          1148,
+          18.91,
+          "finishSwing"
+        ],
+        [
+          1157,
+          19.06,
+          "hurt"
+        ],
+        [
+          1197,
+          19.6967,
+          "land"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "A seed reproduces spacing and changing it changes the waiting slot",
+    "pass": true,
+    "result": {
+      "first": [
+        [
+          -0.15543771756260621,
+          2.1,
+          -7.251430493882166
+        ],
+        [
+          0.4647273891023523,
+          2.1,
+          -10.488637708474728
+        ],
+        [
+          4.275902013009059,
+          2.1,
+          -8.264853658356811
+        ]
+      ],
+      "second": [
+        [
+          -0.15543771756260621,
+          2.1,
+          -7.251430493882166
+        ],
+        [
+          1.1776847966683341,
+          2.1,
+          -10.419549065140469
+        ],
+        [
+          4.520869722677624,
+          2.1,
+          -8.03547408113136
+        ]
+      ]
+    }
+  },
+  {
+    "name": "A shot already in flight stops at the gatepost",
+    "pass": true,
+    "result": [
+      [
+        0,
+        0.0167,
+        "murmur"
+      ],
+      [
+        8,
+        0.15,
+        "wood"
+      ]
+    ]
+  },
+  {
+    "name": "Repeated fixed ticks cannot start a second overlapping windup",
+    "pass": true,
+    "result": 1
+  },
+  {
+    "name": "Opting out of the keyframe study keeps the gate and parry playable",
+    "pass": true,
+    "result": [
+      {
+        "step": 231,
+        "time": 3.85,
+        "kind": "wind",
+        "who": "shade",
+        "uid": 1,
+        "move": "shade",
+        "wind": 0.69,
+        "track": 0.36
+      },
+      {
+        "step": 231,
+        "time": 3.85,
+        "kind": "cue",
+        "who": "shade",
+        "uid": 1,
+        "sound": "brace"
+      },
+      {
+        "step": 253,
+        "time": 4.2167,
+        "kind": "commit",
+        "who": "shade",
+        "uid": 1,
+        "yaw": -2.513889750766862
+      },
+      {
+        "step": 269,
+        "time": 4.4833,
+        "kind": "cue",
+        "who": "shade",
+        "uid": 1,
+        "sound": "finishSwing"
+      },
+      {
+        "step": 273,
+        "time": 4.55,
+        "kind": "active",
+        "who": "shade",
+        "uid": 1
+      },
+      {
+        "step": 278,
+        "time": 4.6333,
+        "kind": "deflect",
+        "who": "shade",
+        "uid": 1,
+        "attack": "arc",
+        "direction": "ahead",
+        "action": "guard",
+        "age": 0.15
+      },
+      {
+        "step": 287,
+        "time": 4.7333,
+        "kind": "start",
+        "who": "Arun",
+        "uid": 0,
+        "move": "riposte",
+        "target": 1,
+        "number": 1
+      },
+      {
+        "step": 291,
+        "time": 4.8,
+        "kind": "cue",
+        "who": "Arun",
+        "uid": 0,
+        "sound": "counter"
+      },
+      {
+        "step": 294,
+        "time": 4.85,
+        "kind": "active",
+        "who": "Arun",
+        "uid": 0,
+        "move": "riposte",
+        "number": 1
+      },
+      {
+        "step": 297,
+        "time": 4.9,
+        "kind": "contact",
+        "who": "shade",
+        "uid": 1,
+        "move": "riposte",
+        "number": 1,
+        "hp": 0,
+        "age": 0.16666666666666666,
+        "point": [
+          -0.3050268579142012,
+          4.051683330311261,
+          -6.769149964259288
+        ],
+        "reaction": "riposte",
+        "amount": 51
+      },
+      {
+        "step": 308,
+        "time": 5.0333,
+        "kind": "recover",
+        "who": "Arun",
+        "uid": 0,
+        "move": "riposte",
+        "number": 1,
+        "hits": 1
+      }
+    ]
+  }
+]

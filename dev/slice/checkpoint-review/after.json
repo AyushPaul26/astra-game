@@ -1,0 +1,194 @@
+{
+  "build": {
+    "engine/arena.js": "375c7297bba9d78d87b87830570e709a39ccea88c486b65072671cd1a131b708",
+    "engine/app.js": "080a7af51bee55cc1abbf87a0a508f0d7036fd2cfed108d6741fb79a1363b4e4",
+    "engine/port.js": "8c2c23b1117001dd081db8aef125fa27f8fb100d2bd0147d65db6bce55cf5326",
+    "dev/profile/inputs.json": "7fe2d76ea61ab883af8996b4ea51a835b2011d7ea1363a40635cbb9d17c86f2a"
+  },
+  "method": "Node CPU only, Standard seed 90741, 60 Hz, no rendering. No player observations.",
+  "inputs": "profile arrival tape through tick 2733, then hold Q at 3840 until death. Separate unmodified tape through 4300 for checkpoint round trips.",
+  "death": {
+    "before": {
+      "tick": 3840,
+      "hp": 2,
+      "cause": "Runner’s rush from ahead"
+    },
+    "after": {
+      "tick": 3948,
+      "hp": 0,
+      "cause": "Shade’s swing from ahead · Guard only reduced the damage",
+      "hits": [
+        {
+          "step": 3785,
+          "time": 62.8733,
+          "kind": "rush",
+          "who": "runner",
+          "uid": 3,
+          "attack": "rush",
+          "direction": "ahead",
+          "action": "idle",
+          "age": 1.25
+        },
+        {
+          "step": 3899,
+          "time": 64.7433,
+          "kind": "block",
+          "who": "shade",
+          "uid": 1,
+          "attack": "arc",
+          "direction": "ahead",
+          "action": "guard",
+          "age": 0.9833
+        }
+      ]
+    },
+    "retry": {
+      "ok": true,
+      "hp": 100,
+      "cause": null,
+      "state": {
+        "id": "gateFight",
+        "x": 0.9690402461172817,
+        "z": -5.721413825569302,
+        "face": 2.2724877535293654e-16,
+        "yaw": -0.07199999999999977,
+        "pitch": 0.33700000000000013,
+        "wave": 1,
+        "lost": true,
+        "safe": false,
+        "knocks": 0,
+        "scraped": false,
+        "argued": true,
+        "stats": {
+          "kills": 0,
+          "parries": 0,
+          "retries": 0
+        }
+      }
+    }
+  },
+  "checkpoints": [
+    {
+      "time": 54.42666666666489,
+      "state": {
+        "id": "gateFight",
+        "x": 0.45057426456958743,
+        "z": -9.91420885924002,
+        "face": 0.26754693669702434,
+        "yaw": -1.2326185150684565,
+        "pitch": 0.24,
+        "wave": 2,
+        "lost": true,
+        "safe": true,
+        "knocks": 0,
+        "scraped": false,
+        "argued": true,
+        "stats": {
+          "kills": 3,
+          "parries": 0,
+          "retries": 0
+        }
+      },
+      "objective": "Hold the red gate.",
+      "changed": [],
+      "restored": {
+        "id": "gateFight",
+        "x": 0.45057426456958743,
+        "z": -9.91420885924002,
+        "face": 0.26754693669702434,
+        "yaw": -1.2326185150684565,
+        "pitch": 0.24,
+        "wave": 2,
+        "lost": true,
+        "safe": true,
+        "knocks": 0,
+        "scraped": false,
+        "argued": true,
+        "stats": {
+          "kills": 3,
+          "parries": 0,
+          "retries": 0
+        },
+        "t": 0
+      }
+    },
+    {
+      "time": 70.12999999999738,
+      "state": {
+        "id": "twoKnocks",
+        "x": 1.8703099601414737,
+        "z": -11.637206142830442,
+        "face": -1.0747430725826557,
+        "yaw": 6.200487519581928,
+        "pitch": 0.24,
+        "wave": 2,
+        "lost": true,
+        "safe": true,
+        "knocks": 2,
+        "scraped": true,
+        "argued": true,
+        "stats": {
+          "kills": 5,
+          "parries": 0,
+          "retries": 0
+        }
+      },
+      "objective": "Listen to Mira.",
+      "changed": [],
+      "restored": {
+        "id": "twoKnocks",
+        "x": 1.8703099601414737,
+        "z": -11.637206142830442,
+        "face": -1.0747430725826557,
+        "yaw": 6.200487519581928,
+        "pitch": 0.24,
+        "wave": 2,
+        "lost": true,
+        "safe": true,
+        "knocks": 2,
+        "scraped": true,
+        "argued": true,
+        "stats": {
+          "kills": 5,
+          "parries": 0,
+          "retries": 0
+        },
+        "t": 0
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "Runner hit followed by lethal blocked shade cut",
+      "ok": true
+    },
+    {
+      "name": "Death cause describes the blocked blade",
+      "ok": true
+    },
+    {
+      "name": "Retry restores wave one without a stale cause",
+      "ok": true
+    },
+    {
+      "name": "Both late checkpoints reached from Hurry",
+      "ok": true
+    },
+    {
+      "name": "gateFight preserves all saved fields",
+      "ok": true
+    },
+    {
+      "name": "gateFight objective reflects the current beat",
+      "ok": true
+    },
+    {
+      "name": "twoKnocks preserves all saved fields",
+      "ok": true
+    },
+    {
+      "name": "twoKnocks objective reflects the current beat",
+      "ok": true
+    }
+  ]
+}

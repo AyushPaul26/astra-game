@@ -1,0 +1,34 @@
+{
+  "source": "Local CIM, powercfg and nvidia-smi inventory before Stage 12 control. Per-test GPU selection, memory, P-state, power and temperature are in the raw traces.",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13450HX",
+  "cores": 10,
+  "threads": 16,
+  "os": "Microsoft Windows 11 Home Single Language 10.0.26300 build 26300",
+  "visibleKiB": 24866680,
+  "freeKiBAtInventory": 5977080,
+  "adapters": [
+    {
+      "name": "NVIDIA GeForce RTX 3050 A Laptop GPU",
+      "driver": "32.0.16.1771",
+      "nvidia": "617.71",
+      "vramMiB": 4094,
+      "display": [
+        1366,
+        768,
+        59
+      ]
+    },
+    {
+      "name": "Intel(R) UHD Graphics",
+      "driver": "32.0.101.7088",
+      "display": [
+        1920,
+        1080,
+        144
+      ]
+    }
+  ],
+  "power": "AC, Balanced, 78% charging at inventory",
+  "scanout": null,
+  "perProcessVRAM": null
+}
