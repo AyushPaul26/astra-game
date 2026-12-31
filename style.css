@@ -147,6 +147,12 @@ h1 { font: 400 clamp(92px,15vw,230px)/.9 var(--serif); text-transform: uppercase
 }
 #port-name {color:#ffcb86;font-size:.76em;letter-spacing:.1em;text-transform:uppercase;margin-right:1em}
 .toast {font-size:clamp(14px,1.9vh,20px)}
+#sound-line {
+  position:fixed;inset:auto 2.6% auto auto;top:19%;margin:0;border:0;border-right:2px solid #8fb7c2;padding:.45em .85em;
+  max-width:min(60%,24em);background:#07121cdb;color:#e3eef0;pointer-events:none;text-align:right;
+  font:italic 500 calc(clamp(13px,1.75vh,20px)*var(--caption-scale))/1.35 var(--sans);
+}
+#sound-line[hidden] {display:none}
 #port-skip {
   position:absolute;right:2.6%;top:calc(3.6% + 49px);padding:.48em .85em;
   border:1px solid #e6bd826e;color:#ffedcf;background:#0b141ecc;font:600 clamp(12px,1.6vh,17px) var(--sans);
@@ -291,7 +297,7 @@ dialog[data-page=bindings] {width:min(650px,95vw)}
 .bindings button:is(:hover,.listening) {background:var(--gold);color:#07121c}
 .bind-status {position:sticky;top:0;padding:.85em .45em;background:var(--panel);margin-bottom:.7em;z-index:1}
 body.contrast {--panel:#000;--pale:#fff;--line:#fff;--muted:#fff;--gold:#ffe79e}
-.contrast :is(.mission,.hud,#object-cue,#port-line,#port-skip,.boss-bar,.toast,.weapon-strip div,.touch button,#pause,.dialogue,dialog,.option,.bindings button,.bind-status) {
+.contrast :is(.mission,.hud,#object-cue,#port-line,#sound-line,#port-skip,.boss-bar,.toast,.weapon-strip div,.touch button,#pause,.dialogue,dialog,.option,.bindings button,.bind-status) {
   background:#000;color:#fff;border:1px solid #fff
 }
 .contrast .gauge {border-color:#fff}

@@ -145,7 +145,9 @@
       if(phase==='place'&&!(s.placed&row.bit)&&value===row.number)s.placed|=row.bit;
       else if(phase==='name'&&(s.placed&row.bit)&&value===AstraStory.nodes[row.id].answer)s.matched|=row.bit;
       else return false;
-      this.a.sound('collect');this.record(row.id);return true;
+      this.a.sound('collect');this.record(row.id);
+      if(phase==='name')this.hooks.named?.(row.id);
+      return true;
     }
     begin(kind){
       if(this.beat||this.a.dead)return;

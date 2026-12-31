@@ -78,6 +78,41 @@
     }
   });
   const presentation=new AstraPresentation(settings,controlsMap);
+  // Sound captions. They also show when sound is off, because these cues carry story.
+  const soundWords={motif:'[Two knocks and a long scrape]',knock:'[Two knocks]',bell:'[The great bell sounds]',crack:'[The bronze splits]',
+    voiceKavi:'[A whisper · Kavi]',voiceFumi:'[A whisper · Fumi]',voiceEmi:'[A whisper · Emi]'};
+  let soundTimer=0,musicDue=0;
+  function soundLine(words,ms=2600){
+    const line=$('sound-line');
+    clearTimeout(soundTimer);
+    line.textContent=words;line.hidden=false;
+    // The top layer keeps it readable above a puzzle or ending dialog.
+    try{line.hidePopover?.();line.showPopover?.();}catch{}
+    soundTimer=setTimeout(()=>{try{line.hidePopover?.();}catch{}line.hidden=true;},ms);
+  }
+  // cues: [seconds, sound]. performed means the staged scene already makes the sound.
+  function signal(cues,performed=false){
+    const token=transition,muted=!settings.sound||!settings.volume||!settings.dialogueVolume;
+    for(const [delay,id] of cues){
+      if(!performed)audio.fx(id,0,0,delay);
+      if((settings.captions||muted)&&soundWords[id])setTimeout(()=>{if(token===transition)soundLine(soundWords[id]);},delay*1000);
+    }
+  }
+  const names=['voiceKavi','voiceFumi','voiceEmi'];
+  // Story lines that carry a sound. The last field marks lines whose staged version plays its own.
+  const moments={
+    cut:{1:[[[.3,'motif']]]},bellRings:{2:[[[.2,'bell']]]},debt:{2:[[[.2,'voiceEmi']]]},
+    hatch:{2:[[[.3,'motif']]]},seal:{0:[names.map((n,i)=>[2.1+i*.95,n])]},
+    exchange:{5:[[[.2,'knock'],[.56,'knock']],true]},names:{1:[names.map((n,i)=>[.3+i*.95,n])]},
+    lowerBow:{0:[[[.2,'voiceEmi']]],2:[[[.28,'motif']],true]},
+    shared:{4:[[[1.29,'bell']],true],9:[[[.37,'motif']],true]},keeper:{3:[[[.36,'bell']],true]},
+    silence:{2:[[[1.235,'crack']],true],6:[[[.37,'motif']],true]}
+  };
+  // A name restored to its token is whispered, then answered with the knock.
+  function named(id){
+    const voice={cricketToken:'voiceKavi',fumiToken:'voiceFumi',emiToken:'voiceEmi'}[id];
+    signal(voice&&id!=='emiToken'?[[.25,voice],[1.7,'motif']]:[[.15,'motif']]);
+  }
   const documentState=()=>({...profile,settings:{...settings,...storedDev}});
   function showStorageState(){
     const text=saves.warning||(unsaved?'Changes are in this tab only. Export them from Saves.':'');
@@ -276,9 +311,11 @@
       finish(to,stats,market){
         if(active())next(to,{stats,market});
       },
+      // Puzzle pages keep sound running, so a correct answer can be heard.
       panel(page,index){
-        if(active())Astra3D.Market.show(arena.market,page,index,{open,el,optionsList,close:closeDialog,active});
-      }
+        if(active())Astra3D.Market.show(arena.market,page,index,{open:(...page)=>{open(...page);audio.pause(false);},el,optionsList,close:closeDialog,active});
+      },
+      named
     };
   }
   function publish(id,options,port){
@@ -445,10 +482,11 @@
       open('end',node.title,replay?'Chronicle replay':'Story complete',[
         el('p','',node.text),
         el('p','',progress.choices.testimony?'Tomoe’s testimony enters the public record.':'Tomoe’s signed confession is bound into the public roll.'),
-        el('p','credits','Credits\nStory and artwork  ·  ASTRA project\nGameplay, animation and sound design  ·  ASTRA with Codex\n3D engine  ·  Three.js r128  ·  MIT'),
+        el('p','credits','Credits\nStory and artwork  ·  ASTRA project\nGameplay, animation and sound design  ·  ASTRA with Codex\n3D engine  ·  Three.js r188  ·  MIT'),
         el('p','',`${progress.record.kills} foes defeated  ·  ${progress.record.parries} perfect guards`),
         optionsList([['Back to title','',title],['Chronicle','Revisit unlocked chapters and try different choices.',chronicle]])
       ],false);
+      signal([[1.5,'motif']]);
     }
   }
   function setStoryArt(art, force=false){
@@ -474,6 +512,8 @@
     renderPerformance(0,true);
     $('speaker').textContent=name;
     $('line').textContent=words;
+    const moment=moments[storyId]?.[lineIndex];
+    if(moment)signal(moment[0],moment[1]&&!!performanceScene);
 
     $('speaker-portrait').hidden=!portraits.has(name);
     if(portraits.has(name))$('speaker-portrait').src=`assets/panels/${name}.webp`;
@@ -676,10 +716,11 @@
       ['combatHints','Combat advice','checkbox'],
       ['threatRings','Attack warnings · rings and glints','checkbox'],
       ['volume','Master','range',[0,1,.01]],
-      ['ambienceVolume','Ambience','range',[0,1,.01]],
+      ['ambienceVolume','Ambience & music','range',[0,1,.01]],
       ['dialogueVolume','Dialogue & signals','range',[0,1,.01]],
       ['actionVolume','Action','range',[0,1,.01]],
       ['uiVolume','Interface','range',[0,1,.01]],
+      ['music','Music','checkbox'],
       ['sound','Sound','checkbox'],
       ['invertY','Invert vertical look','checkbox'],
       ['padDeadZone','Right stick dead zone','range',[.1,.45,.01]],
@@ -692,7 +733,7 @@
     const tunable=['shadow','texture','aa','ao','post','particles','vegetation'];
     const independent=['fov','shake','fps'];
     const plan=()=>AstraDisplay.resolve(settings,arena?.world.software);
-    const read=k=>k==='shake'?(settings.display?.shake??1):
+    const read=k=>k==='music'?settings.music!==false:k==='shake'?(settings.display?.shake??1):
       tunable.includes(k)||independent.includes(k)?plan()[k]:settings[k];
     function change(k,value){
       if(k==='quality'&&value!=='custom'){
@@ -807,7 +848,7 @@
     feedback.setAttribute('role','status');
     const rows=node.names.map(name=>[name,'',()=>{
       if(token!==transition)return;
-      if(name===node.answer){audio.fx('collect');next(node.next);}
+      if(name===node.answer){next(node.next);audio.fx('collect');named(node.id||Object.keys(nodes).find(id=>nodes[id]===node));}
       else feedback.textContent=({
         Kavi:'Kavi (Cricket) bartered for a mango.',
         Fumi:'Fumi (Auntie Pickle) brought her own jar.',
@@ -1206,6 +1247,11 @@
   function loop(now){
     const dt=Math.max(0,(now-last)/1000);last=Math.max(last,now);
     if(!document.hidden){
+      if(now>=musicDue||audio.music?.waiting.length){
+        musicDue=now+110;
+        const words=audio.score({mode,id:storyId,node:nodes[storyId],arena});
+        if(words&&settings.captions&&mode!=='title'&&$('sound-line').hidden)soundLine(words,2200);
+      }
       pollPad(now,dt);
       controlsMap.keyboardLook(now,dt);
       if(mode==='title'||mode==='scene'){

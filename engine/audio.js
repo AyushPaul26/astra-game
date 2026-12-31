@@ -2,10 +2,15 @@
 (() => {
   'use strict';
   const busFor=id=>['surf','boat','wash','murmur'].includes(id)?'ambience':
-    ['cloth','knock','scrape','voiceKavi','voiceFumi','voiceEmi'].includes(id)?'dialogue':id==='ui'?'ui':'action';
-  const limits={ambience:4,dialogue:3,action:10,ui:2};
+    ['cloth','knock','scrape','motif','whisper','voiceKavi','voiceFumi','voiceEmi'].includes(id)?'dialogue':id==='ui'?'ui':'action';
+  const limits={ambience:4,dialogue:5,action:10,ui:2};
+  // How much of each bus reaches the shared echo. It follows that bus's slider.
+  const echo={ambience:.2,dialogue:.34,action:.085,ui:0};
+  // Story signals. Music steps back to [level, seconds] so they are never missed.
+  const clear={motif:[.16,2.1],knock:[.3,.5],scrape:[.24,.9],voiceKavi:[.34,1.2],voiceFumi:[.34,1.2],voiceEmi:[.34,1.2],whisper:[.4,1.6],bell:[.28,2]};
+  const loose=new Set(['stepWood','stepStone','stepWet','stepWater','swing','finishSwing','hit','guard','parry','land','wood']);
   const aliases={heavy:'hit',counterHit:'parry',glance:'guard',loose:'bow'};
-  const levels={glint:[2093,.17,.055,2637],warn:[1240,.24,.075,720],stepWater:[186,.21,.085,41],surf:[75,.81,.034,40],boat:[124,.44,.046,76],cloth:[320,.24,.035,115],ui:[714,.085,.054,285],stepWood:[103,.087,.045,48],stepStone:[178,.064,.036,79],land:[98,.145,.08,41],
+  const levels={motif:[197,1.9,.24,150],whisper:[240,1.1,.1,180],stepWet:[182,.13,.06,60],glint:[2093,.17,.055,2637],warn:[1240,.24,.075,720],stepWater:[186,.21,.085,41],surf:[75,.81,.034,40],boat:[124,.44,.046,76],cloth:[320,.24,.035,115],ui:[714,.085,.054,285],stepWood:[103,.087,.045,48],stepStone:[178,.064,.036,79],land:[98,.145,.08,41],
         wood:[187,.13,.09,82],ready:[1170,.115,.045,668],jump:[120,.12,.043,200],swing:[420,.16,.065,115],bow:[247,.16,.075,83],
         hit:[212,.15,.12,82],heavy:[144,.24,.18,53],guard:[582,.2,.12,116],
         parry:[783,.38,.16,460],hurt:[141,.14,.12,55],dodge:[203,.17,.065,78],
@@ -20,7 +25,7 @@
 
   class GameAudio {
     constructor(settings){
-      this.settings=settings;this.buses={};this.bank={};this.voices=[];this.last={};this.paused=false;
+      this.settings=settings;this.buses={};this.bank={};this.voices=[];this.last={};this.paused=false;this.takes={};
     }
     unlock(){
       if(!this.settings.sound)return;
@@ -33,9 +38,15 @@
     }
     setup(c){
       this.context=c;
-      this.master=c.createGain();this.master.connect(c.destination);
+      this.master=c.createGain();
+      // Catches the rare moment when drums, steel and the bell land together.
+      const limit=c.createDynamicsCompressor();
+      limit.threshold.value=-9;limit.knee.value=6;limit.ratio.value=12;limit.attack.value=.003;limit.release.value=.18;
+      this.master.connect(limit);limit.connect(c.destination);
+      const room=c.createConvolver();room.buffer=this.space(2.3);room.connect(this.master);
       for(const name in limits){
         const b=this.buses[name]=c.createGain();b.connect(this.master);
+        if(echo[name]){const send=c.createGain();send.gain.value=echo[name];b.connect(send);send.connect(room);}
       }
       this.tide=c.createGain();this.tide.connect(this.buses.ambience);
       this.mix();
@@ -50,9 +61,47 @@
             const n=bytes.charCodeAt(i*2)+256*bytes.charCodeAt(i*2+1);
             samples[i]=(n>32767?n-65536:n)/32768;
           }
-          this.bank[id]=buffer;
+          this.bank[id]=[buffer];
         }catch{} // A missing or broken clip falls through to the original synth.
       }
+      const more=window.AstraShrineSounds;
+      if(more?.rate!==24000)return;
+      for(const [id,takes] of Object.entries(more.clips||{})){
+        try{
+          this.bank[id]=takes.map(encoded=>{
+            const raw=atob(encoded),bytes=new Uint8Array(raw.length);
+            for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+            const pcm=new DataView(bytes.buffer),buffer=c.createBuffer(1,raw.length>>1,more.rate),samples=buffer.getChannelData(0);
+            for(let i=0;i<samples.length;i++)samples[i]=pcm.getInt16(i*2,true)/32768;
+            return buffer;
+          });
+        }catch{} // The first bank or the synth still covers this sound.
+      }
+    }
+    // An open stone court: early slaps off the walls, then a tail that darkens.
+    space(seconds){
+      const c=this.context,out=c.createBuffer(2,Math.floor(c.sampleRate*seconds),c.sampleRate);
+      let n=6271;
+      const r=()=>{n^=n<<13;n^=n>>>17;n^=n<<5;return (n>>>0)/2147483648-1;};
+      for(let ch=0;ch<2;ch++){
+        const y=out.getChannelData(ch);let low=0;
+        for(let i=0;i<y.length;i++){
+          const t=i/c.sampleRate,k=.55*Math.exp(-t*1.9)+.05;
+          low+=k*(r()-low);y[i]=low*Math.exp(-t*3.1)*Math.min(1,t/.012);
+        }
+        for(const [at,g] of [[.019,.5],[.031,-.38],[.047,.3],[.068,-.2]])y[Math.floor((at+ch*.0043)*c.sampleRate)]+=g;
+      }
+      return out;
+    }
+    // Called from the frame loop with the current moment. Returns a caption when the music turns.
+    score(state){
+      const c=this.context,M=window.AstraMusic;
+      if(!c||!M||this.paused||c.state!=='running')return '';
+      if(!this.music){this.music=new M.Score(c,this.buses.ambience);this.conductor=new M.Conductor();}
+      const time=performance.now()/1000,on=this.settings.sound&&this.settings.music!==false;
+      const want=this.conductor.next(state,time);
+      this.music.play(on?want.mood:null,want);
+      return on&&this.settings.volume&&this.settings.ambienceVolume?this.conductor.caption(want.mood,time):'';
     }
     mix(){
       const c=this.context,s=this.settings;
@@ -77,13 +126,22 @@
         this.tide.gain.setValueAtTime(1,now);
       }
     }
-    fx(id,pan=0,range=0){
+    fx(id,pan=0,range=0,delay=0){
       const c=this.context,values=levels[id];
       if(!values||this.paused||!c||!this.settings.sound||c.state!=='running')return;
-      const at=c.currentTime,bus=busFor(id),gap=at-(this.last[id]??-10);
-      this.voices=this.voices.filter(v=>v.until>at);
+      if(id==='motif'&&!this.bank.motif){          // Without the recording, tap it out.
+        for(const [cue,at] of [['knock',0],['knock',.36],['scrape',.88]])this.fx(cue,pan,range,delay+at);
+        return;
+      }
+      const at=c.currentTime+delay,bus=busFor(id),gap=at-(this.last[id]??-10);
+      this.voices=this.voices.filter(v=>v.until>c.currentTime);
       if(gap<.045||this.voices.filter(v=>v.bus===bus).length>=limits[bus])return;
       this.last[id]=at;
+      let voice;
+      if(clear[id]&&this.music){
+        if(delay)setTimeout(()=>{if(this.voices.includes(voice))this.music.duck(...clear[id]);},delay*1000);
+        else this.music.duck(...clear[id]);
+      }
       if(id==='bell'){
         const g=this.tide.gain;
         g.cancelScheduledValues(at);
@@ -95,15 +153,23 @@
       const output=c.createStereoPanner?.()||c.createGain();
       if(output.pan)output.pan.value=pan;
       output.connect(bus==='ambience'?this.tide:this.buses[bus]);
-      const amp=c.createGain(),sample=this.bank[aliases[id]||id];
-      const life=sample?sample.duration:duration+.015;
-      const voice={output,bus,until:at+life};
+      const amp=c.createGain(),takes=this.bank[id]||this.bank[aliases[id]];
+      let sample;
+      if(takes){
+        // Never the same take twice in a row.
+        const n=takes.length,before=this.takes[id]??-1;
+        const pick=n<2?0:(Math.max(0,before)+1+Math.floor(Math.random()*(n-(before<0?0:1))))%n;
+        this.takes[id]=pick;sample=takes[pick];
+      }
+      const life=delay+(sample?sample.duration*1.05:duration+.015);
+      voice={output,bus,until:c.currentTime+life};
       this.voices.push(voice);
       const ended=()=>{output.disconnect();this.voices=this.voices.filter(v=>v!==voice);};
       if(sample){
         const source=c.createBufferSource();
         source.buffer=sample;
-        amp.gain.value=volume*(id.startsWith('step')?2.65:id==='surf'||id==='boat'?2.9:1.65);
+        if(loose.has(id))source.playbackRate.value=.96+Math.random()*.08;
+        amp.gain.value=volume*(id.startsWith('step')?2.65:id==='surf'||id==='boat'?2.9:id.startsWith('voice')||id==='whisper'?3:2.3);
         source.connect(amp);amp.connect(output);source.onended=ended;source.start(at);return;
       }
       const osc=c.createOscillator();

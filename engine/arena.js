@@ -1525,7 +1525,7 @@
       const surface=this.world.space.support(at.x,at.z)?.surface;
       const wet=this.world.shore?.hollows?.some(([x,z,w,h])=>Math.hypot((at.x-x)/w,(at.z-z)/h)<.96);
       const timber=this.world.theme.wood||['Hurry','jetty','gangway'].includes(surface?.id);
-      this.sound(this.market?this.market.footstep(at):wet?'stepWater':timber?'stepWood':'stepStone',at);
+      this.sound(this.market?this.market.footstep(at):wet?'stepWater':timber?'stepWood':this.world.theme.rain||this.world.stage==='river'?'stepWet':'stepStone',at);
       if(this.world.theme.rain&&!this.settings.motion){
         this.shock(at.clone(),0x9db9c3,.27,.23,false);
         this.effects[this.effects.length-1].faint=true;

@@ -49,6 +49,7 @@ test('original story, Three and exact startup order for this build',()=>{
     order.splice(order.indexOf('engine/app.js'),0,'engine/controls.js','engine/save.js','engine/presentation.js',
       'assets/audio/strait.js','engine/audio.js');
   }
+  if(fs.existsSync(path.join(root,'engine/music.js')))order.splice(order.indexOf('engine/audio.js'),0,'assets/audio/shrine.js','engine/music.js');
   check(JSON.stringify(actual.scripts)===JSON.stringify(order),'scripts changed');
   return order;
 });

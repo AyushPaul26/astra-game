@@ -102,6 +102,8 @@
     }
     // Sparse too. A profile from before the mouse layout has no scheme and stays Classic.
     if(['action','classic'].includes(raw.scheme))prefs.scheme=raw.scheme;
+    // Sparse. Missing means on.
+    if(typeof raw.music==='boolean')prefs.music=raw.music;
     const bindings=controls(raw.bindings,raw.scheme);
     if(bindings)prefs.bindings=bindings;
     return prefs;
