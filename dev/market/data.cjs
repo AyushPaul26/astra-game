@@ -79,6 +79,8 @@ test('All eight checkpoints support legacy migration, v2 Continue, fallback and 
     ...[0,1,3,7].map(matched=>({...desk,heard:7,placed:matched,matched}))];
   for(const crews of [true,false])for(const [i,id] of stops.entries()){
     const doc=profile(id,crews),text=JSON.stringify(doc);
+    // Saves from before Chapters V and VI performances gain that one preference.
+    doc.settings.castScenes=true;
     const legacy=JSON.stringify({...doc.campaign,...doc.lifetime});
     const old=open({[story]:legacy,'astra-settings-01':JSON.stringify(doc.settings)});
     assert.deepEqual(old.data,doc);

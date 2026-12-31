@@ -41,6 +41,7 @@ for(const name of ['backwardSmoke','forwardSmoke'])test(name,()=>{
 test('original story, Three and exact startup order for this build',()=>{
   for(const k of ['graph','three'])check(JSON.stringify(actual[k])===JSON.stringify(reference[k]),k+' changed');
   const order=reference.scripts.slice();
+  order.splice(order.indexOf('engine/world.js'),0,'engine/display.js');
   order.splice(order.indexOf('engine/story.js'),0,'engine/kitchen.js','engine/market.js');
   if(fs.existsSync(path.join(root,'engine/summit.js')))order.splice(order.indexOf('engine/story.js'),0,'engine/tide.js','engine/summit.js','engine/oath.js');
   if(fs.existsSync(path.join(root,'engine/hall.js')))order.splice(order.indexOf('engine/arena.js'),0,'engine/hall.js');

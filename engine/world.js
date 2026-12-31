@@ -886,35 +886,16 @@
       this.release(this.dynamic,true);
       this.dynamic.clear();
     }
-    retire(){
-      if(!this.pendingMaterials?.size)return;
-      const old=this.pendingMaterials;
-      this.scene?.traverse(o=>{
-        if(Array.isArray(o.material)){for(const m of o.material)old.delete(m);}
-        else if(o.material)old.delete(o.material);
-      });
-      for(const material of old)material.dispose();
-      old.clear();
+    // Built on first use, so node checks can make a World without a renderer.
+    get disposer(){
+      return this._disposer??=new AstraMemory.SceneDisposer(()=>({
+        geometries:new Set([...Object.values(G),...(this.fitted?.values()||[])]),
+        materials:new Set(materials.values()),
+        textures:new Set(Object.values(window.AstraMaterials||{}).flatMap(o=>Object.values(o)))
+      }));
     }
-    release(group,defer=false){
-      const sharedGeometries=new Set(Object.values(G));
-      if(this.fitted)for(const g of this.fitted.values())sharedGeometries.add(g);
-      const sharedMaterials=new Set(materials.values());
-      const geometry=new Set(),material=new Set();
-      group.traverse(o=>{
-        if(o.geometry&&!sharedGeometries.has(o.geometry))geometry.add(o.geometry);
-        for(const m of (Array.isArray(o.material)?o.material:[o.material])){
-          if(m&&!sharedMaterials.has(m)&&!m.skinning)material.add(m);
-        }
-        if(o.isSkinnedMesh)o.skeleton.boneTexture?.dispose();
-        if(o.isInstancedMesh)o.dispose();
-      });
-      for(const g of geometry)g.dispose();
-      for(const m of material){
-        if(defer)(this.pendingMaterials??=new Set()).add(m);
-        else m.dispose();
-      }
-    }
+    retire(){this._disposer?.flush(this.scene);}
+    release(group,defer=false,textures=false){this.disposer.release(group,{defer,textures});}
     load(stage,greybox=false,coast=false,resident=false,market=false) {
       const gate=stage==='gate'||stage==='gateNight';
       const dressed=!!(gate&&coast&&Astra3D.shore&&!greybox);
@@ -934,7 +915,7 @@
       if(this.scene){
         this.shore?.dispose();
         this.keyLight.shadow.map?.dispose();
-        this.release(this.scene);
+        this.release(this.scene,false,true);
         if(this.fitted){
           for(const g of this.fitted.values())g.dispose();
           this.fitted.clear();

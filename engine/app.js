@@ -201,6 +201,7 @@
     resetControls();audio.clear();
     portFailure=false;
     transition++;
+    AstraMemory.live(null);
     rigLoad?.abort();rigLoad=null;
     $('veil').classList.remove('show');
     storyId=null;
@@ -323,6 +324,7 @@
     }
     resetControls();audio.clear();
     const token=++transition;
+    if(development&&arena)AstraMemory.mark('leave '+storyId,arena.world.renderer);
     rigLoad?.abort();rigLoad=null;
     if(id==='arrival'&&old?.chapter!==1)portFailure=false;
     const resident=entry.chapter===1&&settings.residentPort&&settings.coastalRoute&&!settings.greybox&&!portFailure;
@@ -392,6 +394,8 @@
           last=performance.now();
           $('veil').classList.remove('show');
           mode='play';displayGameUI(true);$('pause').hidden=false;
+          AstraMemory.live({part:id,stage:arena.world.stage,graphics:arena.world.quality});
+          if(development)requestAnimationFrame(()=>AstraMemory.mark('enter '+id,arena.world.renderer));
           setHUD({hp:arena.player.hp,focus:arena.player.focus,hint:'',extra:'',boss:null});
           if(arena.port){
             arena.port.refresh();
@@ -941,7 +945,7 @@
   document.addEventListener('fullscreenchange',screenLabel);
   document.querySelector('.fullscreen').addEventListener('click',toggleScreen);
   const canvas=$('arena');
-  let drag=null,padAllowed=true,graphicsLost=false;
+  let drag=null,padAllowed=true,graphicsLost=false,graphicsWait=0;
   function resetControls(){
     releaseMouse();controlsMap.clear();arena?.resetKeys();
     document.querySelectorAll('[data-action].pressed').forEach(b=>b.classList.remove('pressed'));
@@ -955,11 +959,24 @@
   canvas.addEventListener('webglcontextlost',event=>{
     event.preventDefault();
     graphicsLost=true;
+    AstraMemory.note('graphics lost',{part:storyId,stage:arena?.world.stage,graphics:arena?.world.quality,
+      reason:event.statusMessage||'',...AstraMemory.describe(arena?.world.renderer)});
     lostFocus();
     toast('Graphics interrupted · Game paused',5000);
+    clearTimeout(graphicsWait);
+    graphicsWait=setTimeout(()=>{
+      if(!graphicsLost)return;
+      AstraMemory.note('graphics did not return',{part:storyId});
+      open('graphics','Graphics stopped','Your checkpoint is saved',[
+        el('p','','The browser has not restarted the 3D picture. Reload to continue from your last checkpoint. If this repeats, choose a lower Graphics setting.'),
+        optionsList([['Reload','',()=>location.reload()]])
+      ],false);
+    },9000);
   });
   canvas.addEventListener('webglcontextrestored',()=>{
-    graphicsLost=false;
+    graphicsLost=false;clearTimeout(graphicsWait);
+    AstraMemory.note('graphics restored',{part:storyId});
+    if(overlays==='graphics'){modal.close();pause();}
     toast('Graphics restored · Resume when ready',3200);
   });
   document.addEventListener('visibilitychange',()=>{if(document.hidden)lostFocus();});
@@ -1172,5 +1189,7 @@
     }
     requestAnimationFrame(loop);
   }
+  const interrupted=AstraMemory.interrupted(); // Read before title() clears it.
   applySettings(false);title();$('boot')?.remove();requestAnimationFrame(loop);
+  if(interrupted&&$('save-caption').textContent)$('save-caption').textContent='The last session ended early. '+$('save-caption').textContent;
 })();

@@ -256,10 +256,10 @@ test('switch layout and toggle overlay during the same session',()=>{
   s.press('KeyG');assert.ok(!w.overlay.visible);
   const stages=[];
   for(const [id,on,count] of [['lamp',true,66],['lamp',false,0],['lamp',true,66],['gateFight',true,66],
-      ['tokens',true,10],['duel',true,1],['oniFight',true,0]]){
+      ['tokens',true,10],['duel',true,11],['oniFight',true,0]]){
     a.enter(AstraStory.nodes[id],{...a.settings,greybox:on});s.step();
     assert.equal(w.space.solids.length,count);
-    assert.equal(!!w.level,count===66);
+    assert.equal(!!w.level,count===66||id==='duel');
     stages.push([id,on,point(a.player.pos)]);
   }
   return stages;

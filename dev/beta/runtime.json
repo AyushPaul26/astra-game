@@ -90,6 +90,7 @@
   "engine/hall.js": "8ecf14d01fdd4bf59a738acb1cb003972edf961468072a547e56d273d2769db1",
   "engine/kitchen.js": "cd41a306f2d14c37f16575142a5ca8b78339ae2e0d7a6ec1f08aa9ee5dad4d48",
   "engine/market.js": "d9acdcc9bd2f73046db080e14128e61f2b3df94190a8f759f8bbb4c496aa37b6",
+  "engine/memory.js": "b498cd4086262fb78865269f68d98df9aa03ee6849b73ca63223e71328bd7ba0",
   "engine/motion.js": "a305254d65e64da4d2a8fd487f48a1395f9f8ef82b49286ed71a22289eeff662",
   "engine/oath.js": "4e4f4ce791a992e4b5db121dfc7f6fbc93c23e2b3f58aee44364f60424b7903f",
   "engine/places.js": "3e7f2f5a1e57adef6e5f313cf9e58cf5c130f412038be405dd6809c1dcc4390b",

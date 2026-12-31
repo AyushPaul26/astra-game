@@ -98,7 +98,7 @@ test('Treads support feet, camera and projectile sweeps. Side walls prevent esca
   }
 });
 test('Reset restores one ledger and hides the loose key. Other rooms unload both',t=>{
-  const hall=w.hall;
+  const hall=w.hall,room=w.level;
   w.setOverlay(true);w.setOverlay(false);
   const count=w.scene.children.length;
   for(let i=0;i<10;i++){
@@ -120,5 +120,7 @@ test('Reset restores one ledger and hides the loose key. Other rooms unload both
   });
   t.diagnostic(JSON.stringify({meshes,triangles,colliders:space.solids.length,points:space.points.length,method:'World CPU inventory, no fighters'}));
   w.load('river');
-  assert.equal(w.hall,null);assert.equal(w.level,null);
+  assert.equal(w.hall,null);
+  // Chapter V has its own level now, so the hall's must be replaced, not kept.
+  assert.notEqual(w.level,room);assert.equal(w.level.escort,undefined);
 });
