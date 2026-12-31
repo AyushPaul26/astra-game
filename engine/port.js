@@ -102,14 +102,14 @@
       [8.86,1.5,.69,-.82,0,5],[-4.7,1.5,.63,.76,0,4],
       [-.41,1.5,4.58,.91,0,6],[7.12,1.5,4.49,.85,0,3]
     ])for(let i=0;i<n;i++)people.push([x+dx*i+rand()*.24,y,z+dz*i+rand()*.23]);
-    const white=new T.MeshStandardMaterial({roughness:.91}),night=new T.MeshBasicMaterial({
+    const night=new T.MeshBasicMaterial({
       color:0x10121a,side:T.DoubleSide,transparent:true,opacity:.83,depthWrite:false});
     function batch(geo,material,n){
       const o=new T.InstancedMesh(geo,material,n);o.frustumCulled=false;
       o.instanceMatrix.setUsage(T.DynamicDrawUsage);parent.add(o);return o;
     }
-    const round=batch(new T.SphereGeometry(.5,9,7),white,people.length*3);
-    const coats=batch(new T.CylinderGeometry(.34,.5,1,9),white,people.length*8);
+    const faces=batch(A.cast.townsface(),A.cast.painted(),people.length);
+    const coats=batch(new T.CylinderGeometry(.34,.5,1,14,3),A.cast.painted({vertexColors:false}),people.length*8);
     const contour=[[-.18,0],[-.065,.01],[0,.43],[.08,.013],[.19,0],[.14,.85],[.2,1.24],
       [.47,1.12],[.59,1.42],[.51,1.5],[.43,1.28],[.22,1.47],[.09,1.54],
       [.155,1.71],[.095,1.865],[-.081,1.89],[-.176,1.71],[-.102,1.53],
@@ -123,7 +123,7 @@
       const tint=i<2?[0xffb04e,0xca534c][i]:colors[Math.floor(rand()*colors.length)];
       const paint=(o,j,h)=>o.setColorAt(j,new T.Color(h));
       [tint,0x49363a,tint,tint,0x342633,0x342633,0xcea36d,0x372933].forEach((h,k)=>paint(coats,8*i+k,h));
-      [0xab704d,0x261d20,0x261d20].forEach((h,k)=>paint(round,3*i+k,h));
+      faces.setColorAt(i,new T.Color().setScalar(.78+.42*((i*7)%11)/11));
       return {x,y,z,s,phase:rand()*6,angle:Math.atan2(x-1,z+11)+rand()*.48-.24};
     });
     function part(o,i,x,y,z,w,h,d,rx=0,rz=0){
@@ -172,7 +172,7 @@
         const step=flight?Math.sin(t*15)*.56:0;
         kit.position.set(x,c.y,z);
         kit.rotation.set(0,flight?0:c.angle,0);kit.scale.setScalar(escaped?.00001:c.s*(1-smooth((withdraw-.75)/.25)));kit.updateMatrix();
-        const j=i*8,b=i*3;
+        const j=i*8;
         part(coats,j,0,1.16-lean,lean*.36,.62,.75,.42,.12+lean);
         part(coats,j+1,0,.61-lean*.4,0,.57,.55,.48);
         for(let k=0;k<2;k++){
@@ -182,9 +182,7 @@
         }
         part(coats,j+6,0,.96-lean*.88,0,.581,.116,.445);
         part(coats,j+7,0,1.49-lean,lean*.4,.27,.133,.258);
-        part(round,b,0,1.65-lean+tremor,lean*.48,.356,.413,.358);
-        part(round,b+1,0,1.749-lean+tremor,.043+lean*.48,.376,.312,.395);
-        part(round,b+2,0,1.91-lean+tremor,.122+lean*.48,.156,.137,.15);
+        part(faces,i,0,1.575-lean+tremor,lean*.48,1.16,1.16,1.16);
         const rise=sat((age-.026*i)/3.33),p=smooth(rise);
         kit.rotation.set(-pi*.5*(1-smooth(rise*4)),pi+.5*Math.sin(c.phase),.18*Math.sin(c.phase+rise*6));
         kit.position.set(x+Math.sin(c.phase)*p*2,c.y+.016+6*p,z-2.4*p);
@@ -192,7 +190,7 @@
         kit.updateMatrix();shades.setMatrixAt(i,kit.matrix);
       }
       shades.visible=age<5;
-      for(const g of [round,coats,shades])g.instanceMatrix.needsUpdate=true;
+      for(const g of [faces,coats,shades])g.instanceMatrix.needsUpdate=true;
     }
     return {update,crowd,trail,shades};
   }

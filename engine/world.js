@@ -805,6 +805,7 @@
     // Rain film follows the area, its clear coat follows the preset.
     finishSurfaces(){
       if(this.scene)AstraLight.wetten(this.scene,this.look.wet||0,this.quality==='native'||this.quality==='ultra');
+      window.Astra3D.cast?.weather(this);
     }
     // Sky light for the area, evening and night where both exist. Low has none.
     bakeSky(force=false){
@@ -923,6 +924,7 @@
       // drawn once. Three otherwise deletes and relinks identical programs.
       this.release(this.dynamic,true);
       this.dynamic.clear();
+      window.Astra3D.cast?.clear(this);
     }
     // Built on first use, so node checks can make a World without a renderer.
     get disposer(){
@@ -1328,6 +1330,7 @@
       this.hall?.update(this.reduced?0:this.time);
       this.summit?.update(this.reduced?0:this.time);
       this.blaze?.update(this.time);
+      window.Astra3D.cast?.tick(this);
       if(this.moored){
         this.moored.rotation.z=.032*Math.sin(this.time*1.6);
         this.moored.position.y=-.59+.055*Math.sin(this.time*1.9);
@@ -1339,6 +1342,7 @@
         this.shore.draw(dt);
         this.renderer.shadowMap.autoUpdate=!this.slowShadows||!this.keyLight.shadow.map||this.reflectionFrame%2===0;
         this.drawMain();
+        window.Astra3D.cast?.rest(this);
         this.reflectionFrame++;
         return;
       }
@@ -1379,13 +1383,15 @@
       this.weatherPoints.visible=!this.level;
       this.renderer.shadowMap.autoUpdate=!this.slowShadows||!this.keyLight.shadow.map||this.reflectionFrame%2===1;
       this.drawMain();
+      window.Astra3D.cast?.rest(this);
     }
   }
 
   function sword(hand, mode, palette) {
     const g=joint(hand,0,-.075,0);
-    const iron=mat(mode==='oni'?0x59422e:0xa4b6be,.58,.29);
-    const gold=mat(palette.gold,.54,.35);
+    const cast=window.Astra3D.cast;
+    const iron=cast?cast.metal(mode==='oni'?0x59422e:0xa4b6be,.30):mat(mode==='oni'?0x59422e:0xa4b6be,.58,.29);
+    const gold=cast?cast.metal(palette.gold,.27):mat(palette.gold,.54,.35);
     const grip=mat(palette.dark,.26,.68);
     if(mode==='ring'){
       mesh(g,'ring',gold,0,-.08,-.1,.46,.46,.64,Math.PI*.38,-.1,0);
@@ -1407,21 +1413,23 @@
     } else {
       const pole=mode==='naginata';
       mesh(g,'cylinder',grip,0,pole?.15:.04,0,pole?.058:.082,pole?1.16:.27,pole?.057:.076);
-      mesh(g,'cylinder',gold,0,pole?.71:.19,0,pole?.15:.22,.053,pole?.16:.22);
-      const spine=pole?[[.72,.055,0],[.85,.088,.006],[1.11,.094,.063],[1.31,.037,.113],[1.38,.002,.116]]:
-        [[.217,.047,0],[.46,.048,.005],[.77,.045,.020],[1.08,.039,.042],[1.205,.031,.061],[1.26,.002,.084]];
+      mesh(g,'cylinder',gold,0,pole?.71:.19,0,pole?.11:.155,pole?.053:.018,pole?.12:.155);
+      // Half widths in metres: a real blade is narrow, with a ridge and a tempered edge.
+      const spine=pole?[[.72,.030,0],[.85,.036,.004],[1.11,.045,.040],[1.29,.034,.096],[1.38,.002,.116]]:
+        [[.199,.0215,0],[.46,.0205,.005],[.77,.0195,.020],[1.08,.0175,.042],[1.175,.0165,.055],[1.215,.011,.068],[1.26,.0015,.084]];
+      const slim=pole?.55:.36;
       const pos=[],col=[],ix=[];
-      const hues=[0x536678,0x96a9b1,0xf2f0de,0xb6c3c6,0x576778].map(n=>linear(n));
+      const hues=[0x59636b,0x6f7a81,0xd4d6d0,0x6f7a81,0x59636b].map(n=>linear(n));
       for(let j=0;j<spine.length;j++){
         const [y,w,x]=spine[j];
         for(const [k,[off,depth]] of [[-1,0],[-.73,.020],[1,0],[-.73,-.020],[-1,0]].entries()){
-          pos.push(x+off*w,y,depth);col.push(hues[k].r,hues[k].g,hues[k].b);
+          pos.push(x+off*w,y,depth*slim);col.push(hues[k].r,hues[k].g,hues[k].b);
           if(j&&k){const i=j*5+k;ix.push(i-6,i-5,i,i-6,i,i-1);}
         }
       }
       const blade=new T.BufferGeometry();blade.setAttribute('position',new T.Float32BufferAttribute(pos,3));
       blade.setAttribute('color',new T.Float32BufferAttribute(col,3));blade.setIndex(ix);blade.computeVertexNormals();
-      const steel=new T.MeshStandardMaterial({vertexColors:true,metalness:.39,roughness:.24,side:T.DoubleSide});
+      const steel=cast?cast.steel():new T.MeshStandardMaterial({vertexColors:true,metalness:.39,roughness:.24,side:T.DoubleSide});
       mesh(g,blade,steel,0,0,0,1,1,1);
       if(!pole)for(let j=0;j<5;j++)mesh(g,'cylinder',gold,0,-.084+j*.052,0,.086,.014,.078);
     }

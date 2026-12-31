@@ -18,29 +18,20 @@
     tomoe:['#2e495c','#c6b49b','#caa971','#ae7f63','#59545d'],
     oni:['#483944','#893b3b','#ca975d','#63788a','#cac5b4']
   };
+  const Cast=Astra3D.cast;
   const materials=[];
-  function surfaces(){
-    if(materials.length)return materials;
-    const maps=window.AstraMaterials;
-    for(const [texture,metalness,roughness] of [[null,.08,.73],['lamellar',.46,.36],['silk',.06,.75],[null,.65,.32]]){
-      const map=maps[texture]?.map||null;
-      const m=new T.MeshStandardMaterial({map,normalMap:maps[texture]?.normalMap||null,normalScale:new T.Vector2(.35,.35),vertexColors:true,
-        metalness,roughness,side:T.DoubleSide,envMapIntensity:.66});
+  // Painted parts (skin, hair, leather, plain cloth), lacquered plates, silk, metal.
+  function surfaces(spirit=null){
+    if(!spirit&&materials.length)return materials;
+    const maps=window.AstraMaterials,set=[];
+    for(const [kind,texture] of [['painted',null],['plate','lamellar'],['silk','silk'],['metal',null]]){
+      const m=new T.MeshStandardMaterial({map:maps[texture]?.map||null,normalMap:maps[texture]?.normalMap||null,normalScale:new T.Vector2(.35,.35),
+        vertexColors:true,metalness:kind==='metal'?.95:kind==='plate'?.42:0,roughness:kind==='metal'?.24:.8,side:T.DoubleSide,envMapIntensity:.66});
       m.userData.fitted=true;
-      materials.push(m);
-      // Raised plates are worn smooth and the lacing between them stays dull.
-      if(map&&metalness>=.3){
-        m.onBeforeCompile=s=>{
-          s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>',
-            '#include <roughnessmap_fragment>\nfloat plate=smoothstep(.008,.11,dot(texture2D(map,vMapUv).rgb,vec3(.34,.55,.11)));roughnessFactor=mix(.58,.25,plate);')
-            .replace('#include <lights_physical_fragment>',
-              '#include <lights_physical_fragment>\nmaterial.specularColorBlended=max(material.specularColorBlended,vec3(.075,.073,.07)*(.4+.6*plate)*(1.-smoothstep(.04,.16,diffuseColor.r-diffuseColor.b)));');
-        };
-        m.customProgramCacheKey=()=>'worn-plates';
-      }
-      Astra3D.glint(m);
+      set.push(Astra3D.glint(Cast.finish(m,{kind,spirit})));
     }
-    return materials;
+    if(!spirit)materials.push(...set);
+    return set;
   }
 
   // Build all fitted surfaces in the bind pose. Garments can blend across adjoining bones.
@@ -96,16 +87,23 @@
     if(preparing)return;
     const geometry=cache.get(cacheKey);
     function fit(){
-      function put(b,g,colour,material=0,transform=null,blend=null){
+      // A paint function colours each vertex by where it lies.
+      const giantSkin=['#576184','#444d70'],mane=['#ecdac5','#b8a9ac','#e3d6d1'];
+      const made=colour=>material=>material?0:ferry&&giantSkin.includes(colour)?Cast.SKIN:ferry&&mane.includes(colour)?Cast.HAIR:
+        ferry&&colour==='#17172d'?Cast.LEATHER:ferry&&colour==='#fff1a4'?Cast.EMBER:colour===hair||colour==='#342638'||colour==='#493545'?Cast.HAIR:
+        colour===skin?Cast.SKIN:colour===leather?Cast.LEATHER:0;
+      function put(b,g,colour,material=0,transform=null,blend=null,kind=made(colour)(material)){
         if(transform)g.applyMatrix4(transform);
-        const pos=g.attributes.position, sk=[],wt=[],tint=[],c=new T.Color(colour);
+        const paint=typeof colour==='function'?colour:null;
+        const pos=g.attributes.position, sk=[],wt=[],tint=[],finish=new Array(pos.count).fill(kind),c=new T.Color(paint?undefined:colour);
         for(let i=0;i<pos.count;i++){
           const w=blend?clamp(blend.amount(pos.getY(i)),0,1):0;
           sk.push(b.slot,blend?.other.slot??b.slot,0,0);wt.push(1-w,w,0,0);
+          if(paint)c.copy(paint(pos.getX(i),pos.getY(i),pos.getZ(i)));
           tint.push(c.r,c.g,c.b);
         }
         g.translate(...origins[b.slot].toArray());
-        pieces[material].push({g,sk,wt,tint});
+        pieces[material].push({g,sk,wt,tint,finish});
       }
       // Horizontal sections define both the silhouette and continuous tailoring folds.
       function loft(b,rows,col,mat=0,{segments=24,fold=0,flutes=9,blend=null,start=0,end=TAU}={}){
@@ -132,9 +130,9 @@
         }
         put(b,g,col,mat,null,blend);
       }
-      function oval(b,x,y,z,w,h,d,col,mat=0,rz=0,rx=0){
+      function oval(b,x,y,z,w,h,d,col,mat=0,rz=0,rx=0,kind){
         local.compose(v(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(rx,0,rz)),v(w,h,d));
-        put(b,new T.SphereGeometry(1,15,11),col,mat,local);
+        put(b,new T.SphereGeometry(1,15,11),col,mat,local,null,kind);
       }
       function cord(b,coords,r,col,mat=0){
         const pts=coords.map(p=>v(...p)),curve=new T.CatmullRomCurve3(pts);
@@ -151,26 +149,23 @@
       loft(hips,[[-.16,counting?.152:.204,counting?.077:.16],[.00,.203,.14],[.16,.195,.138],[.31,teacher?.189:torsoW,teacher?.14:.163],[.54,teacher?.191:torsoW*1.13,teacher?.136:.173],[.61,.155,.125],[.64,.10,.095]],coat,counting?2:0,
         {fold:.033,blend:{other:chest,amount:y=>(y-.08)/.3}});
       loft(chest,[[.30,.12,.107],[.42,.092,.092],[.57,.099,.096]],skin);
-      loft(head,[[-.108,.047,.067,0,-.028],[-.079,.086,.091,0,-.022],[-.032,.109,.12],[.058,.133,.135],[.137,.14,.132],[.207,.127,.118],[.248,.093,.097],[.265,.018,.028]],skin);
-      if(counting||teacher)oval(head,0,.041,-.126,.021,.044,.023,skin);
-      else oval(head,0,.05,-.131,.029,.065,.033,skin);
+      // One modelled head: sockets, brow, nose, cheeks, lips and chin.
+      const woman=counting||teacher||aunt||name==='Mira',young=name==='Nao'||name==='child';
+      const face=[[-.112,.040,.056,0,-.036],[-.094,.066,.079,0,-.030],[-.066,woman?.084:.092,.100,0,-.020],[-.026,woman?.104:.110,.118,0,-.004],
+        [.036,.121,.129],[.095,.129,.133],[.150,.130,.130],[.207,.117,.115],[.248,.083,.09],[.266,.012,.018]];
+      const skull=Cast.head(face,{plain:spirit,age:teacher?.8:aunt?1:0,broad:woman||young?.3:1});
+      put(head,skull,spirit?skin:Cast.complexion(skin,{lip:woman?'#8f3a34':'#8a4b3c',blush:young?1.25:woman?1.1:.85}),0,null,null,Cast.SKIN);
+      if(!spirit)Cast.features({head,side,put,oval,cord,skull,hair:teacher?'#5b5058':hair,woman,young,brow:teacher||aunt?'#6c6068':hair,skin});
       for(const s of side){
-        oval(head,s*.131,.051,0,.023,.049,.032,skin);
-        if(!counting&&!teacher){
-          oval(head,s*.059,.093,-.122,.035,.011,.012,spirit?'#fbd299':'#36282c',0,-s*.12);
-          cord(head,[[s*.023,.115,-.13],[s*.064,.127,-.12],[s*.098,.114,-.094]],.009,hair);
-        }
+        oval(head,s*.126,.047,.006,.014,.038,.025,skin,0,-s*.16,.12);
+        oval(head,s*.133,.049,.000,.009,.024,.014,spirit?skin:'#7c4531',0,-s*.16,.12,Cast.SKIN);
+        if(spirit)oval(head,s*.056,.086,-.129,.030,.009,.010,'#fbd299',0,-s*.12,0,Cast.EMBER);
       }
-      if(!counting&&!teacher)cord(head,[[-.035,-.031,-.118],[0,-.038,-.126],[.036,-.03,-.116]],.0045,'#704943');
-      loft(head,[[.145,.143,.14],[.18,.144,.14],[.227,.123,.12],[.258,.09,.1],
-        counting?[.283,0,0]:[.281,.021,.026]],hair,0,{fold:.028,flutes:16});
-      loft(head,[[-.042,.099,.097,0,.024],[.023,.132,.132,0,.01],[.116,.143,.142],[.164,.145,.14],[.218,.113,.116],[.25,.082,.085]],hair,0,{start:-1.89,end:1.89,fold:.019,flutes:17});
-      for(let i=0;i<17;i++){
-        const a=-1.76+i*.22;
-        cord(head,[[.104*Math.sin(a),-.026,.113*Math.cos(a)+.018],[.134*Math.sin(a+.04),.045,.143*Math.cos(a+.04)],
-          [.142*Math.sin(a+.09),.138,.145*Math.cos(a+.09)],[.11*Math.sin(a+.13),.209,.128*Math.cos(a+.13)],
-          [.055*Math.sin(a+.16),.243,.099]],.0045,i%3===0?(teacher?'#817683':'#4c3931'):hair);
-      }
+      put(head,Cast.scalp(face,woman?{thick:.016,front:.160,side:.100,nape:-.060}:young?{thick:.015,front:.150,side:.090}:{thick:.012}),hair);
+      // Loose strands at the temples and nape break the outline.
+      for(const s of side)for(let j=0;j<(teacher?1:3);j++)
+        cord(head,[[s*(.112+.006*j),.128-.010*j,-.072+.018*j],[s*(.129+.003*j),.075-.008*j,-.056+.020*j],[s*(.128+.004*j),.012-.020*j,-.040+.022*j]],.0030-.0004*j,hair);
+      for(let j=-2;j<=2;j++)cord(head,[[.026*j,-.030,.112],[.030*j,-.066,.104],[.031*j+.004,-.096-.006*(j&1),.098]],.0036,hair);
       if(spirit){
         loft(crown,[[0,.252,.227],[.019,.255,.23],[.051,.21,.19],[.09,.161,.146],[.15,.112,.105],[.179,.029,.031]],coat,1);
         band(crown,.010,.257,.233,.012,trim,3);
@@ -283,12 +278,10 @@
           band(e,-.273,.068,.076,.072,sash,2);
           band(e,-.305,.069,.077,.009,trim,3);
         }
-        oval(h,0,-.041,-.009,.059,.077,.036,skin);
-        for(let j=0;j<4;j++)oval(h,-.041+j*.026,-.089+Math.abs(j-1)*.005,
-          teacher||counting&&i?-.036:-.016,.015,.039,.024,skin,0,0,teacher||counting&&i?.68:0);
-        oval(h,-s*.05,-.052,-.037,.021,.04,.022,skin,0,s*.31);
+        Cast.hand({h,s,put,oval,skin,closed:teacher||i===1,flat:teacher||counting});
       }
-      if(!counting&&!teacher)for(const [b,len,breadth] of [[scarf1,.338,.14],[scarf2,.36,.128]]){
+      // Arun's scarf tails hang loose and are simulated.
+      if(!counting&&!teacher&&name!=='Arun')for(const [b,len,breadth] of [[scarf1,.338,.14],[scarf2,.36,.128]]){
         loft(b,[[-len,.055,.012,-.036,.042],[-len*.69,breadth*.76,.019,-.024,.031],[-len*.3,breadth*.82,.023,-.009,.017],[0,breadth*.77,.024]],sash,2,{fold:.10,segments:18});
         cord(b,[[-breadth*.69,0,.011],[-breadth*.75,-len*.33,.027],[-breadth*.84,-len*.7,.042],[-.079,-len,.05]],.005,trim);
       }
@@ -330,19 +323,19 @@
       return assemble();
     }
     function assemble(){
-      const indices=[],positions=[],normals=[],uvs=[],weights=[],slots=[],colours=[];
+      const indices=[],positions=[],normals=[],uvs=[],weights=[],slots=[],colours=[],finishes=[];
       const geometry=new T.BufferGeometry();
       for(let m=0;m<pieces.length;m++){
         const start=indices.length;
-        for(const {g,sk,wt,tint} of pieces[m]){
+        for(const {g,sk,wt,tint,finish} of pieces[m]){
           const offset=positions.length/3;
           for(const k of g.index.array)indices.push(offset+k);
           positions.push(...g.attributes.position.array);normals.push(...g.attributes.normal.array);uvs.push(...g.attributes.uv.array);
-          weights.push(...wt);slots.push(...sk);colours.push(...tint);g.dispose();
+          weights.push(...wt);slots.push(...sk);colours.push(...tint);finishes.push(...finish);g.dispose();
         }
         if(indices.length>start)geometry.addGroup(start,indices.length-start,m);
       }
-      for(const [label,data,size] of [['position',positions,3],['normal',normals,3],['uv',uvs,2],['color',colours,3],['skinWeight',weights,4]])
+      for(const [label,data,size] of [['position',positions,3],['normal',normals,3],['uv',uvs,2],['color',colours,3],['skinWeight',weights,4],['finish',finishes,1]])
         geometry.setAttribute(label,new T.Float32BufferAttribute(data,size));
       geometry.setAttribute('skinIndex',new T.Uint16BufferAttribute(slots,4));geometry.setIndex(indices);
       return geometry;
@@ -381,13 +374,21 @@
       stage.restore();basePose(input);
       if(counting&&world.stage==='bell')stage.shelter(input);
     }:bowRig?input=>{basePose(input);bowRig.pose(input);}:basePose;
-    return {root,ring,scale,sample,nock:bowRig?.nock,stringPose:bowRig?.stringPose,
+    const person=Cast.join(world,name,{root,body,actor,hips,chest,head,arm,elbow,hand,thigh,shin,foot,scale,pendant,
+      spirit:market?.spirit,exact:!!(polearm||giant),follow:bowRig?.stringPose});
+    const model={root,ring,scale,sample,nock:bowRig?.nock,stringPose:bowRig?.stringPose,
       transforms:[root,body,...bones,held,...(pendant?[pendant]:[]),...(polearm&&!teacher?[polearm.staff]:[]),...(ferry?[tools.oni]:[])],
       ...market,...polearm,pose,perform:stage?.perform,palm:stage?.palm,grip:stage?.grip,...giant,
       stageRig:{actor,crown,body,hips,chest,head,arm,elbow,hand,thigh,shin,foot,held,pony,tools,
         ...(teacher?{laces}:{}),
         ...(counting?{braid,drape:[scarf1,scarf2,scarf3],pendant}:{})},
       motionRig:name==='Arun'?{hips,chest,head,arm,elbow,hand,thigh,shin,foot,scarf1,scarf2,pony,held,tools}:null};
+    // The finishing pass reads the same input as the pose, and leaves staged hands alone.
+    const play=model.pose,act=model.perform;
+    model.person=person;
+    model.pose=input=>{person.input=input;person.exact=!!(polearm||giant);play(input);};
+    if(act)model.perform=(action,t,time)=>{person.input={phase:'idle',speed:0};person.exact=true;act(action,t,time);};
+    return model;
   }
   const down=v(0,-1,0),up=v(0,1,0);
   // Closed-form two-link solution in chest or hip space, with a pole vector
@@ -935,11 +936,6 @@
   function fitCaptain({head,pony,chest,hips,side,laces,scarf1,coat,sash,hair,trim,put,loft,oval,cord,band}){
     const silver='#b5adac',braid='#e88639',border='#8a5e45';
     for(const s of side){
-      oval(head,s*.054,.081,-.123,.031,.009,.008,'#dbaf8c',0,s*.165);
-      oval(head,s*.052,.083,-.13,.011,.01,.005,'#281f24');
-      cord(head,[[s*.024,.085,-.136],[s*.052,.092,-.13],[s*.08,.09,-.117],[s*.096,.097,-.095]],.005,hair);
-      cord(head,[[s*.022,.105,-.135],[s*.063,.124,-.12],[s*.103,.112,-.092]],.009,hair);
-      cord(head,[[s*.071,.067,-.119],[s*.089,.07,-.108],[s*.107,.073,-.087]],.003,border);
       for(let i=0;i<5;i++){
         const h=i*.017;
         cord(head,[[-.028,.19+h,-.122+h*.44],[s*.083,.17+h,-.116+h*.3],[s*.13,.116+h,-.076],
@@ -956,7 +952,6 @@
       const a=i*TAU/6;
       put(pony,new T.SphereGeometry(.015,7,5).translate(.137,-.01+.026*Math.sin(a),.069+.026*Math.cos(a)),trim,3);
     }
-    cord(head,[[-.041,-.026,-.114],[.004,-.021,-.126],[.035,-.023,-.116]],.006,'#703733');
     band(chest,.371,.138,.128,.093,coat);
     band(chest,.415,.139,.13,.012,trim,3);
     band(chest,.319,.244,.182,.035,coat);
@@ -1029,12 +1024,7 @@
       put(b,new T.SphereGeometry(size*.21,7,4).translate(x,y,z+.004),trim,3);
     }
     for(const s of side){
-      // Kohl-lined eyes, a loose curl, and a bell earring on either side.
-      oval(head,s*.055,.080,-.122,.031,.012,.008,'#dfbd9c',0,s*.12);
-      oval(head,s*.052,.081,-.131,.012,.012,.005,'#38252b');
-      put(head,new T.SphereGeometry(.0035,6,4).translate(s*.052-.004,.084,-.136),'#f7ddbd');
-      cord(head,[[s*.024,.08,-.135],[s*.05,.092,-.132],[s*.077,.09,-.12],[s*.099,.096,-.096]],.005,hair);
-      cord(head,[[s*.022,.111,-.135],[s*.069,.121,-.123],[s*.101,.108,-.092]],.006,hair);
+      // A loose curl and a bell earring on either side.
       cord(head,[[s*.011,.196,-.131],[s*.088,.174,-.118],[s*.138,.103,-.072],
         [s*.125,.056,-.069],[s*.122,.018,-.054],[s*.154,-.029,-.08]],.009,hair);
       for(let i=0;i<4;i++){
@@ -1049,8 +1039,6 @@
         .translate(s*.16+.015*j,-.063,-.025),trim,3);
     }
     oval(head,0,.123,-.133,.009,.011,.005,'#a12420');
-    cord(head,[[-.037,-.025,-.116],[0,-.033,-.127],[.036,-.021,-.114]],.006,'#8a403e');
-    cord(head,[[-.018,-.035,-.125],[0,-.04,-.127],[.016,-.034,-.123]],.004,'#cd7960');
     for(let i=0;i<4;i++)bud(head,.118-.025*i,.179-.023*i,.095+.019*i,.033-.004*(i%2),.4*i);
     for(const [i,b] of braid.entries()){
       const r=.061-i*.006;
@@ -1187,7 +1175,7 @@
     if(tools.bow)tools.bow.visible=false;
     // Tint the actor's own material instances. The shared cloth and skin maps stay
     // resident. Keep an opaque silhouette and a bright edge in the shutter slats.
-    const fitted=actor.material.map(m=>m.clone());
+    const glow=Cast.spirit(),fitted=surfaces(glow);
     actor.material=fitted;
     root.addEventListener('removed',()=>fitted.forEach(m=>m.dispose()));
     const rates=new Float32Array(braid.length),sway=new Float32Array(braid.length);
@@ -1306,6 +1294,7 @@
           m.color.setRGB(1-.38*tint,1,1);
           m.emissive.setRGB(.063*tint,.49*tint,.62*tint);
         }
+        glow.smoke=tint;
         fade=tint;
       }
       if(hoop)hoop.visible=!away;
@@ -1343,7 +1332,7 @@
       pendant.visible=tuck<1;
     }
     return {
-      pose,conceal,
+      pose,conceal,spirit:glow,
       ringSocket:()=>(hoop||rig.hand[1]).getWorldPosition(v()),
       setRingAway(value){
         if(!value&&away)catchTime=previousTime??-1;
@@ -1527,7 +1516,9 @@
     if(model.rig)Object.defineProperties(model.rig,{
       state:{get:()=>controller.state},time:{get:()=>controller.clock}
     });
-    model.pose=controller.update;
+    const person=model.person;
+    if(person)person.authored=true;
+    model.pose=person?input=>{person.input=input;controller.update(input);}:controller.update;
     model.sample=controller.sample;
   };
   // Keep the classic script chain and procedural actors usable on their own.
@@ -1549,6 +1540,9 @@
     }
     return scripts.get(file);
   }
+  Astra3D.script=script;
+  // The model reader alone, for optional files in assets/models/characters/.
+  Astra3D.modelTools=()=>base?script('vendor/three-actors.min.js',()=>Astra3D.T.GLTFLoader&&Astra3D.T.SkeletonUtils):Promise.reject(Error('No page to load from'));
   async function loadTools(ids){
     if(!base||Astra3D.T.REVISION!=='188')throw Error('Expected local Three.js r188');
     for(const [file,ready] of [

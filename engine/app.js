@@ -364,7 +364,7 @@
         console.warn('Arun motion unavailable',e.message);return false;
       }):false;
       requestAnimationFrame(()=>setTimeout(async()=>{
-        const [rig,motion,coast,loaded]=await Promise.all([pending,actions,dressing,areaScript]);
+        const [rig,motion,coast,loaded]=await Promise.all([pending,actions,dressing,areaScript,Astra3D.characters?.preload()]);
         if(token!==transition){rig?.release();return;}
         rigLoad=null;
         if(resident&&(!loaded||!coast)){

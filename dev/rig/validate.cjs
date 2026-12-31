@@ -8,7 +8,8 @@ const root=path.resolve(__dirname,'../..');
 const sha256=b=>crypto.createHash('sha256').update(b).digest('hex');
 const pins={
   'three.min.js':'81bcab1119e9fe205a6afabf456198102d16eba16271cc967c4b378a97d7cfaa',
-  'three-actors.min.js':'bb24c173f9bb7d236a40f2d13ce9b3f837114198fd5e34678e900a4c5a64796e',
+  'three-actors.min.js':'8c77c7950dbab0700f9ddf28c7191b4215060016dc547c07c135d53701e7b2fa',
+  'draco-decoder.js':'b38903f9ee7c228ab580424f1afad46411c4e48fda89315c0d4ee7d0f32f1de0',
   'THREE-LICENSE.txt':'8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc'
 };
 for(const [file,digest] of Object.entries(pins))
