@@ -121,7 +121,7 @@
     const crowd=people.map(([x,y,z],i)=>{
       const s=i<2?.55+.05*i:.81+rand()*.13;
       const tint=i<2?[0xffb04e,0xca534c][i]:colors[Math.floor(rand()*colors.length)];
-      const paint=(o,j,h)=>o.setColorAt(j,new T.Color(h).convertSRGBToLinear());
+      const paint=(o,j,h)=>o.setColorAt(j,new T.Color(h));
       [tint,0x49363a,tint,tint,0x342633,0x342633,0xcea36d,0x372933].forEach((h,k)=>paint(coats,8*i+k,h));
       [0xab704d,0x261d20,0x261d20].forEach((h,k)=>paint(round,3*i+k,h));
       return {x,y,z,s,phase:rand()*6,angle:Math.atan2(x-1,z+11)+rand()*.48-.24};
@@ -849,7 +849,7 @@
         o.visible=this.lost;o.position.y=-.265+.021*Math.sin(this.a.time*1.4+i);
         o.rotation.x=.064*Math.sin(i+this.a.time*1.5);o.rotation.z=.05*Math.cos(i+this.a.time);
       });
-      this.faceLight.intensity=this.scraped?2.86:this.id==='twoKnocks'?1.4:this.opening ? .31 : 0;
+      this.faceLight.intensity=AstraLight.bulb(this.scraped?2.86:this.id==='twoKnocks'?1.4:this.opening ? .31 : 0,4.3);
       if(this.signalAt!=null&&!this.safe&&this.a.time-this.signalAt>3.68){
         this.safe=true;this.a.say('Both children are through',1500);
         this.hooks.objective(this.objective());

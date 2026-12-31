@@ -107,7 +107,7 @@
     w.loose=[];w.tethers=[];w.obstacles=[];w.moored=null;
     const root=group(w.dressing),g=new T.Group(),rand=A.rng(7331);
     const slate=[0x9295a4,0x9d9eac,0xb1afc0].map((c,i)=>new T.MeshStandardMaterial({
-      ...(window.AstraMaterials?.stone||{}),color:new T.Color(c).convertSRGBToLinear(),
+      ...(window.AstraMaterials?.stone||{}),color:new T.Color(c),
       roughness:.58+i*.09,metalness:.04,normalScale:new T.Vector2(.53,.53)}));
     for(const s of w.level.surfaces){
       const y=s.h0,z=(s.z1+s.z0)/2,d=s.z1-s.z0,width=s.x1-s.x0;
@@ -256,7 +256,7 @@
     hoop(g,0,.111,0,.212,.31,gold);
     mesh(g,'sphere',paper,0,.163,0,.052,.121,.052);
     mesh(g,'shard',paper,0,.234,0,.046,.083,.052);
-    const light=new T.PointLight(0xffad4e,1.6,1.95);light.position.y=.19;g.add(light);
+    const light=new T.PointLight(0xffad4e,AstraLight.bulb(2.4,1.95),1.95);light.position.y=.19;g.add(light);
     return g;
   }
   function free(set,index){
@@ -448,7 +448,7 @@
     }
     if(loose)spots.forEach((_,i)=>free(w.summit,i));
     else for(const [x,z] of spots)anchor(group(g,x,0,z));
-    const rim=new T.PointLight(0xffc88a,1.85,7);g.add(rim);
+    const rim=new T.PointLight(0xffc88a,AstraLight.bulb(2.2,7),7);g.add(rim);
     const minute=mesh(g,'cylinder',ink,-5,.023,-7,1,.013,1);
     let index=0,t=0,time=0,last=-1;
     return {line(i){index=i;t=0;last=-1;},finish(){},tick(dt){

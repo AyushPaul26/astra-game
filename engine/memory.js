@@ -22,7 +22,7 @@
         for(const m of [...list(o.material),...list(o.customDepthMaterial),...list(o.customDistanceMaterial)]){
           if(textures)texturesOf(m,maps);
           // Skinned character materials are cached by the actor builder.
-          if(!keep.materials.has(m)&&!m.skinning)material.add(m);
+          if(!keep.materials.has(m)&&!m.userData.fitted)material.add(m);
         }
         if(o.isSkinnedMesh)o.skeleton?.boneTexture?.dispose();
         if(o.isInstancedMesh)extra.add(o);

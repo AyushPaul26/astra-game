@@ -67,7 +67,7 @@
         const pos=o.geometry.attributes.position;
         for(let i=0;i<pos.count;i++){
           if(pos.getZ(i)<.24||pos.getY(i)>1.57||pos.getY(i)<.82)continue;
-          o.boneTransform(i,v).applyMatrix4(o.matrixWorld);
+          o.getVertexPosition(i,v).applyMatrix4(o.matrixWorld);
           local.copy(v).applyMatrix4(torso);
           if(local.y>=-.12&&local.y<=.27&&Math.abs(local.x)<.265)
             points.push(local.z-.21*Math.sqrt(1-(local.x/.265)**2));
@@ -92,7 +92,7 @@
           if(!o.isMesh||o===m.ring)return;
           const g=o.geometry,pos=g.attributes.position,p=[];
           for(let i=0;i<pos.count;i++){
-            if(o.isSkinnedMesh)o.boneTransform(i,v);else v.fromBufferAttribute(pos,i);
+            if(o.isSkinnedMesh)o.getVertexPosition(i,v);else v.fromBufferAttribute(pos,i);
             v.applyMatrix4(o.matrixWorld).project(camera);
             const x=(1+v.x)*640,y=(1-v.y)*360;
             if(o.isSkinnedMesh){

@@ -1,11 +1,15 @@
 {
-  "three": "128",
+  "three": "188",
   "scripts": [
     "engine/vendor/three.min.js",
     "engine/vistas.js",
     "engine/surface-data.js",
     "engine/surfaces.js",
     "engine/memory.js",
+    "assets/drop-in.js",
+    "engine/drop-in.js",
+    "engine/light.js",
+    "engine/water.js",
     "engine/world.js",
     "engine/actors.js",
     "engine/places.js",

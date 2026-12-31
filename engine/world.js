@@ -8,7 +8,7 @@
   const mix = (a,b,t) => a+(b-a)*t;
   const clamp = (n,a,b) => Math.max(a,Math.min(b,n));
   const damp = (a,b,d,dt) => mix(a,b,1-Math.exp(-d*dt));
-  const linear = c => new T.Color(c).convertSRGBToLinear();
+  const linear = c => new T.Color(c);
   function rng(seed) {
     return () => {
       seed = (Math.imul(seed,1664525)+1013904223) >>> 0;
@@ -182,7 +182,7 @@
     }
     gl_FragColor=vec4(c,1.);
     #include <tonemapping_fragment>
-    #include <encodings_fragment>
+    #include <colorspace_fragment>
   }`;
   const skyVertex=`
   varying vec3 ray;
@@ -349,7 +349,10 @@
       vertexShader:`varying vec2 q; void main(){q=uv-.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
       fragmentShader:`varying vec2 q; uniform vec3 color; uniform float time;
       void main(){ float r=length(q);float a=pow(max(0.,1.-r*2.),2.3)*(.47+sin(time*6.)*.065);
-      gl_FragColor=vec4(color,a); }`
+      gl_FragColor=vec4(color*1.7,a*.55);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+      }`
     });
   }
   function addStageDetails(group,stage,theme,r,positions) {
@@ -725,26 +728,27 @@
   // Ratios are linear, relative to the display backing pixels. HUD and
   // pointer coordinates always use the CSS viewport, including on high DPI.
   const budgets={
-    native:{scale:1,shadow:1536,water:'original'},
+    native:{scale:1,shadow:2048,water:'original'},
     balanced:{scale:.8,shadow:1024,water:'local'},
     performance:{scale:.6,shadow:512,water:'off'}
   };
   class World {
     constructor(canvas) {
-      this.renderer=new T.WebGLRenderer({canvas, antialias:true, alpha:false, powerPreference:'high-performance'});
+      // Every frame ends in one composite, so multisampling belongs to its target.
+      this.renderer=new T.WebGLRenderer({canvas, antialias:false, alpha:false, powerPreference:'high-performance'});
       const gl=this.renderer.getContext();
       const info=gl.getExtension('WEBGL_debug_renderer_info');
       this.software=info && /swiftshader|llvmpipe|software rasterizer|basic render/i.test(
         gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
       this.configure({quality:'auto'});
-      this.renderer.outputEncoding=T.sRGBEncoding;
-      this.renderer.toneMapping=T.ACESFilmicToneMapping;
-      this.renderer.toneMappingExposure=1.02;
+      this.renderer.outputColorSpace=T.SRGBColorSpace;
+      this.renderer.toneMapping=T.AgXToneMapping;
+      this.renderer.toneMappingExposure=1.2;
       this.renderer.shadowMap.enabled=true;
-      this.renderer.shadowMap.type=T.PCFSoftShadowMap;
+      this.renderer.shadowMap.type=T.PCFShadowMap;
       this.camera=new T.PerspectiveCamera(55,16/9,.16,260);
       this.reflectCamera=new T.PerspectiveCamera(55,16/9,.16,260);
-      this.reflectTexture=new T.WebGLRenderTarget(512,288,{minFilter:T.LinearFilter,magFilter:T.LinearFilter});
+      this.reflectTexture=new T.WebGLRenderTarget(512,288,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,type:T.HalfFloatType});
       this.reflectMatrix=new T.Matrix4();
       this.camTarget=v();this.kick=v();this.kickVelocity=v();
       this.focusFeet={value:v()};
@@ -755,15 +759,15 @@
       this.dynamic=new T.Group();
       this.timeLight={value:0};
       this.displayLimits();
-      // r128 keeps dispose listeners on objects across GL generations. Retire
+      // Three keeps dispose listeners on objects across GL generations. Retire
       // handles while their context is lost, before GL can reject old names.
       canvas?.addEventListener('webglcontextlost',()=>this.dropContext());
-      // r128 rebuilds the GL state before our listener. Force the maps to
+      // Three rebuilds the GL state before our listener. Force the maps to
       // refresh even when the camera stayed still during loss.
       canvas?.addEventListener('webglcontextrestored',()=>{
         this.displayLimits();
         this.renderer.shadowMap.enabled=true;
-        this.renderer.shadowMap.type=T.PCFSoftShadowMap;
+        this.renderer.shadowMap.type=T.PCFShadowMap;
         this.invalidateMaps(true);
         this.bakeSky(true);
         this.size(true);
@@ -775,7 +779,7 @@
         Object.hasOwn(budgets,q)?q:(this.software?'performance':'balanced');
       const budget=budgets[this.quality],scale=Number(settings.renderScale);
       this.scale=scale>=.5&&scale<=1?scale:budget.scale;
-      this.shadowSize=budget.shadow;
+      this.shadowSize=budget.shadow;this.shadowSoft=1;
       const mode=settings.reflections;
       this.reflections=settings.waterReflection===false?'off':
         ['mirror','local','off'].includes(mode)?mode:budget.water;
@@ -786,15 +790,22 @@
         this.scale=plan.scale;
         this.reflections=plan.reflections;
         this.shadowSize=plan.shadowSize;
+        this.shadowSoft=plan.shadowSoft;
         this.shakeScale=plan.shake;
         this.slowShadows=plan.shadow==='economy';
         if(!plan.shake){this.kick?.set(0,0,0);this.kickVelocity?.set(0,0,0);}
         if(this.renderer)AstraDisplay.detail(this);
       }else this.slowShadows=this.quality==='performance';
       this.invalidateMaps(false);
+      this.finishSurfaces();
       this.bakeSky();
     }
-    // Two small sky captures, evening and night. Low has none.
+    get look(){return AstraLight.looksOf(this.stage);}
+    // Rain film follows the area, its clear coat follows the preset.
+    finishSurfaces(){
+      if(this.scene)AstraLight.wetten(this.scene,this.look.wet||0,this.quality==='native'||this.quality==='ultra');
+    }
+    // Sky light for the area, evening and night where both exist. Low has none.
     bakeSky(force=false){
       if(!this.scene||!this.skyMesh)return;
       const on=this.quality!=='performance';
@@ -803,39 +814,64 @@
         this.skies=null;
       }
       if(on&&!this.skies){
-        // A failed capture only costs the reflection, never the area.
-        const skies={},R=this.renderer,hour=this.shore?.hour.slice();
-        const held=[R.toneMapping,R.toneMappingExposure,R.outputEncoding];
+        // A failed capture only costs the sky light, never the area.
+        const skies={},R=this.renderer,hour=this.shore?.hour.slice(),sky=this.skyMesh,L=AstraLight;
+        const held=[R.toneMapping,R.toneMappingExposure];
         this.skies=null;this.skyStage=this.scene;
         try{
-          const shot=new T.Scene(),dome=new T.Mesh(this.skyMesh.geometry,this.skyMesh.material);
-          const ground=new T.Mesh(new T.CircleGeometry(190,24),new T.MeshBasicMaterial({side:T.DoubleSide}));
-          ground.rotation.x=-Math.PI/2;ground.position.y=-9;shot.add(dome,ground);
-          const maker=new T.PMREMGenerator(R),tone=this.skyMesh.material.uniforms.horizon.value;
-          const take=()=>{ground.material.color.copy(tone).multiplyScalar(.22);return maker.fromScene(shot,.02,.1,400);};
+          const tone=sky.material.uniforms.horizon.value;
+          const take=stage=>L.capture(R,sky,L.looksOf(stage),{tone,size:this.quality==='balanced'?128:256});
           if(hour){
-            this.shore.festival(1,1);skies.night=take();
+            this.shore.festival(1,1);skies.night=take('gateNight');
             this.shore.festival(1,0);
           }
-          skies.day=take();
-          maker.dispose();ground.geometry.dispose();ground.material.dispose();
+          skies.day=take(this.stage);
         }catch(error){
-          [R.toneMapping,R.toneMappingExposure,R.outputEncoding]=held;R.setRenderTarget?.(null);
+          [R.toneMapping,R.toneMappingExposure]=held;R.setRenderTarget?.(null);
           for(const target of Object.values(skies))target.dispose();
           delete skies.day;delete skies.night;
         }
         if(hour)this.shore.festival(...hour);
         this.skies=skies;
+        this.photographSky(skies);
       }
-      this.scene.traverse(o=>{for(const m of [].concat(o.material||[]))if(m.isMeshStandardMaterial&&m.skinning&&!polished.has(m))glint(m);});
+      this.scene.traverse(o=>{for(const m of [].concat(o.material||[]))if(m.isMeshStandardMaterial&&m.userData.fitted&&!polished.has(m))glint(m);});
       this.lightSky(this.shore?.hour[1]??0);
+    }
+    // An optional .hdr replaces the captured dome once it has been read.
+    photographSky(skies){
+      const want=this.shore?{day:'gate',night:'gateNight'}:{day:this.stage};
+      for(const [slot,name] of Object.entries(want)){
+        if(!window.AstraAssets?.has('hdri',name))continue;
+        AstraAssets.load('hdri',name).then(bytes=>{
+          if(!bytes||this.skies!==skies)return;
+          try{
+            const target=AstraLight.equirect(this.renderer,bytes);
+            skies[slot]?.dispose();skies[slot]=target;
+            this.lightSky(this.shore?.hour[1]??0);
+          }catch(error){console.info('[ASTRA] '+name+'.hdr could not be used. The built-in sky light stays.');}
+        });
+      }
     }
     lightSky(stroke){
       // Swap captures while the reflection is faint, so nothing pops.
-      const s=this.skies;
+      const s=this.skies,look=this.look;
       sheen.map=(stroke>.5&&s?.night||s?.day)?.texture||null;
-      sheen.level=(this.theme?.indoor?.6:.95)*(s?.night?Math.abs(1-2*stroke):1);
+      sheen.level=look.sky*(s?.night?Math.max(.30,Math.abs(1-2*stroke)):1);
+      if(this.scene){
+        this.scene.environment=sheen.map;this.scene.environmentIntensity=sheen.level;
+      }
       for(const m of polished)glint(m);
+      this.fillLight&&this.ambient();
+    }
+    // The flat fill gives way to the sky capture. Low keeps all of it.
+    ambient(n=this.fillBase){
+      this.fillBase=n;
+      this.fillLight.intensity=AstraLight.sun(n)*(sheen.map?this.look.fill:1);
+    }
+    get exposure(){
+      const night=this.shore?.hour[1]??0,look=this.look;
+      return night?mix(look.exposure,AstraLight.looks.gateNight.exposure,night):look.exposure;
     }
     displayLimits(){
       const gl=this.renderer.getContext(),dims=gl.getParameter?.(gl.MAX_VIEWPORT_DIMS);
@@ -876,13 +912,14 @@
         if(!restored)shadow.map?.dispose();
         shadow.map=null;
         shadow.mapSize.set(this.shadowSize,this.shadowSize);
+        shadow.radius=this.shadowSoft;
       }
       this.reflectNeeded=true;
       this.shore?.invalidate();
     }
     clearDynamic() {
       // Keep old program references alive until the replacement actors have
-      // drawn once. r128 otherwise deletes and relinks identical programs.
+      // drawn once. Three otherwise deletes and relinks identical programs.
       this.release(this.dynamic,true);
       this.dynamic.clear();
     }
@@ -932,7 +969,7 @@
       this.scene=new T.Scene();
 
       this.dressing=new T.Group();this.scene.add(this.dressing);
-      this.scene.fog=new T.FogExp2(linear(theme.fog),theme.indoor?.030:.0155);
+      this.scene.fog=new T.FogExp2(linear(theme.fog).multiplyScalar(this.look.mist),theme.indoor?.022:.0145);
       this.dynamic=new T.Group();
       this.scene.add(this.dynamic);
       const r=rng(830113+theme.turns*11);
@@ -951,19 +988,19 @@
       this.scene.add(sky);
       const night=hall||['storm','gateNight','bell','market'].includes(stage);
       const fill=new T.HemisphereLight(linear(night?0xa9c6df:0xffe8c9),linear(night?0x664d4a:0x8a7264),night?.79:1.04);
-      this.scene.add(fill);
-      const key=new T.DirectionalLight(linear(theme.sun),theme.light*.86);
+      this.fillLight=fill;this.fillBase=fill.intensity;this.scene.add(fill);
+      const key=new T.DirectionalLight(linear(theme.sun),AstraLight.sun(theme.light*.86));
       key.position.set(-13,17,-15);
       key.target.position.set(0,0,-4);
       key.castShadow=true;
       const shadowSize=this.shadowSize;
-      key.shadow.mapSize.set(shadowSize,shadowSize);
+      key.shadow.mapSize.set(shadowSize,shadowSize);key.shadow.radius=this.shadowSoft;
       key.shadow.camera.left=-19;key.shadow.camera.right=19;
       key.shadow.camera.top=22;key.shadow.camera.bottom=-22;
       key.shadow.camera.far=76;key.shadow.normalBias=.027;key.shadow.bias=-.00014;
       this.scene.add(key,key.target);
       this.keyLight=key;
-      const rim=new T.DirectionalLight(linear(theme.indoor?0xffcb95:night?0xadc6ed:0xffe6cb),night?.78:1.04);
+      const rim=new T.DirectionalLight(linear(theme.indoor?0xffcb95:night?0xadc6ed:0xffe6cb),AstraLight.sun(night?.62:.80));
       rim.position.set(13,5,12);this.scene.add(rim);
       const group=new T.Group();
       let tide;
@@ -978,18 +1015,8 @@
           if(i%5===0) pagoda(group,x,y+k*.25,z,.72+r()*.5,theme.lamp);
           if(i%4===1) shikhara(group,x,y+k*.26,z,.69+r()*.4);
         }
-        const lake=new T.Mesh(new T.PlaneGeometry(220,190),new T.MeshStandardMaterial({
-          color:revised?linear(0x113940):theme.aquatic?0x30666c:0x344955,
-          roughness:revised?.8:.29,metalness:revised?.08:.45
-        }));
+        const lake=new T.Mesh(new T.PlaneGeometry(220,190),dressed?new T.MeshBasicMaterial():this.sea(stage,sky));
         lake.rotation.x=-Math.PI/2;lake.position.set(0,this.level?.water??-1.54,-33);
-        lake.material.onBeforeCompile=shader=>{
-          shader.uniforms.tideClock=this.timeLight;
-          shader.vertexShader='varying vec2 tideXZ;\n'+shader.vertexShader.replace('#include <begin_vertex>',
-            '#include <begin_vertex>\n tideXZ=position.xy;');
-          shader.fragmentShader='uniform float tideClock; varying vec2 tideXZ;\n'+shader.fragmentShader.replace('#include <normal_fragment_maps>',
-            '#include <normal_fragment_maps>\n normal=normalize(normal+vec3(.10*sin(tideXZ.y*3.1+tideClock*1.6)+.06*sin(tideXZ.x*1.8+tideClock),.12*cos(tideXZ.x*2.1+tideClock),0.));');
-        };
         tide=lake;this.scene.add(lake);
       }
       const lights=[];
@@ -1037,11 +1064,15 @@
       }
       const nearLights=lights.filter(l=>Math.abs(l.z)<14).sort((a,b)=>Math.abs(a.x)-Math.abs(b.x)).slice(0,revised?1:6);
       for(const p of nearLights){
-        const light=new T.PointLight(linear(theme.lamp),2.10,8.7,2);
+        const light=new T.PointLight(linear(theme.lamp),AstraLight.bulb(2.10,8.7),8.7,2);
         light.position.copy(p);this.scene.add(light);
       }
       this.glowMaterial=glow;
+      const shore=tide?.material.uniforms?.lamps;
+      if(shore&&!dressed)lights.slice().sort((a,b)=>Math.abs(b.x)-Math.abs(a.x)).slice(0,shore.value.length)
+        .forEach((p,i)=>shore.value[i].set(p.x,p.y,p.z,1));
       this.createWeather(theme,r);
+      this.finishSurfaces();
       window.AstraDisplay?.detail(this);
       this.resetDressing();
       this.snap=true;
@@ -1058,6 +1089,14 @@
       this.floor.receiveShadow=true;
       this.scene.add(this.floor);
       this.makeMirror(theme);
+    }
+    // Solid footprints give the sea its shallows, light nets and foam line.
+    sea(stage,sky,extra={}){
+      const solids=this.level?this.level.surfaces.map(s=>[(s.x0+s.x1)/2,(s.z0+s.z1)/2,(s.x1-s.x0)/2,(s.z1-s.z0)/2]):[[0,-2.1,12.55,18.65]];
+      const holes=!this.level&&(stage==='storm'||stage==='fire')?[[-4.115,-3.83,2.015,5.22]]:[];
+      const m=AstraWater.material(this,{sky:sky.material,solids,holes,centre:[0,-4],lampTone:this.theme.lamp,...this.look.sea,...extra});
+      m.uniforms.time=this.timeLight;
+      return m;
     }
     setOverlay(show){
       if(!this.level)return;
@@ -1088,7 +1127,10 @@
         vec3 c=texture2D(reflection,clamp(uv,.002,.998)).rgb;
         float grain=fract(sin(dot(floor(pos*28.),vec2(44.91,12.15)))*4192.19);
         float puddle=.36+.53*smoothstep(.17,.7,.5+.25*sin(pos.x*1.9+pos.y)+.22*sin(pos.y*2.7-pos.x*1.8));
-        gl_FragColor=vec4(c,strength*puddle*(.55+grain*.45)); }`
+        gl_FragColor=vec4(c,strength*puddle*(.55+grain*.45));
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+        }`
       });
       this.mirror=new T.Mesh(this.floor.geometry,material);
       this.mirror.position.copy(this.floor.position);this.mirror.position.y=.013;
@@ -1119,7 +1161,10 @@
         if(rain>.1) a=max(0.,1.-abs(p.x+p.y*.25)*8.)*max(0.,1.-abs(p.y)*2.)*.31;
         else if(leaves>.1) a=smoothstep(.48,.22,length(p*vec2(1.3,1.)))*.83;
         else a=pow(max(0.,1.-length(p)*2.),2.)*.74;
-        gl_FragColor=vec4(color,a*smoothstep(.1,3.,depth)*(1.-smoothstep(35.,72.,depth)));}`
+        gl_FragColor=vec4(color,a*smoothstep(.1,3.,depth)*(1.-smoothstep(35.,72.,depth)));
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+        }`
       });
       this.weatherPoints=new T.Points(geometry,weatherMaterial);
       this.weatherPoints.frustumCulled=false;
@@ -1267,6 +1312,7 @@
       this.size();
       this.time+=dt;
       this.timeLight.value=this.time;
+      this.renderer.toneMappingExposure=this.exposure;
       window.Astra3D.places.breeze.value=this.reduced?0:this.time;
       // Low refreshes shadows every other frame, so its leaf shade stays still.
       window.Astra3D.places.shade.value=this.reduced||this.slowShadows?0:this.time;

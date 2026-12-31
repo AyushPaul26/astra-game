@@ -36,7 +36,7 @@
   const arrowGeometry=(()=>{
     const pos=[],norm=[],colors=[];
     const part=(g,tint)=>{
-      const c=new T.Color(tint).convertSRGBToLinear(),geo=g.toNonIndexed();
+      const c=new T.Color(tint),geo=g.toNonIndexed();
       pos.push(...geo.attributes.position.array);norm.push(...geo.attributes.normal.array);
       for(let i=0;i<geo.attributes.position.count;i++)colors.push(c.r,c.g,c.b);
       geo.dispose();g.dispose();
@@ -512,6 +512,7 @@
     const rand=A.rng(9127),clock={value:0},root=new T.Group();root.name='Deck fire';
     const blend={transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,
       blendDst:T.OneMinusSrcAlphaFactor,toneMapped:false,uniforms:{time:clock}};
+    const shown='\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
     const noise=`float hash(vec2 p){return fract(sin(dot(p,vec2(41.7,271.9)))*43758.64);}
       float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
         return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}`;
@@ -539,8 +540,8 @@
         float vein=smoothstep(.075,.0,abs(noise(q.xy*5.3+q.z*4.)-.5));
         float heat=(1.-smoothstep(.3,1.05,r))*(.55+.45*noise(q.xy*2.+vec2(time*.7,q.z)));
         float rim=smoothstep(.075,.0,abs(r-.98))*(.52+.3*noise(vec2(atan(q.y,q.x)*4.,time*1.3+q.z)));
-        vec3 glow=vec3(1.,.36,.07)*max(vein*.75,seam*.5)*heat+vec3(1.,.47,.13)*rim;
-        gl_FragColor=vec4(vec3(.05,.032,.028)*char+glow,max(char,rim*.6));
+        vec3 glow=vec3(3.,.42,.04)*max(vein*.75,seam*.5)*heat+vec3(2.1,.46,.07)*rim;
+        gl_FragColor=vec4(vec3(.006,.004,.003)*char+glow,max(char,rim*.6));${shown}
       }`})),2);
     // Flames.
     const base=[],card=[],size=[],faces=[];
@@ -567,9 +568,9 @@
         float width=mix(.92,.05,pow(y,.8))*(.7+.65*n);
         float heat=1.-abs(q.x+sway)/width-y*.42+(n-.5)*.95;
         float a=smoothstep(.02,.4,heat)*(1.-smoothstep(.86,1.,y))*smoothstep(0.,.07,y)*smoothstep(.6,1.7,away);
-        vec3 c=mix(vec3(.78,.13,.03),vec3(1.,.45,.08),smoothstep(.12,.5,heat));
-        c=mix(c,vec3(1.,.86,.47),smoothstep(.5,1.,heat));
-        gl_FragColor=vec4(c*a*.92,a*.6);
+        vec3 c=mix(vec3(1.0,.055,.006),vec3(3.0,.56,.04),smoothstep(.12,.5,heat));
+        c=mix(c,vec3(5.2,2.3,.48),smoothstep(.5,1.,heat));
+        gl_FragColor=vec4(c*a,a*.62);${shown}
       }`})),4);
     // Embers.
     const spark=[],life=[];
@@ -586,10 +587,10 @@
       }`,
       fragmentShader:`varying float k;void main(){
         float a=smoothstep(.5,.12,length(gl_PointCoord-.5))*smoothstep(0.,.08,k)*(1.-k);
-        gl_FragColor=vec4(mix(vec3(1.,.8,.4),vec3(1.,.3,.06),k)*a,a*.25);}`})),5);
+        gl_FragColor=vec4(mix(vec3(6.,2.8,.6),vec3(3.2,.26,.02),k)*a,a*.25);${shown}}`})),5);
     let light=null;
     if(world.quality!=='performance'){
-      light=new T.PointLight(0xff5a1a,0,8.5,1.7);
+      light=new T.PointLight(0xff7a2a,0,8.5,2);
       light.position.copy(hazards[0].pos).y+=.95;root.add(light);
     }
     world.dynamic.add(root);
@@ -599,7 +600,7 @@
       const near=hazards.reduce((a,b)=>dist(a.pos,hero)<=dist(b.pos,hero)?a:b).pos,p=light.position,k=1-Math.exp(-3.2*dt);
       p.x+=(near.x-p.x)*k;p.z+=(near.z-p.z)*k;
       const away=Math.hypot(near.x-p.x,near.z-p.z);
-      light.intensity=1.55*Math.max(.25,1-away*.16)*(1+(world.reduced?0:.13*Math.sin(t*11.3)+.09*Math.sin(t*17.9+1.)));
+      light.intensity=AstraLight.bulb(1.55,8.5)*Math.max(.25,1-away*.16)*(1+(world.reduced?0:.13*Math.sin(t*11.3)+.09*Math.sin(t*17.9+1.)));
     }};
   }
   // Every spark, mote and puff shares one buffer and one draw. Quads stretch
@@ -630,7 +631,10 @@
           float d=dot(q,q);if(d>1.)discard;
           float a=c.a*mix(pow(1.-d,.7),(1.-d)*(1.-d),soft);
           vec3 hot=mix(c.rgb,vec3(1.),(1.-soft)*.55*pow(1.-d,3.));
-          gl_FragColor=vec4(hot*a,a*mix(.15,.8,soft));}`}));
+          gl_FragColor=vec4(hot*a*mix(3.2,.75,soft),a*mix(.15,.8,soft));
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+          }`}));
       this.mesh.name='Sparks and motes';this.mesh.frustumCulled=false;this.mesh.renderOrder=6;
       this.live=[];this.free=[];this.fill();world.dynamic.add(this.mesh);
     }
@@ -841,7 +845,10 @@
   const ribbonShade={vertexShader:'attribute vec2 fade;varying vec2 q;void main(){q=fade;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',
     fragmentShader:`uniform vec3 color;varying vec2 q;void main(){
       float a=q.x*(.16+.80*smoothstep(.15,.95,q.y)*(1.-smoothstep(.97,1.,q.y))+.6*smoothstep(.86,.97,q.y)*(1.-smoothstep(.98,1.,q.y)));
-      gl_FragColor=vec4(mix(color,vec3(1.),.45*smoothstep(.8,1.,q.y))*a,a*.35);}`};
+      gl_FragColor=vec4(mix(color,vec3(1.),.45*smoothstep(.8,1.,q.y))*a*1.5,a*.35);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+      }`};
   function ribbon(color){
     const n=(RIBBON-1)*CUTS+1,g=new T.BufferGeometry(),index=[];
     for(const [name,size] of [['position',3],['fade',2]]){
@@ -974,7 +981,7 @@
       if(this.world.summit)this.summit=new A.Summit(this);
       this.world.bakeSky();
       this.world.follow(this.player.pos,this.yaw,this.pitch,1);
-      // r128 only links a material when its first mesh is submitted. The pier
+      // Three only links a material when its first mesh is submitted. The pier
       // canopy is just outside the starting frustum. Clip it in the GPU once
       // during the load draw. Restore normal culling before the first tick.
       const scene=this.world.scene;

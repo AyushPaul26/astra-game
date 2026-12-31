@@ -1,8 +1,8 @@
-// Optional r128 actor adapter. A level holds one preload lease, each actor holds its own.
+// Optional actor adapter. A level holds one preload lease, each actor holds its own.
 (() => {
   'use strict';
   const A=window.Astra3D,{T,v}=A;
-  if(T.REVISION!=='128'||!T.GLTFLoader||!T.SkeletonUtils)throw Error('The r128 actor tools are unavailable');
+  if(T.REVISION!=='188'||!T.GLTFLoader||!T.SkeletonUtils)throw Error('The r188 actor tools are unavailable');
   const entries=new Map();
   let live=0,loads=0,unloads=0;
   function resources(scene){
@@ -33,7 +33,7 @@
     for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
     const stats=AstraRigCheck.validate(meta,bytes);
     const manager=new T.LoadingManager();
-    // r128 revokes embedded image URLs on success. Also clean up a failed decode.
+    // The loader revokes embedded image URLs on success. Also clean up a failed decode.
     manager.onError=url=>{if(url.startsWith('blob:'))URL.revokeObjectURL(url);};
     const {scene,animations}=await new Promise((resolve,reject)=>{
       new T.GLTFLoader(manager).parse(bytes.buffer,'',resolve,reject);
@@ -42,7 +42,7 @@
       for(const material of resources(scene).materials){
         for(const key of ['map','emissiveMap','normalMap','roughnessMap','metalnessMap','aoMap']){
           const t=material[key];if(!t)continue;
-          t.encoding=key==='map'||key==='emissiveMap'?T.sRGBEncoding:T.LinearEncoding;
+          t.colorSpace=key==='map'||key==='emissiveMap'?T.SRGBColorSpace:T.NoColorSpace;
           t.flipY=false;t.needsUpdate=true;
         }
       }

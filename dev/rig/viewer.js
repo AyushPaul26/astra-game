@@ -12,8 +12,8 @@
   try{
     const {T,World,v}=Astra3D,canvas=document.querySelector('canvas');
     renderer=new T.WebGLRenderer({canvas,antialias:true});
-    renderer.outputEncoding=T.sRGBEncoding;
-    renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+    renderer.outputColorSpace=T.SRGBColorSpace;
+    renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
     renderer.setPixelRatio(Math.min(2,devicePixelRatio));
     const scene=new T.Scene(),camera=new T.PerspectiveCamera(37,1,.03,50);
     const world={dynamic:new T.Group(),release:World.prototype.release};

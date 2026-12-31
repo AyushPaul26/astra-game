@@ -3,7 +3,7 @@
 (()=>{
   'use strict';
   const A=Astra3D,{T,mesh,v,rng,clamp}=A,{group,tube,slab,foregroundRail,posts,roofGeometry}=A.places.kit;
-  const pi=Math.PI,tau=pi*2,linear=hex=>new T.Color(hex).convertSRGBToLinear();
+  const pi=Math.PI,tau=pi*2,linear=hex=>new T.Color(hex);
   const build=(w,land,{sky,tide,key,fill,rim,batch})=>{
     const tier=A.shore.review?.tier??4,night=w.stage==='gateNight'&&!A.shore.review?.sunset,lit=tier>=3,air=tier===4;
     const level=w.level,rand=rng(3367),wind=A.places.breeze,scene=w.scene;
@@ -75,13 +75,13 @@
       paper.onBeforeCompile=s=>{
         s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>',[
           '#include <emissivemap_fragment>',
-          'vec2 mark=vec2(fract(vUv.x*4.+.5)-.5,vUv.y-.48);',
-          'float curl=sin(vUv.x*181.+4.*sin(vUv.y*13.+vUv.x*57.));',
-          'float spine=smoothstep(.36,.49,abs(fract(12.*vUv.x+.5)-.5));',
+          'vec2 mark=vec2(fract(vMapUv.x*4.+.5)-.5,vMapUv.y-.48);',
+          'float curl=sin(vMapUv.x*181.+4.*sin(vMapUv.y*13.+vMapUv.x*57.));',
+          'float spine=smoothstep(.36,.49,abs(fract(12.*vMapUv.x+.5)-.5));',
           'vec2 petals=vec2(abs(mark.x),mark.y);',
           'float leaf=min(length(vec2(petals.x*1.9,petals.y-.025)),length(vec2((petals.x-.14-petals.y*.85)*1.76,petals.y*1.25)));',
           'float seal=1.-smoothstep(.123,.143,leaf);',
-          'float light=.36+.64*pow(max(sin(vUv.y*3.14159),0.),.64);',
+          'float light=.36+.64*pow(max(sin(vMapUv.y*3.14159),0.),.64);',
           'vec3 ink=mix(vec3(1.),vec3(.27,.062,.038),seal*.84);',
           'totalEmissiveRadiance*=ink*light*(.88+.068*curl-.16*spine)*vec3(1.,.62,.38);',
           'diffuseColor.rgb*=ink;'
@@ -92,8 +92,8 @@
     patchShader(rope,'twine','float weave=sin(dot(quay,vec3(165.,161.,112.)));diffuseColor.rgb*=.71+.13*weave;');
     for(const m of [bronze,patina,red,wine])if(tier>1){
       m.onBeforeCompile=s=>{
-        s.fragmentShader=s.fragmentShader.replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );',
-          'outgoingLight+=vec3(.27,.22,.16)*pow(1.-abs(dot(normal,normalize(vViewPosition))),3.)*(.13+.8*metalnessFactor); gl_FragColor = vec4( outgoingLight, diffuseColor.a );');
+        s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',
+          'outgoingLight+=vec3(.27,.22,.16)*pow(1.-abs(dot(normal,normalize(vViewPosition))),3.)*(.13+.8*metalnessFactor);\n#include <opaque_fragment>');
       };
       m.customProgramCacheKey=()=>'quay-edge';
     }
@@ -114,8 +114,8 @@
           'roughnessFactor=mix(clamp(roughnessFactor,.50,.96),.18,wet);'
         ].join('\n')).replace('#include <normal_fragment_maps>',
           '#include <normal_fragment_maps>\n normal=normalize(mix(normal,normalize(vNormal),.89*wet));')
-          .replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );',
-            'outgoingLight+=wet*wetSky*(.25+.75*pow(1.-abs(dot(normal,normalize(vViewPosition))),2.));gl_FragColor = vec4( outgoingLight, diffuseColor.a );');
+          .replace('#include <opaque_fragment>',
+            'outgoingLight+=wet*wetSky*(.25+.75*pow(1.-abs(dot(normal,normalize(vViewPosition))),2.));\n#include <opaque_fragment>');
       };
       m.customProgramCacheKey=()=>'quay-hollows-'+m.name;
     }
@@ -317,7 +317,7 @@
           s.vertexShader='uniform float eastWind;\n'+s.vertexShader.replace('#include <begin_vertex>',
             '#include <begin_vertex>\n float hem=pow(1.-uv.y,1.65);transformed.x+=hem*(.12+.13*sin(eastWind*1.6+position.x*.84+position.y*2.));transformed.z+=hem*.115*cos(position.y*3.+eastWind*1.1);');
           if(tier>1&&AstraMaterials.silk?.map)s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',
-            '#include <color_fragment>\n diffuseColor.rgb*=.50+.5*smoothstep(.05,.27,vUv.y+.042*sin(vUv.x*13.));');
+            '#include <color_fragment>\n diffuseColor.rgb*=.50+.5*smoothstep(.05,.27,vMapUv.y+.042*sin(vMapUv.x*13.));');
         };
         if(tier>1)m.map=AstraMaterials.silk?.map??null;
         m.customProgramCacheKey=()=>'quay-woven'+tier;
@@ -775,7 +775,7 @@
     }
     key.name='LGT_Key_Port';fill.name='LGT_Fill_Sky';
     key.color.copy(lit?colors(0xffd3a0,0xc4ddff):linear(0xfffaf4));
-    key.intensity=lit?(night?1.92:2.73):1.64;
+    key.intensity=AstraLight.sun(lit?(night?1.92:2.73):1.64);
     key.position.set(-14,lit?18:25,lit?-12:9);
     key.target.position.set(0,1,1);
     key.shadow.camera.top=24;key.shadow.camera.bottom=-24;
@@ -784,12 +784,12 @@
     key.shadow.bias=-.00011;key.shadow.normalBias=.018;
     fill.color.copy(lit?colors(0xcce0ff,0xa3cbf9):linear(0xf6f6f6));
     fill.groundColor.copy(lit?colors(0xc19a80,0x907a78):linear(0xd9d9d9));
-    fill.intensity=lit?(night?.99:1.24):1.1;
+    w.ambient(lit?(night?.99:1.24):1.1);
     // Fixed, finite-radius lights only at the brightest fixtures.
     const pools=[];
     if(lit)for(const [x,y,z,range,power] of [[-5.04,2.14,19.10,4.88,1.83],[-7.32,2.31,-.39,5.32,2.77],
       [1,3.12,-7.25,4.19,night?2.53:.28],[1,5.25,-20.89,6.03,3.56]]){
-      const bulb=new T.PointLight(linear(0xffa054),power,range,2);
+      const bulb=new T.PointLight(linear(0xffa054),AstraLight.bulb(power,range),range,2);
       bulb.name='LGT_Practical_'+pools.length;bulb.position.set(x,y,z);
       scene.add(bulb);pools.push(bulb);
     }
@@ -884,35 +884,15 @@
       return g;
     });
     // Reflect just the moving flotilla. Shoreline glints and the sky are analytical.
-    const water=level.water,rt=new T.WebGLRenderTarget(320,180,{minFilter:T.LinearFilter,magFilter:T.LinearFilter});
+    const water=level.water,rt=new T.WebGLRenderTarget(320,180,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,type:T.HalfFloatType});
     const mirror=w.reflectCamera,reflection={value:0};
-    const params={drift:wind,sea:{value:colors(0x143f49,0x10283a)},glint:{value:colors(0x78919f,0x5d7998)},
-      projection:{value:w.reflectMatrix},ships:{value:rt.texture},amount:reflection};
-    if(tier>1){
-      tide.material.dispose();
-      tide.material=new T.ShaderMaterial({
-        uniforms:params,
-        vertexShader:'uniform mat4 projection;varying vec4 ref; varying vec3 wp; void main(){vec4 world=modelMatrix*vec4(position,1.);wp=world.xyz;ref=projection*world;gl_Position=projectionMatrix*viewMatrix*world;}',
-        fragmentShader:[
-          'uniform float drift,amount; uniform sampler2D ships; uniform vec3 sea,glint; varying vec4 ref; varying vec3 wp;',
-          'void main(){ vec2 p=wp.xz;vec3 view=normalize(cameraPosition-wp); float t=drift;',
-          'float wave=sin(p.x*2.1+p.y*.83-t*1.6)+.48*sin(p.y*4.3+t*2.1+p.x*.9);',
-          'float chop=sin(3.7*p.x+1.48*sin(p.y*2.3+t*.51))+.89*cos(2.8*p.y+wave*1.2);',
-          'float ripple=sin(16.*p.y+wave*2.+t*2.+chop*1.9)*.31+.29*sin(5.1*p.x+9.7*p.y+chop*2.4-t);',
-          'float f=pow(1.-abs(view.y),2.6); vec3 sky=mix(sea,glint,.68*f);',
-          'vec3 c=sky*(.72+.055*wave+.16*ripple)+.15*glint*smoothstep(.47,.62,ripple);',
-          'vec2 uv=ref.xy/max(.001,ref.w)+vec2(.004*ripple,.009*wave+.006*ripple);',
-          'vec4 boat=texture2D(ships,clamp(uv,.002,.998));',
-          'c=mix(c,boat.rgb*.66+sea*.18,boat.a*amount*(.60+.13*sin(33.*p.y+chop*2.8+wave*7.)+.21*ripple));',
-          'c+=vec3(.79,.38,.12)*pow(max(0.,dot(view.xz,normalize(vec2(.49,.84)))),13.)*pow(clamp(.31+.16*wave+.59*ripple+.045*chop,0.,1.),7.);',
-          'gl_FragColor=vec4(c,1.);',
-          '#include <tonemapping_fragment>','#include <encodings_fragment>','}'
-        ].join('\n')
-      });
-    }
+    tide.material.dispose();
+    const sea=tide.material=w.sea(night?'gateNight':'gate',sky,{lamps:sites.map(([x,z,y])=>v(x,y+1.72,z)),
+      mirror:tier>1?{map:rt.texture,matrix:w.reflectMatrix,amount:reflection}:null});
+    const params=sea.uniforms;params.time=wind;
     // Night brings mist off the channel: soft banks standing on the water well
     // outside the court, so nobody ever fights inside it. One draw.
-    const mist={strength:{value:0},time:{value:0},tone:{value:new T.Color(.45,.55,.67)}};
+    const mist={strength:{value:0},time:{value:0},tone:{value:new T.Color(.10,.15,.23)}};
     if(air){
       const at=[],rise=[],index=[],[x0,x1,z0,z1]=level.surfaces.reduce((b,s)=>
         [Math.min(b[0],s.x0),Math.max(b[1],s.x1),Math.min(b[2],s.z0),Math.max(b[3],s.z1)],[99,-99,99,-99]);
@@ -940,6 +920,8 @@
           float top=1.-smoothstep(.10,.62+.6*(n-.35),h.x);
           float a=top*(.35+.85*smoothstep(.2,.7,n))*smoothstep(4.,11.,d);
           gl_FragColor=vec4(tone,min(.62,a*(.48+.10*h.y))*strength);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
         }`}));
       haze.name='Harbour mist';haze.renderOrder=3;haze.frustumCulled=false;haze.visible=false;
       scene.add(haze);mist.mesh=haze;
@@ -990,8 +972,8 @@
       const t=wind.value;
       for(const move of moving)move(t);
       if(pools.length){
-        pools[2].intensity=(night||litLamp?2.53:.28)*(1+.052*Math.sin(t*9.5));
-        pools[0].intensity=1.84+.077*Math.sin(t*7.3);
+        pools[2].intensity=AstraLight.bulb(night||litLamp?2.53:.28,4.19)*(1+.052*Math.sin(t*9.5));
+        pools[0].intensity=AstraLight.bulb(1.84+.077*Math.sin(t*7.3),4.88);
       }
       if(mist.mesh){
         mist.strength.value=hour[1];mist.mesh.visible=hour[1]>.02&&w.quality!=='performance';
@@ -1012,10 +994,13 @@
       [sky.material.uniforms.topColor.value,duskSky,linear(0x13233d)],
       [sky.material.uniforms.horizon.value,linear(0xf8b177),linear(0x748fa6)],
       [sky.material.uniforms.sunlight.value,linear(0xffdaa4),linear(0xb9e2ff)],
-      [params.sea.value,linear(0x143f49),linear(0x10283a)],
-      [params.glint.value,linear(0x78919f),linear(0x5d7998)]
+      [params.deep.value,linear(0x0b3640),linear(0x0a2033)],
+      [params.shallow.value,linear(0x1f6260),linear(0x1d4a58)]
     ];
-    if(scene.fog)grades.push([scene.fog.color,linear(0xd0aaa0),linear(0x627c97)]);
+    if(scene.fog){
+      const {gate,gateNight}=AstraLight.looks;
+      grades.push([scene.fog.color,linear(0xd0aaa0).multiplyScalar(gate.mist),linear(0x627c97).multiplyScalar(gateNight.mist)]);
+    }
     const hour=[1,night?1:0],puddleDay=new T.Color(.145,.19,.215),puddleNight=new T.Color(.022,.040,.068);
     if(night)wetSky.value.copy(puddleNight);
     function festival(dusk,stroke){
@@ -1030,9 +1015,10 @@
       u.vistaNight.value=stroke;
       u.sunDir.value.set(-.49,.54-.26*dusk+.11*stroke,-.843).normalize();
       key.color.lerp(sunrise,1-dusk);
-      key.intensity=2.73-.81*stroke;
+      key.intensity=AstraLight.sun(2.73-.81*stroke);
       key.position.set(-14,25-7*dusk,-12);
-      fill.intensity=1.24-.25*stroke;
+      w.ambient(1.24-.25*stroke);
+      params.lampPower.value=.35+1.05*stroke;
       wax.emissiveIntensity=.62+.86*stroke;
       paper.emissiveIntensity=1.01+.85*stroke;
       bell.rotation.x=.115*Math.sin(stroke*11)*Math.sin(stroke*pi);

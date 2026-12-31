@@ -6,7 +6,7 @@
   for(const [key,assets] of Object.entries(window.AstraSurfaceData||{})){
     function load(url,srgb){
       const tex=loader.load(url,t=>window.AstraDisplay?.loaded(t));
-      tex.encoding=srgb?T.sRGBEncoding:T.LinearEncoding;
+      tex.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;
       tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=4;
       return tex;
     }

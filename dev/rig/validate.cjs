@@ -7,13 +7,12 @@ const {decode,validate}=require('../../engine/rig-check.js');
 const root=path.resolve(__dirname,'../..');
 const sha256=b=>crypto.createHash('sha256').update(b).digest('hex');
 const pins={
-  'three.min.js':'9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2',
-  'GLTFLoader-r128.js':'5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6',
-  'SkeletonUtils-r128.js':'cc2e2e1a3183ab55169d185565f86f43f80c6dfafe73610d991e741ea990ac1a',
-  'THREE-LICENSE.txt':'7dddf7c5b8fd10ee654db8857d75d104b5557889aa5a91fc4ca545ea7c07062f'
+  'three.min.js':'81bcab1119e9fe205a6afabf456198102d16eba16271cc967c4b378a97d7cfaa',
+  'three-actors.min.js':'bb24c173f9bb7d236a40f2d13ce9b3f837114198fd5e34678e900a4c5a64796e',
+  'THREE-LICENSE.txt':'8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc'
 };
 for(const [file,digest] of Object.entries(pins))
-  assert.equal(sha256(fs.readFileSync(path.join(root,'engine/vendor',file))),digest,'Changed r128 dependency '+file);
+  assert.equal(sha256(fs.readFileSync(path.join(root,'engine/vendor',file))),digest,'Changed r188 dependency '+file);
 const file=path.resolve(process.argv[2]||path.join(root,'assets/models/manifest.json'));
 const meta=JSON.parse(fs.readFileSync(file)),dir=path.dirname(file);
 const bytes=readAsset(process.argv[3]||path.join(dir,meta.file));

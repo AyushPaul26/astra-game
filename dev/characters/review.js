@@ -2,8 +2,8 @@
 (()=>{
   const $=id=>document.getElementById(id),{T,World,v}=Astra3D,canvas=document.querySelector('canvas');
   const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
-  renderer.outputEncoding=T.sRGBEncoding;
-  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+  renderer.outputColorSpace=T.SRGBColorSpace;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
   const scene=new T.Scene(),cam=new T.PerspectiveCamera(33,1,.045,50);
   const group=new T.Group(),world={dynamic:group,release:World.prototype.release};
   const sky=new T.HemisphereLight(),key=new T.DirectionalLight(),rim=new T.DirectionalLight();
@@ -94,7 +94,7 @@
       e.model.root.position.y=0;
       e.model.root.updateMatrixWorld(true);
       let min=Infinity;
-      for(const [mesh,i] of e.soles)min=Math.min(min,mesh.boneTransform(i,sole).applyMatrix4(mesh.matrixWorld).y);
+      for(const [mesh,i] of e.soles)min=Math.min(min,mesh.getVertexPosition(i,sole).applyMatrix4(mesh.matrixWorld).y);
       if(Number.isFinite(min))e.model.root.position.y=-min;
       for(const prop of Object.values(r.props))prop.visible=$('gear').checked;
       r.blade.visible=$('gear').checked;

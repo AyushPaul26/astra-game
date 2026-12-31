@@ -234,7 +234,7 @@
       const root=this.root=group(w.dynamic);
       root.add(shore());
       // Warm return from the lanterns illuminates the faces against the water.
-      const fill=new T.DirectionalLight(0xffd1a0,.71);
+      const fill=new T.DirectionalLight(0xffd1a0,AstraLight.sun(.62));
       fill.position.set(-3,4,6);root.add(fill);
       const moon=this.ferry=group(root);
       moon.add(ferry(id==='silence'?3.62:2.39));

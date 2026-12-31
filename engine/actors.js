@@ -25,15 +25,16 @@
     for(const [texture,metalness,roughness] of [[null,.08,.73],['lamellar',.46,.36],['silk',.06,.75],[null,.65,.32]]){
       const map=maps[texture]?.map||null;
       const m=new T.MeshStandardMaterial({map,normalMap:maps[texture]?.normalMap||null,normalScale:new T.Vector2(.35,.35),vertexColors:true,
-        skinning:true,metalness,roughness,side:T.DoubleSide,envMapIntensity:.66});
+        metalness,roughness,side:T.DoubleSide,envMapIntensity:.66});
+      m.userData.fitted=true;
       materials.push(m);
       // Raised plates are worn smooth and the lacing between them stays dull.
       if(map&&metalness>=.3){
         m.onBeforeCompile=s=>{
           s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>',
-            '#include <roughnessmap_fragment>\nfloat plate=smoothstep(.008,.11,dot(mapTexelToLinear(texture2D(map,vUv)).rgb,vec3(.34,.55,.11)));roughnessFactor=mix(.58,.25,plate);')
+            '#include <roughnessmap_fragment>\nfloat plate=smoothstep(.008,.11,dot(texture2D(map,vMapUv).rgb,vec3(.34,.55,.11)));roughnessFactor=mix(.58,.25,plate);')
             .replace('#include <lights_physical_fragment>',
-              '#include <lights_physical_fragment>\nmaterial.specularColor=max(material.specularColor,vec3(.075,.073,.07)*(.4+.6*plate)*(1.-smoothstep(.04,.16,diffuseColor.r-diffuseColor.b)));');
+              '#include <lights_physical_fragment>\nmaterial.specularColorBlended=max(material.specularColorBlended,vec3(.075,.073,.07)*(.4+.6*plate)*(1.-smoothstep(.04,.16,diffuseColor.r-diffuseColor.b)));');
         };
         m.customProgramCacheKey=()=>'worn-plates';
       }
@@ -97,7 +98,7 @@
     function fit(){
       function put(b,g,colour,material=0,transform=null,blend=null){
         if(transform)g.applyMatrix4(transform);
-        const pos=g.attributes.position, sk=[],wt=[],tint=[],c=new T.Color(colour).convertSRGBToLinear();
+        const pos=g.attributes.position, sk=[],wt=[],tint=[],c=new T.Color(colour);
         for(let i=0;i<pos.count;i++){
           const w=blend?clamp(blend.amount(pos.getY(i)),0,1):0;
           sk.push(b.slot,blend?.other.slot??b.slot,0,0);wt.push(1-w,w,0,0);
@@ -1549,10 +1550,9 @@
     return scripts.get(file);
   }
   async function loadTools(ids){
-    if(!base||Astra3D.T.REVISION!=='128')throw Error('Expected local Three.js r128');
+    if(!base||Astra3D.T.REVISION!=='188')throw Error('Expected local Three.js r188');
     for(const [file,ready] of [
-      ['vendor/GLTFLoader-r128.js',()=>Astra3D.T.GLTFLoader],
-      ['vendor/SkeletonUtils-r128.js',()=>Astra3D.T.SkeletonUtils],
+      ['vendor/three-actors.min.js',()=>Astra3D.T.GLTFLoader&&Astra3D.T.SkeletonUtils],
       ['rig-check.js',()=>window.AstraRigCheck],
       ['rig.js',()=>Astra3D.rigs]
     ])await script(file,ready);

@@ -20,7 +20,7 @@
   const depth=[false,true].map(banner=>windShader(new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide}),banner,shade));
   function material(key,color=0xffffff,rough=.75,metal=.04){
     const id=key+color;
-    if(!mapped[id])mapped[id]=new T.MeshStandardMaterial({color:new T.Color(color).convertSRGBToLinear(),
+    if(!mapped[id])mapped[id]=new T.MeshStandardMaterial({color:new T.Color(color),
       ...(AstraMaterials[key]||{}),roughness:rough,metalness:metal,normalScale:new T.Vector2(.5,.5),side:T.DoubleSide});
     if(key==='banner')windShader(mapped[id],true);
     return mapped[id];
@@ -61,7 +61,7 @@
   function tree(p,x,y,z,style,r,scale){
     const g=group(p,x,y,z);g.scale.setScalar(scale);
     const pt=[],rgb=[],ix=[],tints=(style==='red'?[0xb2522d,0xa43a2c,0xd78539,0x9c3928,0xd49d4b]:
-      [0x2c5249,0x689269,0x426959,0x536e55,0x84946b]).map(n=>new T.Color(n).convertSRGBToLinear());
+      [0x2c5249,0x689269,0x426959,0x536e55,0x84946b]).map(n=>new T.Color(n));
     function leaves(center,num){
       for(let k=0;k<num;k++){
         const angle=r()*TAU,rr=Math.sqrt(r())*1.27,px=center.x+Math.cos(angle)*rr,pz=center.z+Math.sin(angle)*rr;
@@ -218,7 +218,7 @@
   }
   function dressHall(world,p,lights,batch){
     world.obstacles=[];world.loose=[];world.tethers=[];world.moored=null;
-    const half=Math.PI/2,r=rng(4031),linear=c=>new T.Color(c).convertSRGBToLinear();
+    const half=Math.PI/2,r=rng(4031),linear=c=>new T.Color(c);
     const timber=mat(0x73372c,.11,.54),ink=mat(0x27222d,.08,.69),wine=mat(0x4b2326,.1,.38),
       ivory=mat(0xeac992,.025,.89),lacquer=mat(0x43252a,.25,.28),gold=mat(0xecac52,.65,.33),
       tile=mat(0x4a4c5a,.05,.75),trim=mat(0x8d623d,.38,.55),cloth=mat(0x9e2820,.03,.92),
@@ -234,7 +234,7 @@
       return mesh(g,plane,m,x,y,z,1,1,1,pitch,yaw);
     }
     function pool(x,y,z,c,intensity,radius){
-      const point=new T.PointLight(linear(c),intensity,radius,2);
+      const point=new T.PointLight(linear(c),AstraLight.bulb(intensity,radius),radius,2);
       point.position.set(x,y,z);world.scene.add(point);return point;
     }
     // Lantern posts are on the wall line. Nothing hangs at weapon height.
@@ -279,7 +279,7 @@
     moon.fog=false;moonDisc.castShadow=false;
     const halo=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,
       vertexShader:'varying vec2 d;void main(){d=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader:'varying vec2 d;void main(){float a=1.-smoothstep(.01,1.,length(d));gl_FragColor=vec4(.21,.36,.54,.39*a*a);}'});
+      fragmentShader:'varying vec2 d;void main(){float a=1.-smoothstep(.01,1.,length(d));gl_FragColor=vec4(.16,.30,.60,.42*a*a);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'});
     mesh(p,'plane',halo,-.5,4.97,-33.01,15,15,1).castShadow=false;
     cube(p,night,0,-.86,-24,50,1.59,13).castShadow=false;
     for(let i=0;i<48;i++)
@@ -656,7 +656,7 @@
     function draw(parent,lines,color){
       const g=new T.BufferGeometry();
       g.setAttribute('position',new T.Float32BufferAttribute(lines,3));
-      const m=new T.LineBasicMaterial({color:new T.Color(color).convertSRGBToLinear(),depthTest:false,depthWrite:false,
+      const m=new T.LineBasicMaterial({color:new T.Color(color),depthTest:false,depthWrite:false,
         transparent:true,opacity:.89,toneMapped:false});
       const o=new T.LineSegments(g,m);parent.add(o);o.renderOrder=20;
     }
@@ -708,7 +708,7 @@
       }
       const g=new T.BufferGeometry();
       g.setAttribute('position',new T.Float32BufferAttribute(verts,3));
-      const m=new T.MeshBasicMaterial({color:new T.Color(color).convertSRGBToLinear(),transparent:true,
+      const m=new T.MeshBasicMaterial({color:new T.Color(color),transparent:true,
         depthWrite:false,depthTest:false,side:T.DoubleSide,toneMapped:false});
       const o=new T.Mesh(g,m);o.renderOrder=order;root.add(o);
     }

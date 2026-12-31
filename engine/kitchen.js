@@ -2,7 +2,7 @@
 (()=>{
   'use strict';
   const {T,v,mesh,mat,rng}=Astra3D,pi=Math.PI;
-  const colour=c=>new T.Color(c).convertSRGBToLinear();
+  const colour=c=>new T.Color(c);
   function timber(map,tint,roughness){
     return new T.MeshStandardMaterial({color:colour(tint),...(window.AstraMaterials?.[map]||{}),
       normalScale:new T.Vector2(.34,.34),roughness,metalness:.035});
@@ -69,7 +69,7 @@
     const padMaterial=new T.ShaderMaterial({
       transparent:true,depthWrite:false,uniforms:{strength:shadeStrength},
       vertexShader:'varying vec2 st; void main(){st=uv*2.-1.; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader:'varying vec2 st; uniform float strength; void main(){float w=1.-smoothstep(.04,1.,dot(st,st));gl_FragColor=vec4(.014,.035,.043,w*w*strength);}'
+      fragmentShader:'varying vec2 st; uniform float strength; void main(){float w=1.-smoothstep(.04,1.,dot(st,st));gl_FragColor=vec4(.001,.003,.004,w*w*strength);}'
     });
     const contact=mesh(moving,'plane',padMaterial,0,.028,0,1.11,.87,1,-pi/2);
     contact.castShadow=contact.receiveShadow=false;contact.renderOrder=2;
@@ -84,7 +84,7 @@
       o.castShadow=o.receiveShadow=false;
     }
     function pool(x,y,z,intensity=1.9,range=5,color=0xffb260){
-      const point=new T.PointLight(colour(color),intensity,range,2);
+      const point=new T.PointLight(colour(color),AstraLight.bulb(intensity,range),range,2);
       point.position.set(x,y,z);world.scene.add(point);
     }
     function lamp(p,x,y,z,size=.58){

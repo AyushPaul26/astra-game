@@ -54,7 +54,7 @@ test('The ring follows the hand. The drape clears the throwing wrist in sampled 
       const center=model.ringSocket();
       assert.ok(center.distanceTo(wrist)>.18&&center.distanceTo(wrist)<.22);
       for(const index of cloth){
-        actor.boneTransform(index,vertex).applyMatrix4(actor.matrixWorld);
+        actor.getVertexPosition(index,vertex).applyMatrix4(actor.matrixWorld);
         closest=Math.min(closest,vertex.distanceTo(wrist));
       }
     }

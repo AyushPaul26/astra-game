@@ -4,7 +4,7 @@
   const tiers={
     performance:{title:'Low',scale:.6,shadow:'economy',reflections:'off',texture:'full'},
     balanced:{title:'Medium',scale:.8,shadow:'standard',reflections:'local',texture:'full',post:'glow'},
-    native:{title:'High',scale:1,shadow:'fine',reflections:'original',texture:'full',post:'glow'},
+    native:{title:'High',scale:1,shadow:'fine',reflections:'original',texture:'full',ao:'on',post:'glow'},
     ultra:{title:'Ultra',scale:1,shadow:'ultra',reflections:'mirror',texture:'sharp',ao:'on',post:'detail'}
   };
   const defaults={aa:'hardware',ao:'off',post:'off',particles:'full',vegetation:'full'};
@@ -21,9 +21,10 @@
     if(s.waterReflection===false)plan.reflections='off';
     else if(['off','local','mirror'].includes(s.reflections))plan.reflections=s.reflections;
     return {...plan,quality,fov:options.fov??(s.cameraWide?61:54),shake:s.motion?0:(options.shake??1),
-      fps:options.fps??0,shadowSize:({economy:512,standard:1024,fine:1536,ultra:2048})[plan.shadow]};
+      fps:options.fps??0,shadowSize:({economy:512,standard:1024,fine:2048,ultra:4096})[plan.shadow],
+      shadowSoft:({economy:.4,standard:1,fine:1.25,ultra:1.7})[plan.shadow]};
   }
-  // Keep original images for lossless switching and preserve each texture's encoding.
+  // Keep original images for lossless switching and preserve each texture's colour space.
   const originals=new WeakMap(),deferred=new WeakMap();
   function texture(tex,level,max){
     if(!tex.image?.width){deferred.set(tex,{level,max});return;}
@@ -58,80 +59,118 @@
     if(weather)weather.setDrawRange(0,Math.floor(weather.attributes.position.count*(cfg.particles==='light'?.5:1)));
   }
 
-  // The standard path renders straight to the multisampled canvas. Filters
-  // and non-native AA share one intermediate target and a single composite.
+  // The scene is drawn in linear light to a half-float target. One composite
+  // then adds contact shade, sun and moon shafts and bloom, applies the AgX
+  // curve at the area's exposure, and grades the result.
   // Each chapter's mood: shadow tint, light tint, saturation, contrast, corner
-  // shade, glow. Kept slight so warning colours read the same in every chapter.
+  // shade, bloom. Kept slight so warning colours read the same in every chapter.
   const moods={
-    storm:[[.93,.99,1.08],[.98,1.0,1.03],.93,.16,.20,.55],
-    dusk:[[1.0,.97,1.03],[1.04,1.0,.95],1.05,.10,.16,.50],
-    night:[[.92,.98,1.10],[1.02,1.0,.97],1.0,.14,.22,.72],
-    fire:[[1.0,.94,.98],[1.02,1.0,.96],1.03,.17,.22,.30,.03],
-    market:[[.94,1.02,1.03],[1.05,1.01,.93],1.04,.10,.18,.60],
-    hall:[[.96,.97,1.07],[1.05,1.0,.93],1.02,.13,.20,.60],
-    river:[[.92,1.0,1.08],[1.03,1.0,.96],.98,.14,.20,.70],
-    bell:[[1.0,.95,1.05],[1.05,.99,.95],1.05,.15,.21,.45,.06]
+    storm:[[.90,.99,1.10],[1.02,1.0,.99],1.20,.54,.20,.55],
+    dusk:[[1.0,.96,1.02],[1.04,1.0,.94],1.24,.52,.16,.50],
+    night:[[.90,.98,1.12],[1.04,1.0,.95],1.22,.54,.22,.62],
+    fire:[[.98,.93,1.0],[1.05,.99,.92],1.22,.56,.24,.55],
+    market:[[.92,1.02,1.03],[1.05,1.01,.92],1.20,.52,.18,.55],
+    hall:[[.93,.97,1.08],[1.05,1.0,.92],1.20,.52,.20,.60],
+    river:[[.90,1.0,1.10],[1.04,1.0,.94],1.20,.54,.20,.62],
+    bell:[[.98,.94,1.07],[1.06,.99,.93],1.24,.54,.21,.58]
   };
-  const blurVertex='varying vec2 at;void main(){at=uv;gl_Position=vec4(position.xy,0.,1.);}';
-  const fragment=`
-    #ifndef texture2DLodEXT
-    #define texture2DLodEXT(a,b,c) texture2D(a,b)
-    #endif
-    uniform sampler2D sceneColor, sceneDepth, glowMap;
-    uniform vec2 pixel;
-    uniform vec3 shadeTint, lightTint;
-    uniform vec4 look;
-    uniform float useGlow;
-    uniform float useAA, useAO, detailGain, nearClip, farClip, invLens;
+  const flat='varying vec2 at;void main(){at=uv;gl_Position=vec4(position.xy,0.,1.);}';
+  // Contact shade and shafts share one half-size pass over the depth buffer.
+  const airShader=`
     varying vec2 at;
-    float eye(vec2 uv){
-      float z=texture2DLodEXT(sceneDepth,uv,0.).r;
-      return nearClip*farClip/(farClip-z*(farClip-nearClip));
-    }
-    float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}
-    float occlusion(float z){
-      if(z>38.)return 1.;
-      vec2 radius=pixel*clamp(.30/(max(z,.1)*invLens*pixel.y),2.,26.);
-      float sum=0.;
-      for(int i=0;i<8;i++){
-        float theta=2.39996323*float(i);
-        vec2 offset=vec2(cos(theta),sin(theta))*radius*sqrt((float(i)+.5)/8.);
-        float a=z-eye(at+offset),b=z-eye(at-offset);
-        // Opposed taps reject a continuous slope. Fade across disjoint surfaces.
-        sum+=smoothstep(.012,.12,(a+b)*.5)*(1.-smoothstep(.18,.62,max(abs(a),abs(b))));
+    uniform highp sampler2D depthMap;uniform highp sampler2DShadow sunMap;
+    uniform mat4 sunMatrix,eyeMatrix;uniform vec2 lens,px;uniform vec3 sunDir,air;
+    uniform float nearClip,farClip,useAO,useAir,floorY;
+    float eyeZ(vec2 uv){float z=texture2D(depthMap,uv).r;return nearClip*farClip/(farClip-z*(farClip-nearClip));}
+    vec3 eyeAt(vec2 uv){float z=eyeZ(uv);return vec3((uv*2.-1.)*lens*z,-z);}
+    float grain(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
+    void main(){
+      vec3 p=eyeAt(at);float z=-p.z,noise=grain(gl_FragCoord.xy),shade=1.,shaft=0.;
+      if(useAO>.5&&z<42.){
+        vec3 r=eyeAt(at+vec2(px.x,0.))-p,l=p-eyeAt(at-vec2(px.x,0.)),u=eyeAt(at+vec2(0.,px.y))-p,d=p-eyeAt(at-vec2(0.,px.y));
+        vec3 n=normalize(cross(abs(r.z)<abs(l.z)?r:l,abs(u.z)<abs(d.z)?u:d));
+        float reach=clamp(.62/(z*lens.y*2.*px.y),3.,64.),sum=0.;
+        for(int i=0;i<AO_TAPS;i++){
+          float a=2.39996323*float(i)+6.2831853*noise,k=(float(i)+.5)/float(AO_TAPS);
+          vec3 v=eyeAt(at+vec2(cos(a),sin(a))*px*reach*k)-p;float q=dot(v,v);
+          sum+=max(0.,dot(v,n)/sqrt(q+1e-5)-.10)*max(0.,1.-q/.62);
+        }
+        shade=clamp(1.-1.75*sum/float(AO_TAPS),0.,1.);
+        shade=mix(shade,1.,smoothstep(22.,42.,z));
       }
-      return 1.-.036*sum*(1.-smoothstep(20.,38.,z));
+      if(useAir>.5){
+        vec3 ray=(eyeMatrix*vec4((at*2.-1.)*lens,-1.,0.)).xyz;
+        float span=min(z,46.),step=span/float(AIR_STEPS),clear=1.,g=air.z;
+        for(int i=0;i<AIR_STEPS;i++){
+          vec3 q=cameraPosition+ray*step*(float(i)+noise);
+          vec3 s=(sunMatrix*vec4(q,1.)).xyz;
+          float lit=1.;
+          if(s.x>0.&&s.x<1.&&s.y>0.&&s.y<1.&&s.z<1.)lit=texture(sunMap,vec3(s.xy,s.z-.0012));
+          float haze=air.y*exp(-.13*max(0.,q.y-floorY))*step*length(ray);
+          shaft+=lit*haze*clear;clear*=1.-min(.9,haze);
+        }
+        float c=dot(normalize(ray),sunDir);
+        shaft*=air.x*(.22+.78*(1.-g*g)/pow(1.+g*g-2.*g*c,1.5)*.30);
+      }
+      gl_FragColor=vec4(shaft,shade,min(z,240.),1.);
+    }`;
+  // Four by four covers the whole noise tile. Depth keeps edges apart.
+  const smoothShader=`varying vec2 at;uniform sampler2D map;uniform vec2 px;
+    void main(){
+      vec4 mid=texture2D(map,at);vec2 sum=vec2(0.);float weight=0.;
+      for(int y=-2;y<2;y++)for(int x=-2;x<2;x++){
+        vec4 s=texture2D(map,at+(vec2(float(x),float(y))+.5)*px);
+        float w=1./(.02+abs(s.b-mid.b)/max(.4,mid.b*.05));sum+=s.rg*w;weight+=w;
+      }
+      gl_FragColor=vec4(sum/weight,mid.b,1.);
+    }`;
+  const fragment=`
+    varying vec2 at;
+    uniform sampler2D sceneColor,glowMap,airMap;uniform highp sampler2D sceneDepth;
+    uniform vec2 pixel,airPixel;uniform vec3 shadeTint,lightTint,airTone;uniform vec4 look;
+    uniform float useGlow,useAA,useDepth,detailGain,nearClip,farClip;
+    float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}
+    vec3 shown(vec3 c){return sqrt(c/(1.+c));}
+    vec4 airAt(vec2 uv){
+      float z=texture2D(sceneDepth,uv).r;z=min(240.,nearClip*farClip/(farClip-z*(farClip-nearClip)));
+      vec2 q=uv/airPixel-.5,f=fract(q),b=(floor(q)+.5)*airPixel;vec4 sum=vec4(0.);float weight=0.;
+      for(int i=0;i<4;i++){
+        vec2 o=vec2(mod(float(i),2.),floor(float(i)*.5));vec4 s=texture2D(airMap,b+o*airPixel);
+        float w=(.02+mix(1.-f.x,f.x,o.x)*mix(1.-f.y,f.y,o.y))/(.01+abs(s.b-z)/max(.4,z*.05));sum+=s*w;weight+=w;
+      }
+      return sum/weight;
     }
     void main(){
       vec3 c=texture2D(sceneColor,at).rgb;
       if(useAA+detailGain>0.){
-        vec3 n=texture2D(sceneColor,at+vec2(0.,pixel.y)).rgb;
-        vec3 s=texture2D(sceneColor,at-vec2(0.,pixel.y)).rgb;
-        vec3 w=texture2D(sceneColor,at-vec2(pixel.x,0.)).rgb;
-        vec3 e=texture2D(sceneColor,at+vec2(pixel.x,0.)).rgb;
-        float hi=max(max(lum(n),lum(s)),max(lum(e),lum(w)));
-        float lo=min(min(lum(n),lum(s)),min(lum(e),lum(w)));
+        vec3 hn=texture2D(sceneColor,at+vec2(0.,pixel.y)).rgb,hs=texture2D(sceneColor,at-vec2(0.,pixel.y)).rgb;
+        vec3 hw=texture2D(sceneColor,at-vec2(pixel.x,0.)).rgb,he=texture2D(sceneColor,at+vec2(pixel.x,0.)).rgb;
+        vec3 n=shown(hn),s=shown(hs),w=shown(hw),e=shown(he),own=shown(c);
+        float hi=max(max(lum(n),lum(s)),max(lum(e),lum(w))),lo=min(min(lum(n),lum(s)),min(lum(e),lum(w)));
         float edge=smoothstep(.06,.24,hi-lo);
         if(useAA>.5&&edge>0.){
-          vec2 tangent=vec2(lum(n)-lum(s),lum(w)-lum(e));
-          tangent*=pixel*.68/max(length(tangent),.001);
-          vec3 line=.5*(texture2D(sceneColor,at+tangent).rgb+texture2D(sceneColor,at-tangent).rgb);
-          c=mix(c,line,.82*edge);
+          vec2 tangent=vec2(lum(n)-lum(s),lum(w)-lum(e));tangent*=pixel*.68/max(length(tangent),.001);
+          own=mix(own,.5*(shown(texture2D(sceneColor,at+tangent).rgb)+shown(texture2D(sceneColor,at-tangent).rgb)),.82*edge);
         }
-        c+=clamp((c-.25*(n+s+w+e))*detailGain*(1.-.6*edge),-.045,.045);
+        own+=clamp((own-.25*(n+s+w+e))*detailGain*(1.-.6*edge),-.03,.03);
+        own=clamp(own,0.,.985);own*=own;c=own/(1.-own);
       }
-      if(useAO>.5)c*=occlusion(eye(at));
-      if(useGlow>0.){
-        // Add light in linear space, easing off towards white.
-        vec3 lin=c*c,g=texture2D(glowMap,at).rgb*useGlow;
-        c=sqrt(1.-(1.-lin)*exp(-g));
-        float l=lum(c);
-        c=max(mix(vec3(l),c,look.x),0.);
-        c=mix(c,c*c*(3.-2.*c),look.y);
-        c*=mix(shadeTint,lightTint,smoothstep(.04,.72,l));
-        vec2 d=at-.5;c*=1.-look.z*smoothstep(.18,.62,dot(d,d)*1.25);
-        c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;
+      if(useDepth>.5){
+        vec4 a=airAt(at);
+        c*=mix(a.g,1.,smoothstep(.9,3.,lum(c)));
+        c+=airTone*a.r;
       }
+      if(useGlow>0.)c+=texture2D(glowMap,at).rgb*useGlow;
+      gl_FragColor=vec4(c,1.);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+      c=gl_FragColor.rgb;
+      float l=lum(c);
+      c=max(mix(vec3(l),c,look.x),0.);
+      c=mix(c,c*c*(3.-2.*c),look.y);
+      c*=mix(shadeTint,lightTint,smoothstep(.04,.72,l));
+      vec2 d=at-.5;c*=1.-look.z*smoothstep(.18,.62,dot(d,d)*1.25);
+      c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;
       gl_FragColor=vec4(c,1.);
     }`;
   class Finish {
@@ -140,52 +179,89 @@
       const T=window.THREE;
       this.scene=new T.Scene();
       this.lens=new T.OrthographicCamera(-1,1,1,-1,0,1);
-      this.u={pixel:{value:new T.Vector2()},sceneColor:{value:null},sceneDepth:{value:null}};
-      for(const key of ['nearClip','farClip','invLens','useAA','useAO','detailGain'])this.u[key]={value:0};
-      this.quad=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
-        uniforms:this.u,depthTest:false,depthWrite:false,toneMapped:false,
-        vertexShader:'varying vec2 at; void main(){at=uv;gl_Position=vec4(position.xy,0.,1.);}',
-        fragmentShader:fragment
-      }));
-      Object.assign(this.u,{glowMap:{value:null},useGlow:{value:0},look:{value:new T.Vector4()},
-        shadeTint:{value:new T.Vector3(1,1,1)},lightTint:{value:new T.Vector3(1,1,1)}});
-      Object.assign(this.quad.material.uniforms,this.u);
+      const u=this.u={},V2=()=>({value:new T.Vector2()}),V3=()=>({value:new T.Vector3(1,1,1)});
+      for(const key of ['nearClip','farClip','useAA','useDepth','detailGain','useGlow'])u[key]={value:0};
+      for(const key of ['sceneColor','sceneDepth','glowMap','airMap'])u[key]={value:null};
+      Object.assign(u,{pixel:V2(),airPixel:V2(),look:{value:new T.Vector4()},shadeTint:V3(),lightTint:V3(),airTone:V3()});
+      this.quad=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:u,depthTest:false,depthWrite:false,
+        vertexShader:flat,fragmentShader:fragment}));
       this.quad.frustumCulled=false;this.scene.add(this.quad);
+      this.card=new T.Mesh(this.quad.geometry,null);this.card.frustumCulled=false;
+      this.cardScene=new T.Scene();this.cardScene.add(this.card);
     }
-    // Quarter size and below: keep what is brighter than lit cloth, spread it
-    // down four levels and gather it back up.
+    pass(material,to){
+      const r=this.w.renderer;
+      this.card.material=material;r.setRenderTarget(to);r.render(this.cardScene,this.lens);
+    }
+    buffer(depth=false){
+      const T=window.THREE;
+      return new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,depthBuffer:depth,stencilBuffer:false,
+        minFilter:T.LinearFilter,magFilter:T.LinearFilter,generateMipmaps:false});
+    }
+    air(cfg,ao,shafts){
+      const T=window.THREE,w=this.w,cam=w.camera,key=w.keyLight,{width,height}=this.target;
+      const steps=cfg.quality==='balanced'?12:cfg.quality==='ultra'?26:18,taps=cfg.quality==='ultra'?16:10;
+      const grade=steps+'/'+taps;
+      if(!this.airMat||this.airGrade!==grade){
+        this.airMat?.dispose();this.airGrade=grade;
+        const value=x=>({value:x});
+        this.airMat=new T.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,defines:{AIR_STEPS:steps,AO_TAPS:taps},
+          uniforms:{depthMap:value(null),sunMap:value(null),sunMatrix:value(null),eyeMatrix:value(null),lens:value(new T.Vector2()),
+            px:value(new T.Vector2()),sunDir:value(new T.Vector3()),air:value(new T.Vector3()),nearClip:value(0),farClip:value(0),
+            useAO:value(0),useAir:value(0),floorY:value(0)},vertexShader:flat,fragmentShader:airShader});
+        this.smoothMat??=new T.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,
+          uniforms:{map:value(null),px:value(new T.Vector2())},vertexShader:flat,fragmentShader:smoothShader});
+      }
+      if(!this.airRaw){
+        this.airRaw=this.buffer();this.airOut=this.buffer();
+        this.airRaw.texture.minFilter=this.airRaw.texture.magFilter=T.NearestFilter;
+        this.airOut.texture.minFilter=this.airOut.texture.magFilter=T.NearestFilter;
+      }
+      const aw=Math.max(2,width>>1),ah=Math.max(2,height>>1),u=this.airMat.uniforms,look=w.look.air;
+      this.airRaw.setSize(aw,ah);this.airOut.setSize(aw,ah);
+      const tall=Math.tan(cam.fov*Math.PI/360)/cam.zoom;
+      u.depthMap.value=this.target.depthTexture;u.lens.value.set(tall*cam.aspect,tall);u.px.value.set(1/aw,1/ah);
+      u.eyeMatrix.value=cam.matrixWorld;u.nearClip.value=cam.near;u.farClip.value=cam.far;
+      u.useAO.value=ao?1:0;u.useAir.value=shafts?1:0;
+      if(shafts){
+        u.sunMap.value=key.shadow.map.depthTexture;u.sunMatrix.value=key.shadow.matrix;
+        u.sunDir.value.copy(key.position).sub(key.target.position).normalize();
+        u.air.value.set(...look);u.floorY.value=w.level?.water??-1;
+        // Shaft light is the key's own colour, so dusk to night carries over.
+        this.u.airTone.value.set(key.color.r,key.color.g,key.color.b).multiplyScalar(key.intensity);
+      }
+      this.pass(this.airMat,this.airRaw);
+      this.smoothMat.uniforms.map.value=this.airRaw.texture;this.smoothMat.uniforms.px.value.set(1/aw,1/ah);
+      this.pass(this.smoothMat,this.airOut);
+      this.u.airMap.value=this.airOut.texture;this.u.airPixel.value.set(1/aw,1/ah);
+    }
+    // Quarter size and below: keep only what is hotter than lit cloth or stone,
+    // spread it down four levels and gather it back up.
     glow(){
-      const T=window.THREE,r=this.w.renderer,{width,height}=this.target;
+      const T=window.THREE,{width,height}=this.target;
       if(!this.steps){
-        const float=r.capabilities.isWebGL2&&r.getContext().getExtension('EXT_color_buffer_float');
-        const type=float?T.HalfFloatType:T.UnsignedByteType;
         const pass=(body,extra={})=>new T.ShaderMaterial({uniforms:{map:{value:null},px:{value:new T.Vector2()},...extra},
-          depthTest:false,depthWrite:false,toneMapped:false,vertexShader:blurVertex,
+          depthTest:false,depthWrite:false,toneMapped:false,vertexShader:flat,
           fragmentShader:'uniform sampler2D map;uniform vec2 px;varying vec2 at;'+body});
         const four='vec3 c=vec3(0.);for(int i=0;i<4;i++){vec2 o=vec2(i<2?-1.:1.,i==1||i==3?1.:-1.);';
-        this.bright=pass('uniform float warmth;void main(){'+four+`vec3 s=texture2D(map,at+o*px).rgb;float m=max(s.r,max(s.g,s.b));
-          float warm=clamp((s.r-s.b)*1.6,0.,1.);float k=smoothstep(.88-warmth*warm,1.02-.5*warmth*warm,m);c+=s*s*k/(1.+.35*m);}
-          gl_FragColor=vec4(c*.25,1.);}`,{warmth:{value:.04}});
+        this.bright=pass('uniform float exposure;void main(){'+four+`vec3 s=texture2D(map,at+o*px).rgb*exposure;float m=max(s.r,max(s.g,s.b));
+          c+=s*smoothstep(1.15,2.6,m)/(1.+.28*m);}gl_FragColor=vec4(c*.25/exposure,1.);}`,{exposure:{value:1}});
         this.spread=pass('void main(){'+four+'c+=texture2D(map,at+o*px).rgb;}gl_FragColor=vec4(c*.25,1.);}');
         this.gather=pass(`uniform sampler2D below;uniform vec2 reach;void main(){vec3 c=texture2D(below,at).rgb*4.;
           for(int i=0;i<4;i++){float s=i<2?-1.:1.,t=i==1||i==3?1.:-1.;c+=2.*texture2D(below,at+reach*(i<2?vec2(t,0.):vec2(0.,t))).rgb
           +texture2D(below,at+reach*vec2(s,t)).rgb;}gl_FragColor=vec4(texture2D(map,at).rgb+c/16.*.92,1.);}`,
           {below:{value:null},reach:{value:new T.Vector2()}});
-        this.card=new T.Mesh(this.quad.geometry,this.bright);this.card.frustumCulled=false;
-        this.cardScene=new T.Scene();this.cardScene.add(this.card);
-        const make=()=>new T.WebGLRenderTarget(4,4,{type,depthBuffer:false,stencilBuffer:false,
-          minFilter:T.LinearFilter,magFilter:T.LinearFilter,generateMipmaps:false});
-        this.steps=Array.from({length:4},make);this.sums=Array.from({length:3},make);
+        this.steps=Array.from({length:4},()=>this.buffer());this.sums=Array.from({length:3},()=>this.buffer());
       }
       const draw=(material,from,to)=>{
         material.uniforms.map.value=from.texture;material.uniforms.px.value.set(1/from.width,1/from.height);
-        this.card.material=material;r.setRenderTarget(to);r.render(this.cardScene,this.lens);
+        this.pass(material,to);
       };
       this.steps.forEach((t,i)=>{
         const w=Math.max(2,width>>i+2),h=Math.max(2,height>>i+2);
         t.setSize(w,h);this.sums[i]?.setSize(w,h);
       });
-      this.bright.uniforms.warmth.value=this.warmth;
+      this.bright.uniforms.exposure.value=this.w.renderer.toneMappingExposure;
       draw(this.bright,this.target,this.steps[0]);
       for(let i=1;i<4;i++)draw(this.spread,this.steps[i-1],this.steps[i]);
       let last=this.steps[3];
@@ -196,60 +272,64 @@
       return last.texture;
     }
     mood(){
-      const w=this.w,u=this.u,stage=w.stage||'',hour=w.shore?.hour;
-      const night=hour?hour[1]:0,gate=stage.startsWith('gate');
+      const w=this.w,u=this.u,stage=w.stage||'',night=w.shore?.hour?.[1]??0,gate=stage.startsWith('gate');
       const a=moods[gate?'dusk':stage]||moods.dusk,b=gate?moods.night:a,mix=(x,y)=>x+(y-x)*night;
       u.shadeTint.value.set(...a[0].map((x,i)=>mix(x,b[0][i])));
       u.lightTint.value.set(...a[1].map((x,i)=>mix(x,b[1][i])));
       u.look.value.set(mix(a[2],b[2]),mix(a[3],b[3]),mix(a[4],b[4]),0);
-      this.warmth=mix(a[6]??.04,b[6]??.04);
       return mix(a[5],b[5]);
     }
+    drop(){
+      this.target?.depthTexture?.dispose();this.target?.dispose();this.target=null;
+    }
     dispose(){
-      for(const t of [...this.steps||[],...this.sums||[]])t.dispose();
-      for(const m of [this.bright,this.spread,this.gather])m?.dispose();
-      this.steps=this.sums=null;
-      this.target?.dispose();this.target=null;
+      for(const t of [...this.steps||[],...this.sums||[],this.airRaw,this.airOut])t?.dispose();
+      for(const m of [this.bright,this.spread,this.gather,this.airMat,this.smoothMat])m?.dispose();
+      this.steps=this.sums=this.airRaw=this.airOut=this.airMat=this.smoothMat=null;
+      this.drop();
       this.quad.geometry.dispose();this.quad.material.dispose();
     }
-    render(cfg,ao){
-      const {renderer:r,camera:cam,scene}=this.w,T=window.THREE;
-      const {width,height}=r.domElement;
-      const ms=cfg.aa==='hardware'&&r.capabilities.isWebGL2;
-      if(!this.target||this.ms!==ms||this.depth!==ao){
-        this.target?.dispose();
-        const Kind=ms?T.WebGLMultisampleRenderTarget:T.WebGLRenderTarget;
-        const target=this.target=new Kind(width,height,{depthBuffer:true,stencilBuffer:false});
-        if(ms)target.samples=Math.min(4,r.capabilities.maxSamples);
-        if(ao)target.depthTexture=new T.DepthTexture(width,height,T.UnsignedIntType);
-        target.texture.encoding=r.outputEncoding;
-        target.texture.generateMipmaps=false;
-        this.ms=ms;this.depth=ao;
+    render(cfg){
+      const {renderer:r,camera:cam,scene}=this.w,T=window.THREE,{width,height}=r.domElement;
+      const low=cfg.quality==='performance',ao=cfg.ao==='on',haze=cfg.post!=='off'&&!low;
+      const samples=cfg.aa==='hardware'?Math.min(4,r.capabilities.maxSamples):0,depth=ao||haze;
+      if(!this.target||this.ms!==samples||this.depth!==depth){
+        this.drop();
+        this.target=new T.WebGLRenderTarget(width,height,{type:T.HalfFloatType,depthBuffer:true,stencilBuffer:false,samples,generateMipmaps:false,
+          depthTexture:depth?new T.DepthTexture(width,height,T.UnsignedIntType):null});
+        this.ms=samples;this.depth=depth;
       }
       this.target.setSize(width,height);
-      const u=this.u;
+      const u=this.u,shadows=r.shadowMap.autoUpdate;
       u.sceneColor.value=this.target.texture;u.sceneDepth.value=this.target.depthTexture;
-      u.nearClip.value=cam.near;u.farClip.value=cam.far;
-      u.invLens.value=2*Math.tan(cam.fov*Math.PI/360)/cam.zoom;
-      u.pixel.value.set(1/width,1/height);
-      u.useAO.value=ao?1:0;u.useAA.value=cfg.aa==='edge'||cfg.aa==='hardware'&&!ms?1:0;
-      u.detailGain.value=cfg.post==='detail'?.28:0;u.useGlow.value=cfg.post==='off'?0:this.mood();
+      u.nearClip.value=cam.near;u.farClip.value=cam.far;u.pixel.value.set(1/width,1/height);
+      u.useAA.value=cfg.aa==='edge'?1:0;u.detailGain.value=cfg.post==='detail'?.28:0;
+      const bloom=this.mood();
+      u.useGlow.value=cfg.post==='off'?0:bloom;
       r.setRenderTarget(this.target);
-      try{r.render(scene,cam);}finally{r.setRenderTarget(null);}
-      const shadows=r.shadowMap.autoUpdate;
-      r.shadowMap.autoUpdate=false;
       try{
-        if(u.useGlow.value){u.glowMap.value=this.glow();r.setRenderTarget(null);}
+        r.render(scene,cam);
+        r.shadowMap.autoUpdate=false;
+        const shafts=haze&&!!this.w.keyLight?.shadow.map?.depthTexture&&this.w.look.air[0]>0;
+        u.useDepth.value=ao||shafts?1:0;
+        if(u.useDepth.value)this.air(cfg,ao,shafts);
+        if(u.useGlow.value)u.glowMap.value=this.glow();
+        r.setRenderTarget(null);
         r.render(this.scene,this.lens);
       }finally{r.setRenderTarget(null);r.shadowMap.autoUpdate=shadows;}
     }
   }
+  // Without half-float targets the materials tone map straight to the canvas.
+  function floats(r){
+    if(r.astraFloats===undefined){
+      const gl=r.getContext();
+      r.astraFloats=!!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float'));
+    }
+    return r.astraFloats;
+  }
   function render(w){
-    const cfg=w.display,ao=cfg.ao==='on'&&!!w.renderer.capabilities?.isWebGL2;
-    if(!ao&&cfg.post==='off'&&cfg.aa==='hardware'){
-      if(w.finish){w.finish.dispose();w.finish=null;}
-      w.renderer.render(w.scene,w.camera);
-    }else (w.finish??=new Finish(w)).render(cfg,ao);
+    if(floats(w.renderer))(w.finish??=new Finish(w)).render(w.display);
+    else w.renderer.render(w.scene,w.camera);
   }
   function loaded(tex){
     const task=deferred.get(tex);

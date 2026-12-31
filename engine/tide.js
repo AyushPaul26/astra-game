@@ -7,7 +7,7 @@
   const {T,mat,v,mesh,rng,clamp}=A;
   const PI=Math.PI,half=PI/2;
   const {group}=A.places.kit;
-  const color=n=>new T.Color(n).convertSRGBToLinear();
+  const color=n=>new T.Color(n);
   const mix=(a,b,t)=>a+(b-a)*t;
   const ease=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};
   const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
@@ -210,33 +210,11 @@
     return g;
   }
   function water(world){
-    const time={value:0};
-    const material=new T.ShaderMaterial({
-      uniforms:{clock:time},
-      vertexShader:'varying vec3 at; void main(){vec4 here=modelMatrix*vec4(position,1.); at=here.xyz;gl_Position=projectionMatrix*viewMatrix*here;}',
-      fragmentShader:[
-        'uniform float clock; varying vec3 at;',
-        'void main(){vec2 p=at.xz; float t=clock;',
-        'vec3 v=normalize(cameraPosition-at);',
-        'float a=sin(6.*p.y+.86*sin(p.x*2.)+t*1.12);',
-        'float b=sin(18.*p.y+3.1*sin(p.x*.84-t)+cos(p.x*3.7)-t*1.23);',
-        'float c=sin(32.*p.y+p.x*1.9+1.3*sin(p.x*3.1+t*.8)+t*1.7);',
-        'float q=.38*a+.33*b+.17*c;float longwave=sin(1.7*p.y+sin(p.x*1.4)+t*.7);',
-        'float glint=smoothstep(.14,.68,q+.23*longwave);',
-        'vec3 col=mix(vec3(.003,.019,.029),vec3(.045,.102,.169),pow(1.-max(0.,v.y),3.));',
-        'col*=.77+q*.48+.09*longwave; vec2 shore=normalize(p-cameraPosition.xz);',
-        'float moon=max(0.,dot(shore,normalize(vec2(-.48,-.92))));',
-        'col+=vec3(.29,.46,.72)*glint*pow(moon,98.);',
-        'float lanterns=pow(max(0.,sin(shore.x*24.+q*.72)),7.);',
-        'col+=vec3(.62,.23,.047)*glint*lanterns*smoothstep(7.,24.,length(p));',
-        'float edge=abs(abs(p.x)-4.89)+.084*q;',
-        'col+=vec3(.25,.42,.49)*(1.-smoothstep(0.,.13,edge))*glint*(1.-smoothstep(10.,11.,abs(p.y)));',
-        'col=mix(col,vec3(.038,.086,.14),smoothstep(34.,88.,length(p)));',
-        'gl_FragColor=vec4(col,1.);',
-        '#include <tonemapping_fragment>',
-        '#include <encodings_fragment>',
-        '}'].join('\n')
-    });
+    const time={value:0},lamps=[];
+    for(const [z,y] of [[5.06,2.77],[.5,mid],[-3.13,.89],[-9.68,0]])for(const s of [-1,1])lamps.push(v(4.26*s,y+1.416,z));
+    const material=AstraWater.material(world,{sky:world.skyMesh.material,solids:[[0,.4,4.9,11.2]],centre:[0,-4],lamps,
+      lampTone:0xffa850,...world.look.sea});
+    material.uniforms.time=time;
     const surface=mesh(world.dressing,'plane',material,0,low,0,225,213,1,-half);
     surface.castShadow=surface.receiveShadow=false;
     return {surface,time};
@@ -309,10 +287,10 @@
   }
   function dress(world,g,lights,batch){
     world.obstacles=[];world.loose=[];world.tethers=[];world.moored=null;
-    world.scene.fog.color.copy(color(0x324c62));
+    world.scene.fog.color.copy(color(0x4c6f8a)).multiplyScalar(world.look.mist);
     world.scene.fog.density=.021;
     for(const o of world.scene.children){
-      if(o.isHemisphereLight){o.color.copy(color(0xb4d7ed));o.intensity=.81;}
+      if(o.isHemisphereLight){o.color.copy(color(0xb4d7ed));world.ambient(.81);}
       if(o.isDirectionalLight)o.intensity*=.82;
       const sky=o.material?.uniforms;
       if(sky?.sunDir){
@@ -369,7 +347,7 @@
     disk(glow,wax,0,.051,0,.159,.102,.159);
     mesh(glow,'sphere',lampSilk,0,.167,0,.109,.154,.109);
     mesh(glow,new T.ConeGeometry(.044,.148,12),flame,-.014,.252,0,1,1,1,0,0,.163);
-    const oil=new T.PointLight(color(0xffb246),2.9,3.8,2);glow.add(oil);oil.position.y=.312;
+    const oil=new T.PointLight(color(0xffb246),AstraLight.bulb(2.9,3.8),3.8,2);glow.add(oil);oil.position.y=.312;
     // Silhouettes on the unquiet flats. They stand behind the rail at tide height.
     for(let i=0;i<21;i++){
       const side=i%2?1:-1;
@@ -397,7 +375,7 @@
     }
     const scroll=paperProp(moving),artifact=striker(moving);
     const shadow=block(moving,mat(0x202638,.033,.97),-2.664,.018,-10.174,.346,.019,1.13,0,-.123);
-    const handLight=new T.PointLight(color(0xffb862),1.56,4.96,2);
+    const handLight=new T.PointLight(color(0xffb862),AstraLight.bulb(1.56,4.96),4.96,2);
     handLight.position.set(-.75,2.2,-5.69);moving.add(handLight);
     function levelAt(y,clock){
       const t=world.reduced?0:clock;

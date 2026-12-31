@@ -6,8 +6,8 @@
   if(!arunMotion)throw Error('Missing local Arun study or controller');
   const {clips}=arunMotion;
   const renderer=new T.WebGLRenderer({canvas,antialias:true});
-  renderer.outputEncoding=T.sRGBEncoding;
-  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+  renderer.outputColorSpace=T.SRGBColorSpace;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
   const scene=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.03,60);
   const ground=new T.Mesh(new T.PlaneGeometry(42,42),new T.MeshStandardMaterial({color:0x070d13,roughness:1}));
   ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;

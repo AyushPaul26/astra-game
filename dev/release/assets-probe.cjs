@@ -64,7 +64,7 @@ for(const id of ['gateFight','paperGuard','duel','tidalSteps','oniFight']){
     m.skeleton.update();
     const p=v(),box=new THREE.Box3();
     for(let i=0;i<m.geometry.attributes.position.count;i++)
-      box.expandByPoint(m.boneTransform(i,p).applyMatrix4(m.matrixWorld));
+      box.expandByPoint(m.getVertexPosition(i,p).applyMatrix4(m.matrixWorld));
     const min=box.min.y,top=box.max.y,head=f.stageRig.head.getWorldPosition(p).y;
     group[name]={scale:f.scale,feet:+min.toFixed(4),headPivot:+head.toFixed(4),top:+top.toFixed(4)};
     check(Math.abs(head/f.scale-(name==='oni'?1.838:1.8))<.001&&Math.abs(min)<.06&&top>head,w.stage+' '+name+' bind scale');

@@ -38,7 +38,7 @@
         if(edges&&cache===display){
           p.model.root.updateMatrixWorld(true);
           for(const edge of edges[side]){
-            const actual=edge.o.boneTransform(edge.i,v()).applyMatrix4(edge.o.matrixWorld);
+            const actual=edge.o.getVertexPosition(edge.i,v()).applyMatrix4(edge.o.matrixWorld);
             if(edge.id===f.id){
               d.boot.drift=Math.max(d.boot.drift,actual.distanceTo(edge.first));d.boot.samples++;
             }else{edge.first=actual;edge.id=f.id;}

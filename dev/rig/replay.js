@@ -86,7 +86,7 @@
       check(s.skeleton!==t.skeleton&&s.skeleton.bones.every((b,i)=>b!==t.skeleton.bones[i])&&
         m.rig.grip!==n.rig.grip&&m.rig.mixer!==n.rig.mixer,'skeletons and mixers must be independent');
       check(m.rig.grip.parent.name==='Hand_R'&&m.rig.blade.parent.parent===m.rig.grip,'socket hierarchy');
-      check(material.map.encoding===THREE.sRGBEncoding&&material.roughnessMap.encoding===THREE.LinearEncoding
+      check(material.map.colorSpace===THREE.SRGBColorSpace&&material.roughnessMap.colorSpace===THREE.NoColorSpace
         &&!material.map.flipY&&!material.roughnessMap.flipY,'material encoding');
       proof.identity={shared:['geometry','material','maps'],separate:['bones','skeletons','sockets','mixers'],
         color:material.map.encoding,data:material.roughnessMap.encoding};
